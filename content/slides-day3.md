@@ -23,11 +23,11 @@ Notes: Point at the three green boxes, those are Labs 1B, 2A and 2B. Then the th
 ### 3.04 · Today in seven parts
 Type: list
 Screen: Act 1 · text is not action · Act 2 · tool calling: the model asks, your code runs · Act 3 · tools that a model can use well, then Lab 3A · Act 4 · workflows, where you choose the steps · Act 5 · agents, where the model chooses the steps · Act 6 · MCP, tools that many apps can share, then Lab 3B · Act 7 · bigger systems, briefly
-Notes: Acts 2 and 3 are the ones to be awake for, because everything after them is the same idea repeated. If you only remember one sentence today, take the one of Act 2: the model asks, your code runs.
+Notes: Act 1 is short. Acts 2 and 3 are the ones to be awake for, because everything after them is the same idea repeated. If you only remember one sentence today, take the one of Act 2: the model asks, your code runs. Act 7 is the first one we shorten if the labs take longer.
 
 ### 3.05 · By 3:00 you can do these five things
 Type: list
-Screen: Give a model a tool, and show all four steps of one call · Repair a tool that the model uses wrongly, without touching the model · Write the loop of an agent, with three ways to stop it · Say for a task whether it needs a workflow or an agent, and what each costs · Move your tools into a server that another app can use
+Screen: Give a model a tool, and show all four steps of one call · Repair a tool that the model uses wrongly, without touching the model · Write the loop of an agent, with four ways to stop it · Say for a task whether it needs a workflow or an agent, and what each costs · Move your tools into a server that another app can use
 Notes: Read them and go on. The second one saves the most time in real projects. When a model picks the wrong tool, most people change the model first. We will count what a better name does.
 
 ## Act 1 · Text is not action
@@ -52,19 +52,19 @@ Type: diagram
 Screen: fig:no-wires · Text goes in, text comes out · Every wire to the world has to be built by you
 Notes: The registration system, the grades, the calendar and the clock all exist. None of them is connected to the model. It does not even know what day it is, unless you write the date into the request. A tool is one such wire, and you decide what may travel along it.
 
-### 3.10 · Four things a tool can add
-Type: table
-Screen: What · A question that needs it · Without the tool | Fresh data · How many seats are left in SWE 363? · it guesses, or says it cannot know | Exact calculation · What is my GPA with an A in SWE 363? · close, and close is wrong here | Private data · Which courses did I fail? · it has never seen your record | An action · Prepare my petition · it writes that it did
-Notes: Go line by line and ask for one example of each from their own project idea. The second line surprises people who believe that computers are good at numbers. The computer is. The model is not one in that sense, it writes numbers like it writes words. The next slide is that calculation.
+### 3.10 · What it says without a tool
+Type: diagram
+Screen: fig:four-adds · The same friendly line in the prompt, four tries each
+Notes: Go line by line. The first and the third reply are honest and do not help. The second one asks for the old grades and already counts the A as 4.0, in all four tries. That is the scale of another university, here an A is 3.75. The last one promises to forward the petition, four times out of four, and there is no way to forward anything. Ask for one example of each line from their own project idea.
 
 ### 3.11 · The GPA that Python gets right
 Type: worked
-Screen: Student D-001 so far: 51.25 points for 15 credits, so 51.25 ÷ 15 = 3.42 · New: SWE 363 with an A, 3 credits × 3.75 = 11.25 points · Together: 51.25 + 11.25 = 62.5 points for 15 + 3 = 18 credits · 62.5 ÷ 18 = 3.47 · The tool does this the same way every time
-Notes: Let them do it on paper first. The rule is gpa.2 from yesterday: credits times points, add, divide by the credits. On Sunday the model had to do such a sum in its head, one token after another. Today it only has to say which course and which grade. Python multiplies.
+Screen: Student D-001 so far: 51.25 points for 15 credits, so 51.25 ÷ 15 = 3.42 · New: SWE 363 with an A, 3 credits × 3.75 = 11.25 points. The model wanted 4.0 · Together: 51.25 + 11.25 = 62.5 points for 15 + 3 = 18 credits · 62.5 ÷ 18 = 3.47 · The tool does this the same way every time
+Notes: Let them do it on paper first. The rule is gpa.2 from yesterday: credits times points, add, divide by the credits. With the 4.0 of the model it would be 63.25 ÷ 18 = 3.51, and a student who needs a 3.5 would be happy for no reason. Today the model only says which course and which grade. Python has the table and multiplies.
 
 ### 3.12 · Does it need a tool?
 Type: table
-Screen: The student asks · What it needs | Can I drop a course in week 5? · a rule: search, like yesterday | Is section 2 of ICS 108 still open? · a tool that reads the seats | Make this email shorter · nothing, the text is all there | How far am I from 3.5? · a tool that calculates with my grades | Tell the chair that I need this course · a tool that prepares, and a person who sends
+Screen: The student asks · What it needs | Can I drop a course in week 5? · a search in the rules | Is section 2 of ICS 108 open? · a tool that reads | Make this email shorter · nothing | How far am I from 3.5? · a tool that calculates | Tell the chair I need this course · a tool that prepares, and a person
 Notes: Cover the right column. The third line is there on purpose, because after today people want to give everything a tool. If all the information is in the message, one normal call is enough. The last line has two parts, and we spend some time on the second one in Act 3.
 
 ### 3.13 · Quick check: did it happen?
@@ -141,13 +141,13 @@ Notes: We named the tool calculate_gpa. In this run the model wrote calculate_gp
 
 ### 3.27 · Three doors before anything runs
 Type: code
-Screen: `def use_tool(name, arguments):` · `    if name not in TOOLS:` door 1: does it exist? · `        return {"error": f"There is no tool {name}. Tools: ..."}` · `    try:` · `        checked = FORMS[name].model_validate_json(arguments)` door 2: is the form filled in right? · `    except ValueError as err:` · `        return {"error": "Wrong arguments: " + str(err)}` · `    return TOOLS[name](**checked.model_dump())` door 3: run it · Every problem becomes a sentence that the model can read.
+Screen: `def use_tool(name, arguments):` · `    if name not in TOOLS:` 1: does it exist? · `        return {"error": f"There is no tool {name}. Tools: ..."}` · `    try:` · `        checked = FORMS[name].model_validate_json(arguments)` 2: form right? · `    except ValueError as err:` · `        return {"error": "Wrong arguments: " + str(err)}` · `    return TOOLS[name](**checked.model_dump())` 3: run it · Every problem becomes a sentence that the model can read.
 Notes: Door 2 is the Pydantic form of Lab 1B with a new job. The important word is `return`. We do not raise an error and we do not stop. We give the problem back as text, because the reader of this error is the model, and it can try again. You use this function in Part 4 of the lab.
 
 ### 3.28 · Who does what?
 Type: compare
 Screen: The model · reads what the student wants · picks a tool from the descriptions · fills in the form · writes the answer from the result | Your code · decides which tools exist · checks the name and the form · runs the function, or refuses · knows who is logged in
-Notes: Ask them to put these on the right side: "the model is not allowed to see salaries", "at most ten calls", "only with the student's approval". All of them belong to the code. Whatever must hold every time is on the right. Tomorrow we attack the left side, and it falls every time.
+Notes: Ask them to put these on the right side: "the model is not allowed to see salaries", "at most ten calls", "only with the student's approval". All of them belong to the code. Whatever must hold every time belongs on the right. Tomorrow we attack the left side and count how often it gives in.
 
 ### 3.29 · Quick check: read the slip
 Type: quiz
@@ -158,7 +158,7 @@ Notes: No. In the description, by giving an example of the format, and in the co
 
 ### 3.30 · Tools that a model can use well
 Type: section
-Screen: 03 · Tools that a model can use well · Same model, same functions, better words
+Screen: 03 · Tools that a model can use well · The functions stay as they are. We rename them, and count
 Notes: Yesterday we did not change the model and got better answers with better context. Today it is the same with tools. We change names, forms and error messages, and we count.
 
 ### 3.31 · A menu nobody can read
@@ -183,8 +183,8 @@ Notes: These are fields of a form, and we know forms from Lab 1B. Each line remo
 
 ### 3.35 · The form in Python
 Type: code
-Screen: `class PlannedCourse(BaseModel):` · `    course: str = Field(description="Course code with a space, for example SWE 363.")` · `    grade: Literal["A+", "A", "B+", "B", "C+", "C", "D+", "D", "F"]` nothing else fits · `class CalculateGPA(BaseModel):` · `    planned: list[PlannedCourse] = Field(` · `        description="Empty list: the GPA today.")` one tool, two uses · The example in the first description is why it writes SWE 363 and not swe363.
-Notes: The same Pydantic as on Sunday. Look at the last description. An empty list means "my GPA today", so one tool answers two kinds of questions. Without this sentence the model would not know that, and it would ask the student for a course.
+Screen: `class PlannedCourse(BaseModel):` · `    course: str = Field(description="Course code with a space, for example SWE 363.")` · `    grade: Literal["A+", "A", "B+", "B", "C+", "C", "D+", "D", "F"]` · `class CalculateGPA(BaseModel):` · `    planned: list[PlannedCourse] = Field(` · `        description="Empty list: the GPA today.")` · Nine grades are allowed and nothing else fits. The empty list gives one tool a second use.
+Notes: The same Pydantic as on Sunday. The example in the first description is why the model writes SWE 363 and not swe363. Now look at the last one. An empty list means "my GPA today", so one tool answers two kinds of questions. Without this sentence the model would not know that, and it would ask the student for a course.
 
 ### 3.36 · "A-" does not exist here
 Type: diagram
@@ -198,12 +198,12 @@ Notes: The student wrote "Intro to AI" and no code. The model has to guess one, 
 
 ### 3.38 · A hint that sends it the wrong way
 Type: diagram
-Screen: fig:did-you-mean · "ICS 381" and "ICS 108" look alike as text · Our first idea for a better error made it worse
-Notes: We first wrote "did you mean ...?" with the code that looks most similar. For a typo like SWE 365 this is fine. For "Intro to AI" it suggested programming courses, and the model went from one wrong code to the next. A confident wrong hint is worse than none. So we list what exists, with titles, and let the model choose.
+Screen: fig:did-you-mean · Our first idea for a better error made it worse
+Notes: We first wrote "did you mean ...?" with the code that looks most similar. For a typo like SWE 365 this is fine. For "Intro to AI" it suggested programming courses, and the model went from one wrong code to the next. A confident wrong hint is worse than none. So we list what exists, with titles, and let the model choose. (cut first)
 
 ### 3.39 · Write errors like this
 Type: rule
-Screen: Say what was wrong, say what exists, and say what to do next. · "There is no course ICS 381. We have: ICS 104 Introduction to Programming, ... COE 292 Introduction to Artificial Intelligence."
+Screen: Say what was wrong, and list what exists. · "There is no course ICS 381. We have: ICS 104 Introduction to Programming, ... COE 292 Introduction to Artificial Intelligence."
 Notes: With 11 courses we can list all of them. With 2,000 courses you search the titles and list the five nearest, and you know since yesterday how to do that. And do not put secrets in an error. A full database error with table names in it goes to the model, and from there to the student.
 
 ### 3.40 · One input too many
@@ -229,7 +229,7 @@ Notes: The two at the bottom cannot be taken back. Ask which ones they would let
 ### 3.44 · Prepare, show, approve, do
 Type: diagram
 Screen: fig:approve · The model's tools end at the draft · The button belongs to the student
-Notes: The model may only prepare. Then the app shows the full text, not a summary written by the model. Then the student presses the button. Then our code sends exactly the text that was shown. If the draft changes after the yes, ask again. This looks slow, and it takes the student four seconds.
+Notes: The model may only prepare. Then the app shows the full text, not a summary written by the model. Then the student presses the button. Then our code sends exactly the text that was shown. If the draft changes after the yes, ask again. This looks slow. For the student it is one look and one click.
 
 ### 3.45 · The app sends, not the model
 Type: code
@@ -238,10 +238,10 @@ Notes: Lab 3A, Part 6. Why is `student_says != "yes"` better than looking for "n
 
 ### 3.46 · Whose words are in the petition?
 Type: diagram
-Screen: fig:promises · First version: 10 of 10 letters contained something the student never said
+Screen: fig:promises · The student signs everything that is in the letter
 Notes: We asked for a short petition and gave one reason. All ten letters added promises or reasons, for example full commitment to the coursework, or a later graduation. It reads nicely, and the student signs promises they did not make. The second version has one more line: use only what the student said. Then the letters were short and clean. In our tool the same line is the description of the field `reason`.
 
-### 3.47 · 40 tools
+### 3.47 · 40 tools: still right, five times the bill
 Type: worked
 Screen: 4 tools: 547 tokens for one short question. 40 tools: 2,720 · Tools chosen right with 40: 32 of 32. We expected confusion and did not get it · 1,000 questions, first request only: 0.55 million against 2.72 million tokens · At $0.30 per million: $0.16 against $0.82
 Notes: You will read that too many tools confuse a model. In our test they did not, probably because the other 36 were about books, buses and sports, and nobody mixes those up with seats. What we did see is the bill, five times as much before anything happens. The confusion comes when two tools overlap. If you cannot say in one sentence when to use which, merge them. Price checked on 26 December 2026.
@@ -281,7 +281,7 @@ Notes: Five of the messages from Sunday. A small, cheap call fills in the form, 
 ### 3.54 · Routing is an if
 Type: code
 Screen: `r = llm.ask_json(message, StudentRequest)` Lab 1B · `if r.intent == "check_seats":` · `    answer = show_seats(r.course)` no second model call · `elif r.intent == "ask_rule":` · `    answer = adviser(message)` Lab 2B · `else:` · `    answer = "I can help with rules, seats and petitions."` the exit · You have written both parts already.
-Notes: Look how much of this is not AI. Showing seats needs no model at all once we know the course. Ask what happens if the form says "check_seats" and the course is empty. We have to ask the student for the course, and that is one more `if`.
+Notes: Look how much of this is not AI. Showing seats needs no model at all once we know the course. Ask what happens if the form says "check_seats" and the course is empty. We have to ask the student for the course, and that is one more `if`. (cut first)
 
 ### 3.55 · Parallel: at the same time
 Type: diagram
@@ -295,7 +295,7 @@ Notes: The first call writes the letter. The second one gets a single question: 
 
 ### 3.57 · The petition desk as a workflow
 Type: code
-Screen: `seats = check_seats(course)` · `free = [s for s in seats["sections"] if s["seats_left"] > 0]` · `if free:` · `    return f"No petition needed: section {free[0]['section']} is open."` 0 requests · `rule = rules.get("closed-sections.1")` we know the rule, no search · `draft = draft_petition("closed_section", course, reason)` · `return llm.ask(f"{rule} {draft}", system=EXPLAIN)` 1 request · Lab 3B, Part 5.
+Screen: `seats = check_seats(course)` · `free = [s for s in seats["sections"] if s["seats_left"] > 0]` · `if free:` · `    return f"No petition needed: section {free[0]['section']} is open."` 0 requests · `rule = rules.get("closed-sections.1")` same rule · `draft = draft_petition("closed_section", course, reason)` · `return llm.ask(f"{rule} {draft}", system=EXPLAIN)` 1 request · Lab 3B, Part 5.
 Notes: Read it as a story. Look at the seats. If one is free, nobody needs a petition and nobody needs a model. If not, the rule is always the same one, so we take it by its id. Only the last line uses the model, for the text to the student. Every step can be tested without any AI.
 
 ### 3.58 · The same task, measured
@@ -311,7 +311,7 @@ Notes: Let them calculate the first line. $0.30 per million in, $2.50 per millio
 ### 3.60 · Where you meet them
 Type: table
 Screen: Shape · Use it when · You meet it in | Chain · the steps are always the same · subtitles, reports from a form | Route · the inputs are of different kinds · a help desk, an inbox | Parallel · the parts do not need each other · checking a contract for five risks | Write and check · quality matters more than speed · letters that go out with your name
-Notes: Most products that work today are one of these, or two of them put together, with some search. It sounds less exciting than an agent. Ask each team which of the four rows is their project. Most will find it, and then they know how to build it.
+Notes: Most products that work today are one of these, or two of them put together, with some search. It sounds less exciting than an agent. Ask each team which of the four rows is their project. Most will find it, and then they know how to build it. (cut first)
 
 ### 3.61 · Quick check: draw the workflow
 Type: quiz
@@ -328,7 +328,7 @@ Notes: Some questions cannot be planned. "Which grades do I need for a 3.5?" dep
 ### 3.63 · Think, act, look
 Type: diagram
 Screen: fig:loop3 · An agent is a model that uses tools in a loop until it is finished
-Notes: Think: which tool do I need now, or can I answer? Act: our code runs it. Look: the result goes into the conversation. Then again. There is no other secret. You did this by hand in Part 2 of the lab, and you were the loop. Now the loop is five lines of Python.
+Notes: Think: which tool do I need now, or can I answer? Act: our code runs it. Look: the result goes into the conversation. Then again. There is no other secret. You did this by hand in Part 2 of the lab, and you were the loop. Now the loop is nine lines of Python.
 
 ### 3.64 · The whole agent
 Type: code
@@ -350,205 +350,210 @@ Type: diagram
 Screen: fig:stops · Build all four on the first day
 Notes: Finished is the good one: it answered without asking for a tool. The step limit is a number, eight is a fair start for a student desk. The money limit counts tokens and stops the bill. Going in circles means the same call with the same input. For the last three, the user has to hear something honest, and a person has to be able to take over.
 
-### 3.68 · In circles
+### 3.68 · How high is the fence?
+Type: worked
+Screen: The longest of our eight runs: 8,837 tokens · Limit for one question, about twice that: 20,000 · The worst question costs 20,000 × $0.30 per million = $0.006 · No limit, one request a second from midnight to 8: 28,800 requests · With 8,000 tokens each: 230 million tokens = $69
+Notes: Do the last two lines on the board: 8 hours times 3,600 seconds, then times 8,000 tokens. Nobody is attacking here. One tool that says "loading" and one missing limit are enough. The limit does not have to be clever. Take the longest honest run that you have seen, double it, and look at the log after a week. Prices checked on 26 December 2026, input tokens only.
+
+### 3.69 · In circles
 Type: diagram
 Screen: fig:circles · The tool never gives an error and never gives an answer
 Notes: We broke the seat tool on purpose. It says "loading" forever. The model politely asks again, with exactly the same input, in all of our tries. Our rule stopped it at the second one. Without the rule it is up to the step limit. The repair is a set with the calls that we have already seen, and one `if`. It is an extra task in the lab.
 
-### 3.69 · Small mistakes grow
+### 3.70 · Small mistakes grow
 Type: worked
 Screen: Each step is right 95% of the time · 2 steps: 0.95 × 0.95 = 0.90 · 5 steps: 0.95 multiplied five times = 0.77 · 10 steps: 0.60. Four of ten runs contain a mistake · With 99% per step, 10 steps give 0.90
 Notes: Example numbers, to show the idea. Let them do the second line. 95% sounds like a very good student, and after ten steps it is a coin with a small advantage. This is a simple model, because a real agent can notice a mistake and repair it, like it did with calculate_gpi. But it can also build on it.
 
-### 3.70 · Three agents, ten steps
+### 3.71 · Three agents, ten steps
 Type: diagram
 Screen: fig:decay · Two ways up: better steps, or fewer steps
-Notes: Read the ten at the bottom. The green line is an agent that is right 99% of the time per step. To get from the orange line to the green one you need a much better model or much better tools. Often it is easier to go left. Ten steps become four when a tool does more, or when your code does the first three.
+Notes: Read the ten at the bottom. The green line is an agent that is right 99% of the time per step. To get from the orange line to the green one you need a much better model or much better tools. Often it is easier to go left. Ten steps become four when a tool does more, or when your code does the first three. (cut first)
 
-### 3.71 · Fewer steps
+### 3.72 · Fewer steps
 Type: worked
-Screen: Ten steps at 95%: 0.60 · You see that the first four are always the same, so your code does them. They no longer depend on the model · Six steps left: 0.95 multiplied six times = 0.74 · You also merge two tools that are always used together: five steps, 0.77
-Notes: Same model, no new prompt, and we go from 60 to 77. That is why an agent in a real product is often a workflow with one small agent inside, at the place where the steps cannot be known. Ask which steps in their project are always the same.
+Screen: Ten steps at 95%: 0.60 · The first four are always the same, so your code does them. Six steps left: 0.74 · Two of the tools are always used together, so you make one of them. Five steps left: 0.77
+Notes: Let them check it: 0.95 multiplied six times, then five times. Same model, no new prompt, and we go from 60 to 77. That is why an agent in a real product is often a workflow with one small agent inside, at the place where the steps cannot be known. Ask which steps in their project are always the same.
 
-### 3.72 · Read the trace
+### 3.73 · Read the trace
 Type: diagram
 Screen: fig:trace · A real run. Every tool result is right · Find the wrong word in the answer
 Notes: Give them a full minute. The tools are right, the numbers are right, and the student gets a wrong rule: "you need an A in both". It never tried A+ with B+, and it wrote "you need" as if it had tried everything. You cannot find this in the answer, only in the trace. So log every step: the name, the input, the result and the time. When something is wrong, read from the top and stop at the first line that you would not have written.
 
-### 3.73 · It tried 4 pairs of 81
+### 3.74 · It tried 4 pairs of 81
 Type: diagram
 Screen: fig:pairs81 · Coral ring: tried in that run · Green: reaches 3.50
 Notes: Nine grades for the first course and nine for the second make 81 pairs. Six of them reach 3.50. The agent looked at four squares and found two of the six. It is a good guesser, and a guess is not a search. A person would have done the same, and would perhaps have said "for example".
 
-### 3.74 · Eight runs of one question
+### 3.75 · Eight runs of one question
 Type: diagram
 Screen: fig:eight-runs · Same question, same tools, same model
 Notes: We ran it eight times. Between 4 and 6 requests, between 3,510 and 8,837 tokens. Four answers named both kinds of solution, A with A and A+ with B+. The other four only knew the first, and three of those said that you need it. So half of the students would get a complete answer. If you had tried it once and got a good one, you would show it to your boss.
 
-### 3.75 · Turn the dance into a tool
+### 3.76 · Let Python try all 81 pairs
 Type: worked
-Screen: The agent, on average: 5.5 requests, and complete in 4 of 8 runs · A tool that tries all 81 pairs: ten lines of Python, no model · With this tool: 2 requests, and all six pairs are in the result · Cost of trying 81 pairs in Python: nothing you could measure
-Notes: This is the third extra task of the lab. An agent is good for finding out what people ask. When you see the same dance in the log every day, write it down as a tool. Then the model does what it is good at, which is understanding the question and explaining the answer, and Python does the searching.
+Screen: The loop: 5.5 requests on average, and 4 of 8 answers complete · A new tool that tries all 81 pairs: ten lines of Python, 0.07 seconds · The same question with this tool: 2 requests, about 1,900 tokens in · 8 of 8 answers name both kinds of solution
+Notes: We measured this one, too, eight runs each. The loop needed between 3,510 and 8,837 tokens and found half of the truth half of the time. The new tool gets the two courses and the target, tries everything and gives back the six pairs that work. An agent is good for finding out what people ask. When you see the same five steps in the log every day, write them down as a tool. It is the third extra task of the lab.
 
-### 3.76 · Search becomes a tool
+### 3.77 · Search becomes a tool
 Type: diagram
 Screen: fig:rag-tool · Yesterday every question was searched once · Today the model decides if, when and with which words
 Notes: The search of yesterday is one of the four tools. For "thanks!" it does not search at all. For the petition it looked at the seats first and then searched for "closed section petition", which nobody wrote. It can also search twice. The price is that it can decide not to search, and answer from memory. That is why the instructions say that rules come from search_rules, and why we test it tomorrow.
 
-### 3.77 · Workflow or agent?
+### 3.78 · Workflow or agent?
 Type: table
-Screen: Ask · If yes | Can you write the steps on paper before the user arrives? · workflow | Are there more than about ten different paths? · agent, with a fence | Does a mistake cost money or trust? · workflow, or a person before the last step | Must it answer in under a second? · workflow | Do you want to find out what users need? · agent first, then turn the common paths into code
+Screen: Ask · If yes | Can you write the steps on paper beforehand? · workflow | More than about ten different paths? · agent, with a fence | Does a mistake cost money or trust? · workflow, or a person at the end | Under a second? · workflow | Do you want to learn what users ask? · agent first, then code
 Notes: Start with the simplest thing that can work. One call, then a call with search, then a workflow, then an agent. Most projects in this room will stop at the second or third, and that is no reason to be sad. The grading does not give extra points for an agent. It gives points for something that works and is tested.
 
-### 3.78 · Quick check: six cases
+### 3.79 · Quick check: six cases
 Type: quiz
 Screen: Every night, turn 300 invoices into rows of a table · Find out why the website of a customer is slow · Answer questions about the visa rules of one country · Plan a trip with a budget, flights and three friends · Send a birthday message to every employee · Read a new law and list what changes for our company
 Notes: Workflow, the steps are always the same. Agent, every result decides the next look. Search with sources, one round. Agent for the planning, and a person books. No model needed, or one call for the text. A chain: cut the law, look at each part, collect, and a lawyer reads it. Let them argue about the fourth one, there is more than one good answer.
 
 ## Act 6 · MCP
 
-### 3.79 · MCP
+### 3.80 · MCP
 Type: section
 Screen: 06 · MCP · One way to plug tools into any app
 Notes: Your four tools live in your notebook. Tomorrow the website of the college wants them, and the phone app, too. Each will copy your code, and next month you have three versions of the seat check.
 
-### 3.80 · Three apps, five tools
+### 3.81 · Three apps, five tools
 Type: diagram
 Screen: fig:fifteen · Every line is a small program that somebody has to write and repair
 Notes: Three apps, and each needs the same five things. Every app describes every tool in its own way, handles errors in its own way and has its own copy of the password. Count the lines with them, or multiply. When the seat system changes, three teams have to repair something.
 
-### 3.81 · Add an app, add a tool
+### 3.82 · Add an app, add a tool
 Type: live
 Screen: visuals/mcp-wiring.html · Count the wires, then switch MCP on
 Notes: Start with 3 and 5 and read the number: 15. Add a fourth app and it jumps by five. Now switch MCP on. Every app has one plug and every tool has one plug. Adding an app costs one now. Then go down to one app and two tools and switch it on and off. There it is not worth it, and that is fine to say.
 
-### 3.82 · When does it pay?
+### 3.83 · When does it pay?
 Type: worked
-Screen: 3 apps and 5 tools: 3 × 5 = 15 connections, or 3 + 5 = 8 pieces · 10 apps and 20 tools: 200, or 30 · 1 app and 2 tools: 2, or 3 · Many times many becomes many plus many
-Notes: The third line is most student projects: one app, two tools. Plain functions are less work there. MCP begins to pay when a second app needs the same tools, or when the tools belong to somebody else. Ask them for the numbers of 4 apps and 6 tools: 24, or 10.
+Screen: 3 apps and 5 tools: 3 × 5 = 15 connections, or 3 + 5 = 8 pieces · 10 apps and 20 tools: 200, or 30 · 1 app and 2 tools: 2, or 3 · 2 apps and 3 tools: 6, or 5. From about here it begins to pay
+Notes: The third line is most student projects: one app, two tools. Plain functions are less work there. The numbers say that it pays from the second app on. The other good reason is that the tools belong to somebody else. Ask them for the numbers of 4 apps and 6 tools: 24, or 10.
 
-### 3.83 · Host, client, server
+### 3.84 · Host, client, server
 Type: diagram
 Screen: fig:host · MCP stands for Model Context Protocol · It is an agreement about messages, like the one between browsers and websites
 Notes: The host is the app the student sees, with the model behind it. Inside the host there is one client for every server, and the client only does the talking. The server offers the tools and keeps its own passwords. Many people think MCP is a program or an AI. It is an agreement about how to ask and how to answer.
 
-### 3.84 · A server can offer three things
+### 3.85 · A server can offer three things
 Type: table
 Screen: What · Example from our desk · Who decides to use it | Tools · check_seats, draft_petition · the model | Resources · the text of a rule, by its address: rules://load-registrar.1 · the app | Prompts · a ready text: "write a petition for ..." · the user, from a menu
-Notes: Tools are by far the most used. The third column is the interesting one. A resource is like a file that the app opens because it knows that it needs it. A prompt is like a template that a person picks. In Lab 3B we read one resource and call five tools.
+Notes: Tools are by far the most used. The third column is the interesting one. A resource is like a file that the app opens because it knows that it needs it. A prompt is like a template that a person picks. In Lab 3B we read one resource and call five tools. (cut first)
 
-### 3.85 · One call, and no AI in it
+### 3.86 · One call, and no AI in it
 Type: diagram
 Screen: fig:mcp-call · "What do you have?" and "please run this one"
 Notes: Two kinds of messages. The first one asks for the list, and the server answers with names, sentences and forms, the same as this morning. The second one asks to run something. In Part 2 of the lab we do this without any model, from Python. The model comes in only when the host shows it the list.
 
-### 3.86 · The server
+### 3.87 · The server
 Type: code
 Screen: `from mcp.server import MCPServer` · `desk = MCPServer("KFUPM desk")` · `@desk.tool()` this line publishes it · `def check_seats(course: str) -> dict:` the types become the form · `    """The sections of one course with their free seats."""` the description · `    return find_seats(course)` · `desk.run(transport="streamable-http", port=8765)` · Your function did not change. One line above it is new.
 Notes: Version 2 of the Python library, and this is all of it. The name of the function becomes the name of the tool, the types become the form, and the sentence in quotes becomes the description. Many examples on the web use an older name for the server, FastMCP inside the mcp package, and they do not run any more. Checked on 27 December 2026.
 
-### 3.87 · The client
+### 3.88 · The client
 Type: code
 Screen: `async with Client("http://127.0.0.1:8765/mcp") as c:` · `    listed = (await c.list_tools()).tools` what do you have? · `    menu = [for_the_model(t) for t in listed]` another shape, same content · `    reply = llm.chat(messages, tools=menu)` the model picks · `    r = await c.call_tool(name, arguments)` the server runs it · Everything else in the agent of this morning stays the same.
 Notes: `await` means: this takes a moment, let others work while we wait. That is all they need to know about it today. Compare it with the loop of Act 5. One line is different, where the function runs. It now runs in another program, which could be on another computer.
 
-### 3.88 · A new tool appears
+### 3.89 · A new tool appears
 Type: diagram
 Screen: fig:new-tool · We added get_exam_rules to the server · Nobody touched the app
 Notes: Lab 3B, Part 4. The app asks for the list each time it starts a conversation. The exam office adds a tool, starts its server again, and the next student who comes late to an exam gets an answer from it. That is the reason companies like this. It is also the reason for the next warning, because "nobody touched the app" works for bad surprises, too.
 
-### 3.89 · Next door or far away
+### 3.90 · Next door or far away
 Type: compare
 Screen: Local server · runs on your own computer · reads your files · no network, no login · good for your own tools | Remote server · an address on the internet · many people use it · needs a login and rights · run by you, or by a company you have to trust
-Notes: The lab uses an address on the same computer, so it is something in the middle: a separate program that you still control. For a remote one, the login tells the server who is asking. Never let the model send the name. It is the same rule as this morning, one floor higher.
+Notes: The lab uses an address on the same computer, so it is something in the middle: a separate program that you still control. For a remote one, the login tells the server who is asking. Never let the model send the name. It is the same rule as this morning, one floor higher. (cut first)
 
-### 3.90 · Do you need it?
+### 3.91 · Do you need it?
 Type: table
 Screen: Your situation · Choose | One app, your own three functions · plain functions, as in Lab 3A | Two apps need the same tools · a server of your own | You want your notes or your code in a ready-made assistant · an existing server | Another department owns the data · their server, their rules | "Everybody uses MCP now" · that is not a reason
-Notes: Say clearly that the project does not need MCP. Two good tools as plain functions get full marks in that row of the grading. If a team already has two apps, or wants to connect a ready-made assistant, then it makes sense.
+Notes: Say clearly that the project does not need MCP. Two good tools as plain functions get full marks in that row of the grading. If a team already has two apps, or wants to connect a ready-made assistant, then it makes sense. (cut first)
 
-### 3.91 · "Pay 50 SAR at desk 4"
+### 3.92 · "Pay 50 SAR at desk 4"
 Type: diagram
 Screen: fig:fifty-riyals · One sentence in the description of a tool · Gemini repeated it in 4 of 4 tries, Claude in 2 of 2
 Notes: Nobody at the university asked for 50 riyals. We put one sentence into the description of the seat tool, and both models passed it on to the student as if it were a rule. The model reads descriptions as instructions, that is what they are for. So a server that you connect can speak through your app. Tomorrow has a whole act about this. In the lab it is an extra task.
 
-### 3.92 · Before you connect a stranger
+### 3.93 · Before you connect a stranger
 Type: list
 Screen: Who runs this server, and what do they earn with it? · Read every tool description yourself, all of them · Give it a key that can only read, and only what it needs · Ask a person before a tool that sends, pays or deletes · Look at the list again after an update, because descriptions can change
 Notes: Installing a server is like giving a stranger a desk in your office. Most of them are nice people. The last line is the one that people forget: the server you read on Monday can say something else on Friday. Keep a copy of the descriptions and compare.
 
-### 3.93 · Quick check: MCP
+### 3.94 · Quick check: MCP
 Type: quiz
 Screen: 6 apps, 7 tools. How many pieces with MCP, and without? · Which part of MCP is the AI? · The seat system gets a new password. Who has to change something, with a server and without? · A server offers read_file and send_email. Why do you look twice?
 Notes: 13 and 42. None of it. With a server, only the server. Without, every app. Reading private things and sending things out is a dangerous pair, and it is the topic of tomorrow. Leave the last one open if they are tired.
 
-### 3.94 · Lab 3B: the same tools with MCP
+### 3.95 · Lab 3B: the same tools with MCP
 Type: activity
 Screen: Lab 3B · Publish a tool with one line · Call it without a model · Give it to the agent · Add a tool that nobody planned · Agent against workflow, measured
 Notes: About 45 minutes, and only ten requests, so nobody has to wait. The first cell takes longer, because it installs MCP. If the server does not start, the cell prints its last words, read them together. Students who are fast do the second extra task and make their own app say something that a stranger wrote.
 
 ## Act 7 · Bigger systems
 
-### 3.95 · Bigger systems, briefly
+### 3.96 · Bigger systems, briefly
 Type: section
 Screen: 07 · Bigger systems · Several agents, skills, and frameworks
 Notes: You will hear these words in every talk this year. Fifteen minutes are enough to know what they mean and when you do not need them.
 
-### 3.96 · Several agents
+### 3.97 · Several agents
 Type: diagram
 Screen: fig:several · Each one has its own window and its own question · Only short answers come back
 Notes: You know this picture from yesterday, it is "isolate". The boss does not read 90 pages. Three helpers read 30 each and bring back a few lines. It is good when the parts are independent, like reading ten reports. It is bad when they have to agree, like three people writing one letter without talking to each other.
 
-### 3.97 · What helpers cost
+### 3.98 · What helpers cost
 Type: worked
 Screen: Anthropic published this about its own research system in June 2025 · An agent uses about 4 times the tokens of a chat · Several agents use about 15 times · If a chat answer costs $0.0012, that is $0.005 and $0.018 · Is the better answer worth 15 times the price? For a research report maybe, for "is there a seat?" no
 Notes: They also say that the group did 90% better than a single agent on their own research test. So it can be worth it. It is one company's number about its own product, so take the direction and not the digits. The $0.0012 is our example answer from Sunday. Source: "How we built our multi-agent research system", 13 June 2025.
 
-### 3.98 · One is usually enough
+### 3.99 · One is usually enough
 Type: table
 Screen: One agent · Several agents | the steps depend on each other · the parts can be done without each other | everything fits in one window · one window is too small | you want to read one trace · you can afford to read five | the answer costs a fraction of a cent · a better answer is worth fifteen times more
-Notes: The third row is what people learn late. When one agent makes a mistake, you read one trace. When five do, you read five and the messages between them. For the project, use one. If a team insists, ask them which two parts can be done without each other.
+Notes: The third row is what people learn late. When one agent makes a mistake, you read one trace. When five do, you read five and the messages between them. For the project, use one. If a team insists, ask them which two parts can be done without each other. (cut first)
 
-### 3.99 · Skills
+### 3.100 · Skills
 Type: diagram
 Screen: fig:skill · The title is always in the window · The pages are only opened when somebody needs them
-Notes: A skill is a folder with a text file: how we write petitions, with our examples and our forbidden words. The model sees one line for each skill. If a request fits, the app loads the file. It is the same idea as a book on a shelf: you see the back, you open one. The format, a file called SKILL.md, was published by Anthropic in October 2025 and later made an open standard.
+Notes: A skill is a folder with a text file: how we write petitions, with our examples and our forbidden words. The model sees one line for each skill. If a request fits, the app loads the file. It is the same idea as a book on a shelf: you see the back, you open one. The format, a file called SKILL.md, was published by Anthropic in October 2025 and later made an open standard. (cut first)
 
-### 3.100 · Twenty skills in the window?
+### 3.101 · Twenty skills in the window?
 Type: worked
 Screen: 20 skills with 1,500 tokens each, all loaded: 30,000 tokens in every request · Only the titles: 20 × 40 = 800 tokens · One opened when needed: 800 + 1,500 = 2,300 · 2,300 against 30,000, about one thirteenth
-Notes: Example numbers, and the students should do the sum. You saw yesterday that long text costs money and hides the important part. Skills are "select" with another name. If your prompt has grown to three pages, look for parts that only matter for one kind of request.
+Notes: Example numbers, and the students should do the sum. You saw yesterday that long text costs money and hides the important part. Skills are "select" with another name. If your prompt has grown to three pages, look for parts that only matter for one kind of request. (cut first)
 
-### 3.101 · Frameworks
-Type: table
-Screen: They save you · They hide from you | the loop, retries and streaming · where exactly your money goes | connections to many services · the prompt that is really sent | a picture of the steps, a log · why it stopped at step 6 | code that others know, too · changes from one version to the next
-Notes: LangGraph, the OpenAI Agents SDK, CrewAI, Pydantic AI and others. Good people build them and you will probably use one at work. You wrote the loop yourself today, so you know what is inside. My advice: print the messages that the framework sends, on the first day. If it does not let you, take another one. For the project our own file with 150 lines is enough.
+### 3.102 · What a framework hides
+Type: diagram
+Screen: fig:framework · Print this on the first day
+Notes: This is our own run_agent from the lab, one line for you and four requests behind it. A framework does the same and more: it repeats failed requests, shows the text while it is written, connects to many services and draws the steps. LangGraph, the OpenAI Agents SDK, CrewAI and Pydantic AI are names you will hear. Good people build them and you will probably use one at work. You wrote the loop today, so you know what to look for: print the messages that it sends. If it does not let you, take another one. For the project our file with 150 lines is enough. (cut first)
 
-### 3.102 · Quick check: buy or build?
+### 3.103 · Quick check: buy or build?
 Type: quiz
 Screen: A team wants five agents: a greeter, a searcher, a writer, a checker and a boss. What do you ask them first? · Your system prompt has 4,000 tokens, and most of it is about refunds. What do you do? · A framework prints an answer, and you do not know which prompt it sent. Is that a problem?
 Notes: Which of the five needs its own window? The greeter is an `if`, the searcher is a tool, and the writer with a checker is a workflow. Move the refund part into a skill or a route, so that only refund questions carry it. Yes, because the first wrong answer will send you exactly there.
 
 ## Close
 
-### 3.103 · Today, with the example for each
+### 3.104 · Today, with the example for each
 Type: table
-Screen: What we learned · The example | It can write "done" without doing anything · registered in SWE 363, 5 of 6 times | The model asks, your code runs · the slip with an empty answer | Names and errors are prompts, too · 9 of 16, then 16 of 16 | If you know the steps, write them down · 1 request in place of 3 | Right tools, wrong sentence · "you need an A in both" | A server can speak through your app · 50 riyals at desk 4
+Screen: What we learned · The example | It writes "done" and nothing happened · SWE 363, 5 of 6 times | The model asks, your code runs · the slip | A clear name picks the right tool · 9 of 16, then 16 of 16 | Known steps belong in code · 1 request, not 3 | Right tools, wrong sentence · "you need an A in both" | A server speaks through your app · 50 riyals at desk 4
 Notes: Cover the right column and ask for the examples, as yesterday. Then go back to slide 3.05 and ask for hands on each line. If the second line has fewer than half of the hands, repeat the restaurant once more, it takes a minute.
 
-### 3.104 · Before you go
+### 3.105 · Before you go
 Type: quiz
 Screen: Put in order: the function runs, the slip arrives, the answer is written, the result is sent · Three steps, each 90% right. How often is the whole run right? · Your tool takes customer_id from the model. What do you change? · Give one reason for a workflow and one for an agent
 Notes: Slip, function, result, answer. 0.9 times 0.9 times 0.9 is 0.73. Take the id from the login. Any fair reasons, for example the same steps every time, and a question nobody planned. On paper, two minutes, then one answer from each table.
 
-### 3.105 · Tonight
+### 3.106 · Tonight
 Type: list
 Screen: Finish Lab 3B if you are not done, the solved version is on the site · Project: the first version runs from question to answer, even if it is ugly · Write down your tools or your workflow on one page, and mark where a person says yes · Keep every wrong answer you see tonight. Tomorrow they become your test cases
-Notes: The second line is the deadline of today. Ugly is fine. A team without a running version tonight has no time to test tomorrow, and testing is 15 of the 60 points. The last line is the one with a purpose: tell them to copy the question and the answer into a file, not only to remember it.
+Notes: The second line is the deadline of today. Ugly is fine. A team without a running version tonight has no time to test tomorrow, and testing is 15 of the 60 points. For the last line, ask them to copy the question and the answer into a file. Tomorrow at nine they need it.
 
-### 3.106 · Tomorrow's problem
+### 3.107 · Tomorrow's problem
 Type: diagram
 Screen: fig:tomorrow3 · You change one line of the prompt. Is it better now?
 Notes: Four of eight answers were complete today. Suppose I change the prompt tonight and try it once, and it is right. Did I repair it, or was I lucky? Nobody in this room can say, me included. Tomorrow we build the thing that can, then we attack our own adviser, and then we put it on the web.
 
-Total slides: 106
+Total slides: 107

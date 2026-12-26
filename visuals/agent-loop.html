@@ -75,7 +75,7 @@
           words.forEach(function (w) { if (!b && (a + w).length < 90) a += w + ' '; else b += w + ' '; });
           g += '<text class="lite" x="362" y="' + (y + 24) + '" font-size="17">' + V.esc(a) + '</text><text class="lite" x="362" y="' + (y + 47) + '" font-size="17">' + V.esc(cut(b, 90)) + '</text>';
         } else {
-          var left = name === 'student' ? cut(row[1], 74) : cut(row[1], row[2] ? 30 : 48);
+          var left = name === 'student' ? cut(row[1], 74) : cut(row[1], row[2] ? 27 : 48);
           g += '<text x="362" y="' + (y + 23) + '" font-size="17" font-weight="700">' + V.esc(name) + '</text><text x="' + (name === 'student' ? 430 : 486) + '" y="' + (y + 23) + '" font-size="' + 17 + '">' + V.esc(name === 'student' ? cut(row[1], 58) : left) + '</text>';
           if (row[2]) g += '<text class="' + (row[3] ? 'cor' : 'teal') + '" x="' + x2 + '" y="' + (y + 23) + '" text-anchor="end" font-size="17" font-weight="700">' + V.esc(cut(row[2], 30)) + '</text>';
         }

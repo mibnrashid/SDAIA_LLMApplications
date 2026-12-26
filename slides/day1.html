@@ -165,7 +165,7 @@
   </section>
   <!-- 1.26 · What the official sentence costs -->
   <section class="slide slide--t-worked" data-id="1.26">
-    <div class="slide__body"><p class="slide__eyebrow">Worked example</p><h2>What the official sentence costs</h2><ol class="steps-w"><li><span>The rule in English is <b class="num">12</b> words, <b class="num">14</b> tokens</span></li><li><span>The same rule in Arabic is <b class="num">14</b> words, <b class="num">22</b> tokens</span></li><li><span><b class="num">22</b> ÷ <b class="num">14</b> = <b class="num">1.57</b>, so <b class="num">57%</b> more for the same meaning</span></li><li><span>"Any seat left in SWE <b class="num">363</b>?" is <b class="num">10</b> tokens in English and <b class="num">9</b> in Arabic</span></li><li><span>So measure your own text before you promise a price</span></li></ol></div>
+    <div class="slide__body"><p class="slide__eyebrow">Worked example</p><h2>What the official sentence costs</h2><ol class="steps-w"><li><span>The rule in English is <b class="num">12</b> words, <b class="num">14</b> tokens</span></li><li><span>The same rule in Arabic is <b class="num">14</b> words, <b class="num">22</b> tokens</span></li><li><span><b class="num">22</b> ÷ <b class="num">14</b> = <b class="num">1.57</b>, so <b class="num">57%</b> more for the same meaning</span></li><li><span>"Any seat left in SWE 363?" is <b class="num">10</b> tokens in English and <b class="num">9</b> in Arabic</span></li><li><span>So measure your own text before you promise a price</span></li></ol></div>
     <div class="slide__footer"><span>Building Applications on Large Language Models · Musa Ibn Rashid</span><span>Act 2 · How an LLM works · Day 1 · 26 / 119</span></div>
     <aside class="notes"><p class="notes__meta">1.26 · worked</p><p>The first three lines are the sentence from the visual, and the fourth is the surprise from the same visual. Many articles say Arabic always costs double. Our own counts say it depends on the text: formal rules cost more, short chat messages cost the same. Another tokenizer gives other numbers, and newer models are better at Arabic than old ones. If you build for Arabic readers, count one hundred of your own messages first.</p></aside>
   </section>
@@ -690,7 +690,7 @@ fills it in</span></div><div class="fx-panel fx-good fx-mono"><span class="fx-la
   </section>
   <!-- 1.100 · The same form in Python -->
   <section class="slide slide--t-code" data-id="1.100">
-    <div class="slide__body"><p class="slide__eyebrow">Act 6 · Output your code can use</p><h2>The same form in Python</h2><pre><code>class <span class="f">StudentRequest</span>(BaseModel):
+    <div class="slide__body"><p class="slide__eyebrow">Act 6 · Output your code can use</p><h2>The same form in Python</h2><pre><code><span class="k">class</span> <span class="f">StudentRequest</span>(BaseModel):
     intent: Literal[<span class="s">"ask_rule"</span>, <span class="s">"calculate_gpa"</span>,
                     <span class="s">"check_seats"</span>, <span class="s">"write_petition"</span>, <span class="s">"other"</span>]
     course: Optional[str] = <span class="f">Field</span>(<span class="k">None</span>, pattern=r<span class="s">"^[A-Z]{2,4} \d{3}$"</span>)

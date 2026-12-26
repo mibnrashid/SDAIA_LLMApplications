@@ -22,7 +22,7 @@ def result(tool, r):
     if isinstance(r, list):
         return r[0]['id'] + (f' and {len(r) - 1} more' if len(r) > 1 else '')
     if 'error' in r:
-        return r['error'].split('. We have')[0] + '. We have: ...' if 'We have' in r['error'] else r['error']
+        return r['error'].split('. We have')[0]
     if 'gpa' in r:
         return str(r['gpa'])
     if 'sections' in r:

@@ -160,19 +160,19 @@ def signature():
 def none_one_many():
     s = Svg(940, 320, 'No slip, one slip, five slips')
     rows = [('"thanks a lot!"', 0, '"You\'re very welcome!"', '1 request'), ('"Is there a free seat in SWE 363?"', 1, '"Yes, section 02 has 2."', '2 requests'),
-            ('"Compare the seats of these\nfive courses ..."', 5, '"PHYS 101 has the most, 18."', '2 requests')]
+            ('"Compare the seats of these\nfive courses ..."', 5, '"PHYS 101 has\nthe most, 18."', '2 requests')]
     for i, (q, n, a, r) in enumerate(rows):
         y = 10 + i * 106
         s.box(5, y, 300, 86, q, '', 'alt', 17)
         s.line(309, y + 43, 344, y + 43)
         if n:
             for k in range(n):
-                s.rect(354 + k * 40, y + 14 + (k % 2) * 8, 34 if n > 1 else 74, 50, 'amber', 4)
+                s.rect(354 + k * 38, y + 8, 32 if n > 1 else 74, 46, 'amber', 4)
             s.text(354 if n > 1 else 354, y + 84, f'{n} slip{"s" if n > 1 else ""}', 17, True, 'start')
         else:
             s.text(354, y + 49, 'no slip', 17, True, 'start', 'muted')
         s.line(566, y + 43, 598, y + 43)
-        s.box(604, y, 240, 86, a, '', '', 17)
+        s.box(604, y, 244, 86, a, '', '', 17)
         s.text(935, y + 49, r, 17, True, 'end', 'teal')
     return s.out()
 
@@ -257,7 +257,7 @@ def login():
     s.line(214, 242, 350, 242)
     s.box(356, 200, 200, 84, 'Model', 'writes a slip', 'dark', 20)
     s.line(560, 242, 690, 200)
-    s.text(596, 284, 'planned: []', 18, True)
+    s.text(640, 262, 'planned: []', 18, True)
     s.box(696, 96, 234, 130, 'calculate_gpa', 'student: D-001\nplanned: []', 'amber', 20)
     s.path('M214,62 L810,62 L810,90', 'teal', width=4)
     s.text(500, 50, 'the app puts the student in, before the model is asked', 18, True, tone='teal')
@@ -382,8 +382,8 @@ def write_check():
     s.path('M600,166 L600,226 L347,226 L347,166', 'coral')
     s.text(474, 216, '"you added a promise"', 18, True, tone='coral')
     s.text(600, 40, 'anything the student did not say?', 18, True)
-    s.path('M640,166 L640,258 L756,258', '', dash=True)
-    s.text(764, 264, 'after two rounds: a person', 17, True, 'start')
+    s.path('M640,166 L640,272 L664,272', '', dash=True)
+    s.text(672, 278, 'after two rounds: a person', 17, True, 'start')
     return s.out()
 
 
@@ -452,10 +452,10 @@ def decay():
         pts = [(X(n), Y(q ** n)) for n in range(11)]
         s.add('<path d="M' + ' L'.join(f'{x:.0f},{y:.1f}' for x, y in pts) + f'" fill="none" stroke="var(--{dict(teal="teal", amber="amber", coral="coral")[c]})" stroke-width="5" stroke-linecap="round"/>')
         s.dot(*pts[-1], 8, c)
-        s.text(778, pts[-1][1] + 6, f'{q ** 10:.0%}   {lab}', 18, True, 'start')
+        s.text(778, pts[-1][1] + 6, f'{lab}: {q ** 10:.2f}', 18, True, 'start')
     for n in (1, 2, 5, 10):
         s.text(X(n), 314, n, 18)
-    s.text(430, 328, 'steps', 17, tone='muted')
+    s.text(600, 314, 'steps', 17, tone='muted')
     return s.out()
 
 
@@ -506,6 +506,23 @@ def eight_runs():
     return s.out()
 
 
+@fig('four-adds', wide=True)
+def four_adds():
+    return table([('asked', 'our model without a tool, real replies', 'what a tool adds'),
+                  ('How many seats are left in SWE 363?', '"please log in to your KFUPM Registrar portal"', '**fresh data**'),
+                  ('What is my GPA with an A in SWE 363?', '"An \'A\' in SWE 363 gives you [[4.0 quality points]] per credit hour."', '**exact numbers:** an A is 3.75 here'),
+                  ('Which courses did I fail?', '"I don\'t have access to your personal academic records."', '**private data**'),
+                  ('Send my petition for COE 292 to the chair.', '"Once I have those details, [[I\'ll forward it to the department chair right away!]]"', '**an action**')])
+
+
+@fig('framework', wide=True)
+def framework():
+    return cols(stack(panel('what you write', 'run_agent(llm, question, tools)', 'warn', mono=True),
+                      panel('what you see', '"All sections of COE 292 are currently full. ... I have prepared a draft petition for you to review and send."', '')),
+                panel('what went out for it', '1    685 tokens   question, 4 tools\n2    919 tokens   + seats\n3  1,180 tokens   + three rules\n4  1,373 tokens   + the draft\n\n**4,157 tokens in, and 3 of your functions ran**', 'good', mono=True),
+                widths='1fr 1.35fr')
+
+
 @fig('rag-tool', wide=True)
 def rag_tool():
     s = Svg(940, 300, 'Always searched once, or searched when needed')
@@ -514,16 +531,19 @@ def rag_tool():
         s.box(5 + i * 150, 38, 118, 60, t, '', tone, 18)
         if i:
             s.line(5 + i * 150 - 29, 68, 5 + i * 150 - 4, 68)
-    s.text(620, 74, 'every time, once, with the words of the student', 17, anchor='start', tone='muted')
+    s.text(612, 62, 'every time, once,', 17, anchor='start', tone='muted')
+    s.text(612, 84, 'with the words of the student', 17, anchor='start', tone='muted')
     s.text(72, 146, 'today', 20, True, tone='muted')
-    rows = [('"thanks a lot!"', [], 'no search'), ('"I need COE 292 to stay on my\nplan. Is there a seat? ..."', ['seats', 'search', 'draft'], 'it searched for "closed section petition"')]
+    rows = [('"thanks a lot!"', [], 'no search'), ('"I need COE 292 to stay on my\nplan. Is there a seat? ..."', ['seats', 'search', 'draft'], 'searched for "closed\nsection petition"')]
     for i, (q, steps, say) in enumerate(rows):
         y = 160 + i * 72
         s.box(5, y, 300, 60, q, '', 'alt', 17)
         for k, t in enumerate(steps):
             s.line(309 + k * 100, y + 30, 328 + k * 100, y + 30)
             s.box(332 + k * 100, y + 8, 76, 44, t, '', 'amber', 17)
-        s.text(332 if not steps else 636, y + 36, say, 17, True, 'start', 'teal')
+        lines = say.split('\n')
+        for j, part in enumerate(lines):
+            s.text(332 if not steps else 636, y + 36 + (j - (len(lines) - 1) / 2) * 22, part, 17, True, 'start', 'teal')
     return s.out()
 
 

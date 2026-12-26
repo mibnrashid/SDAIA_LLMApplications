@@ -78,6 +78,14 @@ def fmt(s):
     return re.sub(r'`([^`]+)`', r'<code>\1</code>', s)
 
 
+def num(m):
+    """Colour a number, but not the digits of a course code (SWE 363) or of an id (D-001)."""
+    before, n = m.string[:m.start()], m.group(1)
+    if re.search(r'[A-Z]-$', before) or (re.fullmatch(r'\d{3}', n) and re.search(r'\b[A-Z]{2,4} $', before)):
+        return n
+    return f'<b class="num">{n}</b>'
+
+
 NUM_RE = re.compile(r'(?<![\w.₀-₉/])([−-]?\d+(?:,\d{3})*(?:\.\d+)?%?)(?![\w])')
 
 
@@ -85,10 +93,10 @@ def emph_numbers(s):
     out, pos = [], 0
     # do not touch numbers inside <code>…</code>
     for m in re.finditer(r'<code>.*?</code>', s):
-        out.append(NUM_RE.sub(r'<b class="num">\1</b>', s[pos:m.start()]))
+        out.append(NUM_RE.sub(num, s[pos:m.start()]))
         out.append(m.group(0))
         pos = m.end()
-    out.append(NUM_RE.sub(r'<b class="num">\1</b>', s[pos:]))
+    out.append(NUM_RE.sub(num, s[pos:]))
     return ''.join(out)
 
 
@@ -377,7 +385,7 @@ def lay_table(s, day):
     return out + '</tbody></table>'
 
 
-PY_KW = r'\b(for|in|if|else|return|def|import|from|as|with|not|and|or|None|True|False|while|lambda)\b'
+PY_KW = r'\b(for|in|if|else|return|def|import|from|as|with|not|and|or|None|True|False|while|lambda|elif|except|try|async|await|class)\b'
 
 
 def highlight(code):
