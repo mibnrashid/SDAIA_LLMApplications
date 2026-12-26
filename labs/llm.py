@@ -21,6 +21,7 @@ import copy
 import json
 import os
 import re
+import sys
 import time
 from dataclasses import dataclass, field
 
@@ -77,21 +78,19 @@ class LimitReached(Exception):
 
 
 def find_key(name):
-    """Colab Secrets first, then the environment, then a local .env file."""
+    """The environment first, then Colab Secrets, then a local .env file."""
     if name is None:
         return "not-needed"
-    try:
-        from google.colab import userdata  # only exists inside Colab
+    if os.environ.get(name):
+        return os.environ[name].strip()
+    if "ipykernel" in sys.modules:             # Colab Secrets answer only inside the notebook, not in a program it starts
         try:
+            from google.colab import userdata
             value = userdata.get(name)
             if value:
                 return value.strip()
         except Exception:
-            pass  # secret missing, or notebook access is switched off
-    except ImportError:
-        pass
-    if os.environ.get(name):
-        return os.environ[name].strip()
+            pass  # not in Colab, secret missing, or notebook access is switched off
     folder = os.getcwd()
     for _ in range(4):
         path = os.path.join(folder, ".env")

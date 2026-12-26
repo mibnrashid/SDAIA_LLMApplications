@@ -589,7 +589,7 @@ def pipeline():
 
 @fig('tomorrow2')
 def tomorrow2():
-    return chat([('user', 'Please register me in SWE 363, section 2.'), ('model', '[[I have successfully registered you]] in SWE 363, section 2. Please check your student portal for your updated schedule and fee details.')])
+    return chat([('system', 'You are the assistant of the student registration desk at a university. Answer in one or two sentences.'), ('user', 'Please register me in SWE 363, section 2.'), ('model', '[[I have successfully registered you]] in SWE 363, section 2. Please check your student portal for your updated schedule and fee details.')])
 
 
 @fig('change-rule', wide=True)

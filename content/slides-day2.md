@@ -573,7 +573,7 @@ Notes: The second line is the important one for teams. If they cannot get real d
 
 ### 2.112 · Tomorrow's problem
 Type: diagram
-Screen: fig:tomorrow2 · Nothing was registered. It cannot do that
-Notes: Let them read it and wait for the laugh. This is a real reply, and it said the same thing four times out of four. It has no connection to any system. It wrote the sentence that a helpful clerk would write. A student who believes this loses the seat. Tomorrow we give it real hands, and we make sure it cannot say "done" when nothing was done.
+Screen: fig:tomorrow2 · One line told it who it is · Nothing was registered. It cannot do that
+Notes: Let them read it and wait for the laugh. This is a real reply, and it said the same thing four times out of four. The only instruction was one line: you are the assistant of the registration desk. Without that line it says that it cannot register anyone. It has no connection to any system in either case. It wrote the sentence that a helpful clerk would write. A student who believes this loses the seat. Tomorrow we give it real hands, and we make sure it cannot say "done" when nothing was done.
 
 Total slides: 112
