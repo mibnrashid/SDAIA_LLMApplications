@@ -98,6 +98,13 @@ def find_key(name):
     return None
 
 
+def find_keys(name):
+    """Every key we have for a provider, cheapest first: GEMINI_API_KEY (free account),
+    then GEMINI_API_KEY_PAID (used only when the first one fails or runs out)."""
+    keys = [find_key(name)] + ([find_key(name + "_PAID")] if name else [])
+    return [k for i, k in enumerate(keys) if k and k not in keys[:i]]
+
+
 # JSON-schema words that some providers reject. We drop them from what we SEND;
 # Pydantic still checks every one of them on what comes BACK.
 _DROP = {"default", "title", "examples", "format", "pattern", "minimum", "maximum", "exclusiveMinimum",
@@ -170,14 +177,29 @@ class LLM:
         self.max_wait, self.verbose = max_wait, verbose
         self.usage = Usage()
         self._told = set()
-        key = api_key or find_key(self.cfg["key"])
-        if not key:
+        self._keys = [api_key] if api_key else find_keys(self.cfg["key"])
+        if not self._keys:
             raise RuntimeError(
                 f"No key found for {provider}. In Colab, open Secrets (the key icon on the left), add "
                 f"{self.cfg['key']} and switch on notebook access. Get a key: {self.cfg['get_key']}")
-        self.client = OpenAI(api_key=key, base_url=base_url or self.cfg["base_url"], timeout=90, max_retries=0)
+        self._url = base_url or self.cfg["base_url"]
+        self.paid = False
+        self._use(self._keys[0])
         if verbose:
             print(f"Ready: {provider} · {self.model}")
+
+    def _use(self, key):
+        self.client = OpenAI(api_key=key, base_url=self._url, timeout=90, max_retries=0)
+
+    def _next_key(self, reason):
+        """Move to the backup key, if there is one. True when we moved."""
+        if len(self._keys) < 2:
+            return False
+        self._keys = self._keys[1:]
+        self._use(self._keys[0])
+        self.paid = True
+        print(f"  First key stopped working ({reason}). Now using the PAID backup key.")
+        return True
 
     # ------------------------------------------------------------ the one call
     def chat(self, messages, tools=None, temperature=None, effort=None, max_tokens=None,
@@ -199,7 +221,8 @@ class LLM:
         if effort and self.cfg["effort"]:
             args["reasoning_effort"] = effort if effort in self.cfg["effort"] else "low"
 
-        for attempt in range(retries + 1):
+        attempt = 0
+        while True:
             start = time.time()
             try:
                 reply = self.client.chat.completions.create(**args)
@@ -208,15 +231,19 @@ class LLM:
                 return reply.choices[0].message
             except (RateLimitError, APITimeoutError, APIConnectionError, APIStatusError) as err:
                 status = getattr(err, "status_code", None)
+                bad_key = status in (401, 403) or (status == 400 and "api key" in str(err).lower())
                 can_retry = status is None or status == 429 or status >= 500
-                if not can_retry or attempt == retries:
-                    raise
                 wait = self._wait_time(err, attempt)
-                if wait > self.max_wait:  # a daily limit: waiting will not help
+                used_up = status == 429 and (attempt == retries or wait > self.max_wait)  # waiting will not help
+                if (bad_key or used_up) and self._next_key("not accepted" if bad_key else "limit reached"):
+                    attempt = 0
+                    continue
+                if not can_retry or attempt == retries or wait > self.max_wait:
                     raise
                 if self.verbose:
                     print(f"  {status or 'connection problem'}: waiting {wait:.0f} s, then trying again")
                 time.sleep(wait)
+                attempt += 1
 
     @staticmethod
     def _wait_time(err, attempt):
@@ -292,15 +319,21 @@ class LLM:
         the KFUPM rules, so a missing Google key only blocks embedding NEW text."""
         if isinstance(texts, str):
             texts = [texts]
-        key = find_key("GEMINI_API_KEY")
         if self.provider in ("google", "gemma"):
-            client = self.client
-        elif key:
-            client = OpenAI(api_key=key, base_url=PROVIDERS["google"]["base_url"], timeout=90, max_retries=3)
+            url, keys = self._url, self._keys
         else:
+            url, keys = PROVIDERS["google"]["base_url"], find_keys("GEMINI_API_KEY")
+        if not keys:
             raise RuntimeError("Embeddings need GEMINI_API_KEY (Groq and Claude do not offer an embedding model).")
         out = []
         for i in range(0, len(texts), batch):
-            reply = client.embeddings.create(model=EMBED_MODEL, input=texts[i:i + batch])
+            for n, key in enumerate(keys):
+                try:
+                    client = OpenAI(api_key=key, base_url=url, timeout=90, max_retries=3)
+                    reply = client.embeddings.create(model=EMBED_MODEL, input=texts[i:i + batch])
+                    break
+                except APIStatusError:
+                    if n == len(keys) - 1:
+                        raise
             out += [d.embedding for d in reply.data]
         return out

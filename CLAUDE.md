@@ -26,7 +26,9 @@ If two files disagree, the one higher in this list wins. If Musa says something 
 ## Keys
 
 - Keys are in `.env`, which git ignores. **Never** print a key, put it in a notebook, a commit, a log or a saved output. Before each commit run `git status` and `git diff --cached`, and check that `.env` is not staged and nothing looks like a key. You are not allowed to open `.env` yourself; the Python tools read it.
-- Stay inside the free limits. Do not turn on billing anywhere. Musa's Claude key costs him money: use `claude-haiku-5-5` only, and stop and note it if a job would need more than about 1,000 requests.
+- Two Google keys: `GEMINI_API_KEY` is a free account and always goes first; `GEMINI_API_KEY_PAID` has about £9 of credit and `llm.py` moves to it only when the free key fails or runs out. **Spend at most £4 of it tonight**, with the models already in `llm.py` only, and write the estimated spend in `content/lab-results.md`. The rest is Musa's backup for teaching.
+- Students have only a free key. Run Labs 1A and 1B at least once on the free key alone, and note the requests used.
+- Do not turn on billing anywhere. Musa's Claude key costs him money: use `claude-haiku-5-5` only, and stop and note it if a job would need more than about 1,000 requests.
 
 ## Honesty
 

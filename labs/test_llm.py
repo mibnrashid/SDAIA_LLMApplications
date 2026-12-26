@@ -141,6 +141,29 @@ def test_tool_turn_keeps_the_hidden_signature(make):
     assert m.tool_result(msg.tool_calls[0], {"seats": 2})["tool_call_id"] == "c1"
 
 
+def two_keys(url, monkeypatch, *plan):
+    monkeypatch.setenv("GEMINI_API_KEY", "free")
+    monkeypatch.setenv("GEMINI_API_KEY_PAID", "paid")
+    Fake.plan, Fake.seen = list(plan), []
+    return L.LLM("google", base_url=url, verbose=False)
+
+
+def test_free_key_first_then_paid(url, monkeypatch):
+    m = two_keys(url, monkeypatch, "ok")
+    assert m.ask("x") == "ok" and m.client.api_key == "free" and not m.paid
+    m = two_keys(url, monkeypatch, 403, "ok")
+    assert m.ask("x") == "ok" and m.client.api_key == "paid" and m.paid
+    m = two_keys(url, monkeypatch, 429, 429, 429, 429, 429, "ok")
+    assert m.ask("x") == "ok" and m.client.api_key == "paid"
+
+
+def test_a_bad_request_never_moves_to_the_paid_key(url, monkeypatch):
+    m = two_keys(url, monkeypatch, 400)
+    with pytest.raises(Exception):
+        m.ask("x")
+    assert m.client.api_key == "free" and not m.paid
+
+
 def test_missing_key_message(monkeypatch, tmp_path):
     monkeypatch.chdir(tmp_path)
     monkeypatch.delenv("GROQ_API_KEY", raising=False)
