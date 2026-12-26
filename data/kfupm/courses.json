@@ -1,0 +1,201 @@
+{
+ "note": "INVENTED for the course. Seats, times, credits and prerequisites are not the real KFUPM offering.",
+ "term": "Demo term",
+ "courses": [
+  {
+   "code": "ICS 104",
+   "title": "Introduction to Programming in Python and C",
+   "credits": 3,
+   "prerequisites": [],
+   "sections": [
+    {
+     "section": "01",
+     "time": "UTR 8:00",
+     "capacity": 30,
+     "enrolled": 30
+    },
+    {
+     "section": "02",
+     "time": "UTR 10:00",
+     "capacity": 30,
+     "enrolled": 27
+    }
+   ]
+  },
+  {
+   "code": "ICS 108",
+   "title": "Object-Oriented Programming",
+   "credits": 4,
+   "prerequisites": [
+    "ICS 104"
+   ],
+   "sections": [
+    {
+     "section": "01",
+     "time": "UTR 9:00",
+     "capacity": 28,
+     "enrolled": 28
+    },
+    {
+     "section": "02",
+     "time": "MW 13:00",
+     "capacity": 28,
+     "enrolled": 20
+    }
+   ]
+  },
+  {
+   "code": "ICS 202",
+   "title": "Data Structures and Algorithms",
+   "credits": 4,
+   "prerequisites": [
+    "ICS 108"
+   ],
+   "sections": [
+    {
+     "section": "01",
+     "time": "UTR 11:00",
+     "capacity": 30,
+     "enrolled": 30
+    }
+   ]
+  },
+  {
+   "code": "SWE 206",
+   "title": "Introduction to Software Engineering",
+   "credits": 3,
+   "prerequisites": [
+    "ICS 108"
+   ],
+   "sections": [
+    {
+     "section": "01",
+     "time": "MW 11:00",
+     "capacity": 32,
+     "enrolled": 31
+    }
+   ]
+  },
+  {
+   "code": "SWE 363",
+   "title": "Web Engineering and Development",
+   "credits": 3,
+   "prerequisites": [
+    "ICS 108"
+   ],
+   "sections": [
+    {
+     "section": "01",
+     "time": "UTR 13:00",
+     "capacity": 30,
+     "enrolled": 30
+    },
+    {
+     "section": "02",
+     "time": "MW 9:30",
+     "capacity": 30,
+     "enrolled": 28
+    }
+   ]
+  },
+  {
+   "code": "COE 292",
+   "title": "Introduction to Artificial Intelligence",
+   "credits": 3,
+   "prerequisites": [
+    "ICS 104",
+    "MATH 102"
+   ],
+   "sections": [
+    {
+     "section": "01",
+     "time": "UTR 8:00",
+     "capacity": 35,
+     "enrolled": 35
+    },
+    {
+     "section": "02",
+     "time": "UTR 14:00",
+     "capacity": 35,
+     "enrolled": 35
+    }
+   ]
+  },
+  {
+   "code": "MATH 101",
+   "title": "Calculus I",
+   "credits": 4,
+   "prerequisites": [],
+   "sections": [
+    {
+     "section": "01",
+     "time": "UTRW 8:00",
+     "capacity": 40,
+     "enrolled": 36
+    }
+   ]
+  },
+  {
+   "code": "MATH 102",
+   "title": "Calculus II",
+   "credits": 4,
+   "prerequisites": [
+    "MATH 101"
+   ],
+   "sections": [
+    {
+     "section": "01",
+     "time": "UTRW 9:00",
+     "capacity": 40,
+     "enrolled": 40
+    }
+   ]
+  },
+  {
+   "code": "MATH 208",
+   "title": "Differential Equations and Linear Algebra",
+   "credits": 3,
+   "prerequisites": [
+    "MATH 102"
+   ],
+   "sections": [
+    {
+     "section": "01",
+     "time": "UTR 10:00",
+     "capacity": 35,
+     "enrolled": 34
+    }
+   ]
+  },
+  {
+   "code": "PHYS 101",
+   "title": "General Physics I",
+   "credits": 4,
+   "prerequisites": [],
+   "sections": [
+    {
+     "section": "01",
+     "time": "MW 8:00",
+     "capacity": 40,
+     "enrolled": 22
+    }
+   ]
+  },
+  {
+   "code": "STAT 319",
+   "title": "Probability and Statistics for Engineers",
+   "credits": 3,
+   "prerequisites": [
+    "MATH 102"
+   ],
+   "sections": [
+    {
+     "section": "01",
+     "time": "UTR 12:00",
+     "capacity": 30,
+     "enrolled": 29
+    }
+   ]
+  }
+ ]
+}

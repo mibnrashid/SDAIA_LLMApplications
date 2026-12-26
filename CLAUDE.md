@@ -1,0 +1,44 @@
+# Building Applications on Large Language Models
+
+A five-day course by Musa Ibn Rashid, SDAIA Academy, 27–31 December 2026. You are building the slides, labs, visuals, tests and site. He teaches Day 1 on Sunday 27 December at 9:00.
+
+Start with `content/prompts.md` (the stages) and `content/PROGRESS.md` (where we are).
+
+| File | Decides |
+|---|---|
+| `content/00-outline.md` | Topics and order. Approved |
+| `content/01-plan.md` | Clock, grading, project, tests, site, names list |
+| `content/02-slide-style.md` | How slides are written |
+| `content/03-visuals.md` | Moving visuals. **They replace the old activities. No games** |
+| `content/04-labs-and-models.md` | The model switch, the eight labs, limits, real testing |
+| `data/kfupm/README.md` | The case data: what is real and what is invented |
+
+If two files disagree, the one higher in this list wins. If Musa says something in the chat, that wins over all of them, and you update the file.
+
+## Commits are Musa's
+
+- Author and committer: `Musa Ibn Rashid <m.ibnrashid@gmail.com>`. Set it for this repo: `git config user.name "Musa Ibn Rashid"` and `git config user.email "m.ibnrashid@gmail.com"`.
+- **Never** add `Co-Authored-By`, "Generated with Claude", a session link, or any mention of an AI assistant to a commit message or pull request. `.claude/settings.json` switches it off; check with `git log -1 --format=full` after your first commit.
+- Short plain messages that say what changed: `Day 2: hybrid search slides and rank-merge visual`.
+- Commit after each finished piece. Push to `main` after each stage. Never force-push.
+
+## Keys
+
+- Keys are in `.env`, which git ignores. **Never** print a key, put it in a notebook, a commit, a log or a saved output. Before each push run `git diff --cached` in your head for anything that looks like a key, and check that `.env` is not staged.
+- Stay inside the free limits. Do not turn on billing anywhere. Musa's Claude key costs him money: use `claude-haiku-5-5` only, and stop and note it if a job would need more than about 1,000 requests.
+
+## Honesty
+
+- Never invent a result, a price, a limit or a quote. If it was not run, write **NOT RUN** in `content/BLOCKERS.md`.
+- Look at what you built. Slides, visuals and pages are checked as images, not only by scripts.
+- Check current documentation before writing code for `openai`, `mcp`, `gradio` or any model. They changed a lot this year.
+- KFUPM rules: use only the text in `data/kfupm/rules/`. Do not add rules from memory. Wherever the adviser appears, show: "Course demo. Not an official KFUPM service. Check every rule with the registrar."
+- Never use real student data.
+
+## Working style
+
+- Do the work yourself, in order. Do not hand stages to subagents; the CV course was better that way.
+- Windows laptop, folder inside OneDrive: use `python`, write files as UTF-8 with `\n`, and quote paths, because they contain spaces.
+- English everywhere. Arabic only as example data with `lang="ar" dir="rtl"`.
+- The instructor is "Musa Ibn Rashid": Software Engineering (AI Focus), KFUPM · KAUST AI Training Graduate · AI Instructor, SDAIA Academy. Never call him a student.
+- Students see 9:00 as the start. Never write 9:15 where students can open it.

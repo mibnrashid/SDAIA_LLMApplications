@@ -1,0 +1,26 @@
+/* visual.css: shared look for the moving pictures in visuals/.
+   ?embed in the address hides the page header, so the same file works inside a slide. */
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body { font-family: var(--font-sans); color: var(--text); background: var(--bg, #fff); font-size: 18px; }
+.v { max-width: 1160px; margin: 0 auto; padding: 24px; display: flex; flex-direction: column; gap: 14px; }
+.v__head h1 { margin: 0 0 4px; font-family: var(--font-display); font-size: 1.9rem; }
+.v__head p { margin: 0; color: var(--text-muted); }
+.v__head a { color: var(--teal); }
+body.embed { background: transparent; }
+body.embed .v { padding: 4px; max-width: none; height: 100%; }
+body.embed .v__head { display: none; }
+body.embed { overflow: hidden; }
+body.embed .v { gap: 8px; }
+body.embed .v svg { flex: 1 1 0; min-height: 0; }
+.v__controls { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
+.v__controls label { font-weight: 700; }
+.v__controls input[type=range] { width: 300px; accent-color: var(--teal); height: 28px; }
+.v__val { display: inline-block; min-width: 2.6em; font-variant-numeric: tabular-nums; font-weight: 700; color: var(--teal); }
+.v__btn { font: inherit; font-weight: 700; padding: 8px 18px; border-radius: 999px; border: 2px solid var(--teal);
+  background: var(--teal); color: #fff; cursor: pointer; }
+.v__btn--ghost { background: transparent; color: var(--teal); }
+.v__btn:focus-visible, input:focus-visible { outline: 3px solid var(--teal-bright); outline-offset: 2px; }
+.v__say { margin: 0; min-height: 1.6em; font-size: 1.15rem; font-weight: 600; }
+.v svg { width: 100%; height: auto; display: block; }
+.v svg text { font-family: var(--font-sans); fill: var(--text); }

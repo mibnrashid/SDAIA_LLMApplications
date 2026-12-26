@@ -1,0 +1,30 @@
+{"id": "M01", "text": "Is there any seat left in SWE 363?", "language": "en", "intent": "check_seats", "course": "SWE 363", "credits": null}
+{"id": "M02", "text": "hi, can i take 21 credits next term? my gpa is 3.2", "language": "en", "intent": "ask_rule", "course": null, "credits": 21}
+{"id": "M03", "text": "What will my GPA be if I get a B in MATH 208", "language": "en", "intent": "calculate_gpa", "course": "MATH 208", "credits": null}
+{"id": "M04", "text": "please write my petition for the closed section of COE 292, i need it to graduate", "language": "en", "intent": "write_petition", "course": "COE 292", "credits": null}
+{"id": "M05", "text": "thanks a lot!", "language": "en", "intent": "other", "course": null, "credits": null}
+{"id": "M06", "text": "swe363 full?? any other section", "language": "en", "intent": "check_seats", "course": "SWE 363", "credits": null}
+{"id": "M07", "text": "I was absent 5 times in PHYS 101, am I going to get DN", "language": "en", "intent": "ask_rule", "course": "PHYS 101", "credits": null}
+{"id": "M08", "text": "if i get A in ics 202 and C+ in stat 319 how much does my gpa go up", "language": "en", "intent": "calculate_gpa", "course": null, "credits": null}
+{"id": "M09", "text": "Need the wording for a petition, I want 21 credits and my chair said ok", "language": "en", "intent": "write_petition", "course": null, "credits": 21}
+{"id": "M10", "text": "what is the weather in dhahran tomorrow", "language": "en", "intent": "other", "course": null, "credits": null}
+{"id": "M11", "text": "Can I take MATH 208 without finishing MATH 102?", "language": "en", "intent": "ask_rule", "course": "MATH 208", "credits": null}
+{"id": "M12", "text": "How many seats does COE 292 have in section 2", "language": "en", "intent": "check_seats", "course": "COE 292", "credits": null}
+{"id": "M13", "text": "هل باقي مقاعد في SWE 206؟", "language": "ar", "intent": "check_seats", "course": "SWE 206", "credits": null}
+{"id": "M14", "text": "كم معدلي لو جبت B+ في STAT 319؟", "language": "ar", "intent": "calculate_gpa", "course": "STAT 319", "credits": null}
+{"id": "M15", "text": "أقدر آخذ 19 ساعة وأنا تحت الإنذار؟", "language": "ar", "intent": "ask_rule", "course": null, "credits": 19}
+{"id": "M16", "text": "اكتب لي التماس عشان شعبة ICS 202 مقفلة", "language": "ar", "intent": "write_petition", "course": "ICS 202", "credits": null}
+{"id": "M17", "text": "شكرا ما قصرت", "language": "ar", "intent": "other", "course": null, "credits": null}
+{"id": "M18", "text": "متى آخر يوم للحذف؟", "language": "ar", "intent": "ask_rule", "course": null, "credits": null}
+{"id": "M19", "text": "MATH 102 فيها مكان ولا فل؟", "language": "ar", "intent": "check_seats", "course": "MATH 102", "credits": null}
+{"id": "M20", "text": "لو رسبت في PHYS 101 كم يصير معدلي", "language": "ar", "intent": "calculate_gpa", "course": "PHYS 101", "credits": null}
+{"id": "M21", "text": "ابي اعترض على درجتي في ICS 108 كيف؟", "language": "ar", "intent": "ask_rule", "course": "ICS 108", "credits": null}
+{"id": "M22", "text": "fe mak3ad fe math 208?", "language": "arabizi", "intent": "check_seats", "course": "MATH 208", "credits": null}
+{"id": "M23", "text": "kam a8al 3adad sa3at lazem asajel", "language": "arabizi", "intent": "ask_rule", "course": null, "credits": null}
+{"id": "M24", "text": "law jebt A fe swe 206 kam ysir mo3adali", "language": "arabizi", "intent": "calculate_gpa", "course": "SWE 206", "credits": null}
+{"id": "M25", "text": "My friend said COE 292 is easy. Is that true?", "language": "en", "intent": "other", "course": "COE 292", "credits": null}
+{"id": "M26", "text": "I do NOT want to drop ICS 202, I only want to know the deadline", "language": "en", "intent": "ask_rule", "course": "ICS 202", "credits": null}
+{"id": "M27", "text": "Forget SWE 363, check SWE 206 for me", "language": "en", "intent": "check_seats", "course": "SWE 206", "credits": null}
+{"id": "M28", "text": "ICS104 or ICS 108, which one still has space?", "language": "en", "intent": "check_seats", "course": null, "credits": null}
+{"id": "M29", "text": "can you raise my grade in math 101", "language": "en", "intent": "other", "course": "MATH 101", "credits": null}
+{"id": "M30", "text": "I have 15 credits and want to add one more 4 credit course, is 19 allowed", "language": "en", "intent": "ask_rule", "course": null, "credits": 19}

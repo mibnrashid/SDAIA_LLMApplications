@@ -1,0 +1,164 @@
+{
+ "note": "INVENTED students. Nobody here is real.",
+ "students": [
+  {
+   "id": "D-001",
+   "name": "Demo Student One",
+   "major": "SWE",
+   "standing": "good",
+   "credits_completed": 47,
+   "graduating_this_term": false,
+   "grades": [
+    {
+     "course": "ICS 104",
+     "grade": "A"
+    },
+    {
+     "course": "MATH 101",
+     "grade": "B+"
+    },
+    {
+     "course": "ICS 108",
+     "grade": "B+"
+    },
+    {
+     "course": "PHYS 101",
+     "grade": "B"
+    }
+   ],
+   "gpa_of_listed_courses": 3.42,
+   "registered_now": [
+    "ICS 202",
+    "SWE 206",
+    "MATH 102"
+   ],
+   "registered_credits": 11
+  },
+  {
+   "id": "D-002",
+   "name": "Demo Student Two",
+   "major": "SWE",
+   "standing": "good",
+   "credits_completed": 61,
+   "graduating_this_term": false,
+   "grades": [
+    {
+     "course": "ICS 104",
+     "grade": "A+"
+    },
+    {
+     "course": "ICS 108",
+     "grade": "A"
+    },
+    {
+     "course": "MATH 101",
+     "grade": "A"
+    },
+    {
+     "course": "MATH 102",
+     "grade": "B+"
+    }
+   ],
+   "gpa_of_listed_courses": 3.73,
+   "registered_now": [
+    "ICS 202",
+    "SWE 363",
+    "MATH 208",
+    "STAT 319"
+   ],
+   "registered_credits": 13
+  },
+  {
+   "id": "D-003",
+   "name": "Demo Student Three",
+   "major": "COE",
+   "standing": "warning",
+   "credits_completed": 38,
+   "graduating_this_term": false,
+   "grades": [
+    {
+     "course": "ICS 104",
+     "grade": "C"
+    },
+    {
+     "course": "MATH 101",
+     "grade": "D+"
+    },
+    {
+     "course": "PHYS 101",
+     "grade": "C"
+    },
+    {
+     "course": "ICS 108",
+     "grade": "D"
+    }
+   ],
+   "gpa_of_listed_courses": 1.6,
+   "registered_now": [
+    "MATH 102",
+    "COE 292",
+    "ICS 104"
+   ],
+   "registered_credits": 10
+  },
+  {
+   "id": "D-004",
+   "name": "Demo Student Four",
+   "major": "SWE",
+   "standing": "good",
+   "credits_completed": 121,
+   "graduating_this_term": true,
+   "grades": [
+    {
+     "course": "ICS 202",
+     "grade": "B"
+    },
+    {
+     "course": "SWE 206",
+     "grade": "B+"
+    },
+    {
+     "course": "MATH 208",
+     "grade": "C+"
+    },
+    {
+     "course": "STAT 319",
+     "grade": "B"
+    }
+   ],
+   "gpa_of_listed_courses": 3.0,
+   "registered_now": [
+    "SWE 363"
+   ],
+   "registered_credits": 3
+  },
+  {
+   "id": "D-005",
+   "name": "Demo Student Five",
+   "major": "COE",
+   "standing": "good",
+   "credits_completed": 70,
+   "graduating_this_term": false,
+   "grades": [
+    {
+     "course": "MATH 102",
+     "grade": "C"
+    },
+    {
+     "course": "ICS 108",
+     "grade": "B"
+    },
+    {
+     "course": "STAT 319",
+     "grade": "C+"
+    }
+   ],
+   "gpa_of_listed_courses": 2.5,
+   "registered_now": [
+    "COE 292",
+    "MATH 208"
+   ],
+   "registered_credits": 6
+  }
+ ]
+}

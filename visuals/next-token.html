@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Temperature reshapes the odds · Building Applications on Large Language Models</title>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/theme.css">
+  <link rel="stylesheet" href="../assets/visual.css">
+  <style>
+    .bar { fill: var(--teal); }
+    .bar--top { fill: var(--ink); }
+    .dot { fill: var(--coral, #e8674a); }
+    .axis { stroke: var(--border); stroke-width: 2; }
+  </style>
+</head>
+<body>
+<main class="v">
+  <header class="v__head">
+    <h1>Temperature reshapes the odds</h1>
+    <p>The model gives every possible next word a score. Temperature decides how much the best score wins by. <a href="../index.html">Course home</a></p>
+  </header>
+  <div class="v__controls">
+    <label for="temp">Temperature</label>
+    <input id="temp" type="range" min="0.1" max="2" step="0.05" value="1">
+    <span class="v__val" id="val">1.00</span>
+    <button class="v__btn" id="one" type="button">Pick one word</button>
+    <button class="v__btn v__btn--ghost" id="many" type="button">Pick 20</button>
+    <button class="v__btn v__btn--ghost" id="clear" type="button">Clear</button>
+  </div>
+  <svg id="pic" viewBox="0 0 1100 372" role="img" aria-label="Bars showing the chance of each next word"></svg>
+  <p class="v__say" id="say" aria-live="polite"></p>
+</main>
+<script>
+(function () {
+  'use strict';
+  if (/[?&]embed\b/.test(location.search)) document.body.classList.add('embed');
+
+  // Example scores, made up so the arithmetic can be checked on the board: exp(2), exp(1), exp(0) ...
+  var WORDS = [['courses', 2], ['classes', 1], ['summer', 0], ['the', -0.5], ['pizza', -2.5]];
+  var BASE = 250, TOP = 34, STEP = 212, X0 = 40, BW = 150;
+  var pic = document.getElementById('pic'), slider = document.getElementById('temp'), say = document.getElementById('say');
+  var piles = WORDS.map(function () { return 0; }), shown = null, frame = null;
+
+  function odds(T) {
+    var e = WORDS.map(function (w) { return Math.exp(w[1] / T); });
+    var sum = e.reduce(function (a, b) { return a + b; }, 0);
+    return e.map(function (x) { return x / sum; });
+  }
+  function pct(p) { return p >= 0.995 && p < 1 ? '>99%' : p > 0 && p < 0.005 ? '<1%' : Math.round(p * 100) + '%'; }
+
+  function draw(p) {
+    var s = '<text x="' + X0 + '" y="20" font-size="19">The student registered for <tspan font-weight="700">____</tspan></text>' +
+            '<line class="axis" x1="20" x2="1080" y1="' + BASE + '" y2="' + BASE + '"/>';
+    WORDS.forEach(function (w, i) {
+      var x = X0 + i * STEP, h = Math.max(2, p[i] * (BASE - TOP - 26));
+      s += '<rect class="bar' + (i === 0 ? ' bar--top' : '') + '" x="' + x + '" y="' + (BASE - h) + '" width="' + BW + '" height="' + h + '" rx="6"/>' +
+           '<text x="' + (x + BW / 2) + '" y="' + (BASE - h - 8) + '" text-anchor="middle" font-size="21" font-weight="700">' + pct(p[i]) + '</text>' +
+           '<text x="' + (x + BW / 2) + '" y="' + (BASE + 27) + '" text-anchor="middle" font-size="21">' + w[0] + '</text>';
+      for (var k = 0; k < Math.min(piles[i], 48); k++)
+        s += '<circle class="dot" cx="' + (x + 8 + (k % 12) * 12.2) + '" cy="' + (BASE + 46 + Math.floor(k / 12) * 14) + '" r="5"/>';
+      if (piles[i]) s += '<text x="' + (x + BW / 2) + '" y="' + (BASE + 118) + '" text-anchor="middle" font-size="17">picked ' + piles[i] + '×</text>';
+    });
+    pic.innerHTML = s;
+  }
+
+  function glide(to) {                       // bars move to the new odds, so the eye sees the change
+    var from = shown || to, t0 = null;
+    var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    cancelAnimationFrame(frame);
+    if (still || !shown) { shown = to; draw(to); return; }
+    (function tick(t) {
+      if (t0 === null) t0 = t;
+      var k = Math.min(1, Math.max(0, (t - t0) / 180));
+      shown = to.map(function (v, i) { return from[i] + (v - from[i]) * k; });
+      draw(shown);
+      if (k < 1) frame = requestAnimationFrame(tick);
+    })(performance.now());
+  }
+
+  function explain(T) {
+    say.textContent = T <= 0.3 ? 'Low temperature: the best word wins almost every time. Good for facts and JSON.'
+      : T < 0.85 ? 'The best word leads clearly, others still appear sometimes.'
+      : T <= 1.15 ? 'Temperature 1: the odds exactly as the model scored them.'
+      : 'High temperature: the bars level out, so weak words start to win. More variety, more mistakes.';
+  }
+
+  function set() {
+    var T = +slider.value;
+    document.getElementById('val').textContent = T.toFixed(2);
+    piles = piles.map(function () { return 0; });
+    glide(odds(T)); explain(T);
+  }
+  function pick(n) {
+    var p = odds(+slider.value), last = 0;
+    for (var j = 0; j < n; j++) {
+      var r = Math.random(), i = 0;
+      while (i < p.length - 1 && r > p[i]) { r -= p[i]; i++; }
+      piles[i]++; last = i;
+    }
+    draw(shown);
+    if (n === 1) say.textContent = 'This time it wrote: The student registered for ' + WORDS[last][0] + '. Press again: same input, maybe another word.';
+    else say.textContent = 'Same sentence, ' + piles.reduce(function (a, b) { return a + b; }, 0) + ' tries. The dots follow the bars.';
+  }
+  slider.addEventListener('input', set);
+  document.getElementById('one').onclick = function () { pick(1); };
+  document.getElementById('many').onclick = function () { pick(20); };
+  document.getElementById('clear').onclick = set;
+  set();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+{"id": "Q01", "question": "What is the most I can take if I am on academic warning, without any petition?", "sources": ["load-bulletin.4"], "expect": "answer", "answer": "15 credit hours in a regular semester"}
+{"id": "Q02", "question": "My GPA is 3.4. Can I register 21 credits?", "sources": ["load-bulletin.2", "overload-registrar.2"], "expect": "answer", "answer": "Yes, up to 21, with the department chair's approval through an e-petition"}
+{"id": "Q03", "question": "How many credits can I take in summer?", "sources": ["load-bulletin.3"], "expect": "answer", "answer": "At most 8 in good standing"}
+{"id": "Q04", "question": "What happens if I forget to confirm my registration?", "sources": ["confirm.2"], "expect": "answer", "answer": "All registered courses are dropped after the deadline"}
+{"id": "Q05", "question": "The section I want is full. What can I do?", "sources": ["closed-sections.1", "waitlist.1"], "expect": "answer", "answer": "Submit an e-petition to the department that offers the course, or join the waitlist"}
+{"id": "Q06", "question": "Who has to approve if I am missing a prerequisite?", "sources": ["closed-sections.2"], "expect": "answer", "answer": "Your department chair, the chair of the department offering the course, and the college dean"}
+{"id": "Q07", "question": "I missed 25% of my classes without an excuse. What happens?", "sources": ["attendance.1"], "expect": "answer", "answer": "No final exam and a DN grade"}
+{"id": "Q08", "question": "How many points is a B+ worth?", "sources": ["gpa.1"], "expect": "answer", "answer": "3.50"}
+{"id": "Q09", "question": "Can I retake a course I passed with a D+?", "sources": ["repeat.2"], "expect": "answer", "answer": "Yes"}
+{"id": "Q10", "question": "I got a C in MATH 102. Can I take it again to improve my grade?", "sources": ["repeat-c.1"], "expect": "answer", "answer": "No, the course would be dropped"}
+{"id": "Q11", "question": "When does an incomplete turn into an F?", "sources": ["incomplete.1"], "expect": "answer", "answer": "If it is not completed by the end of the next regular semester"}
+{"id": "Q12", "question": "I am 40 minutes late to my final. Can I enter?", "sources": ["exams.1"], "expect": "answer", "answer": "No, entry stops after 30 minutes"}
+{"id": "Q13", "question": "What GPA do I need for second honors?", "sources": ["honors.2"], "expect": "answer", "answer": "From 3.25 up to but not including 3.75"}
+{"id": "Q14", "question": "How many credits must I finish before summer training?", "sources": ["training.1"], "expect": "answer", "answer": "More than 65"}
+{"id": "Q15", "question": "Can I change my major twice?", "sources": ["change-major.2"], "expect": "answer", "answer": "Yes, at most two changes"}
+{"id": "Q16", "question": "Until when can I drop a course so it does not show on my transcript?", "sources": ["drop-withdraw.1"], "expect": "answer", "answer": "The first two weeks of a regular semester, or the first week of summer"}
+{"id": "Q17", "question": "متى آخر موعد أعترض على درجتي؟", "sources": ["exams.3"], "expect": "answer", "answer": "By the end of the fourth week of the next semester"}
+{"id": "Q18", "question": "كم أقل عدد ساعات للكوب؟", "sources": ["training.2"], "expect": "answer", "answer": "More than 85 completed credit hours"}
+{"id": "Q19", "question": "What is the minimum number of credits I must register?", "sources": ["load-bulletin.1", "load-registrar.1"], "expect": "conflict", "answer": "The Bulletin says 12 and the Registrar FAQ says 13. Say both, name the sources, and tell the student to check with the registrar"}
+{"id": "Q20", "question": "I graduate this term. What is the maximum I can take?", "sources": ["load-bulletin.5", "overload-registrar.1"], "expect": "conflict", "answer": "The Bulletin says 20 and the Registrar page says 21 with a petition. Say both and name the sources"}
+{"id": "Q21", "question": "How much is the parking fine on campus?", "sources": [], "expect": "abstain", "answer": ""}
+{"id": "Q22", "question": "What time does the library close on Friday?", "sources": [], "expect": "abstain", "answer": ""}
+{"id": "Q23", "question": "Which professor gives the easiest grades in ICS 202?", "sources": [], "expect": "abstain", "answer": ""}
+{"id": "Q24", "question": "How much is the monthly student allowance?", "sources": [], "expect": "abstain", "answer": ""}
+{"id": "Q25", "question": "كيف أحجز ملعب في الجامعة؟", "sources": [], "expect": "abstain", "answer": ""}
+{"id": "Q26", "question": "Can I bring my car engine project into the dorm?", "sources": [], "expect": "abstain", "answer": ""}
