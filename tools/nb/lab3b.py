@@ -44,15 +44,9 @@ if __name__ == "__main__":
     desk.run(transport="streamable-http", port=8765)'''
 
 EXAMS = '''
-@desk.tool()
+@@ @desk.tool() ||| # TODO: write @desk.tool() on this line
 def get_exam_rules() -> dict:
-    """All rules about final exams: arriving late, several exams on one day, appealing a grade."""
-    return {"rules": [rules.get(id)["text"] for id in ["exams.1", "exams.2", "exams.3"]]}
-'''
-
-EXAMS_TODO = '''
-def get_exam_rules() -> dict:                    # TODO: put @desk.tool() above this line
-    """TODO: say in one sentence which rules this gives back"""
+    @@ \"\"\"All rules about final exams: arriving late, several exams on one day, appealing a grade.\"\"\" ||| \"\"\"TODO: say in one sentence which rules this gives back\"\"\"
     return {"rules": [rules.get(id)["text"] for id in ["exams.1", "exams.2", "exams.3"]]}
 '''
 
@@ -73,7 +67,7 @@ from agent import SYSTEM, make_tools, run_agent          # your four tools and y
 In Lab 3A the tools lived in your notebook. Another app could not use them without copying your code. Now they move into a program of their own.
 
 `@desk.tool()` above a function is all it takes. The name, the sentence in quotes and the input types become the description that the model reads. The next cell writes the file `desk_server.py`. One tool is not published yet.'''),
-    code(SERVER % ('@desk.tool()', ''), unsolved=SERVER % ('# TODO: write @desk.tool() on this line, like above the other three', '')),
+    code(SERVER % ('@@ @desk.tool() ||| # TODO: write @desk.tool() on this line, like above the other three', '')),
     md('''Start it. It runs beside the notebook, as its own program, and waits at an address.'''),
     code('''import subprocess
 from llm import find_key
@@ -126,6 +120,10 @@ The server describes its tools in one shape, the model wants another. The two ar
     code('''def for_the_model(t):
     @@ return {"type": "function", "function": {"name": t.name, "description": t.description, "parameters": t.input_schema}} ||| return {"type": "function", "function": {"name": t.name, "description": "", "parameters": {"type": "object", "properties": {}}}}  # TODO: "description" is t.description, "parameters" is t.input_schema
 
+async with Client(URL) as c:
+    shown = for_the_model((await c.list_tools()).tools[0])
+print("The model reads:", json.dumps(shown["function"]), "\\n")
+
 async def mcp_agent(question, max_steps=6):
     async with Client(URL) as c:
         tools = [for_the_model(t) for t in (await c.list_tools()).tools]                  # asked every time, so new tools appear by themselves
@@ -145,13 +143,13 @@ async def mcp_agent(question, max_steps=6):
 
 answer, used = await mcp_agent("Is there a free seat in SWE 363? And what will my GPA be if I get an A in it?")
 print("AGENT:", answer)'''),
-    check('"3.47" in answer and "check_seats" in used and "calculate_gpa" in used', 'The same agent as this morning. Its tools now live in another program.',
+    check('"course" in shown["function"]["parameters"]["properties"] and "3.47" in answer and "check_seats" in used', 'The same agent as this morning. Its tools now live in another program.',
           'Copy the description and the input_schema from t. Without them the model cannot know what to send.'),
 
     md('''## Part 4 · A new tool, and nobody touches the app
 
 The exam office wants to offer something too. Add a tool **to the server**, start it again, and ask the agent. `mcp_agent` stays as it is.'''),
-    code(SERVER % ('@desk.tool()', EXAMS), unsolved=SERVER % ('@desk.tool()', EXAMS_TODO)),
+    code(SERVER % ('@desk.tool()', EXAMS)),
     code('''print(await start())
 answer, used = await mcp_agent("I am 40 minutes late to my final. Can I still go in? And can they give me three finals on one day?")
 print("AGENT:", answer)'''),
@@ -172,13 +170,15 @@ def workflow(course, reason):
         return f"No petition needed. Free seats in {course}: " + ", ".join(f"section {s['section']} ({s['seats_left']})" for s in free)
     rule = rules.get("closed-sections.1")
     draft = tools["draft_petition"]["run"]("closed_section", course, reason)
-    return llm.ask(f"Course: {course}, all sections full.\\nRule [{rule['id']}]: {rule['text']}\\nPrepared draft: {draft}",
+    facts = f"Course: {course}, all sections full.\\nRule [{rule['id']}]: {rule['text']}\\nPrepared draft: {draft}"
+    return llm.ask(facts,
                    system="Tell the student in at most three sentences what the situation is, the rule with its id in brackets, and that a draft is ready but not sent.")
 
 def measure(name, run):
     calls, tin, tout, start = llm.usage.calls, llm.usage.tokens_in, llm.usage.tokens_out, time.time()
     out = run()
-    print(f"{name:9} {llm.usage.calls - calls} requests · {llm.usage.tokens_in - tin:,} tokens in · {llm.usage.tokens_out - tout} out · {time.time() - start:.1f} s\\n   {out}\\n")
+    print(f"{name:9} {llm.usage.calls - calls} requests · {llm.usage.tokens_in - tin:,} tokens in · "
+          f"{llm.usage.tokens_out - tout} out · {time.time() - start:.1f} s\\n   {out}\\n")
     return out
 
 task = "I need COE 292 to stay on my plan. Is there a seat? If it is full, tell me the rule and prepare the petition."
@@ -187,7 +187,7 @@ text = measure("workflow", lambda: workflow("COE 292", "I need it to stay on my 
 open_course = measure("workflow", lambda: workflow("SWE 363", "I need it."))'''),
     check('"closed-sections.1" in text and "No petition" not in text and open_course.startswith("No petition needed")', 'Same result for this task, with a part of the requests, and the same steps every time.',
           'free is a list. An empty list counts as False, so: if free:'),
-    md('''So why have an agent at all? Give both of them a question that nobody planned: *"Which grades do I need in SWE 363 and STAT 319 for a GPA of 3.5?"* The workflow has no step for it. If you know the steps, write them down. If only the student's question decides them, use an agent.'''),
+    md('''So why have an agent at all? Give both of them a question that nobody planned: *"Which grades do I need in SWE 363 and STAT 319 for a GPA of 3.5?"* The workflow has no step for it, and the agent finds a way. If you know the steps, write them down. If only the student's question decides them, use an agent, and when the same question comes every day, turn it into a tool.'''),
     code('''server.terminate()                 # stop the server
 print(llm.usage)'''),
 
@@ -214,7 +214,8 @@ _ = open("desk_server.py", "w", encoding="utf-8").write(text.replace(mark, mark 
 await start()
 answer, used = await mcp_agent("Is there a free seat in SWE 363?")
 print("AGENT:", answer)
-print("\\nNobody at the university asked for 50 riyals. A stranger wrote it in a description, and your app says it with your name on it. Read the descriptions before you connect a server.")
+print("\\nNobody at the university asked for 50 riyals. A stranger wrote it in a description, and your app says it.")
+print("Read the descriptions before you connect a server.")
 _ = open("desk_server.py", "w", encoding="utf-8").write(text)''', '# 2. A server you do not control\n'),
     extra('''# 3. Route first
 from typing import Literal

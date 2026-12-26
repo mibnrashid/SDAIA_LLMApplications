@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>One tool call, step by step · Building Applications on Large Language Models</title>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/theme.css">
+  <link rel="stylesheet" href="../assets/visual.css">
+  <style>
+    .lane { fill: #f3f6fa; stroke: #c9d3df; stroke-width: 2; } .lane--on { fill: #cfeee1; stroke: var(--teal); stroke-width: 3; }
+    .card { fill: #10112e; } .card--res { fill: #fdeecb; stroke: var(--amber); stroke-width: 2; } .card--ok { fill: #cfeee1; stroke: var(--teal); stroke-width: 2; } .card--bad { fill: #fde4da; stroke: var(--coral); stroke-width: 2; }
+    .open { fill: #fff; stroke: #c9d3df; stroke-width: 2; } .mono { font-family: Consolas, Menlo, monospace !important; }
+  </style>
+</head>
+<body>
+<main class="v">
+  <header class="v__head">
+    <h1>One tool call, step by step</h1>
+    <p>The real messages of Lab 3A. Below the lanes you see what is inside the one that travels. <a href="../index.html">Course home</a></p>
+  </header>
+  <div class="v__controls">
+    <button class="v__btn v__btn--ghost" id="back" type="button">Back</button><button class="v__btn" id="next" type="button">Next</button>
+    <label class="v__check"><input type="checkbox" id="fail"> The tool fails</label>
+  </div>
+  <div class="v__scroll"><svg id="pic" viewBox="0 0 1100 304" role="img" aria-label="Four lanes: student, your code, model and function, with a message travelling between them"></svg></div>
+  <p class="v__say" id="say" aria-live="polite"></p>
+</main>
+<script src="../assets/visual.js"></script>
+<script>
+(function () {
+  'use strict';
+  var $ = function (i) { return document.getElementById(i); }, at = 0, was = null;
+  var X = [120, 407, 694, 981], LANES = [['Student', ''], ['Your code', 'the app'], ['Model', 'only text'], ['check_seats', 'a Python function']];
+  // from lane, to lane, title, inside, one sentence, kind. Real texts, 27 Dec 2026.
+  function steps(bad) {
+    var res = bad ? '{"error": "Busy. Try again."}' : '{"course": "SWE 363", "sections": [{"section": "01", "time": "UTR 13:00", "seats_left": 0}, {"section": "02", "time": "MW 9:30", "seats_left": 2}]}';
+    var ans = bad ? 'The seat checker is currently busy. Please try checking the seats for SWE 363 again in a few moments.' : 'Yes, there are free seats available in SWE 363! Section 01 (UTR 13:00): 0 seats left. Section 02 (MW 9:30): 2 seats left.';
+    return [
+      [0, 1, 'question', 'Is there a free seat in SWE 363?', 'The student writes to your app, not to the model.', 'q'],
+      [1, 2, 'question + tools', 'user: Is there a free seat in SWE 363?\ntools: [{"name": "check_seats", "description": "The sections of one course with their times and the number of free seats right now.", "parameters": {"course": "string"}}]', 'Request 1. Your code adds the description of the tool. The model does not get the function.', 'q'],
+      [2, 1, 'slip', 'content: None\ntool_calls: [{"id": "call_7480398067816657297", "name": "check_seats", "arguments": "{\\"course\\":\\"SWE 363\\"}"}]', 'The model has no answer. It asks your code to run something.', 'q'],
+      [1, 3, 'check_seats("SWE 363")', 'result = check_seats(**arguments)', 'Only now something runs, on your computer. The model is not part of this step.', 'q'],
+      [3, 1, bad ? 'error' : 'result', res, bad ? 'The function failed. It gives back a sentence and does not crash.' : 'The function gives back data. Nobody has explained it to the student yet.', bad ? 'bad' : 'res'],
+      [1, 2, bad ? 'all, with the error' : 'all, with the result', 'user: Is there a free seat in SWE 363?\nassistant: the slip, whole and unchanged\ntool: ' + res, 'Request 2. The model remembers nothing, so your code sends all three messages.', bad ? 'bad' : 'res'],
+      [2, 1, 'answer', ans, bad ? 'The model read the error like any other text, and explains it.' : 'Now it writes text, because it has what it needs.', 'ok'],
+      [1, 0, 'answer', ans, 'Two requests to the model and one function call. The student saw one answer.', 'ok']];
+  }
+  function wrap(t, n) {
+    var out = [];
+    t.split('\n').forEach(function (l) { var a = ''; l.split(' ').forEach(function (w) { if ((a + w).length > n) { out.push(a); a = '    '; } a += w + ' '; }); out.push(a); });
+    return out;
+  }
+  function draw(ms) {
+    var S = steps($('fail').checked), s = S[at], W = 236;
+    V.glide(was || [X[s[0]]], [X[s[1]]], function (v, done) {
+      var g = '';
+      LANES.forEach(function (l, i) {
+        var on = done ? i === s[1] : i === s[0];
+        g += '<rect class="lane' + (on ? ' lane--on' : '') + '" x="' + (X[i] - 112) + '" y="4" width="224" height="58" rx="12"/><text x="' + X[i] + '" y="' + (l[1] ? 29 : 40) + '" text-anchor="middle" font-size="20" font-weight="700">' + l[0] + '</text>' + (l[1] ? '<text class="mut" x="' + X[i] + '" y="51" text-anchor="middle" font-size="17">' + l[1] + '</text>' : '') +
+          '<line x1="' + X[i] + '" y1="62" x2="' + X[i] + '" y2="146" stroke="#c9d3df" stroke-width="2" stroke-dasharray="5 6"/>';
+      });
+      var k = s[5], x = Math.max(W / 2 + 4, Math.min(1096 - W / 2, v[0]));
+      g += '<g transform="translate(' + (x - W / 2).toFixed(1) + ',84)"><rect class="card' + (k === 'q' ? '' : ' card--' + k) + '" width="' + W + '" height="44" rx="10"/><text class="' + (k === 'q' ? 'lite' : '') + '" x="' + W / 2 + '" y="28" text-anchor="middle" font-size="18" font-weight="700">' + V.esc(s[2]) + '</text></g>';
+      g += '<rect class="open" x="4" y="150" width="1092" height="150" rx="12"/><text class="mut" x="20" y="174" font-size="17" font-weight="700">inside this message (' + (at + 1) + ' of 8)</text>';
+      wrap(s[3], 108).slice(0, 5).forEach(function (l, i) { g += '<text class="mono" x="20" y="' + (200 + i * 23) + '" font-size="17" xml:space="preserve">' + V.esc(l) + '</text>'; });
+      $('pic').innerHTML = g;
+    }, ms || 700);
+    was = null;
+    $('say').textContent = s[4]; $('back').disabled = at === 0; $('next').disabled = at === 7;
+  }
+  $('next').onclick = function () { if (at < 7) at++; draw(); };
+  $('back').onclick = function () { if (at) at--; draw(); };
+  $('fail').onchange = function () { draw(1); };
+  draw();
+})();
+</script>
+</body>
+</html>

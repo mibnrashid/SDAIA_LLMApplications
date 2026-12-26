@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Many apps, many tools · Building Applications on Large Language Models</title>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/theme.css">
+  <link rel="stylesheet" href="../assets/visual.css">
+  <style>
+    .app { fill: #cfeee1; stroke: var(--teal); stroke-width: 2; } .tool { fill: #fdeecb; stroke: var(--amber); stroke-width: 2; }
+    .wire { stroke: var(--coral); stroke-width: 2.5; } .wire--mcp { stroke: var(--teal); stroke-width: 4; } .hub { fill: #10112e; }
+  </style>
+</head>
+<body>
+<main class="v">
+  <header class="v__head">
+    <h1>Many apps, many tools</h1>
+    <p>Every line is a piece that somebody writes and repairs. <a href="../index.html">Course home</a></p>
+  </header>
+  <div class="v__controls">
+    <button class="v__btn v__btn--ghost" id="a0" type="button">− app</button><button class="v__btn" id="a1" type="button">+ app</button>
+    <button class="v__btn v__btn--ghost" id="t0" type="button">− tool</button><button class="v__btn" id="t1" type="button">+ tool</button>
+    <label class="v__check"><input type="checkbox" id="mcp"> MCP</label>
+  </div>
+  <div class="v__scroll"><svg id="pic" viewBox="0 0 1100 304" role="img" aria-label="Apps on the left, tools on the right, and the wires between them"></svg></div>
+  <p class="v__say" id="say" aria-live="polite"></p>
+</main>
+<script src="../assets/visual.js"></script>
+<script>
+(function () {
+  'use strict';
+  var $ = function (i) { return document.getElementById(i); }, apps = 3, tools = 5, was = null;
+  var A = ['College website', 'Phone app', 'Your notebook', 'Screen in the hall', 'Email desk', 'Chat group bot'], T = ['rules', 'seats', 'GPA', 'petitions', 'exam dates', 'library', 'parking', 'dorms'];
+  function ys(n) { var h = Math.min(54, 300 / n), o = []; for (var i = 0; i < n; i++) o.push(152 + (i - (n - 1) / 2) * h); return o; }
+  function draw(ms) {
+    var on = $('mcp').checked, a = ys(apps), t = ys(tools), to = [on ? 1 : 0];
+    var ha = Math.min(44, 300 / apps - 6), ht = Math.min(44, 300 / tools - 6);
+    V.glide(was, to, function (v) {
+      was = v.slice();
+      var m = v[0], g = '', hx = 550;
+      a.forEach(function (y, i) {
+        t.forEach(function (z, k) {        // each wire bends towards the hub when MCP is on; there they share one plug
+          var mid = (y + z) / 2, x1 = 250, x2 = 850, cy = mid + (152 - mid) * m;
+          if (m < 1) g += '<path d="M' + x1 + ',' + y + ' Q' + hx + ',' + cy + ' ' + x2 + ',' + z + '" fill="none" class="wire" opacity="' + (.75 * (1 - m)).toFixed(2) + '"/>';
+        });
+      });
+      if (m > 0) {
+        a.forEach(function (y) { g += '<line class="wire--mcp" x1="250" y1="' + y + '" x2="' + (hx - 62) + '" y2="152" opacity="' + m.toFixed(2) + '"/>'; });
+        t.forEach(function (z) { g += '<line class="wire--mcp" x1="850" y1="' + z + '" x2="' + (hx + 62) + '" y2="152" opacity="' + m.toFixed(2) + '"/>'; });
+        g += '<g opacity="' + m.toFixed(2) + '"><rect class="hub" x="' + (hx - 62) + '" y="112" width="124" height="80" rx="16"/><text class="lite" x="' + hx + '" y="149" text-anchor="middle" font-size="24" font-weight="700">MCP</text><text class="lite" x="' + hx + '" y="174" text-anchor="middle" font-size="17">one language</text></g>';
+      }
+      a.forEach(function (y, i) { g += '<rect class="app" x="20" y="' + (y - ha / 2) + '" width="230" height="' + ha + '" rx="10"/><text x="135" y="' + (y + 6) + '" text-anchor="middle" font-size="18" font-weight="700">' + A[i] + '</text>'; });
+      t.forEach(function (y, i) { g += '<rect class="tool" x="850" y="' + (y - ht / 2) + '" width="230" height="' + ht + '" rx="10"/><text x="965" y="' + (y + 6) + '" text-anchor="middle" font-size="18" font-weight="700">' + T[i] + '</text>'; });
+      $('pic').innerHTML = g;
+    }, ms || 600);
+    var x = apps * tools, p = apps + tools;
+    $('say').textContent = on ? apps + ' + ' + tools + ' = ' + p + ' pieces with MCP, one plug for each app and each tool. ' + (p < x ? 'Without it there are ' + x + '.' : 'Without it there are only ' + x + ', so here it does not pay.')
+      : apps + ' × ' + tools + ' = ' + x + ' connections. One more app adds ' + tools + ', one more tool adds ' + apps + '.';
+    $('a0').disabled = apps === 1; $('a1').disabled = apps === A.length; $('t0').disabled = tools === 1; $('t1').disabled = tools === T.length;
+  }
+  $('a0').onclick = function () { apps--; draw(1); }; $('a1').onclick = function () { apps++; draw(1); };
+  $('t0').onclick = function () { tools--; draw(1); }; $('t1').onclick = function () { tools++; draw(1); };
+  $('mcp').onchange = function () { draw(); };
+  draw();
+})();
+</script>
+</body>
+</html>

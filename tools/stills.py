@@ -39,6 +39,9 @@ STATES = {
     'chunker': [slide('size', 283), slide('size', 263), slide('size', 423), slide('size', 283) + slide('over', 150), click('head'), slide('size', 93)],
     'meaning-map': [sel('pick', 'Q15'), sel('pick', 'Q15') + click('word'), sel('pick', 'Q17'), sel('pick', 'Q17') + click('word'), sel('pick', 'Q21'), sel('pick', 'Q19'), sel('pick', 'Q18')],
     'rank-merge': [sel('pick', 'Q19') + click('go'), sel('pick', 'Q19'), sel('pick', 'Q07'), sel('pick', 'Q07') + click('go'), sel('pick', 'Q14') + click('go')],
+    'tool-call': [click('next', 2), click('next', 1), click('next', 4), click('next', 5), click('next', 6), click('next', 7), click('fail') + click('next', 4), click('fail') + click('next', 6)],
+    'agent-loop': [sel('pick', 1) + click('step', 16), click('step', 3), click('step', 10), sel('pick', 1) + sel('max', 3) + click('step', 10), sel('pick', 1) + click('less') + click('step', 4), click('less') + click('step', 7), sel('pick', 2) + click('step', 7), sel('pick', 2) + click('step', 3), ''],
+    'mcp-wiring': [click('mcp'), '', click('a1', 3) + click('t1', 3), click('a1', 3) + click('t1', 3) + click('mcp'), click('a0', 2) + click('t0', 3) + click('mcp')],
     'refuse-line': [slide('line', .70), slide('line', .63), slide('line', .58), slide('line', .80)],
 }
 

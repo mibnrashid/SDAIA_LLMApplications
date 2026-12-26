@@ -10,6 +10,7 @@
   * no provider or model name outside the switch, no graphics card, no key, no red error saved
   * no line of code is wider than 170 characters
 """
+import ast
 import os
 import re
 import sys
@@ -58,7 +59,7 @@ def main():
                 bad.append(f'cell {i + 1}: solved and unsolved differ outside a TODO')
             if c.is_todo:
                 todo_cells += 1
-                if not any(x.tag == 'check' for x in lab.CELLS[i + 1:i + 3]):
+                if not any(x.tag == 'check' for x in lab.CELLS[i + 1:i + 4]):
                     bad.append(f'cell {i + 1}: a TODO without a check after it')
             if c.kind == 'code' and c.tag not in ('setup', 'extra'):
                 for l in a.source.split('\n'):
@@ -67,7 +68,7 @@ def main():
             if c.kind == 'code':
                 bad += [f'cell {i + 1}: {len(l)} characters wide' for l in a.source.split('\n') if len(l) > 170 and c.tag != 'check']
                 try:
-                    compile(re.sub(r'^(\s*)[!%].*$', r'\1pass', b.source, flags=re.M), f'{n} {i + 1}', 'exec')
+                    compile(re.sub(r'^(\s*)[!%].*$', r'\1pass', b.source, flags=re.M), f'{n} {i + 1}', 'exec', flags=ast.PyCF_ALLOW_TOP_LEVEL_AWAIT)
                 except SyntaxError as e:
                     bad.append(f'cell {i + 1}: the unsolved code does not compile: {e}')
         if not 4 <= todo_cells <= 6:

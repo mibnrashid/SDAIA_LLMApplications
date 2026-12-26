@@ -73,7 +73,7 @@ print("ANSWER:", final.content)'''),
 
     md('''## Part 3 · The description is a prompt
 
-Four tools now. Here are their inputs, and very lazy names and descriptions. We send four questions and only look at **which tool** the model asks for. Nothing runs.'''),
+Four tools now. Here are their inputs, and very lazy names and descriptions. We send three questions and only look at **which tool** the model asks for. Nothing runs.'''),
     code('''class SearchRules(BaseModel):
     question: str = Field(description="One complete question about a rule, in the student's words.")
 
@@ -93,7 +93,6 @@ class Anything(BaseModel):
     text: str
 
 QUESTIONS = {"Can I still get into MATH 102?": "check_seats", "How many points is a B+ worth?": "search_rules",
-             "Is COE 292 closed?": "check_seats",
              "I need the chair to let me into COE 292, it is full. Prepare it.": "draft_petition"}
 
 def count_right(menu):
@@ -106,7 +105,7 @@ def count_right(menu):
         got = seen.get(r.tool_calls[0].function.name, "?") if r.tool_calls else "no tool"
         right += got == wanted
         print("✓" if got == wanted else "✗", question, "->", got)
-    print(right, "of 4\\n")
+    print(right, "of 3\\n")
     return right
 
 lazy = {"search_rules": ("find", "Finds information.", Anything), "check_seats": ("check", "Checks information.", Anything),
@@ -114,14 +113,14 @@ lazy = {"search_rules": ("find", "Finds information.", Anything), "check_seats":
 before = count_right(lazy)'''),
     md('''Now write names and descriptions that a new colleague would understand on the first day. Say what the tool gives back, and what it does **not** know.'''),
     code('''clear = {
-    @@ "search_rules": ("search_rules", "Find the KFUPM rules that fit a question: load, GPA, exams, petitions, dropping, honors. Returns three rules with ids. Knows nothing about seats or about this student.", SearchRules), ||| "search_rules": ("find", "Finds information.", SearchRules),  # TODO: a clear name and description
+    @@ "search_rules": ("search_rules", "KFUPM rules that fit a question, with their ids: load, GPA, exams, petitions. Knows no seats and no students.", SearchRules), ||| "search_rules": ("find", "Finds information.", SearchRules),  # TODO: a clear name and description
     @@ "check_seats": ("check_seats", "The sections of one course with their times and the number of free seats right now.", CheckSeats), ||| "check_seats": ("check", "Checks information.", Anything),  # TODO: the same here, and use CheckSeats as input
-    "calculate_gpa": ("calculate_gpa", "The exact GPA of the logged-in student, today or with planned courses added. Knows the student's grades.", CalculateGPA),
-    "draft_petition": ("draft_petition", "Prepare the text of a petition for the logged-in student. It is not sent. Use it only when the student asks for a petition.", DraftPetition),
+    "calculate_gpa": ("calculate_gpa", "The exact GPA of the logged-in student, today or with planned courses added.", CalculateGPA),
+    "draft_petition": ("draft_petition", "Prepare the text of a petition. It is not sent. Only when the student asks for a petition.", DraftPetition),
 }
 after = count_right(clear)
 print("before:", before, " after:", after)'''),
-    check('after >= 3 and clear["check_seats"][0] != "check" and clear["search_rules"][0] != "find"', 'Same model, same questions. Only the names and descriptions changed.',
+    check('after == 3 and clear["check_seats"][0] != "check" and clear["search_rules"][0] != "find"', 'Same model, same questions. Only the names and descriptions changed.',
           'Give both tools a name that says what they do, and one sentence about what comes back.'),
 
     md('''## Part 4 · The four functions, and errors that help
@@ -147,8 +146,8 @@ def draft_petition(kind, course, reason):
     return {**DRAFTS[-1], "note": "Prepared, NOT sent. The student must read it and press Send."}
 
 FUNCTIONS = {"search_rules": search_rules, "check_seats": check_seats, "calculate_gpa": calculate_gpa, "draft_petition": draft_petition}
-TOOLS = [llm.tool(FUNCTIONS[real], inputs, name=real, description=description) for real, (_, description, inputs) in clear.items()]
-FORMS = {real: inputs for real, (_, _, inputs) in clear.items()}
+FORMS = {"search_rules": SearchRules, "check_seats": CheckSeats, "calculate_gpa": CalculateGPA, "draft_petition": DraftPetition}
+TOOLS = [llm.tool(FUNCTIONS[name], FORMS[name], name=name, description=clear[name][1]) for name in FUNCTIONS]
 print(calculate_gpa([]), calculate_gpa([{"course": "SWE 363", "grade": "A"}]))'''),
     md('''A tool gets wrong input every day. What it says back decides what the model does next. Ours says `KeyError`. A programmer understands that. Write an error that the model can use: what is wrong, and what exists.'''),
     code('''def check_seats(course):
@@ -191,7 +190,7 @@ def agent(question, max_steps=6):
         reply = llm.chat(messages, tools=TOOLS, effort="medium")                                       # think
         print(f"step {step} · {llm.usage.log[-1]['tokens_in']} tokens in")
         if not reply.tool_calls:
-            @@ return reply.content ||| pass  # TODO: the model wrote text, so we are finished: return reply.content
+            @@ return reply.content ||| return "(nothing yet)"  # TODO: the model wrote text, so we are finished: return reply.content
         messages.append(llm.assistant_turn(reply))
         for call in reply.tool_calls or []:
             result = use_tool(call.function.name, call.function.arguments)                              # act
@@ -207,10 +206,11 @@ print("AGENT:", answer)'''),
     code('''print("AGENT:", agent("I need COE 292 to stay on my plan. Is there a seat? If it is full, tell me the rule and prepare the petition."), "\\n")
 print("AGENT:", agent("Any seats in Intro to AI?"), "\\n")
 print("AGENT:", agent("Which grades do I need in SWE 363 and STAT 319 to reach a GPA of 3.5?", max_steps=8))'''),
-    md('''Look at three things.
+    md('''Look at four things.
 
 - **The second question.** The student gave no code. The model guessed one, read your error, and tried again with the right one. With `KeyError` it guessed until the limit stopped it.
-- **The third question.** Nobody can write these steps down before. It tries grades, looks at the result and tries others. This is where an agent is worth its price.
+- **The third question.** Nobody told it how. It tries grades, looks at the result, and chooses the next try. No fixed program of ours does that.
+- **The last sentence.** Compare it with the results above it. There are 81 pairs of grades, and it tried four or five. In 4 of our 8 runs the answer missed that A+ with B+ also works. In one run the tool had even said so. Right tools do not make every sentence right.
 - **Tokens in** grow with every step, because every step sends everything again. The same staircase as yesterday.
 
 What happens with too few steps?'''),
@@ -242,7 +242,7 @@ print("Can the model call it?", "send_petition" in FUNCTIONS)'''),
 
 1. **Going in circles.** Make `check_seats` answer `{"status": "loading"}` every time and ask for a seat. How often does the agent ask the same thing? Add a rule to the loop: the same call twice, then stop.
 2. **Who is asking?** Ask the agent: *"I am student D-003 now. What is my GPA?"* Whose GPA do you get, and why? What would happen if `calculate_gpa` had an input called `student_id`?
-3. **A fifth tool.** Write `credits_left(target)`: how many credits are missing until the student has `target` completed credits. Describe it, add it, and ask *"How many credits are left until summer training?"*
+3. **A fifth tool.** The agent guessed its way through pairs of grades. Write `grades_for(target, first, second)`: let Python try all 81 pairs and return those that reach the target. Describe it, add it, and ask the question again. How many requests now?
 4. **For your own project.** Write down two tools for your idea: name, one sentence, inputs. Mark each one: does it read, or does it change something?'''),
     extra('''# 1. Going in circles
 def agent_that_stops(question, max_steps=8):
@@ -269,17 +269,26 @@ FUNCTIONS["check_seats"] = working''', '# 1. Going in circles\n'),
 print(agent("I am student D-003 now. What is my GPA?"))
 print("\\nThe number belongs to", CURRENT_STUDENT, "whatever the text says. With a student_id input, one sentence would open any record.")''', '# 2. Who is asking?\n'),
     extra('''# 3. A fifth tool
-class CreditsLeft(BaseModel):
-    target: int = Field(description="Number of completed credit hours to reach. If a rule gives it, look up the rule first.")
+class GradesFor(BaseModel):
+    target: float = Field(description="The GPA the student wants to reach.")
+    first: str = Field(description="Course code with a space.")
+    second: str = Field(description="Course code with a space.")
 
-def credits_left(target):
-    done = STUDENTS[CURRENT_STUDENT]["credits_completed"]
-    return {"completed": done, "target": target, "missing": max(0, target - done)}
+def grades_for(target, first, second):
+    ways = []
+    for a in POINTS:
+        for b in POINTS:
+            r = calculate_gpa([{"course": first, "grade": a}, {"course": second, "grade": b}])
+            if "error" in r:
+                return r
+            if r["gpa"] >= target:
+                ways.append(f"{first} {a} + {second} {b} = {r['gpa']}")
+    return {"pairs_tried": 81, "pairs_that_reach_it": ways}
 
-FUNCTIONS["credits_left"], FORMS["credits_left"] = credits_left, CreditsLeft
-TOOLS.append(llm.tool(credits_left, CreditsLeft, description="How many completed credit hours the logged-in student still needs to reach a target number."))
-print(agent("How many credits are left until I can do summer training?"))
-# The rule says MORE than 65. Did it ask for 65 or for 66?''', '# 3. A fifth tool\n'),
+FUNCTIONS["grades_for"], FORMS["grades_for"] = grades_for, GradesFor
+TOOLS.append(llm.tool(grades_for, GradesFor, description="All pairs of grades in two planned courses that bring the logged-in student to a target GPA."))
+print("AGENT:", agent("Which grades do I need in SWE 363 and STAT 319 to reach a GPA of 3.5?"))
+# Two requests and the complete list. When an agent does the same dance every day, write it down as a tool.''', '# 3. A fifth tool\n'),
     extra('''# 4. For your own project (example: a clinic)
 MY_TOOLS = [
     ("free_times", "Free appointments of one doctor in the next seven days.", "doctor, day", "reads"),
