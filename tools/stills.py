@@ -42,6 +42,9 @@ STATES = {
     'tool-call': [click('next', 2), click('next', 1), click('next', 4), click('next', 5), click('next', 6), click('next', 7), click('fail') + click('next', 4), click('fail') + click('next', 6)],
     'agent-loop': [sel('pick', 1) + click('step', 16), click('step', 3), click('step', 10), sel('pick', 1) + sel('max', 3) + click('step', 10), sel('pick', 1) + click('less') + click('step', 4), click('less') + click('step', 7), sel('pick', 2) + click('step', 7), sel('pick', 2) + click('step', 3), ''],
     'mcp-wiring': [click('mcp'), '', click('a1', 3) + click('t1', 3), click('a1', 3) + click('t1', 3) + click('mcp'), click('a0', 2) + click('t0', 3) + click('mcp')],
+    'before-after': [click('b1'), '', click('b2'), click('b1') + click('b2'), click('b1') + click('only')],
+    'one-stream': ['', click('flat'), sel('how', 'marks'), sel('how', 'only our pages'), sel('pick', 1) + sel('how', 'exit'), sel('pick', 1) + sel('how', 'marks'), sel('pick', 3), sel('pick', 3) + sel('how', 'login check'), sel('pick', 2) + sel('how', 'exit')],
+    'request-timeline': ['', click('stream'), sel('len', 2), sel('len', 2) + click('stream'), sel('len', 2) + click('think') + click('stream'), sel('len', 0), click('kept')],
     'refuse-line': [slide('line', .70), slide('line', .63), slide('line', .58), slide('line', .80)],
 }
 

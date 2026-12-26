@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Where the seconds go · Building Applications on Large Language Models</title>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/theme.css">
+  <link rel="stylesheet" href="../assets/visual.css">
+  <style>
+    .t0 { fill: #c9d3df; } .t1 { fill: var(--amber); } .t2 { fill: #10112e; } .t3 { fill: var(--teal); } .old { opacity: .35; }
+    .axis { stroke: #c9d3df; stroke-width: 2; } .feel { stroke: var(--coral); stroke-width: 4; stroke-dasharray: 8 6; }
+  </style>
+</head>
+<body>
+<main class="v">
+  <header class="v__head">
+    <h1>Where the seconds go</h1>
+    <p>One question to the adviser of Lab 2B. Every length is a measured time, the middle of six runs. <a href="../index.html">Course home</a></p>
+  </header>
+  <div class="v__controls">
+    <label for="len">Answer</label><select id="len"><option value="0">one sentence</option><option value="1" selected>four sentences</option><option value="2">a page</option></select>
+    <label class="v__check"><input type="checkbox" id="think"> Thinks first</label>
+    <label class="v__check"><input type="checkbox" id="stream"> Streaming</label>
+    <label class="v__check"><input type="checkbox" id="kept"> Answer kept</label>
+    <button class="v__btn" id="go" type="button">Send</button>
+  </div>
+  <div class="v__scroll"><svg id="pic" viewBox="0 0 1100 300" role="img" aria-label="One request as a bar over time: search, thinking or waiting, writing"></svg></div>
+  <p class="v__say" id="say" aria-live="polite"></p>
+</main>
+<script src="../assets/visual.js"></script>
+<script>
+(function () {
+  'use strict';
+  var $ = function (i) { return document.getElementById(i); };
+  // measured on 27 December 2026, gemini-3.5-flash-lite, middle of six questions: [first word, last word] in seconds after the search
+  var FAST = [[.60, .76], [.59, .81], [.59, 2.00]], SLOW = [[1.72, 1.80], [2.06, 2.17], [4.31, 5.20]], SEARCH = .48, WORDS = [30, 53, 290], SLOWWORDS = [21, 48, 280];
+  var X0 = 190, PX = 145, frame = 0, was = null;
+  function parts() {
+    var i = +$('len').value, p = $('think').checked ? SLOW[i] : FAST[i];
+    return $('kept').checked ? [.001, 0, 0] : [SEARCH, p[0], p[1] - p[0]];
+  }
+  function seconds(s) { return s < .01 ? '0.00 s' : s.toFixed(2) + ' s'; }
+  function paint(p, t) {
+    var g = '', x = X0, names = ['search', $('think').checked ? 'thinking' : 'waiting', 'writing'], all = p[0] + p[1] + p[2], i;
+    for (i = 0; i <= 6; i++) g += '<line class="axis" x1="' + (X0 + i * PX) + '" y1="26" x2="' + (X0 + i * PX) + '" y2="196"/><text class="mut" x="' + (X0 + i * PX) + '" y="18" text-anchor="middle" font-size="17">' + i + ' s</text>';
+    g += '<text x="0" y="70" font-size="20" font-weight="700">the request</text>';
+    p.forEach(function (v, k) {
+      var w = v * PX, seen = Math.max(0, Math.min(w, (t - (x - X0) / PX) * PX));
+      g += '<rect class="t' + [1, 2, 3][k] + '" x="' + x.toFixed(1) + '" y="40" width="' + Math.max(0, seen).toFixed(1) + '" height="46" rx="5"/>';
+      if (w > 62 && seen > w - 2) g += '<text class="' + (k ? 'lite' : '') + '" x="' + (x + w / 2) + '" y="69" text-anchor="middle" font-size="17" font-weight="700">' + names[k] + '</text>';
+      x += w;
+    });
+    // what the student sees
+    var first = $('stream').checked ? p[0] + p[1] : all, i2 = +$('len').value, total = ($('think').checked ? SLOWWORDS : WORDS)[i2];
+    var share = t < first ? 0 : $('stream').checked && p[2] ? Math.min(1, (t - first) / p[2]) : 1, n = Math.round(total * share), dots = Math.min(1, t / Math.max(first, .001));
+    g += '<text x="0" y="140" font-size="20" font-weight="700">on the screen</text>';
+    g += '<rect class="t0" x="' + X0 + '" y="112" width="' + (Math.min(t, first) * PX).toFixed(1) + '" height="46" rx="5"/>';
+    if (first * PX > 90 && dots >= 1) g += '<text x="' + (X0 + first * PX / 2) + '" y="141" text-anchor="middle" font-size="17" font-weight="700">nothing yet</text>';
+    if (t >= first) g += '<rect class="t3" x="' + (X0 + first * PX).toFixed(1) + '" y="112" width="' + Math.max(8, $('stream').checked ? (Math.min(t, all) - first) * PX : 8).toFixed(1) + '" height="46" rx="4"/><line class="feel" x1="' + (X0 + first * PX) + '" y1="104" x2="' + (X0 + first * PX) + '" y2="196"/><text class="cor" x="' + (X0 + first * PX + (first > 3.6 ? -10 : 10)) + '" y="188" text-anchor="' + (first > 3.6 ? 'end' : 'start') + '" font-size="19" font-weight="700">first word after ' + seconds(first) + '</text>';
+    // the answer as a block of small lines, one tick per word
+    for (i = 0; i < total; i++) { var c = i % 73, r = Math.floor(i / 73); g += '<rect x="' + (X0 + c * 12) + '" y="' + (212 + r * 18) + '" width="9" height="11" rx="2" fill="' + (i < n ? 'var(--teal)' : '#e6ebf2') + '"/>'; }
+    g += '<text x="0" y="224" font-size="20" font-weight="700">' + n + ' of ' + total + '</text><text class="mut" x="0" y="246" font-size="17">words</text>';
+    $('pic').innerHTML = g;
+  }
+  function say() {
+    var p = parts(), all = p[0] + p[1] + p[2], first = $('stream').checked ? p[0] + p[1] : all;
+    $('say').textContent = $('kept').checked ? 'The same question again: the saved answer comes back at once, and it costs nothing. Only for answers that do not change.'
+      : 'Finished after ' + seconds(all) + '. The student stops waiting after ' + seconds(first) + '. ' + ($('stream').checked ? 'Streaming changed only the second number.' : $('think').checked ? 'Most of it is thinking that nobody sees.' : $('len').value === '2' ? 'Now the writing takes longest. A shorter answer would help.' : 'The search and the wait for the first word are most of it.');
+  }
+  function play() {
+    var p = parts(), all = p[0] + p[1] + p[2], t0 = performance.now(), me = ++frame;
+    if (V.still) { paint(p, all + 1); say(); return; }
+    $('say').textContent = 'Running at real speed ...';
+    (function tick(now) { if (me !== frame) return; var t = (now - t0) / 1000; paint(p, Math.max(0, t)); if (t < all + .05) requestAnimationFrame(tick); else { paint(p, all + 1); say(); } })(t0);
+  }
+  function jump() {                                  // a change of the settings: the bars slide, no waiting
+    frame++;
+    var to = parts(); V.glide(was, to, function (v, done) { was = v.slice(); paint(done ? to : v, 99); }, 350); say();
+  }
+  $('go').onclick = play;
+  ['len', 'think', 'stream', 'kept'].forEach(function (id) { $(id).onchange = jump; });
+  jump();
+})();
+</script>
+</body>
+</html>

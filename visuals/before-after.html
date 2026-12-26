@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Better in total, worse in one group · Building Applications on Large Language Models</title>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/theme.css">
+  <link rel="stylesheet" href="../assets/visual.css">
+  <style>
+    .c { stroke: none; cursor: pointer; } .c3 { fill: var(--teal); } .c2, .c1 { fill: var(--amber); } .c0 { fill: var(--coral); }
+    .pick { fill: none; stroke: #10112e; stroke-width: 4; } .dim { opacity: .16; } .bar { fill: #e6ebf2; } .card { fill: #f3f6fa; stroke: #c9d3df; stroke-width: 2; }
+  </style>
+</head>
+<body>
+<main class="v">
+  <header class="v__head">
+    <h1>Better in total, worse in one group</h1>
+    <p>56 test cases of Lab 4A, three real runs of each version. Choose a square to read its answer. <a href="../index.html">Course home</a></p>
+  </header>
+  <div class="v__controls">
+    <button class="v__btn" id="b0" type="button">First version</button><button class="v__btn" id="b1" type="button">Clear prompt</button><button class="v__btn" id="b2" type="button">Clear and warm</button>
+    <label class="v__check"><input type="checkbox" id="only"> Only what changed</label>
+  </div>
+  <div class="v__scroll"><svg id="pic" viewBox="0 0 1100 316" role="img" aria-label="56 test cases as squares in six groups"></svg></div>
+  <p class="v__say" id="say" aria-live="polite"></p>
+</main>
+<script src="../assets/visual.js"></script>
+<script src="data/day4.js"></script>
+<script>
+(function () {
+  'use strict';
+  var $ = function (i) { return document.getElementById(i); };
+  var NAMES = ['first', 'clear', 'warm'], TITLES = ['the first version', 'the clear prompt', 'the warm version'], GROUPS = [];
+  var now = 0, before = 0, chosen = null, shown = null;
+  DAY4.forEach(function (c) { if (GROUPS.indexOf(c.group) < 0) GROUPS.push(c.group); });
+  function n(c, v) { return c.v[NAMES[v]][0]; }
+  function sum(v, g) { return DAY4.reduce(function (a, c) { return a + (!g || c.group === g ? n(c, v) : 0); }, 0); }
+  function cut(s, k) { if (s.length <= k) return [s, '']; var a = s.slice(0, k).replace(/\s\S*$/, ''); return [a, s.slice(a.length + 1)]; }
+  function draw() {
+    var from = shown, to = GROUPS.map(function (g) { return sum(now, g); }).concat([sum(now), 1]);
+    if (from) from = from.slice(0, -1).concat([0]);
+    V.glide(from, to, function (v) {
+      shown = v.slice();
+      var g = '', turn = v[v.length - 1];
+      GROUPS.forEach(function (name, r) {
+        var y = 6 + r * 33, list = DAY4.filter(function (c) { return c.group === name; }), full = list.length * 3, d = to[r] - sum(before, name);
+        g += '<text x="0" y="' + (y + 21) + '" font-size="19" font-weight="700">' + V.esc(name) + '</text>';
+        list.forEach(function (c, k) {
+          var a = n(c, before), b = n(c, now), half = turn < .5 && a !== b, val = half ? a : b, w = a !== b ? Math.abs(turn * 2 - 1) : 1, x = 158 + k * 32;
+          var dim = $('only').checked && n(c, 0) === n(c, 1) && n(c, 1) === n(c, 2);
+          g += '<g' + (dim ? ' class="dim"' : '') + '><rect class="c c' + val + '" data-id="' + c.id + '" x="' + (x + 14 - 14 * w).toFixed(1) + '" y="' + y + '" width="' + (28 * w).toFixed(1) + '" height="28" rx="5"/>';
+          if (val < 3 && w > .6) g += '<text class="lite" x="' + (x + 14) + '" y="' + (y + 21) + '" text-anchor="middle" font-size="18" font-weight="700" pointer-events="none">' + val + '</text>';
+          if (chosen === c.id) g += '<rect class="pick" x="' + (x - 2) + '" y="' + (y - 2) + '" width="32" height="32" rx="7"/>';
+          g += '</g>';
+        });
+        g += '<rect class="bar" x="700" y="' + (y + 5) + '" width="190" height="18" rx="9"/><rect x="700" y="' + (y + 5) + '" width="' + (190 * v[r] / full).toFixed(1) + '" height="18" rx="9" fill="var(--teal)"/>';
+        g += '<text x="904" y="' + (y + 21) + '" font-size="19" font-weight="700">' + Math.round(v[r]) + ' of ' + full + '</text>';
+        if (now !== before && d) g += '<text class="' + (d > 0 ? 'teal' : 'cor') + '" x="1094" y="' + (y + 21) + '" text-anchor="end" font-size="20" font-weight="700">' + (d > 0 ? '+' : '−') + Math.abs(d) + '</text>';
+      });
+      var t = to[6] - sum(before);
+      g += '<text x="700" y="224" font-size="22" font-weight="700">All: ' + Math.round(v[6]) + ' of 168</text>';
+      if (now !== before) g += '<text class="' + (t > 0 ? 'teal' : t < 0 ? 'cor' : 'mut') + '" x="1094" y="224" text-anchor="end" font-size="22" font-weight="700">' + (t > 0 ? '+' + t : t < 0 ? '−' + -t : 'no change') + '</text>';
+      g += '<text class="mut" x="158" y="222" font-size="17">a number: passed only this often in three runs</text>';
+      var c = DAY4.filter(function (x) { return x.id === chosen; })[0];
+      g += '<rect class="card" x="1" y="236" width="1098" height="78" rx="10"/>';
+      if (c) {
+        var a = c.v[NAMES[now]], ar = /[\u0600-\u06ff]/.test(a[1]), L = cut(a[1], 132), dir = ar ? ' direction="rtl" x="1084"' : ' x="16"';
+        g += '<text' + (/[\u0600-\u06ff]/.test(c.q) ? ' direction="rtl" x="1084"' : ' x="16"') + ' y="260" font-size="18" font-weight="700">' + V.esc(c.q) + '</text><text' + dir + ' y="283" font-size="17">' + V.esc(L[0]) + '</text><text' + dir + ' y="304" font-size="17">' + V.esc(L[1]) + '</text>';
+      } else g += '<text class="mut" x="16" y="282" font-size="18">Choose a square to read the question and one real answer.</text>';
+      $('pic').innerHTML = g;
+    }, 420);
+    NAMES.forEach(function (x, i) { $('b' + i).setAttribute('aria-pressed', i === now); });
+    var up = 0, down = 0;
+    DAY4.forEach(function (c) { var d = n(c, now) - n(c, before); if (d > 0) up++; if (d < 0) down++; });
+    $('say').textContent = now === before ? 'Three runs of 56 questions. Now change the prompt, and watch every group and not only the total.'
+      : 'From ' + TITLES[before] + ' to ' + TITLES[now] + ': ' + up + ' questions got better and ' + down + ' got worse.';
+  }
+  function go(v) {
+    if (v === now) return;
+    before = now; now = v;
+    var worst = null, d = 0;
+    DAY4.forEach(function (c) { var k = n(c, now) - n(c, before); if (k < d) { d = k; worst = c.id; } });
+    chosen = worst; draw();
+  }
+  NAMES.forEach(function (x, i) { $('b' + i).onclick = function () { go(i); }; });
+  $('only').onchange = draw;
+  $('pic').onclick = function (e) { var id = e.target.getAttribute('data-id'); if (id) { chosen = id; before = now; shown = null; draw(); } };
+  draw();
+})();
+</script>
+</body>
+</html>
