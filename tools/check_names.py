@@ -217,6 +217,7 @@ def main():
         pg.keyboard.press('Enter')
         pg.wait_for_selector('.tabs', state='visible')
         check('the project team is in the table', 'Falcons' in pg.inner_text('#tab-results') and 'Tools' in pg.inner_text('#tab-results'))
+        check('the hardest questions are listed', pg.locator('#t-hard tbody tr').count() == 5 and 'Pre-test' in pg.inner_text('#t-hard'), pg.inner_text('#t-hard')[:300])
         shot(pg, 'n7-results')
         pg.click('#b-names')
         pg.wait_for_selector('#t-names td')

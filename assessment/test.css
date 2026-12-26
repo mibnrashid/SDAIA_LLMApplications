@@ -52,3 +52,6 @@
 .rv__why { color: var(--text-muted); font-size: var(--fs-small); }
 
 @media print { .tnav, .qdots, .site-header, .skip-link { display: none !important; } }
+
+/* .btn sets its own display, which would win over the hidden attribute */
+[hidden] { display: none !important; }

@@ -8,3 +8,7 @@ __pycache__/
 .DS_Store
 Thumbs.db
 .claude/settings.local.json
+
+# The graded exam stays on the laptop until Thursday morning (tools/open_exam.py)
+tools/assess/exam.py
+content/exam-private.md

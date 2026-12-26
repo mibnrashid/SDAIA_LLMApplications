@@ -7,7 +7,7 @@
 - [x] Stage 5 · Day 2: labs, slides, visuals, 3 passes, notes
 - [x] Stage 6 · Day 3: labs, slides, visuals, 3 passes, notes
 - [x] Stage 7 · Day 4: labs, slides, visuals, 3 passes, notes
-- [ ] Stage 8 · Day 5 slides, project page
-- [ ] Stage 9 · Theory exam and post-test
+- [x] Stage 8 · Day 5 slides, project page
+- [x] Stage 9 · Theory exam and post-test
 - [ ] Stage 10 · Read the whole course again
 - [ ] Stage 11 · Full check

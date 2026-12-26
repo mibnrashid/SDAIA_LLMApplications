@@ -10,6 +10,7 @@
 - [ ] **Rule texts are rewritten** from KFUPM pages read on 26 Dec 2026. Musa should skim `data/kfupm/rules/`.
 - [ ] `local` (Ollama) is not tested.
 - [ ] **Before Wednesday: read the 20 labels** in `labs/saved/graded_answers.json` (question, answer, ok, why). They were written while preparing the course, and slides 4.33 to 4.35 call them "our labels". If you change one, run `python tools/run_notebooks.py 4A --save`.
+- [ ] **Thursday, before 9:00: open the exam** with `python tools/open_exam.py`. The 30 questions are only on Musa's laptop (`tools/assess/exam.py`, and `content/exam-private.md` with the answers), because this repository is public. Before that, read them once and change what you like. After a change: `python tools/build_assessments.py`.
 
 ## Not pushed yet
 

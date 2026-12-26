@@ -61,6 +61,9 @@
       <h2>Pre-test, post-test and exam</h2>
       <p class="small muted">One row per student name (latest attempt of each test). Capitals and extra spaces do not matter. Two spellings of one person can be merged in the Names tab.</p>
       <div class="tablewrap"><table id="t-tests"></table></div>
+      <h3 style="margin-top:var(--s4)">Questions that most people missed</h3>
+      <p class="small muted">The five hardest of each test, with the wrong answer that was chosen most.</p>
+      <div class="tablewrap"><table id="t-hard"></table></div>
 
       <h2>Project submissions</h2>
       <div class="tablewrap"><table id="t-teams"></table></div>
@@ -98,6 +101,7 @@
   </main>
 
   <script src="../assets/store.js"></script>
+  <script src="../assessment/questions.js"></script>
   <script src="../assessment/keys.js"></script>
   <script>
     (function () {
@@ -178,6 +182,24 @@
           ['Post-test avg', avg(sum.post) + ' (' + sum.post.length + ')'], ['Exam avg', avg(sum.exam) + ' (' + sum.exam.length + ')'],
           ['Rows', rows.length]
         ].map(function (s) { return '<div class="stat"><span class="small muted">' + s[0] + '</span><b>' + s[1] + '</b></div>'; }).join('');
+
+        // ---- the hardest questions of each test
+        var hard = [];
+        ['exam', 'pretest', 'posttest'].forEach(function (kind) {
+          var k = KEYS[kind] && KEYS[kind].key, got = list.map(function (p) { return p[kind] && p[kind].answers; }).filter(Boolean);
+          if (!k || !got.length) return;
+          k.split('').map(function (right, i) {
+            var n = 0, wrong = {};
+            got.forEach(function (a) { if (a[i] === right) n++; else wrong[a[i]] = (wrong[a[i]] || 0) + 1; });
+            var top = Object.keys(wrong).sort(function (x, y) { return wrong[y] - wrong[x]; })[0];
+            return { i: i, n: n, right: right, top: top ? top + ' (' + wrong[top] + ' of ' + got.length + ')' : '' };
+          }).filter(function (x) { return x.top; }).sort(function (x, y) { return x.n - y.n; }).slice(0, 5).forEach(function (x) {
+            var q = window.TESTS && TESTS[kind] && TESTS[kind][x.i];
+            hard.push([td({ exam: 'Exam', pretest: 'Pre-test', posttest: 'Post-test' }[kind] + ' ' + (x.i + 1)), td(q ? esc(q.q) : ''),
+                       td(x.n + ' of ' + got.length, 'num', x.n / got.length), td(x.right, 'num'), td(esc(x.top), 'num')]);
+          });
+        });
+        table($('t-hard'), ['Test', 'Question', 'Right', 'Answer', 'Most chosen wrong'], hard);
 
         // ---- project submissions (latest per team name)
         var teams = {}, count = {};
