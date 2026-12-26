@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Project · Building Applications on Large Language Models · Musa Ibn Rashid</title>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/theme.css">
+  <link rel="stylesheet" href="../assets/site.css">
+  <link rel="stylesheet" href="../assets/names.css">
+  <style>
+    .brief { margin-bottom: var(--s4); }
+    .brief h2 { font-family: var(--font-display); font-size: var(--fs-h2); margin-bottom: var(--s3); }
+    .panel { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: var(--s4); }
+    .brief p, .brief li { max-width: 78ch; }
+    .tablewrap { overflow-x: auto; margin: var(--s3) 0; }
+    .brief table { width: 100%; border-collapse: collapse; min-width: 34rem; }
+    .brief th, .brief td { text-align: left; padding: 0.6rem 0.75rem; border-bottom: 1px solid var(--border); vertical-align: top; font-size: var(--fs-small); }
+    .brief thead th { background: var(--ink); color: var(--text-on-dark); font-size: 0.72rem; letter-spacing: .08em; text-transform: uppercase; }
+    .brief tbody tr:nth-child(even) td { background: var(--card-2); }
+    pre.tree { background: var(--ink); color: #e8ecf5; padding: var(--s3); border-radius: var(--radius-sm); overflow-x: auto; font-size: 0.85rem; }
+    .toc { display: flex; flex-wrap: wrap; gap: var(--s2); margin-bottom: var(--s4); }
+    .toc a { font-size: var(--fs-small); font-weight: 600; text-decoration: none; padding: 0.3rem 0.8rem; border: 1px solid var(--border); border-radius: 999px; background: var(--card); }
+    .tform { display: grid; gap: var(--s3); grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); }
+    .tform .f { display: grid; gap: 4px; align-content: start; }
+    .tform label { font-size: var(--fs-small); font-weight: 700; }
+    .tform .wide { grid-column: 1 / -1; }
+    .tform input, .tform select, .tform textarea, #out { font: inherit; font-weight: 400; padding: 0.55rem 0.7rem; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--paper); }
+    #out { width: 100%; margin-top: var(--s3); font-family: var(--font-mono); font-size: 0.85rem; }
+    .hidden, .tform [hidden] { display: none; }
+    .tform textarea { resize: vertical; }
+    .rowline { display: flex; gap: var(--s3); align-items: center; flex-wrap: wrap; }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <main id="main">
+    <section class="page-hero on-dark">
+      <header class="site-header site-header--hero">
+        <div class="container">
+          <a class="logo" href="../index.html" aria-label="Building Applications on Large Language Models — course home">
+            <img class="logo--dark"  src="../assets/academy_color.png" alt="SDAIA Academy">
+            <img class="logo--light" src="../assets/academy_white.png" alt="SDAIA Academy">
+          </a>
+          <span class="logo">
+            <img class="logo--dark"  src="../assets/sdaia_color.png" alt="Saudi Data and AI Authority (SDAIA)">
+            <img class="logo--light" src="../assets/sdaia_white.png" alt="Saudi Data and AI Authority (SDAIA)">
+          </span>
+        </div>
+      </header>
+
+      <div class="container page-hero-inner">
+        <a class="back" href="../index.html">← Course home</a>
+        <p class="eyebrow">Building Applications on Large Language Models · Musa Ibn Rashid</p>
+        <h1>Build an LLM application for a real problem</h1>
+        <p>Teams of 2–3 choose their own problem, build, test and present on Thursday. This page has the steps, the grading, the deadlines, ten ideas, the repo template and the form.</p>
+      </div>
+    </section>
+
+    <section class="section--tight">
+      <div class="container">
+        <nav class="toc" aria-label="On this page"><a href="#what-you-do">What you do</a><a href="#grading-course-total-100">Grading (course total 100)</a><a href="#project-rubric-60">Project rubric (60)</a><a href="#deadlines">Deadlines</a><a href="#ten-ideas">Ten ideas</a><a href="#is-our-idea-the-right-size">Is our idea the right size?</a><a href="#repo-template">Repo template</a><a href="#presentation-7-minutes-then-3-minutes-of-questions">Presentation: 7 minutes, then 3 minutes of questions</a><a href="#using-ai-tools">Using AI tools</a><a href="#team">Project form</a></nav>
+<p>Teams of 2–3. You build an LLM application for a problem <strong>your team chooses</strong>, put it in one GitHub repo, and present it on Thursday after lunch. The course assistant for students is our example, so please choose something else.</p>
+<p>Everything you need is in the labs. Copy from them freely: <code>llm.py</code>, the form from Lab 1B, the search from Labs 2A and 2B, the tools from Lab 3A, the tests from Lab 4A.</p>
+<section class="panel brief" id="what-you-do"><div><h2>What you do</h2>
+<ol><li><strong>Choose a problem and a person.</strong> Who has it, and what do they do today without your application?</li><li><strong>Collect five real example inputs.</strong> Messages, questions, documents or lines of text as they really arrive, typos included. Invent the names and private details.</li><li><strong>Write the form.</strong> Decide which fields your code needs, and get them from the model with a Pydantic schema.</li><li><strong>Write two versions of the prompt</strong> and run both on the same inputs. Count how many each one gets right.</li><li><strong>Add knowledge or tools.</strong> Either answers from your documents with the source shown, or at least two tools the model can ask for. One of these done well is worth more than both done badly.</li><li><strong>Test it.</strong> At least 15 test cases with the right answer written by you. Run them, change <strong>one</strong> thing, run them again.</li><li><strong>Attack it once.</strong> Write one message or document that tries to make it misbehave, and report what happened.</li></ol>
+</div></section><section class="panel brief" id="grading-course-total-100"><div><h2>Grading (course total 100)</h2>
+<p>Every team member gets the same project mark.</p>
+<div class="tablewrap"><table><thead><tr><th>Part</th><th>Points</th></tr></thead><tbody><tr><td>Project</td><td>60</td></tr><tr><td>Presentation</td><td>10</td></tr><tr><td>Theory exam (Thursday morning, Days 1–4)</td><td>30</td></tr><tr><td><strong>Total</strong></td><td><strong>100</strong></td></tr></tbody></table></div>
+</div></section><section class="panel brief" id="project-rubric-60"><div><h2>Project rubric (60)</h2>
+<div class="tablewrap"><table><thead><tr><th>Part</th><th>Points</th><th>Full marks looks like</th></tr></thead><tbody><tr><td>Problem and data</td><td>8</td><td>Who it helps, five real example inputs, where the data comes from</td></tr><tr><td>Prompt and typed output</td><td>12</td><td>A schema that your code really uses, and two prompt versions compared on the same inputs</td></tr><tr><td>Knowledge or tools</td><td>15</td><td>Answers with sources from your documents, <strong>or</strong> at least two tools</td></tr><tr><td>Evaluation</td><td>15</td><td>At least 15 test cases, results <strong>before and after</strong> one change, and three failures explained</td></tr><tr><td>Repo and honesty</td><td>10</td><td>Runs from top to bottom, a README, the limits written down, one attack tried and what happened</td></tr></tbody></table></div>
+<p><strong>Presentation (10):</strong> clear problem 3 · working demo 3 · results and one failure 2 · answers to questions 2.</p>
+</div></section><section class="panel brief" id="deadlines"><div><h2>Deadlines</h2>
+<div class="tablewrap"><table><thead><tr><th>When</th><th>What</th></tr></thead><tbody><tr><td><strong>Sunday night</strong> (27 Dec)</td><td>Team formed and idea written: fill in the form at the bottom of this page and press Submit</td></tr><tr><td><strong>Monday night</strong> (28 Dec)</td><td>The repo exists, and its README has the problem and five example inputs</td></tr><tr><td><strong>Tuesday night</strong> (29 Dec)</td><td>A first version that works on one input</td></tr><tr><td><strong>Wednesday night</strong> (30 Dec)</td><td>Test cases and first results</td></tr><tr><td><strong>Thursday at 1:00</strong> (31 Dec)</td><td>Submit the form again with the final repo link, then the presentations start</td></tr></tbody></table></div>
+</div></section><section class="panel brief" id="ten-ideas"><div><h2>Ten ideas</h2>
+<p>Take one, change one, or bring your own. The best ones are often a boring task from your own work.</p>
+<div class="tablewrap"><table><thead><tr><th>Idea</th><th>What goes in</th><th>What comes out</th><th>Main part</th></tr></thead><tbody><tr><td>Clinic front desk</td><td>A patient's message</td><td>Department, urgency, preferred day, or "a person should read this"</td><td>Tools: free slots, clinic hours</td></tr><tr><td>Invoice reader</td><td>The text of an invoice</td><td>Supplier, date, lines, total, and a warning if the lines do not add up</td><td>Tools: add up, look up supplier</td></tr><tr><td>Warranty helper</td><td>"My washing machine leaks after 14 months"</td><td>What the warranty says, with the paragraph</td><td>Knowledge: warranty documents</td></tr><tr><td>Review sorter for a shop</td><td>Reviews in Arabic and English</td><td>Topic, feeling, and the sentence that shows it</td><td>Tools: orders, open a ticket</td></tr><tr><td>Travel desk</td><td>"Three days in AlUla in March, two children"</td><td>A plan from a fixed list of places, with prices added by code</td><td>Tools: places, price calculator</td></tr><tr><td>HR policy assistant</td><td>"Can I carry five days over to next year?"</td><td>The rule with its section, or "ask HR"</td><td>Knowledge: a public leave policy</td></tr><tr><td>Recipe changer</td><td>A recipe and an allergy</td><td>A safe version, with each change explained</td><td>Tools: ingredients, unit converter</td></tr><tr><td>Meeting to tasks</td><td>Meeting notes</td><td>Tasks with an owner, a date and the sentence they came from</td><td>Tools: calendar, save task</td></tr><tr><td>Tender checker</td><td>A public tender document</td><td>Required papers, deadline and size, each with its page</td><td>Knowledge: the tender</td></tr><tr><td>Study partner</td><td>A chapter and a question</td><td>An answer from that chapter, then one practice question</td><td>Knowledge: the chapter</td></tr></tbody></table></div>
+<p>Be careful with health, law and money. Your application can sort, find and quote. It should not give the final advice, and it should say who will.</p>
+</div></section><section class="panel brief" id="is-our-idea-the-right-size"><div><h2>Is our idea the right size?</h2>
+<ul><li>Can you write 15 test cases with a right answer? If nobody can say what "right" is, choose something narrower.</li><li>Can you explain it in one sentence: who sends what, and what do they get back?</li><li>Does it work with public or invented data? The free plan may use what you send, so no real people.</li><li>Would an ordinary <code>if</code> statement or a web search do it better? Then choose another.</li></ul>
+</div></section><section class="panel brief" id="repo-template"><div><h2>Repo template</h2>
+<pre class="tree">your-project/
+├── README.md         the sections below
+├── project.ipynb     the notebook, saved with its outputs
+├── llm.py            our file from the labs, or your own
+├── data/             your documents and example inputs, public or invented
+└── tests.jsonl       one test case per line: input and right answer</pre>
+<p>Keep your key out of the repo. If a key was ever saved in a notebook, delete that key and make a new one. Removing it in a later commit is not enough, because the old commit still shows it.</p>
+<p><strong>README sections</strong></p>
+<ol><li><strong>Problem:</strong> who has it and what they do today.</li><li><strong>How it works:</strong> one small drawing or five lines, from input to answer.</li><li><strong>Examples:</strong> the five inputs, with what your application returned.</li><li><strong>Results:</strong> the table before and after your change, and three failures with their cause.</li><li><strong>Limits and attack:</strong> what it cannot do, the attack you tried, and what happened.</li><li><strong>How to run it:</strong> which secret is needed and which cell to start with.</li></ol>
+</div></section><section class="panel brief" id="presentation-7-minutes-then-3-minutes-of-questions"><div><h2>Presentation: 7 minutes, then 3 minutes of questions</h2>
+<div class="tablewrap"><table><thead><tr><th>Time</th><th>What</th></tr></thead><tbody><tr><td>0:00–1:00</td><td>The person and the problem, with one real input</td></tr><tr><td>1:00–3:30</td><td>Live demo with two inputs: one that works, one that is difficult</td></tr><tr><td>3:30–5:00</td><td>How it works: the form, and the knowledge or tools</td></tr><tr><td>5:00–6:30</td><td>Before and after, and one failure you understood</td></tr><tr><td>6:30–7:00</td><td>What you would do with another week</td></tr></tbody></table></div>
+<p>Record the screen on Wednesday night as a backup. The internet and the free limit both choose bad moments.</p>
+</div></section><section class="panel brief" id="using-ai-tools"><div><h2>Using AI tools</h2>
+<p>They <strong>are allowed</strong> for code, debugging and writing. Two conditions. Every number and every failure must come from <strong>your own runs</strong>, saved in the notebook. And any member of the team can be asked to explain <strong>any line</strong>.</p></div></section>
+    <section class="panel brief" id="team">
+      <div>
+        <h2>Project form</h2>
+        <p>One person per team fills this in. Submit it on <strong>Sunday night</strong> with your team and idea, and <strong>again on Thursday before 1:00</strong> with the final repo link. You can submit as often as you like. Musa sees the latest one. What you type is also kept on this computer.</p>
+        <div class="nm-gate" id="p-gate"></div>
+        <form id="team-form" class="tform" data-name-field>
+          <div class="f wide"><label for="p-team">Team name</label><input type="text" id="p-team" name="team" maxlength="60"></div>
+          <div class="f"><label for="p-m1">You</label><input type="text" id="p-m1" name="m1" maxlength="80"></div>
+          <div class="f"><label for="p-m2">Member 2</label><input type="text" id="p-m2" name="m2" maxlength="80"></div>
+          <div class="f"><label for="p-m3">Member 3 (optional)</label><input type="text" id="p-m3" name="m3" maxlength="80"></div>
+          <div class="f wide"><label for="p-desc">The problem: who has it, and what do they do today?</label>
+            <textarea id="p-desc" name="desc" rows="3" maxlength="800" placeholder="Example: the front desk of a small clinic reads 80 messages a day and forwards each one by hand."></textarea></div>
+          <div class="f wide"><label for="p-io">What goes in, and what comes out?</label>
+            <textarea id="p-io" name="io" rows="2" maxlength="500" placeholder="Example: in, one patient message. Out, the department, how urgent it is, and the day they prefer."></textarea></div>
+          <div class="f wide"><label for="p-kind">Main part</label>
+            <select id="p-kind" name="kind">
+              <option value="">Choose one</option>
+              <option>Knowledge with sources</option><option>Tools</option><option>Both</option><option>Not decided yet</option>
+            </select></div>
+          <div class="f wide"><label for="p-repo">GitHub repo link (needed by Thursday at 1:00)</label><input type="text" id="p-repo" name="repo" maxlength="200" placeholder="https://github.com/..."></div>
+        </form>
+        <div class="rowline" style="margin-top:var(--s3)" id="p-buttons">
+          <button type="button" class="btn" id="send">Submit</button>
+          <button type="button" class="btn btn--ghost" id="export">Show as text</button>
+          <button type="button" class="btn btn--ghost" id="clear">Clear form</button>
+          <span class="small" id="status" role="status"></span>
+        </div>
+        <textarea id="out" class="hidden" rows="10" readonly aria-label="The form as text"></textarea>
+      </div>
+    </section>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <span class="logo">
+        <img class="logo--dark"  src="../assets/academy_color.png" alt="SDAIA Academy">
+        <img class="logo--light" src="../assets/academy_white.png" alt="SDAIA Academy">
+      </span>
+      <p class="footer-text">Building Applications on Large Language Models · designed and taught by <strong class="footer-author">Musa Ibn Rashid</strong><br>Delivered at SDAIA Academy · © 2026 Musa Ibn Rashid</p>
+      <span class="logo">
+        <img class="logo--dark"  src="../assets/sdaia_color.png" alt="Saudi Data and AI Authority (SDAIA)">
+        <img class="logo--light" src="../assets/sdaia_white.png" alt="Saudi Data and AI Authority (SDAIA)">
+      </span>
+    </div>
+  </footer>
+  <script src="../assets/store.js"></script>
+  <script src="../assets/names.js"></script>
+  <script>
+    (function () {
+      'use strict';
+      var $ = function (id) { return document.getElementById(id); };
+      var form = $('team-form'), out = $('out'), status = $('status'), busy = true;
+      var KEY = 'project-team', LAST = 'project-submitted', saved = Store.get(KEY, {});
+      var FIELDS = Array.prototype.filter.call(form.elements, function (el) { return el.name; });
+      FIELDS.forEach(function (el) { if (saved[el.name]) el.value = saved[el.name]; });
+
+      function data() { var d = {}; FIELDS.forEach(function (el) { d[el.name] = el.value.trim(); }); return d; }
+      function members(d) { return [d.m1, d.m2, d.m3].filter(Boolean); }
+      function when(iso) { return new Date(iso).toLocaleString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }); }
+      function showLast() {
+        var t = Store.get(LAST, null);
+        status.textContent = t ? (Store.pending() ? 'Saved here. It will be sent when the internet is back.' : '✓ Submitted ' + when(t)) : '';
+      }
+      function changed() { if (busy) return; Store.set(KEY, data()); status.textContent = 'Saved on this computer, not submitted yet'; }
+      form.addEventListener('input', changed);
+      form.addEventListener('change', changed);
+      form.addEventListener('submit', function (e) { e.preventDefault(); });
+      Names.start({ gate: $('p-gate'), fields: [$('p-m1'), $('p-m2'), $('p-m3')],
+        toggle: function (on) { $('p-buttons').hidden = !on; }, ready: function () { busy = false; } });
+      showLast();
+
+      function text() {
+        var d = data();
+        return ['PROJECT', 'Team: ' + d.team, 'Members: ' + members(d).join(', '), 'Problem: ' + d.desc,
+                'In and out: ' + d.io, 'Main part: ' + d.kind, 'Repo: ' + d.repo].join('\n');
+      }
+      $('export').addEventListener('click', function () { out.value = text(); out.classList.remove('hidden'); out.focus(); out.select(); });
+      $('send').addEventListener('click', function () {
+        var d = data(), m = members(d);
+        Store.set(KEY, d);
+        var say = !d.team ? 'Write a team name first.' : !d.m1 ? 'Choose your own name first.' :
+          m.length < 2 ? 'Add at least one more member. Teams are 2 or 3 people.' :
+          m.some(function (n, i) { return m.map(Names.key).indexOf(Names.key(n)) !== i; }) ? 'The same person is in the team twice.' :
+          !d.desc ? 'Describe the problem in a sentence or two.' : !d.io ? 'Write what goes in and what comes out.' :
+          d.repo && !/^https?:\/\//.test(d.repo) ? 'The repo link should start with https://' : '';
+        if (say) { status.textContent = say; return; }
+        Store.submit('project-team', { team: d.team, name: m.join(', '), payload: d });
+        Store.set(LAST, new Date().toISOString());
+        showLast();
+      });
+      Store.onSync(function () { if (Store.get(LAST, null) && !/not submitted/.test(status.textContent)) showLast(); });
+      $('clear').addEventListener('click', function () {
+        if (!window.confirm('Clear the form on this computer? Anything already submitted stays with Musa.')) return;
+        Store.remove(KEY); window.location.reload();
+      });
+    })();
+  </script>
+</body>
+</html>

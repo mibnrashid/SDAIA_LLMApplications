@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Labs · Building Applications on Large Language Models · Musa Ibn Rashid</title>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/theme.css">
+  <link rel="stylesheet" href="../assets/site.css">
+
+  <style>
+    .daygroup { margin-bottom: var(--s6); }
+    .daygroup > h2 { margin-bottom: var(--s3); }
+    .labgrid { display: grid; gap: var(--s4); grid-template-columns: repeat(auto-fit, minmax(19rem, 1fr)); }
+    .lab { display: flex; flex-direction: column; overflow: hidden; }
+    .lab__head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--s3); padding: var(--s3) var(--s4); color: #fff; }
+    .lab--teal .lab__head { background: var(--teal); }
+    .lab--ink .lab__head { background: var(--ink); }
+    .lab--bright .lab__head { background: var(--teal-bright); color: var(--ink); }
+    .lab__id { font-family: var(--font-display); font-size: 2.2rem; font-weight: 700; line-height: 1; }
+    .lab__when { font-size: 0.72rem; font-weight: 700; letter-spacing: var(--tracking-eyebrow); text-transform: uppercase; }
+    .lab__body { padding: var(--s4); flex: 1 1 auto; }
+    .lab__body h3 { font-family: var(--font-display); font-size: 1.3rem; margin: 0 0 var(--s2); }
+    .lab__body p { color: var(--text-muted); font-size: var(--fs-small); margin: 0 0 var(--s2); }
+    .lab__foot { display: grid; gap: var(--s2); padding: var(--s3) var(--s4); border-top: 1px solid var(--border); background: var(--card-2); }
+    .lab__btns { display: flex; flex-wrap: wrap; gap: var(--s2); }
+    .colab { display: inline-flex; align-items: center; border-radius: 6px; overflow: hidden; text-decoration: none; font-size: 0.8rem; font-weight: 700; border: 1px solid #b98600; white-space: nowrap; }
+    .colab span:first-child { background: #4a4d52; color: #fff; padding: 5px 8px; }
+    .colab span:last-child { background: #f9ab00; color: #1a1c1f; padding: 5px 9px; }
+    .colab:hover span:last-child { background: #ffbe1a; }
+    .lab__dl { font-size: 0.8rem; }
+    .note { border-left: 5px solid var(--amber); background: rgba(240,160,60,.12); padding: var(--s4); border-radius: var(--radius-sm); margin-bottom: var(--s5); }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <main id="main">
+    <section class="page-hero on-dark">
+      <header class="site-header site-header--hero">
+        <div class="container">
+          <a class="logo" href="../index.html" aria-label="Building Applications on Large Language Models — course home">
+            <img class="logo--dark"  src="../assets/academy_color.png" alt="SDAIA Academy">
+            <img class="logo--light" src="../assets/academy_white.png" alt="SDAIA Academy">
+          </a>
+          <span class="logo">
+            <img class="logo--dark"  src="../assets/sdaia_color.png" alt="Saudi Data and AI Authority (SDAIA)">
+            <img class="logo--light" src="../assets/sdaia_white.png" alt="Saudi Data and AI Authority (SDAIA)">
+          </span>
+        </div>
+      </header>
+
+      <div class="container page-hero-inner">
+        <a class="back" href="../index.html">← Course home</a>
+        <p class="eyebrow">Building Applications on Large Language Models · Musa Ibn Rashid</p>
+        <h1>The labs</h1>
+        <p>Eight Colab labs that build one assistant, two a day from Sunday to Wednesday. Every lab comes <em>unsolved</em>, with short TODOs and checks, and <em>solved</em>.</p>
+      </div>
+    </section>
+
+    <section class="section--tight">
+      <div class="container">
+        <div class="note"><strong>How to start a lab:</strong> you need your own free key once (<a href="../setup/index.html">setup page</a>). Then click <em>Open unsolved in Colab</em> and run the cells from top to bottom. No graphics card is needed. Each TODO is one or two lines, and the cell below it prints ✅ or a hint. Stuck for five minutes? Open the solved version and compare. Colab forgets files between sessions, so run from the top when you come back.</div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <span class="logo">
+        <img class="logo--dark"  src="../assets/academy_color.png" alt="SDAIA Academy">
+        <img class="logo--light" src="../assets/academy_white.png" alt="SDAIA Academy">
+      </span>
+      <p class="footer-text">Building Applications on Large Language Models · designed and taught by <strong class="footer-author">Musa Ibn Rashid</strong><br>Delivered at SDAIA Academy · © 2026 Musa Ibn Rashid</p>
+      <span class="logo">
+        <img class="logo--dark"  src="../assets/sdaia_color.png" alt="Saudi Data and AI Authority (SDAIA)">
+        <img class="logo--light" src="../assets/sdaia_white.png" alt="Saudi Data and AI Authority (SDAIA)">
+      </span>
+    </div>
+  </footer>
+
+</body>
+</html>

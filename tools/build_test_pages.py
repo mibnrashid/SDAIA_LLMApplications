@@ -11,11 +11,11 @@ from _page import page  # noqa: E402
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 PAGES = {
-    'pretest': ('Pre-test', '20 questions across all three days, about 15 minutes. Not graded. It shows what you already know, and on Day 3 we compare it with the post-test. Guessing is fine.',
+    'pretest': ('Pre-test', '20 questions across Days 1 to 4, about 15 minutes. Not graded. Most of it is new to you, so guess when you do not know. On Thursday you take a similar test and see the difference.',
                 'Answers are checked only when you submit. Afterwards you see the score and an explanation for every question.'),
-    'posttest': ('Post-test', '20 questions on the same ideas as the pre-test, with different questions. About 10 minutes. At the end you see how far you moved since Day 1.',
+    'posttest': ('Post-test', '20 questions on the same ideas as the pre-test, with different questions. About 15 minutes, not graded. At the end you see the change since Sunday.',
                  'Answers are checked only when you submit. Afterwards you see the score, your change since the pre-test and an explanation for every question.'),
-    'exam': ('Theory exam', '30 questions on Days 1 and 2. Closed book, 40 minutes. Type your full name exactly as on the attendance sheet.',
+    'exam': ('Theory exam', '30 questions on Days 1 to 4. One hour, closed book. Check that the name shown is yours before you start.',
              'You can move between questions freely until you submit. You submit once. Explanations are not shown for the exam.'),
 }
 
@@ -29,12 +29,13 @@ BODY = '''    <section class="section--tight">
             <li>One question per screen. Use <kbd>A</kbd>–<kbd>D</kbd> to answer and the arrow keys to move.</li>
             <li>Every answer is saved on this device as you go, so refreshing the page is safe.</li>
           </ul>
-          <form id="t-start-form" class="tstart">
+          <div class="nm-gate" id="t-gate"></div>
+          <form id="t-start-form" class="tstart" data-name-field>
             <label for="t-name">Your full name</label>
-            <input type="text" id="t-name" maxlength="80" autocomplete="name" required>
+            <input type="text" id="t-name" maxlength="80" autocomplete="off">
             <button type="submit" class="btn">Start →</button>
           </form>
-          <p class="small" id="t-resume" hidden>You have saved answers on this device — Start continues where you left off.</p>
+          <p class="small" id="t-resume" hidden>You have saved answers on this computer. Start continues where you left off.</p>
         </div>
 
         <div id="t-question" hidden>
@@ -89,11 +90,11 @@ BODY = '''    <section class="section--tight">
 def main():
     for mode, (title, lede, rules) in PAGES.items():
         n = 30 if mode == 'exam' else 20
-        scripts = (f'  <script src="../assets/store.js"></script>\n  <script src="./questions.js"></script>\n'
+        scripts = (f'  <script src="../assets/store.js"></script>\n  <script src="../assets/names.js"></script>\n  <script src="./questions.js"></script>\n'
                    f'  <script src="./keys.js"></script>\n  <script>window.TEST_MODE = "{mode}";</script>\n'
                    f'  <script src="./test.js"></script>')
         html = page('../', title, title, lede, BODY.replace('{rules}', rules).replace('{n}', str(n)),
-                    css_links=['./test.css'], scripts=scripts)
+                    css_links=['./test.css', '../assets/names.css'], scripts=scripts)
         with open(os.path.join(ROOT, 'assessment', f'{mode}.html'), 'w', encoding='utf-8', newline='\n') as fh:
             fh.write(html)
         print(f'wrote assessment/{mode}.html')

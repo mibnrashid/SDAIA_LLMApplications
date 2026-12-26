@@ -1,10 +1,9 @@
-"""build_resources.py — resources/index.html with docs links and the glossary.
+"""build_resources.py: resources/index.html with slides, documentation links and the glossary.
 
     python tools/build_resources.py
 
-The glossary is auto-extracted from every `definition` slide in
-content/slides-day1/2/3.md: "Term — definition." becomes one entry; a
-definition slide without " — " uses the slide title as the term.
+The glossary comes from content/glossary.md, one line per term. Every slide
+number in it is checked against the slide files.
 """
 import html
 import os
@@ -13,48 +12,59 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from _page import page  # noqa: E402
+from course import DAYS, ROOT, exists, write  # noqa: E402
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-
-DOCS = [
-    ('PyTorch', 'https://docs.pytorch.org/docs/stable/index.html', 'BSD', 'Tensors, nn.Module, training loops, DataLoader (Day 1).'),
-    ('torchvision', 'https://docs.pytorch.org/vision/stable/index.html', 'BSD', 'Datasets, transforms, ResNet, Faster/Mask/Keypoint R-CNN, ops.nms and box_iou (Days 1–2).'),
-    ('Hugging Face Transformers', 'https://huggingface.co/docs/transformers/index', 'Apache 2.0', 'RT-DETRv2, CLIP, SigLIP, Grounding DINO, SAM, Depth Anything (Days 2–3).'),
-    ('Transformers · object detection guide', 'https://huggingface.co/docs/transformers/tasks/object_detection', 'Apache 2.0', 'The fine-tuning recipe Lab 2B adapts (CPPE-5).'),
-    ('Hugging Face Datasets', 'https://huggingface.co/docs/datasets/index', 'Apache 2.0', 'load_dataset for CPPE-5 and Imagenette.'),
-    ('supervision', 'https://supervision.roboflow.com/latest/', 'MIT', 'Detections, LineZone, annotators, sample videos (Lab 2B).'),
-    ('trackers', 'https://github.com/roboflow/trackers', 'Apache 2.0', 'ByteTrackTracker — the replacement for sv.ByteTrack (Lab 2B).'),
-    ('OpenCV', 'https://docs.opencv.org/4.x/', 'Apache 2.0', 'imread, cvtColor, filter2D, thresholding, Canny (Lab 1A).'),
-    ('Ultralytics (YOLO26, YOLOE-26)', 'https://docs.ultralytics.com/', 'AGPL-3.0', 'Lab 2C only. <strong>AGPL note:</strong> free to learn with; if you ship it in a product you must open-source your whole application or buy an enterprise licence.'),
+KEYS = [
+    ('Google AI Studio', 'https://aistudio.google.com/', 'Free key', 'Create the key we use all week. Our setup page shows every step.'),
+    ('Gemini API documentation', 'https://ai.google.dev/gemini-api/docs', 'Google', 'Models, prices, limits and error codes. Check here before you trust a price on a slide.'),
+    ('Groq', 'https://console.groq.com/docs/overview', 'Second provider', 'Runs open models very quickly. The labs can switch to it with one word.'),
+    ('Claude documentation', 'https://platform.claude.com/docs/en/home', 'Third provider', 'A paid provider the labs can also use. Good pages on prompts, tools and testing.'),
+    ('Ollama', 'https://docs.ollama.com/', 'On your laptop', 'Runs smaller open models on your own computer, with no key and no internet.'),
 ]
 
-DATA = [
-    ('CIFAR-10', 'https://www.cs.toronto.edu/~kriz/cifar.html', 'Lab 1B — 60,000 tiny images, 10 classes (downloaded by torchvision).'),
-    ('CPPE-5', 'https://huggingface.co/datasets/rishitdagli/cppe-5', 'Lab 2B — medical PPE boxes, 5 classes.'),
-    ('Imagenette', 'https://huggingface.co/datasets/frgfm/imagenette', 'Lab 3A — 10 easy ImageNet classes.'),
-    ('COCO', 'https://cocodataset.org/', 'The 80-class benchmark behind every pretrained detector we use.'),
+DOCS = [
+    ('openai (Python)', 'https://github.com/openai/openai-python', 'Apache 2.0', 'The library inside llm.py. Google, Groq and Claude all accept its request format.'),
+    ('Pydantic', 'https://docs.pydantic.dev/latest/', 'MIT', 'Forms with rules: fields, types, allowed values and readable errors (Lab 1B).'),
+    ('MCP for Python', 'https://py.sdk.modelcontextprotocol.io/', 'MIT', 'Version 2. Many examples on the web are for version 1 and no longer run (Lab 3B).'),
+    ('Model Context Protocol', 'https://modelcontextprotocol.io/', 'Open standard', 'What hosts, clients and servers are, explained by the people who write the standard (Day 3).'),
+    ('Gradio', 'https://www.gradio.app/docs', 'Apache 2.0', 'A small web app from a Python function (Lab 4B).'),
+    ('NumPy', 'https://numpy.org/doc/stable/', 'BSD', 'Used for the vectors in our search (Lab 2A).'),
+]
+
+DEEPER = [
+    ('Building effective agents', 'https://www.anthropic.com/engineering/building-effective-agents', 'Article', 'When a fixed workflow is enough, and when an agent is worth it. Read it after Day 3.'),
+    ('Prompting guide for Gemini', 'https://ai.google.dev/gemini-api/docs/prompting-strategies', 'Guide', 'Google\'s own advice for the models we use. Compare it with what you measured in Lab 1A.'),
+    ('OWASP Top 10 for LLM applications', 'https://genai.owasp.org/llm-top-10/', 'Checklist', 'The ten risks security people look for. Read it after Day 4, with your own project beside you.'),
+    ('Hugging Face LLM Course', 'https://huggingface.co/learn/llm-course', 'Free course', 'Open models, tokenizers and fine-tuning: the parts we left out on purpose.'),
 ]
 
 
 def glossary():
-    entries = []
-    for day in (1, 2, 3):
-        text = open(os.path.join(ROOT, 'content', f'slides-day{day}.md'), encoding='utf-8').read()
-        for m in re.finditer(r'### (\d+\.\d+) · (.+)\nType: definition\nScreen: (.+)', text):
-            sid, title, screen = m.groups()
-            first = screen.split(' · ')[0]
-            if ' — ' in first:
-                term, definition = first.split(' — ', 1)
-            else:
-                term, definition = title, screen
-            entries.append({'term': term.strip(), 'def': definition.strip(), 'slide': sid, 'day': day})
-    entries.sort(key=lambda e: e['term'].lower().lstrip('['))
+    known, entries, day = set(), [], 0
+    for d in DAYS:
+        path = os.path.join(ROOT, 'content', f'slides-day{d}.md')
+        if os.path.exists(path):
+            known |= set(re.findall(r'^### (\d+\.\d+) ', open(path, encoding='utf-8').read(), re.M))
+    for line in open(os.path.join(ROOT, 'content', 'glossary.md'), encoding='utf-8'):
+        if line.startswith('## Day '):
+            day = int(line.split()[-1])
+        elif day and line.count(' | ') == 2:
+            term, meaning, slide = [x.strip() for x in line.split(' | ')]
+            if slide not in known:
+                sys.exit(f'glossary: "{term}" points to slide {slide}, which does not exist')
+            entries.append({'term': term, 'def': meaning, 'slide': slide, 'day': day})
+    entries.sort(key=lambda e: e['term'].lower())
     return entries
 
 
 def fmt(s):
     s = html.escape(s, quote=False)
     return re.sub(r'`([^`]+)`', r'<code>\1</code>', s)
+
+
+def cards(rows):
+    return ''.join(f'<article class="card res"><span class="lic">{tag}</span><h3><a href="{url}" target="_blank" rel="noopener">{name} ↗︎</a></h3><p>{desc}</p></article>'
+                   for name, url, tag, desc in rows)
 
 
 STYLE = '''    .res-group { margin-bottom: var(--s6); }
@@ -93,54 +103,45 @@ SCRIPT = '''  <script>
 
 def main():
     g = glossary()
-    docs = ''.join(
-        f'<article class="card res"><span class="lic{" lic--agpl" if lic.startswith("AGPL") else ""}">{lic}</span>'
-        f'<h3><a href="{url}" target="_blank" rel="noopener">{name} ↗</a></h3><p>{desc}</p></article>'
-        for name, url, lic, desc in DOCS)
-    data = ''.join(f'<article class="card res"><h3><a href="{url}" target="_blank" rel="noopener">{name} ↗</a></h3><p>{desc}</p></article>'
-                   for name, url, desc in DATA)
-    gl = ''.join(f'<div><dt>{fmt(e["term"])}</dt><dd>{fmt(e["def"])}</dd><span class="src">Day {e["day"]} · slide {e["slide"]}</span></div>' for e in g)
+    gl = ''.join(f'<div><dt>{fmt(e["term"])}</dt><dd>{fmt(e["def"])}</dd><a class="src" href="../slides/day{e["day"]}.html#{e["slide"].split(".")[1]}">Slide {e["slide"]}</a></div>' for e in g)
+    quick = ''.join(f'<a href="../slides/day{d}.html">Day {d} slides</a>' for d in DAYS if exists(f'slides/day{d}.html'))
+    quick += ''.join(f'<a href="../slides_pdf/{x["pdf"]}">Day {d} PDF ↓</a>' for d, x in DAYS.items() if exists(f'slides_pdf/{x["pdf"]}'))
     body = f'''    <section class="section--tight">
       <div class="container">
         <div class="res-group">
           <h2>Course material</h2>
           <div class="quick">
-            <a href="../slides/day1.html">Day 1 slides</a><a href="../slides/day2.html">Day 2 slides</a><a href="../slides/day3.html">Day 3 slides</a><a href="../slides_pdf/Day1_From_pixels_to_features.pdf">Day 1 PDF ↓</a><a href="../slides_pdf/Day2_Detection_segmentation_tracking.pdf">Day 2 PDF ↓</a><a href="../slides_pdf/Day3_Seeing_beyond_labels.pdf">Day 3 PDF ↓</a>
-            <a href="../notebooks/index.html">Labs (Colab)</a><a href="../activities/index.html">Activities</a><a href="../project/index.html">Project brief</a>
+            {quick}
+            <a href="../setup/index.html">Get your key</a><a href="../notebooks/index.html">Labs</a><a href="../visuals/index.html">Visuals</a><a href="../project/index.html">Project brief</a>
           </div>
+        </div>
+        <div class="res-group" id="keys">
+          <h2>Models and keys</h2>
+          <p class="note">Everything in the labs runs on the free Google key. The others are there if you want to compare.</p>
+          <div class="res-grid">{cards(KEYS)}</div>
         </div>
         <div class="res-group" id="docs">
-          <h2>Library documentation</h2>
-          <p class="note">The official docs for every library in the labs, with its licence. Check the licence before you build a product on a library (slide 2.66).</p>
-          <div class="res-grid">{docs}</div>
-        </div>
-        <div class="res-group" id="data">
-          <h2>Datasets used in the labs</h2>
-          <div class="res-grid">{data}</div>
+          <h2>The libraries in our labs</h2>
+          <p class="note">The official pages. These libraries changed a lot in 2026, so prefer them to an older video or blog post.</p>
+          <div class="res-grid">{cards(DOCS)}</div>
         </div>
         <div class="res-group" id="deeper">
-          <h2>Go deeper <span class="adv">Advanced</span></h2>
-          <p class="note">For after the course, when you want the full theory: university-level lectures that go well beyond these three days.</p>
-          <div class="res-grid">
-            <article class="card res"><span class="lic">Advanced</span><h3><a href="https://github.com/KAUST-Academy/Artificial-Intelligence-Courses/tree/main/Lectures/Computer_Vision" target="_blank" rel="noopener">KAUST Academy · Computer Vision lectures ↗</a></h3>
-              <p>The KAUST Academy computer vision lecture series (slides and notebooks). More mathematical than this course. Start here once the labs feel easy.</p></article>
-          </div>
+          <h2>After the course</h2>
+          <div class="res-grid">{cards(DEEPER)}</div>
         </div>
         <div class="res-group" id="glossary">
           <h2>Glossary</h2>
-          <p class="note">Every term defined on a slide in the three decks, extracted automatically from the definition slides. <span id="gcount">{len(g)} terms</span></p>
-          <input type="search" id="gsearch" class="gsearch" placeholder="Filter terms, e.g. IoU, anchor, CLIP" aria-label="Filter the glossary">
+          <p class="note">The words of the course in plain English, each with its slide. <span id="gcount">{len(g)} terms</span></p>
+          <input type="search" id="gsearch" class="gsearch" placeholder="Search, for example: token" aria-label="Search the glossary">
           <dl class="gloss" id="gloss">{gl}</dl>
         </div>
       </div>
     </section>
 '''
-    out = page('../', 'Resources', 'Resources',
-               'Library documentation with licences, the datasets behind the labs, where to go deeper, and a glossary of every term defined in the slides.',
-               body, style=STYLE, scripts=SCRIPT)
-    with open(os.path.join(ROOT, 'resources', 'index.html'), 'w', encoding='utf-8', newline='\n') as fh:
-        fh.write(out)
-    print(f'wrote resources/index.html with {len(g)} glossary terms')
+    write('resources/index.html', page('../', 'Resources', 'Resources',
+          'Slides, documentation, reading for after the course, and a glossary with the slide for every term.',
+          body, style=STYLE, scripts=SCRIPT))
+    print(f'{len(g)} glossary terms')
 
 
 if __name__ == '__main__':

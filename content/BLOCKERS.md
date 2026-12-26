@@ -18,3 +18,5 @@ GitHub is blocked on this wifi (26 Dec 2026, night). Every stage is committed on
 These need GitHub, so tonight they were tested with the local file only.
 
 - [ ] The first cell of every notebook downloads `labs/llm.py` with `wget`.
+- [ ] The names list, the tests, the project form and the results page against the **real** database. Supabase is also blocked on this wifi, so tonight they were tested in Chrome with a small fake server (`python tools/check_names.py`, 30 of 30 checks). On another network: open the pre-test, type the class code, add a test name, send, then look at the results page and remove the name in the Names tab.
+- [ ] Four links on the resources page did not open on this wifi: openai-python on GitHub, docs.ollama.com, modelcontextprotocol.io, genai.owasp.org.

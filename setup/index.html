@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Get your free API key · Building Applications on Large Language Models · Musa Ibn Rashid</title>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/theme.css">
+  <link rel="stylesheet" href="../assets/site.css">
+
+  <style>
+    .wrap { max-width: 60rem; }
+    .steps { list-style: none; margin: 0 0 var(--s6); padding: 0; display: grid; gap: var(--s4); counter-reset: st; }
+    .steps > li { counter-increment: st; display: grid; grid-template-columns: 3.4rem 1fr; gap: var(--s4); padding: var(--s5); background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); }
+    .steps > li::before { content: counter(st); font-family: var(--font-display); font-size: 2.4rem; font-weight: 700; line-height: 1; color: var(--teal); }
+    .steps h3 { margin: 0 0 var(--s2); font-size: 1.25rem; font-family: var(--font-display); }
+    .steps p { margin: 0 0 var(--s2); max-width: 68ch; }
+    .steps ul { margin: 0; padding-left: 1.1rem; } .steps li li { margin-bottom: 0.3rem; }
+    .draw { margin: var(--s3) 0 0; border: 1px solid var(--border); border-radius: var(--radius-sm); overflow: hidden; background: var(--paper); max-width: 34rem; font-size: var(--fs-small); }
+    .draw__bar { padding: 0.45rem 0.8rem; background: var(--card-2); border-bottom: 1px solid var(--border); color: var(--text-muted); font-size: 0.78rem; }
+    .draw__in { padding: var(--s3) var(--s4); display: grid; gap: var(--s2); }
+    .fake { display: inline-block; padding: 0.4rem 0.9rem; border-radius: 999px; background: var(--ink); color: #fff; font-weight: 700; }
+    .fake--light { background: var(--card); color: var(--text); border: 1px solid var(--border); }
+    .fields { display: grid; grid-template-columns: 5.5rem 1fr; gap: 0.4rem 0.8rem; align-items: center; }
+    .fields b { font-weight: 600; color: var(--text-muted); }
+    .fields span { font-family: var(--font-mono); padding: 0.35rem 0.6rem; border: 1px solid var(--border); border-radius: 6px; background: var(--card); overflow-wrap: anywhere; }
+    .sw { display: inline-block; width: 2.6rem; height: 1.4rem; border-radius: 999px; background: var(--teal); position: relative; vertical-align: middle; }
+    .sw::after { content: ""; position: absolute; right: 3px; top: 3px; width: calc(1.4rem - 6px); height: calc(1.4rem - 6px); border-radius: 50%; background: #fff; }
+    .warn { border-left: 5px solid var(--coral); background: rgba(228,96,42,.09); padding: var(--s4); border-radius: var(--radius-sm); margin-bottom: var(--s5); }
+    .warn p { margin: 0 0 var(--s2); max-width: 72ch; } .warn p:last-child { margin: 0; }
+    .tablewrap { overflow-x: auto; margin-bottom: var(--s6); }
+    table { width: 100%; border-collapse: collapse; min-width: 40rem; background: var(--card); border: 1px solid var(--border); }
+    th, td { text-align: left; padding: 0.7rem 0.85rem; border-bottom: 1px solid var(--border); vertical-align: top; font-size: var(--fs-small); }
+    thead th { background: var(--ink); color: var(--text-on-dark); font-size: 0.72rem; letter-spacing: .08em; text-transform: uppercase; }
+    td:first-child { font-weight: 700; }
+    code { font-family: var(--font-mono); font-size: 0.92em; }
+    @media (max-width: 560px) { .steps > li { grid-template-columns: 1fr; gap: var(--s2); } }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <main id="main">
+    <section class="page-hero on-dark">
+      <header class="site-header site-header--hero">
+        <div class="container">
+          <a class="logo" href="../index.html" aria-label="Building Applications on Large Language Models — course home">
+            <img class="logo--dark"  src="../assets/academy_color.png" alt="SDAIA Academy">
+            <img class="logo--light" src="../assets/academy_white.png" alt="SDAIA Academy">
+          </a>
+          <span class="logo">
+            <img class="logo--dark"  src="../assets/sdaia_color.png" alt="Saudi Data and AI Authority (SDAIA)">
+            <img class="logo--light" src="../assets/sdaia_white.png" alt="Saudi Data and AI Authority (SDAIA)">
+          </span>
+        </div>
+      </header>
+
+      <div class="container page-hero-inner">
+        <a class="back" href="../index.html">← Course home</a>
+        <p class="eyebrow">Building Applications on Large Language Models · Musa Ibn Rashid</p>
+        <h1>Get your free API key</h1>
+        <p>For everyone who has never seen one. Seven small steps, about five minutes, no payment card.</p>
+      </div>
+    </section>
+
+    <section class="section--tight">
+      <div class="container wrap">
+
+        <h2>What is an API key?</h2>
+        <p>It is a long password that your code sends with every request, so the company knows who is asking. You make it once, keep it secret, and use it in all eight labs. It takes about five minutes, and it is free.</p>
+
+        <div class="warn">
+          <p><strong>Two things to avoid.</strong></p>
+          <p><strong>Do not set up billing.</strong> If a page asks for a payment card or shows <em>Set up billing</em>, you do not need it. The free plan is enough for the whole week, and without billing nobody can charge you.</p>
+          <p><strong>Do not share the key.</strong> Not in a chat, a screenshot, a slide or a notebook. Each person makes their own.</p>
+        </div>
+
+        <h2>Part 1: make the key</h2>
+        <ol class="steps">
+          <li><div>
+            <h3>Open Google AI Studio</h3>
+            <p>Go to <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey ↗︎</a> and sign in with a Google account.</p>
+            <ul>
+              <li>A personal Gmail account is the safest choice. Work and university accounts are sometimes blocked by their administrator.</li>
+              <li>Google asks for an age of 18 or older.</li>
+              <li>The first time, it asks you to accept the terms of service.</li>
+            </ul>
+          </div></li>
+          <li><div>
+            <h3>Create the key</h3>
+            <p>If you are new, Google may already have made one key for you, and it is in the list. If the list is empty, press <strong>Create API key</strong> and accept the project it suggests.</p>
+            <div class="draw" role="img" aria-label="Drawing of the API keys page with the Create API key button"><div class="draw__bar">API Keys (a drawing, the real page may look a little different)</div>
+              <div class="draw__in"><span><span class="fake">Create API key</span></span><div class="fields"><b>Key</b><span>...x7Qk</span><b>Project</b><span>Default Gemini Project</span></div></div></div>
+          </div></li>
+          <li><div>
+            <h3>Copy it</h3>
+            <p>Click the key, then the copy button. Do not type it by hand, it is long and one wrong letter breaks it. You can come back to this page and copy it again at any time.</p>
+          </div></li>
+        </ol>
+
+        <h2>Part 2: put it in Colab</h2>
+        <ol class="steps">
+          <li><div>
+            <h3>Open Lab 1A in Colab</h3>
+            <p>Use the <a href="../notebooks/index.html#day1">labs page</a> and press <em>Open unsolved in Colab</em>. Sign in with the same Google account.</p>
+          </div></li>
+          <li><div>
+            <h3>Open Secrets</h3>
+            <p>On the left side of Colab there is a column of small icons. Click the <strong>key icon</strong>. The panel is called Secrets.</p>
+          </div></li>
+          <li><div>
+            <h3>Add the secret</h3>
+            <p>Press <strong>Add new secret</strong>. The name must be exactly <code>GEMINI_API_KEY</code>, in capitals, with no space before or after. Paste your key as the value, and turn on <strong>Notebook access</strong>.</p>
+            <div class="draw" role="img" aria-label="Drawing of the Colab Secrets panel with notebook access on, the name GEMINI_API_KEY and a hidden value"><div class="draw__bar">Secrets (a drawing)</div>
+              <div class="draw__in"><div class="fields"><b>Access</b><i class="sw"></i><b>Name</b><span>GEMINI_API_KEY</span><b>Value</b><span>••••••••••••••••••</span></div></div></div>
+          </div></li>
+          <li><div>
+            <h3>Run the first two cells</h3>
+            <p>If you see a reply from the model, you are done. In every other notebook the secret is already there, you only turn on <strong>Notebook access</strong> again.</p>
+          </div></li>
+        </ol>
+
+        <h2>What the error means</h2>
+        <div class="tablewrap"><table>
+          <thead><tr><th>You see</th><th>What it means</th><th>What to do</th></tr></thead>
+          <tbody>
+            <tr><td>No key found for google</td><td>Colab has no secret with that name, or this notebook may not read it.</td><td>Open Secrets. Check the spelling of the name, and turn on Notebook access.</td></tr>
+            <tr><td>400, API key not valid</td><td>The key was copied with a piece missing or with a space.</td><td>Copy it again with the copy button and replace the value.</td></tr>
+            <tr><td>401 or 403</td><td>Google does not accept this key: it was deleted, blocked, or belongs to an account that is not allowed.</td><td>Make a new key. If it happens again, use a personal Gmail account.</td></tr>
+            <tr><td>403, key reported as leaked</td><td>Somebody found the key in a public place, and Google closed it.</td><td>Make a new key, and find out where the old one was visible.</td></tr>
+            <tr><td>429</td><td>Too many requests in one minute, or the free requests of today are used up.</td><td>Wait one minute. If it still says 429, change <code>PROVIDER</code> to <code>"gemma"</code> in the first cell. It uses the same key and has its own limit.</td></tr>
+            <tr><td>500 or 503</td><td>Google is overloaded. It is not your fault.</td><td>Nothing. The notebook waits and tries again by itself.</td></tr>
+            <tr><td>Secret access was not granted</td><td>Colab asked a question and it was closed or answered with no.</td><td>Run the cell again and allow access, or turn on Notebook access in Secrets.</td></tr>
+          </tbody>
+        </table></div>
+
+        <h2>Good to know</h2>
+        <ul>
+          <li>The limit belongs to the project, so a second key in the same project does not give you more requests.</li>
+          <li>On the free plan, Google may use what you send to improve its products. Send only invented or public text, never a real person's details.</li>
+          <li>After the course you can delete the key on the same page where you made it.</li>
+        </ul>
+        <p class="small muted">Checked against Google's documentation on 26 December 2026.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <span class="logo">
+        <img class="logo--dark"  src="../assets/academy_color.png" alt="SDAIA Academy">
+        <img class="logo--light" src="../assets/academy_white.png" alt="SDAIA Academy">
+      </span>
+      <p class="footer-text">Building Applications on Large Language Models · designed and taught by <strong class="footer-author">Musa Ibn Rashid</strong><br>Delivered at SDAIA Academy · © 2026 Musa Ibn Rashid</p>
+      <span class="logo">
+        <img class="logo--dark"  src="../assets/sdaia_color.png" alt="Saudi Data and AI Authority (SDAIA)">
+        <img class="logo--light" src="../assets/sdaia_white.png" alt="Saudi Data and AI Authority (SDAIA)">
+      </span>
+    </div>
+  </footer>
+
+</body>
+</html>

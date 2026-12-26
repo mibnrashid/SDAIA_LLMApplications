@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Building Applications on Large Language Models · Musa Ibn Rashid</title>
+  <meta name="description" content="Building Applications on Large Language Models, a five-day course designed and taught by Musa Ibn Rashid at SDAIA Academy, 27–31 December 2026.">
+  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./assets/theme.css">
+  <link rel="stylesheet" href="./assets/site.css">
+  <style>
+    /* ---- Home page only ------------------------------------ */
+    .hero-meta {
+      margin-top: var(--s5);
+      color: var(--text-muted-on-dark);
+      font-size: var(--fs-small);
+    }
+    .hero p.hero-meta { margin-bottom: 0; }
+    .hero .hero-meta + .hero-meta { margin-top: var(--s1); }
+
+    /* ---- Hero: two columns, course on the left, instructor on the right */
+    .hero-grid { display: grid; gap: var(--s6); align-items: center; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); }
+    .hero-grid > * { min-width: 0; }
+    @media (max-width: 960px) { .hero-grid { grid-template-columns: minmax(0, 1fr); gap: var(--s5); } }
+    @media (max-width: 480px) { .hero-facts dd { font-size: 1rem; } .hero .eyebrow { letter-spacing: 0.12em; } }
+
+    .hero-facts { display: flex; flex-wrap: wrap; gap: var(--s3); margin: var(--s5) 0 0; }
+    .hero-facts div {
+      padding: var(--s3) var(--s4); border-radius: var(--radius-sm);
+      background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+    .hero-facts dt {
+      font-size: 0.72rem; font-weight: 700; letter-spacing: var(--tracking-eyebrow);
+      text-transform: uppercase; color: var(--teal-bright); margin-bottom: 0.2rem;
+    }
+    .hero-facts dd { margin: 0; color: #fff; font-size: 1.15rem; font-weight: 600; }
+
+    .author-card {
+      position: relative; display: flex; flex-direction: column; gap: var(--s2);
+      padding: var(--s5); border-radius: var(--radius);
+      background: linear-gradient(160deg, rgba(55, 204, 149, 0.16), rgba(255, 255, 255, 0.04) 55%);
+      border: 1px solid rgba(55, 204, 149, 0.45);
+      box-shadow: 0 0 0 1px rgba(55, 204, 149, 0.08), 0 0 48px rgba(55, 204, 149, 0.22);
+    }
+    .author-card__mono {
+      display: grid; place-items: center; width: 4.2rem; height: 4.2rem; margin-bottom: var(--s2);
+      border-radius: 50%; font-family: var(--font-display); font-size: 1.3rem; font-weight: 700; letter-spacing: 0.02em;
+      color: var(--ink); background: var(--teal-bright);
+      box-shadow: 0 0 0 6px rgba(55, 204, 149, 0.18), 0 0 32px rgba(55, 204, 149, 0.6);
+    }
+    .author-card__label {
+      font-size: 0.75rem; font-weight: 700; letter-spacing: var(--tracking-eyebrow);
+      text-transform: uppercase; color: var(--teal-bright);
+    }
+    .author-card__name {
+      font-family: var(--font-display); font-size: clamp(2rem, 3.4vw, 2.7rem); font-weight: 700;
+      line-height: 1.08; color: #fff;
+      text-shadow: 0 0 18px rgba(55, 204, 149, 0.55), 0 0 44px rgba(55, 204, 149, 0.3);
+    }
+    .author-card__creds { list-style: none; margin: var(--s3) 0 0; padding: 0; display: grid; gap: var(--s2); }
+    .author-card__creds li {
+      color: rgba(255, 255, 255, 0.9); font-size: var(--fs-small); padding-left: 1.1rem; position: relative;
+    }
+    .author-card__creds li::before {
+      content: ""; position: absolute; left: 0; top: 0.55em; width: 0.45rem; height: 0.45rem;
+      border-radius: 2px; background: var(--teal-bright); transform: rotate(45deg);
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .author-card__mono { animation: glow 3.2s ease-in-out infinite; }
+      @keyframes glow {
+        50% { box-shadow: 0 0 0 9px rgba(55, 204, 149, 0.12), 0 0 46px rgba(55, 204, 149, 0.8); }
+      }
+    }
+
+    /* ---- Pre-test call to action --------------------------- */
+    .cta {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: var(--s4); flex-wrap: wrap;
+      background: var(--teal); color: #fff;
+      border-radius: var(--radius); padding: var(--s4) var(--s5);
+      box-shadow: var(--shadow-md);
+    }
+    .cta h2 { margin: 0 0 var(--s2); color: #fff; font-size: var(--fs-h3); font-family: var(--font-sans); }
+    .cta p { margin: 0; max-width: 60ch; color: rgba(255, 255, 255, 0.94); }
+
+    /* ---- Day cards ----------------------------------------- */
+    .grid { display: grid; gap: var(--s4); grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); }
+    .daycard { display: flex; flex-direction: column; overflow: hidden; }
+    .daycard__head {
+      display: flex; align-items: baseline; justify-content: space-between;
+      gap: var(--s3); padding: var(--s3) var(--s4); color: #fff;
+    }
+    .daycard__num { font-family: var(--font-display); font-size: 2.6rem; font-weight: 700; line-height: 1; }
+    .daycard__badge {
+      font-size: 0.7rem; font-weight: 700; letter-spacing: var(--tracking-eyebrow);
+      text-transform: uppercase; padding: 0.25rem 0.6rem;
+      border-radius: var(--radius-pill); background: rgba(0, 0, 0, 0.22);
+    }
+    .daycard--teal   .daycard__head { background: var(--teal); }
+    .daycard--ink    .daycard__head { background: var(--ink); }
+    .daycard--bright .daycard__head { background: var(--teal-bright); color: var(--ink); }
+    .daycard--bright .daycard__badge { background: rgba(255, 255, 255, 0.55); }
+
+    .daycard__body { padding: var(--s4); flex: 1 1 auto; }
+    .daycard__body h3 { margin: 0 0 var(--s2); font-family: var(--font-display); font-size: 1.32rem; font-weight: 700; }
+    .daycard__theme { margin: 0 0 var(--s2); font-size: var(--fs-small); font-style: italic; color: var(--teal); }
+    .daycard__body p { color: var(--text-muted); font-size: var(--fs-small); margin: 0; }
+    .daycard__when {
+      display: block; font-size: 0.72rem; font-weight: 700;
+      letter-spacing: var(--tracking-eyebrow); text-transform: uppercase;
+      color: var(--text-muted); margin-bottom: var(--s1);
+    }
+    .daycard__foot {
+      display: flex; gap: var(--s3); flex-wrap: wrap;
+      padding: var(--s3) var(--s4); border-top: 1px solid var(--border);
+      background: var(--card-2); font-size: var(--fs-small); font-weight: 600;
+    }
+    .daycard__foot a { text-decoration: none; }
+    .daycard__foot a:hover { text-decoration: underline; }
+
+    /* ---- Link cards ---------------------------------------- */
+    .duo { display: grid; gap: var(--s4); grid-template-columns: repeat(auto-fit, minmax(19rem, 1fr)); }
+    .linkcard { display: block; padding: var(--s5); text-decoration: none; color: inherit; }
+    .linkcard:hover { border-color: var(--teal); }
+    .linkcard h3 { font-family: var(--font-display); font-size: 1.5rem; margin: 0 0 var(--s2); color: var(--text); }
+    .linkcard p { color: var(--text-muted); margin: 0 0 var(--s3); }
+    .linkcard .go { color: var(--teal); font-weight: 700; }
+
+    /* ---- Progress ------------------------------------------ */
+    .progress { padding: var(--s4) var(--s5); }
+    .progress__row { display: flex; align-items: center; justify-content: space-between; gap: var(--s4); flex-wrap: wrap; }
+    .progress h2 { font-family: var(--font-sans); font-size: var(--fs-h3); margin: 0 0 var(--s1); }
+    .progress__stats { margin: 0; color: var(--text-muted); }
+    .progress__stats strong { color: var(--text); }
+    .progress__list {
+      list-style: none; padding: 0; margin: var(--s4) 0 0;
+      display: grid; gap: var(--s2); grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+    }
+    .progress__list li {
+      display: flex; justify-content: space-between; gap: var(--s3);
+      padding: var(--s2) var(--s3); border: 1px solid var(--border);
+      border-radius: var(--radius-sm); background: var(--card-2); font-size: var(--fs-small);
+    }
+    .progress__list li b { font-variant-numeric: tabular-nums; }
+    .progress__list li.is-done b { color: var(--teal-dark); }
+
+    /* five days: three cards, then two */
+    @media (min-width: 1000px) {
+      .grid--five { grid-template-columns: repeat(6, 1fr); }
+      .grid--five > * { grid-column: span 2; }
+      .grid--five > :nth-child(n+4) { grid-column: span 3; }
+    }
+
+    .section-head { margin-bottom: var(--s4); }
+    .section-head h2 { margin-bottom: var(--s2); }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <main id="main">
+
+    <!-- ---------- Hero (the header lives inside it) ---------- -->
+    <section class="hero on-dark">
+      <header class="site-header site-header--hero">
+        <div class="container">
+          <a class="logo" href="./index.html" aria-label="Building Applications on Large Language Models — course home">
+            <img class="logo--dark"  src="./assets/academy_color.png" alt="SDAIA Academy">
+            <img class="logo--light" src="./assets/academy_white.png" alt="SDAIA Academy">
+          </a>
+          <span class="logo">
+            <img class="logo--dark"  src="./assets/sdaia_color.png" alt="Saudi Data and AI Authority (SDAIA)">
+            <img class="logo--light" src="./assets/sdaia_white.png" alt="Saudi Data and AI Authority (SDAIA)">
+          </span>
+        </div>
+      </header>
+
+      <div class="container hero-inner hero-grid">
+        <div>
+          <p class="eyebrow">A five-day course at SDAIA Academy</p>
+          <h1>Building Applications on Large Language Models</h1>
+          <p>You start with one call to a model from Python. By Wednesday the same assistant finds the right rule,
+             shows where it found it, uses tools, passes its tests and runs as a small web app.
+             The slides, labs, visuals, tests and project brief are all on this site.</p>
+          <ul class="chips">
+            <li class="chip">Prompts &amp; typed output</li>
+            <li class="chip">Search with sources</li>
+            <li class="chip">Tools &amp; agents</li>
+            <li class="chip">MCP</li>
+            <li class="chip">Testing &amp; attacks</li>
+          </ul>
+          <dl class="hero-facts">
+            <div><dt>Dates</dt><dd>Sunday 27 – Thursday 31 December 2026</dd></div>
+            <div><dt>Daily</dt><dd>9:00 – 3:00</dd></div>
+          </dl>
+        </div>
+
+        <aside class="author-card" aria-label="Instructor">
+          <span class="author-card__mono" aria-hidden="true">MIR</span>
+          <span class="author-card__label">Designed and taught by</span>
+          <span class="author-card__name">Musa Ibn Rashid</span>
+          <ul class="author-card__creds">
+            <li>Software Engineering (AI Focus), KFUPM</li>
+            <li>KAUST AI Training Graduate</li>
+            <li>AI Instructor, SDAIA Academy</li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ---------- First things ---------- -->
+    <section class="section--tight">
+      <div class="container">
+        <div class="cta">
+          <div>
+            <h2>Day 1 starts with two things</h2>
+            <p>The pre-test: 20 questions, not graded, about 15 minutes. Before lunch, your free API key: the setup page shows every click.</p>
+          </div>
+          <div style="display:flex;gap:var(--s3);flex-wrap:wrap">
+            <a class="btn btn--on-teal" href="./assessment/pretest.html">Start pre-test →</a>
+            <a class="btn btn--on-teal" href="./setup/index.html">Get your key →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ---------- Five days ---------- -->
+    <section class="section--tight">
+      <div class="container">
+        <div class="section-head">
+          <h2>The five days</h2>
+          <p class="muted">Sunday to Wednesday: one deck and two Colab labs a day, each lab unsolved and solved. Thursday: exam and presentations.</p>
+        </div>
+
+        <div class="grid grid--five">
+
+          <article class="card daycard daycard--teal" id="day1">
+            <div class="daycard__head">
+              <span class="daycard__num" aria-hidden="true">01</span>
+              <span class="daycard__badge">Day 1</span>
+            </div>
+            <div class="daycard__body">
+              <span class="daycard__when">Sunday 27 December</span>
+              <h3>Talk to the model</h3>
+              <p class="daycard__theme">“It speaks beautifully. Why can my program not use what it says?”</p>
+              <p>What an LLM application is, how a model writes, choosing one and reading its price, the first call, prompts that hold, and replies your code can read.</p>
+            </div>
+            <div class="daycard__foot">
+              <a href="./slides/day1.html">Slides →</a>
+              <a href="./slides_pdf/Day1_Talk_to_the_model.pdf">PDF ↓</a>
+              <a href="./visuals/index.html#day1">Visuals →</a>
+            </div>
+          </article>
+
+          <article class="card daycard daycard--ink" id="day2">
+            <div class="daycard__head">
+              <span class="daycard__num" aria-hidden="true">02</span>
+              <span class="daycard__badge">Day 2</span>
+            </div>
+            <div class="daycard__body">
+              <span class="daycard__when">Monday 28 December</span>
+              <h3>Give it knowledge</h3>
+              <p class="daycard__theme">“It answered with confidence, and the rule had changed.”</p>
+              <p>What goes in the context window, memory, cutting documents, keyword and meaning search, measuring the search, and answers that show their source.</p>
+            </div>
+            <div class="daycard__foot">
+              
+            </div>
+          </article>
+
+          <article class="card daycard daycard--bright" id="day3">
+            <div class="daycard__head">
+              <span class="daycard__num" aria-hidden="true">03</span>
+              <span class="daycard__badge">Day 3</span>
+            </div>
+            <div class="daycard__body">
+              <span class="daycard__when">Tuesday 29 December</span>
+              <h3>Give it hands</h3>
+              <p class="daycard__theme">“It said the petition was sent. Nothing was sent.”</p>
+              <p>Tool calling step by step, tools a model can use well, workflows, agents and when to stop them, and MCP for sharing tools between apps.</p>
+            </div>
+            <div class="daycard__foot">
+              
+            </div>
+          </article>
+
+          <article class="card daycard daycard--teal" id="day4">
+            <div class="daycard__head">
+              <span class="daycard__num" aria-hidden="true">04</span>
+              <span class="daycard__badge">Day 4</span>
+            </div>
+            <div class="daycard__body">
+              <span class="daycard__when">Wednesday 30 December</span>
+              <h3>Prove it, protect it, ship it</h3>
+              <p class="daycard__theme">“It worked once, on my laptop, with my question.”</p>
+              <p>Test cases and checks, a model as grader, attacks and defences, where the time and money go, and a small web app with a log.</p>
+            </div>
+            <div class="daycard__foot">
+              
+            </div>
+          </article>
+
+          <article class="card daycard daycard--ink" id="day5">
+            <div class="daycard__head">
+              <span class="daycard__num" aria-hidden="true">05</span>
+              <span class="daycard__badge">Day 5</span>
+            </div>
+            <div class="daycard__body">
+              <span class="daycard__when">Thursday 31 December</span>
+              <h3>Show it</h3>
+              <p class="daycard__theme">“Seven minutes, a live demo, and one thing that failed.”</p>
+              <p>Theory exam at 9:00, project time with Musa, then the presentations after lunch and the post-test.</p>
+            </div>
+            <div class="daycard__foot">
+              <a href="./assessment/posttest.html">Post-test →</a>
+              <a href="./project/index.html">Project →</a>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ---------- Project, visuals, resources ---------- -->
+    <section class="section--tight">
+      <div class="container">
+        <div class="duo">
+          <a class="card linkcard" href="./project/index.html">
+            <h3>The project</h3>
+            <p>Build an LLM application for a problem your team chooses. Teams of 2–3, one GitHub repo, a 7-minute presentation on Thursday. Team and idea are due on Sunday night.</p>
+            <span class="go">Open the brief →</span>
+          </a>
+          <a class="card linkcard" href="./visuals/index.html">
+            <h3>Visuals</h3>
+            <p>The moving pictures from the slides. Change one thing and see what it does. They work without internet.</p>
+            <span class="go">See all visuals →</span>
+          </a>
+          <a class="card linkcard" href="./resources/index.html">
+            <h3>Resources</h3>
+            <p>Official documentation, the terms of the week in plain words, and what to read next.</p>
+            <span class="go">Open resources →</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ---------- Progress ---------- -->
+    <section class="section--tight">
+      <div class="container">
+        <div class="card progress">
+          <div class="progress__row">
+            <div>
+              <h2 id="progress-label">Your progress</h2>
+              <p class="progress__stats" id="progress-stats" role="status">Loading…</p>
+            </div>
+            <button type="button" class="btn btn--ghost" id="reset-progress">Reset on this computer</button>
+          </div>
+          <ul class="progress__list" id="progress-list" aria-labelledby="progress-label"></ul>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <span class="logo">
+        <img class="logo--dark"  src="./assets/academy_color.png" alt="SDAIA Academy">
+        <img class="logo--light" src="./assets/academy_white.png" alt="SDAIA Academy">
+      </span>
+      <p class="footer-text">Building Applications on Large Language Models · designed and taught by <strong class="footer-author">Musa Ibn Rashid</strong><br>Delivered at SDAIA Academy · © 2026 Musa Ibn Rashid</p>
+      <span class="logo">
+        <img class="logo--dark"  src="./assets/sdaia_color.png" alt="Saudi Data and AI Authority (SDAIA)">
+        <img class="logo--light" src="./assets/sdaia_white.png" alt="Saudi Data and AI Authority (SDAIA)">
+      </span>
+    </div>
+  </footer>
+
+  <script src="./assets/store.js"></script>
+  <script>
+    (function () {
+      'use strict';
+      var TESTS = [['pretest', 'Pre-test', './assessment/pretest.html'], ['exam', 'Theory exam', './assessment/exam.html'],
+                   ['posttest', 'Post-test', './assessment/posttest.html']].filter(function (t) { return ['pretest', 'posttest'].indexOf(t[0]) >= 0; });
+      var stats = document.getElementById('progress-stats'), list = document.getElementById('progress-list');
+
+      function item(label, value, done, href) {
+        var li = document.createElement('li'), a = document.createElement('a'), b = document.createElement('b');
+        if (done) li.className = 'is-done';
+        a.href = href; a.textContent = label; b.textContent = value;
+        li.appendChild(a); li.appendChild(b); list.appendChild(li);
+      }
+      function render() {
+        list.innerHTML = '';
+        var n = 0;
+        TESTS.forEach(function (t) {
+          var r = Store.get(t[0], null), done = !!(r && typeof r.score === 'number');
+          if (done) n++;
+          item(t[1], done ? r.score + ' / ' + r.max : 'not done', done, t[2]);
+        });
+        var sent = Store.get('project-submitted', null);
+        item('Project form', sent ? 'sent' : 'not sent', !!sent, './project/index.html#team');
+        var name = Store.get('my-name', '');
+        stats.textContent = (name ? name + ': ' : '') + n + ' of ' + TESTS.length + ' tests done on this computer. ' +
+          (Store.pending() ? 'Something is still waiting for the internet. Keep this page open.' : '');
+      }
+      document.getElementById('reset-progress').addEventListener('click', function () {
+        if (window.confirm('Clear your name, answers and results on this computer? Anything already sent stays with Musa.')) { Store.reset(); render(); }
+      });
+      Store.onSync(render);
+    })();
+  </script>
+</body>
+</html>

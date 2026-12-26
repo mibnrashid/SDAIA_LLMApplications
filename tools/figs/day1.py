@@ -256,7 +256,7 @@ def two_envelopes():
 
 @fig('keys', wide=True)
 def keys():
-    return cols(panel('in the notebook: anyone you share it with has your key', 'client = OpenAI(api_key=[["AIza...the real key..."]])', 'bad', True),
+    return cols(panel('in the notebook: anyone you share it with has your key', 'client = OpenAI(api_key=[["the real key, typed here"]])', 'bad', True),
                 panel('in Colab Secrets: the notebook only knows its name', 'key = userdata.get({{"GEMINI_API_KEY"}})', 'good', True))
 
 

@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Results · Building Applications on Large Language Models · Musa Ibn Rashid</title>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/theme.css">
+  <link rel="stylesheet" href="../assets/site.css">
+  <style>
+    .wrap { max-width: 72rem; margin: 0 auto; padding: var(--s5) var(--s4); }
+    .rowline { display: flex; gap: var(--s3); align-items: center; flex-wrap: wrap; margin-bottom: var(--s4); }
+    .rowline input, .rowline select { font: inherit; padding: 0.55rem 0.7rem; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--paper); }
+    h1 { font-family: var(--font-display); margin-bottom: var(--s2); }
+    h2 { font-family: var(--font-display); font-size: var(--fs-h3); margin: var(--s5) 0 var(--s2); }
+    .tablewrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: var(--fs-small); }
+    th, td { text-align: left; padding: 0.5rem 0.7rem; border-bottom: 1px solid var(--border); vertical-align: top; }
+    thead th { background: var(--ink); color: var(--text-on-dark); font-size: 0.72rem; letter-spacing: .08em; text-transform: uppercase; cursor: pointer; }
+    tbody tr:nth-child(even) td { background: var(--card-2); }
+    td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .up { color: var(--teal-dark); font-weight: 700; }
+    .down { color: var(--coral-ink); font-weight: 700; }
+    .stats { display: flex; gap: var(--s4); flex-wrap: wrap; margin: var(--s3) 0; }
+    .stat { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: var(--s3) var(--s4); }
+    .stat b { display: block; font-size: 1.5rem; font-variant-numeric: tabular-nums; }
+    .err { color: var(--coral-ink); font-weight: 700; }
+    .when { font-size: 0.75rem; color: var(--text-muted); font-weight: 400; }
+    .tabs { display: flex; gap: var(--s2); border-bottom: 2px solid var(--border); margin-bottom: var(--s4); }
+    .tabs button { font: inherit; font-weight: 700; padding: 0.6rem 1.1rem; border: 0; background: none; color: var(--text-muted); cursor: pointer; border-bottom: 3px solid transparent; margin-bottom: -2px; }
+    .tabs button[aria-selected="true"] { color: var(--teal-dark); border-bottom-color: var(--teal); }
+    #n-names { width: 100%; max-width: 44rem; font: inherit; padding: 0.55rem 0.7rem; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--paper); margin-bottom: var(--s2); display: block; }
+    #n-missing .stat { flex: 1 1 15rem; } #n-missing b { font-size: 1.1rem; } #n-missing p { margin: var(--s2) 0 0; }
+    .linkbtn { font: inherit; background: none; border: 0; padding: 0; color: var(--coral-ink); text-decoration: underline; cursor: pointer; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body>
+  <main class="wrap" id="main">
+    <a class="back" href="../index.html">← Course home</a>
+    <h1>Results</h1>
+    <p class="muted small">Instructor only. Scores for the tests are re-graded here from the answers each student sent, using the real answer keys.</p>
+
+    <form class="rowline" id="login">
+      <input type="password" id="pass" placeholder="Instructor password" autocomplete="current-password" required>
+      <select id="cohort"></select>
+      <button class="btn" type="submit">Load</button>
+      <button class="btn btn--ghost" type="button" id="csv" hidden>Download CSV (all rows)</button>
+      <span class="small" id="msg" role="status"></span>
+    </form>
+
+    <div id="out" hidden>
+      <div class="tabs" role="tablist" aria-label="Sections">
+        <button type="button" role="tab" id="b-results" aria-controls="tab-results" aria-selected="true">Results</button>
+        <button type="button" role="tab" id="b-names" aria-controls="tab-names" aria-selected="false">Names</button>
+      </div>
+      <section id="tab-results" role="tabpanel">
+      <div class="stats" id="stats"></div>
+
+      <h2>Pre-test, post-test and exam</h2>
+      <p class="small muted">One row per student name (latest attempt of each test). Capitals and extra spaces do not matter. Two spellings of one person can be merged in the Names tab.</p>
+      <div class="tablewrap"><table id="t-tests"></table></div>
+
+      <h2>Project submissions</h2>
+      <div class="tablewrap"><table id="t-teams"></table></div>
+      </section>
+
+      <section id="tab-names" role="tabpanel" hidden>
+        <h2>Class code</h2>
+        <p class="small muted">Students type it once in their browser. Write it on the board. It is stored in the database only.</p>
+        <form class="rowline" id="n-code-form">
+          <input type="text" id="n-code" minlength="4" maxlength="20" placeholder="New class code" aria-label="New class code" autocomplete="off" required>
+          <button class="btn" type="submit">Set code</button>
+        </form>
+
+        <h2>Add names</h2>
+        <form id="n-add-form">
+          <textarea id="n-names" rows="3" aria-label="Names to add" placeholder="Sara Omar, Ahmed Ali, ..."></textarea>
+          <div class="rowline"><button class="btn" type="submit">Add these names</button>
+            <span class="small muted">Commas or new lines between names. Names already on the list are skipped.</span></div>
+        </form>
+
+        <h2>Merge two spellings</h2>
+        <p class="small muted">Tests sent under the first name move to the second, and the first leaves the list. Members inside a project form are not changed.</p>
+        <form class="rowline" id="n-merge-form">
+          <select id="n-from" aria-label="Wrong spelling"></select><span>becomes</span><select id="n-to" aria-label="Right spelling"></select>
+          <button class="btn" type="submit">Merge</button>
+        </form>
+
+        <p class="small" id="n-msg" role="status"></p>
+        <h2>Who has not submitted</h2>
+        <div class="stats" id="n-missing"></div>
+        <h2>The list</h2>
+        <div class="tablewrap"><table id="t-names"></table></div>
+      </section>
+    </div>
+  </main>
+
+  <script src="../assets/store.js"></script>
+  <script src="../assessment/keys.js"></script>
+  <script>
+    (function () {
+      'use strict';
+      var $ = function (id) { return document.getElementById(id); };
+      var LETTERS = 'ABCD';
+      var KEYS = JSON.parse(decodeURIComponent(escape(window.atob(TEST_KEYS_B64))));
+      var rows = [];
+
+      var cohortSel = $('cohort');
+      [[Store.COHORT, 'This run (' + Store.COHORT + ')'], ['', 'All runs'], ['test', 'Test rows']].forEach(function (c) {
+        var o = document.createElement('option'); o.value = c[0]; o.textContent = c[1]; cohortSel.appendChild(o);
+      });
+      try { $('pass').value = sessionStorage.getItem('llm-results-pass') || ''; } catch (e) {}
+
+      function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]; }); }
+      function norm(n) { return String(n || '').trim().replace(/\s+/g, ' ').toLowerCase(); }
+      function grade(kind, answers) {
+        var k = KEYS[kind] && KEYS[kind].key;
+        if (!k || !answers) return null;
+        var s = 0;
+        for (var i = 0; i < k.length; i++) if (answers[i] === k[i]) s++;
+        return { score: s, max: k.length };
+      }
+      function fmtTime(t) { var d = new Date(t); return isNaN(d) ? '' : d.toLocaleString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }); }
+
+      function table(el, head, body) {
+        el.innerHTML = '<thead><tr>' + head.map(function (h) { return '<th>' + esc(h) + '</th>'; }).join('') + '</tr></thead><tbody>' +
+          (body.length ? body.map(function (r) { return '<tr>' + r.join('') + '</tr>'; }).join('') : '<tr><td colspan="' + head.length + '" class="muted">Nothing yet.</td></tr>') +
+          '</tbody>';
+        // click a header to sort by that column
+        Array.prototype.forEach.call(el.querySelectorAll('th'), function (th, ci) {
+          th.addEventListener('click', function () {
+            var tb = el.tBodies[0], trs = Array.prototype.slice.call(tb.rows);
+            var dir = th.dataset.dir === 'asc' ? -1 : 1; th.dataset.dir = dir === 1 ? 'asc' : 'desc';
+            trs.sort(function (a, b) {
+              var x = a.cells[ci] ? a.cells[ci].dataset.v || a.cells[ci].textContent : '', y = b.cells[ci] ? b.cells[ci].dataset.v || b.cells[ci].textContent : '';
+              var nx = parseFloat(x), ny = parseFloat(y);
+              if (!isNaN(nx) && !isNaN(ny)) return (nx - ny) * dir;
+              return x.localeCompare(y) * dir;
+            });
+            trs.forEach(function (r) { tb.appendChild(r); });
+          });
+        });
+      }
+      function td(v, cls, sortVal) { return '<td' + (cls ? ' class="' + cls + '"' : '') + (sortVal != null ? ' data-v="' + esc(sortVal) + '"' : '') + '>' + v + '</td>'; }
+
+      function render() {
+        // ---- tests
+        var people = {};
+        rows.filter(function (r) { return /^(pretest|posttest|exam)$/.test(r.kind); }).forEach(function (r) {
+          var key = norm(r.name); if (!key) return;
+          var p = people[key] || (people[key] = { name: r.name.trim() });
+          var prev = p[r.kind];
+          if (!prev || r.created_at > prev.created_at) p[r.kind] = r;
+        });
+        var cell = function (r, kind) {
+          if (!r) return td('—', 'num muted', -1);
+          var g = grade(kind, r.answers) || { score: r.score, max: r.max };
+          var flag = (r.score != null && g.score !== r.score) ? ' <span class="err" title="The score the browser sent (' + r.score + ') does not match the re-graded score">!</span>' : '';
+          return td(g.score + ' / ' + g.max + flag + '<br><span class="when">' + fmtTime(r.created_at) + '</span>', 'num', g.score);
+        };
+        var list = Object.keys(people).sort().map(function (k) { return people[k]; });
+        var sum = { pre: [], post: [], exam: [] };
+        table($('t-tests'), ['Name', 'Pre-test', 'Post-test', 'Change', 'Exam'], list.map(function (p) {
+          var gp = p.pretest && (grade('pretest', p.pretest.answers) || p.pretest);
+          var gq = p.posttest && (grade('posttest', p.posttest.answers) || p.posttest);
+          var ge = p.exam && (grade('exam', p.exam.answers) || p.exam);
+          if (gp) sum.pre.push(gp.score); if (gq) sum.post.push(gq.score); if (ge) sum.exam.push(ge.score);
+          var d = gp && gq ? gq.score - gp.score : null;
+          return [td(esc(p.name)), cell(p.pretest, 'pretest'), cell(p.posttest, 'posttest'),
+                  td(d == null ? '—' : (d >= 0 ? '+' : '') + d, 'num ' + (d > 0 ? 'up' : d < 0 ? 'down' : ''), d == null ? -999 : d),
+                  cell(p.exam, 'exam')];
+        }));
+        var avg = function (a) { return a.length ? (a.reduce(function (x, y) { return x + y; }, 0) / a.length).toFixed(1) : '—'; };
+        $('stats').innerHTML = [
+          ['Students', list.length], ['Pre-test avg', avg(sum.pre) + ' (' + sum.pre.length + ')'],
+          ['Post-test avg', avg(sum.post) + ' (' + sum.post.length + ')'], ['Exam avg', avg(sum.exam) + ' (' + sum.exam.length + ')'],
+          ['Rows', rows.length]
+        ].map(function (s) { return '<div class="stat"><span class="small muted">' + s[0] + '</span><b>' + s[1] + '</b></div>'; }).join('');
+
+        // ---- project submissions (latest per team name)
+        var teams = {}, count = {};
+        rows.filter(function (r) { return r.kind === 'project-team'; }).forEach(function (r) {
+          var k = norm(r.team); count[k] = (count[k] || 0) + 1;
+          if (!teams[k] || r.created_at > teams[k].created_at) teams[k] = r;
+        });
+        table($('t-teams'), ['Team', 'Members', 'Problem', 'In and out', 'Main part', 'Repo', 'Last submitted'],
+          Object.keys(teams).sort().map(function (k) {
+            var r = teams[k], d = r.payload || {};
+            var link = function (u) { return /^https?:\/\//.test(u || '') ? '<a href="' + esc(u) + '" target="_blank" rel="noopener">' + esc(u.replace(/^https?:\/\/(www\.)?/, '')) + '</a>' : (u ? esc(u) : '<span class="muted">—</span>'); };
+            return [td('<strong>' + esc(r.team) + '</strong>'), td(esc(r.name)), td(esc(d.desc || '')), td(esc(d.io || '')), td(esc(d.kind || '')), td(link(d.repo)),
+                    td(fmtTime(r.created_at) + (count[k] > 1 ? '<br><span class="when">' + count[k] + ' submissions</span>' : ''), 'num', r.created_at)];
+          }));
+        names.render();
+      }
+
+      // ---- the Names tab
+      var names = (function () {
+        var list = [], pass = '', TESTS = [['pretest', 'Pre-test'], ['project-team', 'Project form'], ['exam', 'Theory exam'], ['posttest', 'Post-test']];
+        function call(fn, extra) {
+          var b = Object.assign({ pass: pass, p_course: Store.COURSE, p_cohort: cohortSel.value || Store.COHORT }, extra || {});
+          return fetch(Store.SB_URL + '/rest/v1/rpc/' + fn, { method: 'POST',
+            headers: { apikey: Store.SB_KEY, 'Content-Type': 'application/json' }, body: JSON.stringify(b)
+          }).then(function (r) {
+            return r.text().then(function (t) { var j = t ? JSON.parse(t) : null; if (!r.ok) throw new Error((j && j.message) || 'error ' + r.status); return j; });
+          });
+        }
+        function say(text, bad) { $('n-msg').textContent = text; $('n-msg').className = 'small' + (bad ? ' err' : ''); }
+        function fail(e) { say(/fetch|network/i.test(e.message) ? 'Could not reach the database. Check the internet.' : 'Not done: ' + e.message, true); }
+        function refresh() { return call('admin_list_names').then(function (r) { list = r; draw(); }); }
+        function used() {                                   // name -> which kinds were sent
+          var u = {};
+          rows.forEach(function (r) {
+            if (!TESTS.some(function (t) { return t[0] === r.kind; })) return;
+            (r.kind === 'project-team' ? String(r.name || '').split(',') : [r.name]).forEach(function (n) {
+              var k = norm(n); if (!k) return;
+              (u[k] = u[k] || { name: String(n).trim(), kinds: {} }).kinds[r.kind] = 1;
+            });
+          });
+          return u;
+        }
+        function draw() {
+          var u = used(), on = {};
+          list.forEach(function (p) { on[norm(p.name)] = 1; });
+          var extra = Object.keys(u).filter(function (k) { return !on[k]; }).map(function (k) { return u[k].name; });
+          table($('t-names'), ['Name', 'Added by', 'Sent so far', ''], list.map(function (p) {
+            var k = (u[norm(p.name)] || { kinds: {} }).kinds;
+            return [td(esc(p.name)), td(esc(p.added_by)), td(TESTS.filter(function (t) { return k[t[0]]; }).map(function (t) { return t[1]; }).join(', ') || '<span class="muted">nothing</span>'),
+                    td('<button type="button" class="linkbtn" data-gone="' + esc(p.name) + '">Remove</button>')];
+          }).concat(extra.map(function (n) {
+            return [td(esc(n)), td('<span class="err">not on the list</span>'), td(Object.keys(u[norm(n)].kinds).length + ' sent'),
+                    td('<button type="button" class="linkbtn" data-add="' + esc(n) + '">Add to the list</button>')];
+          })));
+          var opt = function (n) { return '<option>' + esc(n) + '</option>'; };
+          $('n-from').innerHTML = '<option value="">Wrong spelling</option>' + extra.concat(list.map(function (p) { return p.name; })).map(opt).join('');
+          $('n-to').innerHTML = '<option value="">Right spelling</option>' + list.map(function (p) { return opt(p.name); }).join('');
+          $('n-missing').innerHTML = TESTS.map(function (t) {
+            var miss = list.filter(function (p) { return !(u[norm(p.name)] || { kinds: {} }).kinds[t[0]]; });
+            return '<div class="stat"><span class="small muted">' + t[1] + '</span><b>' + (list.length - miss.length) + ' of ' + list.length + ' sent</b>' +
+              '<p class="small">' + (miss.length ? 'Missing: ' + miss.map(function (p) { return esc(p.name); }).join(', ') : list.length ? 'Everybody has sent it.' : 'The list is empty.') + '</p></div>';
+          }).join('');
+        }
+        function act(fn, extra, text) {
+          say('Working…');
+          return call(fn, extra).then(function (r) { return refresh().then(function () { say(text(r)); }); }).catch(fail);
+        }
+        $('n-code-form').addEventListener('submit', function (e) {
+          e.preventDefault(); var c = $('n-code').value.trim();
+          act('admin_set_code', { p_code: c }, function () { $('n-code').value = ''; return 'The class code is now ' + c + '.'; });
+        });
+        $('n-add-form').addEventListener('submit', function (e) {
+          e.preventDefault(); if (!$('n-names').value.trim()) return;
+          act('admin_add_names', { p_names: $('n-names').value }, function (n) { $('n-names').value = ''; return n + ' new name' + (n === 1 ? '' : 's') + ' added.'; });
+        });
+        $('n-merge-form').addEventListener('submit', function (e) {
+          e.preventDefault(); var a = $('n-from').value, b = $('n-to').value;
+          if (!a || !b || norm(a) === norm(b)) { say('Choose two different names.', true); return; }
+          if (!window.confirm('Move everything from "' + a + '" to "' + b + '"?')) return;
+          act('admin_merge_names', { p_from: a, p_to: b }, function (n) { $('login').requestSubmit(); return n + ' submission' + (n === 1 ? '' : 's') + ' moved to ' + b + '.'; });
+        });
+        $('t-names').addEventListener('click', function (e) {
+          var gone = e.target.getAttribute('data-gone'), add = e.target.getAttribute('data-add');
+          if (gone && window.confirm('Take "' + gone + '" off the list? Work already sent stays in the results.')) act('admin_remove_name', { p_name: gone }, function () { return gone + ' is off the list.'; });
+          if (add) act('admin_add_names', { p_names: add }, function () { return add + ' is on the list.'; });
+        });
+        [['b-results', 'tab-results'], ['b-names', 'tab-names']].forEach(function (x, i, all) {
+          $(x[0]).addEventListener('click', function () {
+            all.forEach(function (y) { $(y[1]).hidden = y !== x; $(y[0]).setAttribute('aria-selected', y === x ? 'true' : 'false'); });
+          });
+        });
+        return { load: function (p) { pass = p; refresh().catch(fail); render(); }, render: draw };
+      })();
+
+      function csv() {
+        var cols = ['created_at', 'cohort', 'kind', 'item', 'name', 'team', 'score', 'max', 'regraded', 'answers', 'payload', 'device'];
+        var q = function (v) { v = v == null ? '' : (typeof v === 'object' ? JSON.stringify(v) : String(v)); return '"' + v.replace(/"/g, '""') + '"'; };
+        var lines = [cols.join(',')].concat(rows.map(function (r) {
+          var g = grade(r.kind, r.answers);
+          var o = Object.assign({}, r, { regraded: g ? g.score : '' });
+          return cols.map(function (c) { return q(o[c]); }).join(',');
+        }));
+        var blob = new Blob(['\ufeff' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8' });
+        var a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'llm-results-' + (cohortSel.value || 'all') + '.csv';
+        document.body.appendChild(a); a.click(); a.remove();
+      }
+      $('csv').addEventListener('click', csv);
+
+      $('login').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var pass = $('pass').value;
+        $('msg').textContent = 'Loading…'; $('msg').className = 'small';
+        fetch(Store.SB_URL + '/rest/v1/rpc/get_results', {
+          method: 'POST',
+          headers: { apikey: Store.SB_KEY, 'Content-Type': 'application/json' },
+          body: JSON.stringify({ pass: pass, p_course: Store.COURSE, p_cohort: cohortSel.value })
+        }).then(function (res) {
+          return res.json().then(function (j) { return { ok: res.ok, j: j }; });
+        }).then(function (r) {
+          if (!r.ok) { $('msg').textContent = /password/.test(r.j && r.j.message) ? 'Wrong password.' : 'Error: ' + (r.j && r.j.message); $('msg').className = 'small err'; return; }
+          try { sessionStorage.setItem('llm-results-pass', pass); } catch (e) {}
+          rows = r.j;
+          $('msg').textContent = 'Loaded ' + rows.length + ' rows · ' + new Date().toLocaleTimeString('en-GB');
+          $('out').hidden = false; $('csv').hidden = false;
+          names.load(pass);
+        }, function () { $('msg').textContent = 'Could not reach the database. Check the internet.'; $('msg').className = 'small err'; });
+      });
+
+      if ($('pass').value) $('login').requestSubmit ? $('login').requestSubmit() : null;
+    })();
+  </script>
+</body>
+</html>

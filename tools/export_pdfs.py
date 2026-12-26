@@ -1,6 +1,6 @@
 """export_pdfs.py — print the three decks to slides_pdf/ (one slide per page, no notes).
 
-    python tools/export_pdfs.py          # all three days
+    python tools/export_pdfs.py          # every deck that exists
     python tools/export_pdfs.py 2        # one day
 
 Uses headless Chrome, the same print path as the deck's "Print to PDF" button.
@@ -15,13 +15,12 @@ import tempfile
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from browser_check import chrome, file_url  # noqa: E402
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from course import DAYS  # noqa: E402
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, 'slides_pdf')
-NAMES = {
-    1: 'Day1_From_pixels_to_features.pdf',
-    2: 'Day2_Detection_segmentation_tracking.pdf',
-    3: 'Day3_Seeing_beyond_labels.pdf',
-}
+NAMES = {d: x['pdf'] for d, x in DAYS.items()}
 
 
 def export(day):
@@ -41,5 +40,5 @@ def export(day):
 
 
 if __name__ == '__main__':
-    days = [int(a) for a in sys.argv[1:]] or [1, 2, 3]
+    days = [int(a) for a in sys.argv[1:]] or [d for d in DAYS if os.path.exists(os.path.join(ROOT, 'slides', f'day{d}.html'))]
     sys.exit(0 if all([export(d) for d in days]) else 1)

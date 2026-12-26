@@ -1,0 +1,24 @@
+/* names.css: the class code box and the searchable list of names (assets/names.js) */
+.nm { position: relative; display: block; }
+.nm input { width: 100%; }
+.nm-row { display: flex; gap: var(--s2); flex-wrap: wrap; }
+.nm-row input { flex: 1 1 10rem; font: inherit; padding: 0.7rem 0.8rem; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--paper); }
+.nm-gate { display: grid; gap: var(--s2); max-width: 26rem; margin-top: var(--s4); }
+.nm-gate:empty { display: none; }
+.nm-gate label { font-weight: 700; font-size: var(--fs-small); }
+.nm-msg { margin: 0; color: var(--text-muted); font-weight: 400; }
+.nm-msg:empty { display: none; }
+.nm-bad { color: var(--coral-ink); font-weight: 700; }
+.nm-link { font: inherit; font-size: var(--fs-small); font-weight: 600; color: var(--teal-dark); background: none; border: 0; padding: 0.35rem 0; text-decoration: underline; cursor: pointer; justify-self: start; text-align: left; }
+.nm-link:hover { color: var(--teal); }
+.nm-menu { position: absolute; z-index: 20; left: 0; right: 0; margin: 4px 0 0; padding: 4px; list-style: none; max-height: 17rem; overflow-y: auto; background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-sm); box-shadow: var(--shadow-md); font-weight: 400; }
+.nm-menu li { padding: 0.55rem 0.7rem; border-radius: 6px; cursor: pointer; margin: 0; }
+.nm-menu li.is-on, .nm-menu li:hover { background: rgba(14, 130, 100, 0.12); }
+.nm-menu .nm-add { color: var(--teal-dark); font-weight: 700; border-top: 1px solid var(--border); }
+.nm-menu .nm-none { color: var(--text-muted); cursor: default; }
+.nm-done { display: flex; align-items: center; gap: var(--s3); margin: 0; padding: 0.6rem 0.8rem; border: 1px solid var(--teal); border-radius: var(--radius-sm); background: rgba(14, 130, 100, 0.08); font-size: 1rem; font-weight: 400; }
+.nm-done .nm-link { padding: 0; }
+.nm [hidden], .nm-done[hidden], .nm-menu[hidden] { display: none !important; }
+
+/* A page may give these a display of its own. Hidden must win. */
+[data-name-field][hidden], .nm-gate[hidden], .nm [hidden] { display: none !important; }
