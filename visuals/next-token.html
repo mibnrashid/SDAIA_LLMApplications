@@ -31,10 +31,10 @@
   <svg id="pic" viewBox="0 0 1100 372" role="img" aria-label="Bars showing the chance of each next word"></svg>
   <p class="v__say" id="say" aria-live="polite"></p>
 </main>
+<script src="../assets/visual.js"></script>
 <script>
 (function () {
   'use strict';
-  if (/[?&]embed\b/.test(location.search)) document.body.classList.add('embed');
 
   // Example scores, made up so the arithmetic can be checked on the board: exp(2), exp(1), exp(0) ...
   var WORDS = [['courses', 2], ['classes', 1], ['summer', 0], ['the', -0.5], ['pizza', -2.5]];

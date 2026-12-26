@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The same meaning, a different number of pieces · Building Applications on Large Language Models</title>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/theme.css">
+  <link rel="stylesheet" href="../assets/visual.css">
+  <style>
+    .row { display: grid; grid-template-columns: 76px 1fr 96px; gap: 10px; align-items: center; padding: 8px 0; border-top: 2px solid var(--border); }
+    .row:first-child { border-top: 0; }
+    .lang { font-weight: 700; font-size: 1.1rem; }
+    .line { min-height: 46px; font-size: 1.32rem; line-height: 1.85; }
+    .p { display: inline-block; white-space: pre; padding: 0 5px; margin: 0; border-radius: 8px; border: 2px solid transparent; transition: margin .28s ease, background .28s ease, border-color .28s ease; }
+    .cut .p { margin: 0 2px; }
+    .cut .c0 { background: #d7f2e7; border-color: #7fcdb0; } .cut .c1 { background: #fde3d8; border-color: #ef9f7e; }
+    .cut .c2 { background: #fdeecb; border-color: #e0b95a; } .cut .c3 { background: #dfe6f5; border-color: #9db0d8; }
+    .whole .p { display: inline; padding: 0; border: 0; }
+    .sq { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
+    .sq i { width: 22px; height: 22px; border-radius: 5px; background: var(--teal); transform-origin: left; animation: pop .25s both; }
+    .row.more .sq i { background: var(--coral); }
+    @keyframes pop { from { transform: scale(0); } }
+    .n { text-align: center; line-height: 1.1; }
+    .n b { display: block; font-family: var(--font-display); font-size: 2.5rem; color: var(--teal-dark); }
+    .row.more .n b { color: var(--coral-ink); }
+    @media (prefers-reduced-motion: reduce) { .p { transition: none; } .sq i { animation: none; } }
+    @media (max-width: 640px) { .row { grid-template-columns: 1fr; } .n { text-align: left; } }
+  </style>
+</head>
+<body>
+<main class="v">
+  <header class="v__head">
+    <h1>The same meaning, a different number of pieces</h1>
+    <p>A model reads and bills text in pieces called tokens. Each coloured block is one token. <a href="../index.html">Course home</a></p>
+  </header>
+  <div class="v__controls">
+    <label for="pick">Sentence</label>
+    <select id="pick"></select>
+    <button class="v__btn" id="cut" type="button" aria-pressed="true">Cut into tokens</button>
+  </div>
+  <div id="pic"></div>
+  <p class="v__say" id="say" aria-live="polite"></p>
+  <p class="v__note" id="note"></p>
+</main>
+<script src="../assets/visual.js"></script>
+<script>
+(function () {
+  'use strict';
+  // Real cuts from the o200k_base tokenizer. g = tokens counted by gemini-3.5-flash-lite for the same text, 26 Dec 2026.
+  var S = [
+    { t: 'Official: the minimum load rule', en: ["Every"," undergraduate"," must"," register"," for"," at"," least"," ","13"," credit"," hours"," each"," term","."], ar: ["ي","جب"," على"," كل"," طالب"," بك","ال","ور","يوس"," تسجيل"," ","13"," ساعة"," مع","تم","دة"," على"," الأقل"," في"," كل"," فصل","."], g: [15, 24] },
+    { t: 'Official: what happens after the deadline', en: ["All"," registered"," courses"," are"," dropped"," after"," the"," confirmation"," deadline","."], ar: ["ت","\u064f","ح","ذف"," جميع"," الم","قر","رات"," المس","جلة"," بعد"," انتهاء"," موعد"," التأ","كيد","."], g: [10, 19] },
+    { t: 'Official: the petition was approved', en: ["The"," petition"," was"," approved","."], ar: ["تم","ت"," الموا","فقة"," على"," الالت","ماس","."], g: [5, 10] },
+    { t: 'Student: any seat left?', en: ["Is"," there"," any"," seat"," left"," in"," SWE"," ","363","?"], ar: ["هل"," باقي"," مق","اعد"," في"," SWE"," ","363","؟"], g: [12, 11] },
+    { t: 'Student: absent a lot', en: ["I"," was"," absent"," a"," lot","."," Will"," I"," get"," a"," DN","?"], ar: ["غ","بت"," كثير","،"," هل"," را","ح"," يج","يني"," DN","؟"], g: [12, 10] },
+    { t: 'Student: my GPA with a B', en: ["What"," will"," my"," GPA"," be"," if"," I"," get"," a"," B"," in"," M","ATH"," ","208","?"], ar: ["كم"," يص","ير"," معد","لي"," لو"," ج","بت"," B"," في"," M","ATH"," ","208","؟"], g: [17, 14] }
+  ];
+  var pick = document.getElementById('pick'), pic = document.getElementById('pic'), btn = document.getElementById('cut'), cut = true;
+  S.forEach(function (s, i) { var o = document.createElement('option'); o.value = i; o.textContent = s.t; pick.appendChild(o); });
+  function row(name, parts, more, ar) {
+    return '<div class="row' + (more ? ' more' : '') + '"><div class="lang">' + name + '</div><div><div class="line ' + (cut ? 'cut' : 'whole') + '"' + (ar ? ' lang="ar" dir="rtl"' : '') + '>' +
+      parts.map(function (p, i) { return '<span class="p c' + i % 4 + '">' + (cut && p === ' ' ? '\u2423' : V.esc(p)) + '</span>'; }).join('') + '</div>' +
+      (cut ? '<div class="sq"' + (ar ? ' dir="rtl"' : '') + '>' + parts.map(function (_, i) { return '<i style="animation-delay:' + i * 18 + 'ms"></i>'; }).join('') + '</div>' : '') +
+      '</div><div class="n">' + (cut ? '<b>' + parts.length + '</b>tokens' : '') + '</div></div>';
+  }
+  function draw() {
+    var s = S[+pick.value], a = s.en.length, b = s.ar.length;
+    pic.innerHTML = row('English', s.en, a > b, false) + row('Arabic', s.ar, b > a, true);
+    btn.setAttribute('aria-pressed', cut);
+    var d = Math.round(Math.abs(b - a) / Math.min(a, b) * 100);
+    document.getElementById('say').textContent = !cut ? 'This is what you see. The model never sees it like this.'
+      : b > a ? 'Official Arabic: ' + b + ' pieces against ' + a + ', so ' + d + '% more to pay for the same meaning.'
+      : 'Short everyday Arabic: ' + b + ' pieces against ' + a + '. It uses fewer words, so it is not more expensive here.';
+    document.getElementById('note').textContent = 'Cuts: o200k tokenizer. Gemini cuts differently and counted ' + s.g[0] + ' for the English and ' + s.g[1] + ' for the Arabic.';
+  }
+  pick.onchange = draw;
+  btn.onclick = function () { cut = !cut; draw(); };
+  draw();
+})();
+</script>
+</body>
+</html>

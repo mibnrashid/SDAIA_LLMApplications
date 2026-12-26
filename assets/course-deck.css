@@ -245,13 +245,14 @@
 .vs-row small { display: block; color: var(--text-muted); font-size: 0.82em; grid-column: 1 / -1; text-align: center; }
 
 /* ---- code ------------------------------------------------- */
-.slide .slide__body pre { font-size: 0.78em; line-height: 1.55; padding: 0.9em 1.1em; white-space: pre-wrap; }
+.slide .slide__body pre { font-size: 0.8em; line-height: 1.5; padding: 0.9em 1.1em; white-space: pre-wrap; }
 .slide .slide__body pre .c { color: #93a4c4; font-style: italic; }
 .slide .slide__body pre .k { color: #79d2ff; }
 .slide .slide__body pre .s { color: #7ee2b8; }
 .slide .slide__body pre .n { color: #ffc07a; }
 .slide .slide__body pre .f { color: #f7a8d0; }
 .slide .slide__body code { font-size: 0.9em; }
+.slide .slide__body pre code { font-size: 1em; }
 
 /* ---- list ------------------------------------------------- */
 .olist { list-style: none; padding: 0; display: grid; gap: 0.42em; }
@@ -396,4 +397,78 @@
 @media print {
   .live__frame { display: none; }
   .live__still { display: block; }
+}
+
+/* ---- figures drawn by tools/figs (HTML pieces) -------------- */
+.dgm--wide { grid-template-columns: 1fr; gap: 0.7em; }
+.dgm--wide svg { max-height: none; }
+.dgm--wide > svg { max-height: 17.5em; }
+.dgm--side > svg { max-height: 18em; }
+.dgm--wide > .blist { display: flex; flex-wrap: wrap; gap: 0.35em 1.8em; }
+.k-t { font-family: var(--font-sans); fill: var(--text); }
+.k-muted { fill: var(--text-muted); }
+.k-light { fill: #fff; }
+.k-teal { fill: var(--teal-dark); }
+.k-coral { fill: var(--coral-ink); }
+.k-amber { fill: #8a5a00; }
+.dg-box--grey { fill: #eef1f5; stroke: #c9d1dc; }
+.dg-box--none { fill: none; stroke: var(--text-muted); }
+.fx-cols { display: grid; gap: 0.9em; align-items: stretch; min-width: 0; }
+.fx-stack { display: grid; gap: 0.6em; align-content: center; min-width: 0; }
+.fx-panel { background: var(--card); border: 1px solid var(--border); border-left: 0.28em solid #c9d1dc; border-radius: var(--radius-sm);
+  padding: 0.6em 0.9em; min-width: 0; font-size: 0.86em; line-height: 1.5; }
+.fx-text { white-space: pre-wrap; overflow-wrap: anywhere; }
+.fx-mono .fx-text { font-family: var(--font-mono); font-size: 0.9em; }
+.fx-label { display: block; font-size: 0.72em; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 0.25em; }
+.fx-good { border-left-color: var(--teal); background: rgba(14, 130, 100, 0.06); }
+.fx-bad { border-left-color: var(--coral); background: rgba(232, 96, 60, 0.07); }
+.fx-warn { border-left-color: var(--amber); background: rgba(240, 160, 60, 0.1); }
+.fx-dark { background: var(--ink); color: #fff; border-color: var(--ink); }
+.fx-dark .fx-label { color: var(--teal-bright); }
+.fx-panel mark, .fx-say mark, .fx-table mark { color: inherit; border-radius: 4px; padding: 0 0.2em; }
+mark.bad { background: rgba(232, 96, 60, 0.24); }
+mark.good { background: rgba(55, 204, 149, 0.32); }
+.fx-dark mark.good { background: rgba(55, 204, 149, 0.4); }
+.fx-arrow { display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 0.8em; color: var(--text-muted); text-align: center; }
+.fx-arrow::after { content: "→"; font-size: 1.9em; line-height: 1; color: var(--teal); }
+.fx-arrow--down::after { content: "↓"; }
+.fx-tokrow { display: grid; gap: 0.35em; }
+.fx-toks { display: flex; flex-wrap: wrap; gap: 0.35em; }
+.fx-tok { font-family: var(--font-mono); font-size: 0.95em; padding: 0.22em 0.42em; border-radius: 6px; border: 1px solid transparent; }
+.fx-toks[lang="ar"] .fx-tok { font-family: var(--font-sans); font-size: 1.05em; }
+.fx-tok.t0 { background: #d7f2e7; border-color: #9fdcc4; }
+.fx-tok.t1 { background: #fde3d8; border-color: #f3b79d; }
+.fx-tok.t2 { background: #fdeecb; border-color: #eccd85; }
+.fx-tok.t3 { background: #dfe6f5; border-color: #b6c4e2; }
+.fx-count { font-weight: 700; color: var(--teal-dark); font-size: 0.9em; }
+.fx-bars { display: grid; gap: 0.55em; }
+.fx-bar { display: grid; gap: 0.8em; align-items: center; font-size: 0.92em; }
+.fx-bar__t { display: flex; align-items: center; gap: 0.6em; }
+.fx-bar__t i { display: block; height: 1.5em; border-radius: 5px; flex: 0 1 auto; }
+.fx-bar__t b { white-space: nowrap; }
+.b-teal { background: var(--teal); } .b-coral { background: var(--coral); } .b-amber { background: var(--amber); }
+.b-ink { background: var(--ink); } .b-grey { background: #c9d1dc; }
+.slide .slide__body .fx-table { width: 100%; font-size: 0.84em; }
+.slide .slide__body .fx-table th { text-align: left; }
+.fx-table td.c-good, .slide .slide__body .fx-table tbody tr td.c-good { background: rgba(55, 204, 149, 0.2); }
+.fx-table td.c-bad, .slide .slide__body .fx-table tbody tr td.c-bad { background: rgba(232, 96, 60, 0.18); }
+.fx-table td.c-warn, .slide .slide__body .fx-table tbody tr td.c-warn { background: rgba(240, 160, 60, 0.2); }
+.fx-chat { display: grid; gap: 0.5em; font-size: 0.86em; }
+.fx-turn { max-width: 88%; }
+.fx-who { display: block; font-size: 0.7em; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted); margin: 0 0.5em 0.1em; }
+.fx-say { padding: 0.5em 0.85em; border-radius: 14px; background: #eef1f5; white-space: pre-wrap; line-height: 1.45; }
+.w-user { justify-self: end; } .w-user .fx-who { text-align: right; } .w-user .fx-say { background: #d9f2e8; }
+.w-model .fx-say { background: var(--ink); color: #fff; }
+.w-model .fx-say mark.bad { background: var(--coral); color: #fff; } .w-model .fx-say mark.good { background: var(--teal); color: #fff; }
+.w-system .fx-say { background: #fdf3e2; border: 1px solid #eccd85; }
+.w-tool .fx-say, .w-app .fx-say { background: var(--card); border: 1px solid var(--border); font-family: var(--font-mono); font-size: 0.9em; }
+.fx-grid { display: grid; gap: 0.35em; }
+.fx-grid i { font-style: normal; aspect-ratio: 1.5; border-radius: 6px; display: grid; place-items: center; font-size: 0.68em; font-weight: 700; color: #fff; }
+.g-ok { background: var(--teal); } .g-bad { background: var(--coral); } .g-half { background: var(--amber); color: var(--ink) !important; } .g-off { background: #c9d1dc; color: var(--ink) !important; }
+
+/* With "reduce motion" on, theme.css gives everything a very short
+   transition. The deck measures text while it shrinks it, and a transition
+   makes it read the old size, so slides fell to the smallest font. */
+@media (prefers-reduced-motion: reduce) {
+  .slide__body, .slide__body * { transition-property: none !important; }
 }

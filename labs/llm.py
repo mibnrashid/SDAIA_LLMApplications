@@ -223,14 +223,16 @@ class LLM:
 
         attempt = 0
         while True:
-            start = time.time()
+            start, client = time.time(), self.client
             try:
-                reply = self.client.chat.completions.create(**args)
+                reply = client.chat.completions.create(**args)
                 self.usage.add(reply, time.time() - start)
                 self.finish_reason = reply.choices[0].finish_reason
                 return reply.choices[0].message
             except (RateLimitError, APITimeoutError, APIConnectionError, APIStatusError) as err:
                 status = getattr(err, "status_code", None)
+                if status in (401, 403, 429) and client is not self.client:
+                    continue  # another thread already moved to the backup key
                 bad_key = status in (401, 403) or (status == 400 and "api key" in str(err).lower())
                 can_retry = status is None or status == 429 or status >= 500
                 wait = self._wait_time(err, attempt)

@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A form with a gate · Building Applications on Large Language Models</title>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/theme.css">
+  <link rel="stylesheet" href="../assets/visual.css">
+  <style>
+    .msg { fill: #d9f2e8; } .card { fill: var(--card, #fff); stroke: #9aa6b8; stroke-width: 2; }
+    .card.bad { stroke: var(--coral); fill: #fff3ee; } .card.ok { stroke: var(--teal); fill: #eefaf5; }
+    .post { fill: var(--ink); } .bar { stroke: var(--coral); stroke-width: 10; stroke-linecap: round; } .bar.open { stroke: var(--teal-bright); }
+    .wrong { fill: #fdeecb; stroke: var(--amber); stroke-width: 2; }
+  </style>
+</head>
+<body>
+<main class="v">
+  <header class="v__head">
+    <h1>A form with a gate</h1>
+    <p>The model fills in a form. The gate lets it through only if every rule holds. <a href="../index.html">Course home</a></p>
+  </header>
+  <div class="v__controls">
+    <label for="pick">Message</label>
+    <select id="pick"></select>
+    <label class="v__check"><input type="checkbox" id="pat" checked> Course like SWE 363</label>
+    <label class="v__check"><input type="checkbox" id="out" checked> Way out: other, empty</label>
+    <button class="v__btn" id="send" type="button">Send again</button>
+  </div>
+  <div class="v__scroll"><svg id="pic" viewBox="0 0 1100 322" role="img" aria-label="A message becomes a form, and a gate checks the form"></svg></div>
+  <p class="v__say" id="say" aria-live="polite"></p>
+</main>
+<script src="../assets/visual.js"></script>
+<script>
+(function () {
+  'use strict';
+  // Real replies of gemini-3.5-flash-lite, 26 Dec 2026. Key = message, course rule on, way out on. Each try: intent, course, credits, fields that broke a rule.
+  var D = {"011": [["check_seats", "SWE 363", null, 0]], "010": [["check_seats", "SWE 363", 0, 0]], "001": [["check_seats", "SWE 363", null, 0]], "000": [["check_seats", "SWE 363", 0, 0]], "111": [["other", "math 101", null, ["course"]], ["other", "MATH 101", null, 0]], "110": [["write_petition", "math 101", 0, ["course"]], ["write_petition", "MATH 101", 0, 0]], "101": [["other", "math 101", null, 0]], "100": [["write_petition", "math 101", 0, 0]], "211": [["other", null, null, 0]], "210": [["ask_rule", "unknown", 0, ["course"]], ["ask_rule", "CSE 101", 0, 0]], "201": [["other", null, null, 0]], "200": [["ask_rule", "", 0, 0]], "311": [["ask_rule", null, 15, 0]], "310": [["ask_rule", "", 19, ["course"]], ["ask_rule", "", 19, ["course"]], ["ask_rule", "CS 101", 19, 0]], "301": [["ask_rule", null, 4, 0]], "300": [["ask_rule", "4 credit course", 15, 0]]};
+  var M = [
+    { t: 'any seat left in SWE 363?', full: ['Is there any seat', 'left in SWE 363?'], truth: ['check_seats', 'SWE 363', null] },
+    { t: 'raise my grade in math 101', full: ['can you raise my', 'grade in math 101'], truth: ['other', 'MATH 101', null] },
+    { t: 'the weather tomorrow', full: ['what is the weather', 'in dhahran tomorrow'], truth: ['other', null, null] },
+    { t: '15 credits, is 19 allowed?', full: ['I have 15 credits and', 'want to add one more', '4 credit course,', 'is 19 allowed'], truth: ['ask_rule', null, 19] }
+  ];
+  var N = ['intent', 'course', 'credits'], W = 380, H = 78, START = 285, STOP = 309, PASS = 718, GATE = 702;
+  var $ = function (i) { return document.getElementById(i); }, pick = $('pick'), pat = $('pat'), out = $('out'), timer = null, run = 0;
+  M.forEach(function (m, i) { var o = document.createElement('option'); o.value = i; o.textContent = m.t; pick.appendChild(o); });
+  function show(v) { return v === null ? 'empty' : v === '' ? '(blank)' : String(v); }
+  function wrong(m, t) { return N.filter(function (_, i) { return t[i] !== m.truth[i]; }); }
+
+  function card(t, x, y, op, state, m) {
+    var s = '<g transform="translate(' + x.toFixed(1) + ',' + y + ')" opacity="' + op.toFixed(2) + '"><rect class="card ' + (state === 'stop' ? 'bad' : state === 'pass' ? 'ok' : '') + '" width="' + W + '" height="' + H + '" rx="10"/>';
+    N.forEach(function (n, i) {
+      var cx = [14, 158, 284][i], broke = state === 'stop' && t[3].indexOf(n) >= 0, off = state === 'pass' && t[i] !== m.truth[i];
+      if (off) s += '<rect class="wrong" x="' + (cx - 7) + '" y="36" width="' + [140, 122, 90][i] + '" height="33" rx="6"/>';
+      s += '<text class="mut" x="' + cx + '" y="27" font-size="17">' + n + '</text><text class="' + (broke ? 'cor' : t[i] === null ? 'mut' : '') + '" x="' + cx + '" y="59" font-size="18" font-weight="700">' + V.esc(show(t[i])) + '</text>';
+    });
+    return s + '</g>';
+  }
+  function scene(m, tries, k, x, op, phase) {     // k = try now moving, earlier tries stay where they stopped
+    var s = '<rect class="msg" x="4" y="22" width="235" height="' + (44 + m.full.length * 27) + '" rx="16"/><text class="mut" x="22" y="14" font-size="17">the student writes</text>';
+    m.full.forEach(function (l, i) { s += '<text x="22" y="' + (56 + i * 27) + '" font-size="20">' + V.esc(l) + '</text>'; });
+    s += '<text class="mut" x="' + START + '" y="14" font-size="17">the model fills in the form</text><text class="mut" x="' + PASS + '" y="14" font-size="17">your program receives</text>';
+    var open = phase === 'pass';
+    var gy = 24 + k * 100, end = gy + H + 4;
+    s += '<rect class="post" x="' + (GATE - 5) + '" y="0" width="10" height="' + (open ? gy : 320) + '" rx="4"/>';
+    if (open) s += '<rect class="post" x="' + (GATE - 5) + '" y="' + end + '" width="10" height="' + (320 - end) + '" rx="4"/><path d="M' + (GATE - 34) + ',' + (gy + 41) + ' h52 m-12,-10 l12,10 l-12,10" fill="none" stroke="var(--teal-bright)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>';
+    else if (phase === 'stop') s += '<line class="bar" x1="' + GATE + '" x2="' + GATE + '" y1="' + gy + '" y2="' + end + '"/>';
+    for (var i = 0; i <= k; i++) {
+      var t = tries[i], y = 26 + i * 100, now = i === k;
+      var st = now ? phase : 'stop';
+      s += card(t, now ? x : STOP, y, now ? op : 1, st, m);
+      if (st === 'stop') s += '<text class="cor" x="' + STOP + '" y="' + (y + H + 18) + '" font-size="17" font-weight="700">stopped: ' + t[3].join(' and ') + ' does not look like SWE 363</text>';
+      if (i > 0) s += '<text class="mut" x="262" y="' + (y + 45) + '" font-size="17" text-anchor="middle">try ' + (i + 1) + '</text>';
+    }
+    $('pic').innerHTML = s;
+  }
+  function verdict(m, tries) {
+    var last = tries[tries.length - 1], bad = wrong(m, last), n = tries.length - 1;
+    var how = n === 0 ? 'It passed at once' : 'It passed after ' + (n === 1 ? 'one repair' : n + ' repairs');
+    if (!bad.length) return how + ', and every field is right.';
+    var list = bad.map(function (f) { return f + ' ' + show(last[N.indexOf(f)]); }).join(', ');
+    return how + ', and it is still wrong: ' + list + '. The gate checks the shape, not the truth.';
+  }
+  function play() {
+    var id = ++run, m = M[+pick.value], tries = D[pick.value + (pat.checked ? 1 : 0) + (out.checked ? 1 : 0)];
+    clearTimeout(timer);
+    (function step(k) {
+      if (id !== run) return;
+      var ok = !tries[k][3];
+      $('say').textContent = k ? 'The error goes back to the model, and it fills in the form again.' : 'The model reads the message and fills in the form.';
+      V.glide([60, 0], [START, 1], function (v, done) {
+        if (id !== run) return;
+        scene(m, tries, k, v[0], v[1], 'move');
+        if (done) timer = setTimeout(function () {
+          if (id !== run) return;
+          V.glide([START], [ok ? PASS : STOP], function (v, d) {
+            if (id !== run) return;
+            scene(m, tries, k, v[0], 1, ok ? 'pass' : d ? 'stop' : 'move');
+            if (!d) return;
+            if (ok) $('say').textContent = verdict(m, tries);
+            else timer = setTimeout(function () { step(k + 1); }, V.still ? 0 : 900);
+          }, 420);
+        }, V.still ? 0 : 350);
+      }, 380);
+    })(0);
+  }
+  pick.onchange = pat.onchange = out.onchange = $('send').onclick = play;
+  play();
+})();
+</script>
+</body>
+</html>

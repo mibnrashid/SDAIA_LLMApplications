@@ -7,3 +7,14 @@
 - [x] KFUPM numbers confirmed by Musa: minimum 13, graduating maximum 21. The old 12 and 20 stay in the data as outdated sections.
 - [ ] **Rule texts are rewritten** from KFUPM pages read on 26 Dec 2026. Musa should skim `data/kfupm/rules/`.
 - [ ] `local` (Ollama) is not tested.
+
+## Not pushed yet
+
+GitHub is blocked on this wifi (26 Dec 2026, night). Every stage is committed on the laptop and `git push` is tried each time.
+**Before class:** connect to another network (phone hotspot) and run `git push`. The students' notebooks download `labs/llm.py` from GitHub, and the site is served from there, so nothing works for them until this is done.
+
+## Check after push
+
+These need GitHub, so tonight they were tested with the local file only.
+
+- [ ] The first cell of every notebook downloads `labs/llm.py` with `wget`.

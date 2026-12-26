@@ -157,6 +157,25 @@ def test_free_key_first_then_paid(url, monkeypatch):
     assert m.ask("x") == "ok" and m.client.api_key == "paid"
 
 
+def test_threads_share_one_client_when_the_key_changes(url, monkeypatch):
+    m = two_keys(url, monkeypatch, "ok")
+    free = m.client
+    m._next_key("limit reached")                      # another thread moved on
+    paid, first = m.client, []
+
+    class Late:                                       # this thread still held the old client
+        class chat:
+            class completions:
+                @staticmethod
+                def create(**args):
+                    first.append(1)
+                    m.client = paid
+                    Fake.plan = [429]
+                    return free.with_options(max_retries=0).chat.completions.create(**args)
+    m.client = Late
+    assert m.ask("x") == "ok" and first == [1] and m.client is paid
+
+
 def test_a_bad_request_never_moves_to_the_paid_key(url, monkeypatch):
     m = two_keys(url, monkeypatch, 400)
     with pytest.raises(Exception):

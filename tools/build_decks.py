@@ -16,6 +16,9 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from diagrams import CUSTOM, flow_svg  # noqa: E402
+from figs import load as load_figs  # noqa: E402
+
+FIGS = load_figs()
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TITLES = {1: 'Talk to the model',
@@ -31,6 +34,8 @@ ACTIVITY_LINKS = {
     'pre-test': ('../assessment/pretest.html', 'Pre-test'),
     'Post-test': ('../assessment/posttest.html', 'Post-test'),
     'Theory exam': ('../assessment/exam.html', 'Theory exam'),
+    **{f'Lab {d}{x}': (f'../notebooks/index.html#day{d}', 'Lab') for d in (1, 2, 3, 4) for x in 'AB'},
+    'project': ('../project/index.html', 'Project'),
 }
 
 LABEL_RE = re.compile(r'^(Act|Day|Stage|Step|Lab|Layer|Position|Route) \d+$')
@@ -73,7 +78,7 @@ def fmt(s):
     return re.sub(r'`([^`]+)`', r'<code>\1</code>', s)
 
 
-NUM_RE = re.compile(r'(?<![\w.₀-₉/])([−-]?\d[\d,]*(?:\.\d+)?%?)(?![\w])')
+NUM_RE = re.compile(r'(?<![\w.₀-₉/])([−-]?\d+(?:,\d{3})*(?:\.\d+)?%?)(?![\w])')
 
 
 def emph_numbers(s):
@@ -334,6 +339,10 @@ def parse_flow(screen):
 
 def lay_diagram(s, day):
     segs = dots(s['screen'])
+    if segs[0].startswith('fig:'):
+        fn = FIGS[segs[0][4:]]
+        mode = 'dgm--wide' if fn.wide else 'dgm--side'
+        return head_block(s) + f'<div class="dgm {mode}">{fn()}{blist(segs[1:]) if segs[1:] else ""}</div>'
     if s['id'] in CUSTOM:
         svg = CUSTOM[s['id']](s['id'])
         segs = [re.sub(r'^→\s*', '', x) for x in segs]
@@ -390,17 +399,25 @@ def lay_code(s, day):
     segs = dots(s['screen'])
     lines, caption = [], []
     for x in segs:
-        x = visible(x)
-        m = re.match(r'^`([^`]+)`\s*(.*)$', x)
+        m = re.match(r'^`([^`]+)`\s*(.*)$', x.strip())      # before visible(): it would squeeze the indentation
         if m:
-            tail = m.group(2).strip()
+            tail = visible(m.group(2)).strip()
             tail = re.sub(r'^[—-]\s*', '', tail)
             lines.append((m.group(1), tail))
         else:
-            caption.append(x)
+            caption.append(visible(x))
     width = max(len(c) for c, _ in lines) if lines else 0
-    code = '\n'.join(highlight(c) + (' ' * (width - len(c) + 2) + f'<span class="c"># {esc(t)}</span>' if t else '')
-                     for c, t in lines)
+    inside, done = False, []                    # a text between three quotes can run over several lines
+    for c, _ in lines:
+        if c.count('"""') % 2:
+            k = c.index('"""')
+            done.append(highlight(c[:k]) + f'<span class="s">{esc(c[k:])}</span>' if not inside
+                        else f'<span class="s">{esc(c[:k + 3])}</span>' + highlight(c[k + 3:]))
+            inside = not inside
+        else:
+            done.append(f'<span class="s">{esc(c)}</span>' if inside else highlight(c))
+    code = '\n'.join(h + (' ' * (width - len(c) + 2) + f'<span class="c"># {esc(t)}</span>' if t else '')
+                     for (c, t), h in zip(lines, done))
     out = head_block(s) + f'<pre><code>{code}</code></pre>'
     if caption:
         out += f'<p class="callout">{" · ".join(fmt(c) for c in caption)}</p>'
@@ -434,10 +451,10 @@ def lay_activity(s, day):
     out = f'<p class="slide__eyebrow">{esc(visible(s["section_label"]))}</p><h2>{fmt(s["title"])}</h2>'
     out += f'<div class="act-card"><span class="act-label">{esc(label)}</span>'
     if name and name in segs:
-        out += f'<h3>{esc(name)}</h3>'
+        out += f'<h3>{esc(name[0].upper() + name[1:])}</h3>'
     out += blist(rest, 'act-list') if rest else ''
     if href:
-        out += f'<a class="act-go" href="{href}">Open {esc(name or "activities")} →</a>'
+        out += f'<a class="act-go" href="{href}">Open {esc(name or "the page")} →</a>'
     out += '</div>'
     return out
 
@@ -532,6 +549,7 @@ def build(day):
 <div class="deck" data-title="{esc(title)}" data-total="{total}">
 {''.join(parts)}</div>
 <script src="../assets/deck.js"></script>
+<script src="../assets/live.js"></script>
 </body>
 </html>
 '''

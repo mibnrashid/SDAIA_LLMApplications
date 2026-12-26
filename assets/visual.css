@@ -24,3 +24,18 @@ body.embed .v svg { flex: 1 1 0; min-height: 0; }
 .v__say { margin: 0; min-height: 1.6em; font-size: 1.15rem; font-weight: 600; }
 .v svg { width: 100%; height: auto; display: block; }
 .v svg text { font-family: var(--font-sans); fill: var(--text); }
+.v__controls select { font: inherit; padding: 7px 12px; border-radius: 10px; border: 2px solid var(--border); background: var(--card, #fff); color: var(--text); max-width: 100%; }
+.v__check { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; cursor: pointer; }
+.v__check input { width: 22px; height: 22px; accent-color: var(--teal); }
+.v__controls select:focus-visible { outline: 3px solid var(--teal-bright); outline-offset: 2px; }
+.v__btn[aria-pressed="false"] { background: transparent; color: var(--teal); }
+.v__note { margin: 0; font-size: 1rem; color: var(--text-muted); }
+.v svg .mut { fill: var(--text-muted); }
+.v svg .lite { fill: #fff; }
+.v svg .teal { fill: var(--teal-dark); }
+.v svg .cor { fill: var(--coral-ink); }
+@media (max-width: 640px) { .v { padding: 14px; } .v__scroll { overflow-x: auto; } .v__scroll svg { min-width: 760px; } }
+body.embed .v__scroll { flex: 1 1 0; min-height: 0; display: flex; }
+body.embed .v__scroll svg { height: 100%; }
+body.embed .v__controls { gap: 10px 14px; }
+body.embed .v__btn { padding: 6px 16px; }
