@@ -24,7 +24,7 @@ If two files disagree, the one higher in this list wins. If Musa says something 
 
 ## Keys
 
-- Keys are in `.env`, which git ignores. **Never** print a key, put it in a notebook, a commit, a log or a saved output. Before each push run `git diff --cached` in your head for anything that looks like a key, and check that `.env` is not staged.
+- Keys are in `.env`, which git ignores. **Never** print a key, put it in a notebook, a commit, a log or a saved output. Before each commit run `git status` and `git diff --cached`, and check that `.env` is not staged and nothing looks like a key. You are not allowed to open `.env` yourself; the Python tools read it.
 - Stay inside the free limits. Do not turn on billing anywhere. Musa's Claude key costs him money: use `claude-haiku-5-5` only, and stop and note it if a job would need more than about 1,000 requests.
 
 ## Honesty
