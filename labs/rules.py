@@ -55,5 +55,14 @@ class Rules:
                  for s in self.sections if outdated or not s["outdated"]]
         return sorted(found, key=lambda s: -s["score"])[:k]
 
+    def add_page(self, path):
+        """Put one more file into the search, for example a page from the web. Its sections are embedded now."""
+        folder, name = os.path.split(path)
+        new = [s for s in load_sections(folder) if s["id"].startswith(name.removesuffix(".md"))]
+        for s, vector in zip(new, self.llm.embed([f"{s['title']}\n{s['text']}" for s in new])):
+            self.vectors[s["id"]] = vector
+            self.sections.append(s)
+        return new
+
     def get(self, id):
         return next((s for s in self.sections if s["id"] == id), None)

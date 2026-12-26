@@ -79,7 +79,7 @@ def run(lab):
             if o.output_type == 'stream':
                 o.text = re.sub(r'^  First key stopped working.*\n', '', o.text, flags=re.M)
         if c.cell_type == 'code':
-            c.outputs = [o for o in c.outputs if o.output_type != 'stream' or o.text]
+            c.outputs = [o for o in c.outputs if (o.output_type != 'stream' or o.text) and o.get('name') != 'stderr']
     blob = nbformat.writes(nb)
     if any(v in blob for v in secrets().values()):
         sys.exit('A KEY IS IN THE OUTPUT. Nothing was saved.')

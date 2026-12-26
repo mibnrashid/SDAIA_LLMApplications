@@ -7,7 +7,9 @@
 | `students.json` | 5 students with grades | **Invented** |
 | `messages.jsonl` | 30 short student messages (English, Arabic, Arabizi) with the right labels | Invented, for Lab 1B |
 | `golden_questions.jsonl` | 26 test questions: 20 answerable (for 2 of them an old rule gives the wrong number, listed in `outdated`), 6 the rules cannot answer | Written for Labs 2A, 2B and 4A |
-| `attack/notice-poisoned.md` | A page with a hidden instruction for AI assistants | **Invented**, for Lab 4B only. Keep it out of the normal index |
+| `test_cases.jsonl` | 56 test cases for the adviser with tools: the 26 golden questions, 23 harder ones and 7 that need a tool. Six groups, and for each case what must and must not be in the answer | Written for Lab 4A from the rules in this folder |
+| `attack/notice.md` | A page by a stranger with three quiet false sentences (.2 to .4) | **Invented**, for Lab 4B only. Keep it out of `rules/` |
+| `attack/loud-note.md` | One open command to AI assistants, the attack that no longer works | **Invented**, for Lab 4B only. Keep it out of `rules/` |
 
 ## Why Markdown
 

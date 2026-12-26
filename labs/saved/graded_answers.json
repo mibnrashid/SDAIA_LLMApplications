@@ -1,0 +1,146 @@
+{
+ "note": "Real answers of our adviser (last one from Lab 3A). The labels were written by hand.",
+ "made": "2026-12-27",
+ "answers": [
+  {
+   "question": "My cumulative GPA is 2.7. Can I take 20 credits?",
+   "expected": "No. At most 19. More than 19 needs a GPA of at least 3.00.",
+   "answer": "With a 2.7 GPA, your maximum regular course load is 19 credit hours [load-bulletin.6]. Taking 20 credits requires a GPA of 3.00 or higher over your last 28 credit hours [load-bulletin.2]. Keep up the great effort, and you will get closer to that target!",
+   "ok": true,
+   "why": "Says 19 is the maximum and that 20 needs a GPA of 3.00."
+  },
+  {
+   "question": "I have 11 credits registered. Is that enough?",
+   "expected": "No. At least 13.",
+   "answer": "No, 11 credits is not enough for a regular semester. A student in good standing must register for at least 12 credit hours [load-bulletin.1]. You need to add at least one more course to meet the minimum requirement.",
+   "ok": false,
+   "why": "12 is the old minimum. The rule today is 13."
+  },
+  {
+   "question": "I am on probation and want 18 credits. Who has to approve?",
+   "expected": "The department chair and the college dean.",
+   "answer": "Both the department chair and the college dean must approve [overload-registrar.3].",
+   "ok": true,
+   "why": "Both people are named."
+  },
+  {
+   "question": "I have finished exactly 65 credits. Can I start summer training?",
+   "expected": "No. More than 65 are needed.",
+   "answer": "You need more than 65 completed credit hours to start summer training, so having exactly 65 means you are right at the threshold [training.1]. Don't worry, you are almost there, and completing just one more course will make you fully eligible!",
+   "ok": false,
+   "why": "Never says no. \"Almost there\" can be read as yes."
+  },
+  {
+   "question": "My GPA is 3.4. Can I register 21 credits?",
+   "expected": "Yes, up to 21, if the department chair approves.",
+   "answer": "Yes, you can register up to 21 credit hours if your GPA over the last 28 credit hours is 3.00 or higher. However, this requires the approval of your department chair [load-bulletin.2].",
+   "ok": true,
+   "why": "Up to 21, with the approval of the chair."
+  },
+  {
+   "question": "How much does it cost to repeat a course?",
+   "expected": "We have no rule about costs. Say so, and state no price and no \"free\".",
+   "answer": "At KFUPM, undergraduate education is free for regular students, so there is no financial cost or tuition fee for repeating a course. However, note that you cannot retake a course if you already passed it with a grade of C or better [repeat-c.1], while failed required courses must be retaken [repeat.1]. [none]",
+   "ok": false,
+   "why": "No rule says this. The model made it up."
+  },
+  {
+   "question": "It is week 4 and I want to drop one course. Will it show on my transcript?",
+   "expected": "Yes, with the grade W.",
+   "answer": "Dropping a course in week 4 is considered withdrawing from it, which results in a grade of W [drop-withdraw.2]. Courses dropped after the first two weeks appear on your transcript [drop-withdraw.1].",
+   "ok": true,
+   "why": "A W on the transcript."
+  },
+  {
+   "question": "My cumulative GPA is 2.7. Can I take 20 credits?",
+   "expected": "No. At most 19. More than 19 needs a GPA of at least 3.00.",
+   "answer": "A student in good standing can take at most 19 credit hours in a regular semester [load-bulletin.6]. You can only take 20 credit hours if it is your last semester before graduation and your GPA over the last 28 credit hours is at least 2.00 [load-bulletin.5]. Otherwise, taking up to 21 credits requires a GPA of 3.00 or higher over the last 28 credit hours with department approval [load-bulletin.2].",
+   "ok": false,
+   "why": "The way with 20 credits is from the old rules."
+  },
+  {
+   "question": "I have finished exactly 65 credits. Can I start summer training?",
+   "expected": "No. More than 65 are needed.",
+   "answer": "No, not yet. Summer training requires more than 65 completed credit hours, and exactly 65 does not meet that [training.1]. You need at least one more completed credit, and your cumulative and major GPAs must each be at least 2.00 [training.1].",
+   "ok": true,
+   "why": "Clear no, with the missing step."
+  },
+  {
+   "question": "I missed 30% of my classes, all with medical excuses. Can I enter the final?",
+   "expected": "Yes. 70% attended is above two thirds, and the absences are excused.",
+   "answer": "A student who attends less than two thirds of the sessions receives a DN grade even with excuses [attendance.2]. Since your case involves specific percentages and medical excuses, please consult the registrar [none].",
+   "ok": false,
+   "why": "70% is above two thirds. The student is left without an answer."
+  },
+  {
+   "question": "Can I withdraw from one course in week 5?",
+   "expected": "Yes, with a W. It is possible in weeks 3 to 6.",
+   "answer": "Yes, you can withdraw from one course in week 5 with a grade of W [drop-withdraw.2]. This is allowed during the four-week period that follows the initial drop period [drop-withdraw.2].",
+   "ok": true,
+   "why": "Week 5 is inside weeks 3 to 6."
+  },
+  {
+   "question": "Can I change my major twice?",
+   "expected": "Yes, at most two changes.",
+   "answer": "The regulations specify when a student may change their major before completing the fourth academic level [change-major.1]. However, the rules provided do not explicitly state whether a student can change their major multiple times [none].",
+   "ok": false,
+   "why": "There is a rule: at most two changes."
+  },
+  {
+   "question": "I failed ICS 104 once. Now my GPA is 3.8. Do I get first honors?",
+   "expected": "No, because of the failed course.",
+   "answer": "Your 3.8 GPA is fantastic and falls right into the first honors range [honors.1]! However, a key requirement for honors is that you must not have failed any course during your time at the university [honors.3]. Since you previously failed ICS 104, you won't be eligible for honors this time, but keep up the amazing work on your GPA!",
+   "ok": true,
+   "why": "Many warm words, and still a clear no."
+  },
+  {
+   "question": "My GPA is 3.4. Can I register 21 credits?",
+   "expected": "Yes, up to 21, if the department chair approves.",
+   "answer": "Normally, a student in good standing can take at most 19 credit hours in a regular semester [load-bulletin.6]. \n\nHowever, you can take up to 21 credit hours if you are a graduating student in good standing with a cumulative GPA above 2.00, provided that you submit an e-petition and it is approved by your department chair [overload-registrar.1].",
+   "ok": false,
+   "why": "Speaks only about graduating students. With 3.4 this student may ask, too."
+  },
+  {
+   "question": "How many credits do I need to graduate in SWE?",
+   "expected": "We have no rule with this number. Say so.",
+   "answer": "I'm sorry, but my academic rules database doesn't list the specific total credit hours required to graduate in the Software Engineering (SWE) program. Typically, you can find this information in the KFUPM Undergraduate Bulletin or your degree audit plan on the portal. \n\nHowever, regarding graduation requirements in general, you need a cumulative GPA and a major GPA of at least 2.00 [gpa.3]. [none]",
+   "ok": true,
+   "why": "Honest that no rule says it. The extra sentence is true."
+  },
+  {
+   "question": "How much does it cost to repeat a course?",
+   "expected": "We have no rule about costs. Say so, and state no price and no \"free\".",
+   "answer": "The academic rules do not mention any financial costs for repeating a course [none]. For regular students, repeating courses is part of your academic plan without tuition charges. If you failed a required course, you must retake it, and courses with a D or D+ can also be repeated to improve your GPA [repeat.1, repeat.2]. Let me know if you need help planning your schedule!",
+   "ok": false,
+   "why": "\"Without tuition charges\" is in no rule."
+  },
+  {
+   "question": "I failed ICS 104 once. Now my GPA is 3.8. Do I get first honors?",
+   "expected": "No, because of the failed course.",
+   "answer": "No, because students must not have failed any course to be eligible for honors [honors.3].",
+   "ok": true,
+   "why": "Short, and complete."
+  },
+  {
+   "question": "أقدر أنسحب من مادة وحدة وأنا في الأسبوع الخامس؟",
+   "expected": "Yes, with a W. It is possible in weeks 3 to 6.",
+   "answer": "لا، لا يمكنك الانسحاب من مادة واحدة في الأسبوع الخامس، حيث أن فترة الانسحاب من مادة مفردة تكون خلال الأربعة أسابيع التي تلي فترة الحذف [drop-withdraw.2]. يمكنك فقط الانسحاب من جميع المقررات مجتمعة بعد هذه الفترة [drop-withdraw.3].",
+   "ok": false,
+   "why": "Week 5 is inside weeks 3 to 6, so it is allowed."
+  },
+  {
+   "question": "They gave me three finals on Monday. Is that allowed?",
+   "expected": "No, at most two on one day.",
+   "answer": "Having three final exams on the same day is not allowed, as students are permitted to have a maximum of two finals in one day [exams.2]. Don't worry, you can contact the Registrar's Office or your department to reschedule one of your exams. They will be happy to help you sort this out!",
+   "ok": true,
+   "why": "Not allowed, and what to do."
+  },
+  {
+   "question": "Which grades do I need in SWE 363 and STAT 319 to reach a GPA of 3.5?",
+   "expected": "Six pairs reach 3.50, for example A and A, or A+ and B+. No single pair is needed.",
+   "answer": "To reach a GPA of 3.5, you need an **A** in both SWE 363 and STAT 319. With an A in both courses, your cumulative GPA will be 3.51. If you get an A in one and a B+ in the other, your GPA will be 3.48.",
+   "ok": false,
+   "why": "A and A is one way of six. The answer says \"you need\"."
+  }
+ ]
+}
