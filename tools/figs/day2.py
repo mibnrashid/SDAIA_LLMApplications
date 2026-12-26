@@ -113,11 +113,11 @@ def middle():
     s = Svg(640, 400, 'Accuracy is high when the answer is in the first or last document, low in the middle')
     s.line(70, 330, 620, 330, head=False)
     s.line(70, 330, 70, 30, head=False)
-    s.path('M95,95 C190,215 260,285 345,285 C440,285 520,240 595,150', 'teal', head=False, width=6)
+    s.path('M95,70 C210,190 270,290 365,290 C450,290 530,230 600,130', 'teal', head=False, width=6)
     s.line(70, 252, 620, 252, 'coral', head=False, dash=True, width=3)
-    s.text(612, 242, 'no documents at all: 56%', 18, True, 'end', 'coral')
-    s.text(118, 80, 'found', 20, True, 'start', 'teal')
-    s.text(345, 312, 'worse than knowing nothing', 18, True, tone='coral')
+    s.text(84, 244, 'no documents\nat all: 56%', 17, True, 'start', 'coral')
+    s.text(122, 72, 'found', 20, True, 'start', 'teal')
+    s.text(365, 318, 'below the line', 18, True, tone='coral')
     s.text(95, 358, 'first', 18)
     s.text(345, 358, 'place of the document with the answer', 18)
     s.text(600, 358, 'last', 18)
@@ -263,14 +263,14 @@ def summaries():
 
 @fig('sessions', wide=True)
 def sessions():
-    s = Svg(940, 300, 'The login opens one drawer')
+    s = Svg(940, 304, 'The login opens one drawer')
     s.box(10, 30, 210, 90, 'Login', 'student D-001', 'alt', 20)
     s.box(10, 180, 210, 90, 'Chat', '"hi, I am Sara"', 'warm', 20)
     s.line(225, 75, 400, 75, 'teal', width=4)
     s.text(312, 60, 'opens', 18, True, tone='teal')
     s.line(225, 225, 330, 165, 'coral', head=False, dash=True)
     s.cross(346, 156, 12)
-    s.text(300, 268, 'a sentence is not a key', 18, True, tone='coral', anchor='start')
+    s.text(232, 292, 'a sentence is not a key', 18, True, tone='coral', anchor='start')
     for i, (n, d) in enumerate((('D-001', 'gpa 3.4, works Thursday'), ('D-002', 'closed'), ('D-003', 'closed'))):
         s.box(410, 34 + i * 82, 250, 68, n, d, 'amber' if not i else 'grey', 19)
     s.line(666, 68, 716, 68)
@@ -299,16 +299,16 @@ def rag():
     for x in (138, 288, 438, 588):
         s.line(x, 263, x + 19, 263)
     s.path('M740,200 L373,200 L373,216', 'teal', width=3)
-    s.text(560, 190, 'which pieces are near?', 17, True, tone='teal')
-    s.text(60, 190, 'every question', 18, True, tone='coral')
+    s.text(560, 188, 'which pieces are near?', 17, True, tone='teal')
+    s.text(10, 200, 'for every question', 18, True, 'start', 'coral')
     return s.out()
 
 
 @fig('webpage', wide=True)
 def webpage():
-    return cols(panel('the page, as a program sees it', 'Home  About  Admissions  Exams  Library  Contact  [[العربية]]\nWe use cookies to improve your experience. [Accept]\nYou are here: Home > Students > Registration\n**Confirming your registration.** Students who do not confirm by the deadline are dropped from all registered courses.\nRelated links: Exams | Calendar | Forms | News\nShare this page   Print   Was this page helpful?\n© 2026   Privacy   Sitemap   Exams archive', 'bad'),
+    return cols(panel('the page, as a program sees it', 'Home  About  Admissions  Exams  Library  Contact\nWe use cookies to improve your experience. [Accept]\nYou are here: Home > Students > Registration\n{{Confirming your registration. Students who do not confirm by the deadline are dropped from all registered courses.}}\nRelated links: Exams | Calendar | Forms | News\nShare this page   Print   Was this page helpful?\n© 2026   Privacy   Sitemap   Exams archive', 'bad'),
                 stack(panel('what belongs in the search', '**Confirming your registration**\nStudents who do not confirm by the deadline are dropped from all registered courses.', 'good'),
-                      panel('a search for "exam"', 'finds this page four times, and it says nothing about exams', 'warn')), widths='1.35fr 1fr')
+                      panel('a search for "exam"', 'finds this page three times, and it says nothing about exams', 'warn')), widths='1.35fr 1fr')
 
 
 @fig('table-head', wide=True)
@@ -360,8 +360,8 @@ def shared():
 def positions():
     s = Svg(640, 420, 'Sentences as positions on a map')
     s.rect(5, 5, 630, 410, 'none', 16)
-    pts = [(130, 110, 'Can I drop out of a class?', 'coral', 'start'), (165, 165, 'Withdrawing from a course', 'teal', 'start'), (120, 60, 'أريد أن أحذف مادة', 'teal', 'start'),
-           (330, 250, 'Changing your major', 'muted', 'start'), (400, 370, 'The library closes at ten tonight', 'muted', 'middle')]
+    pts = [(130, 110, 'Can I drop out of a class?', 'coral', 'start'), (250, 190, 'Withdrawing from a course', 'teal', 'start'), (120, 60, 'أريد أن أحذف مادة', 'teal', 'start'),
+           (400, 275, 'Changing your major', 'muted', 'start'), (110, 375, 'The library closes at ten tonight', 'muted', 'start')]
     for x, y, t, c, a in pts:
         s.dot(x, y, 9, c)
         if a == 'middle':
@@ -369,19 +369,19 @@ def positions():
         else:
             rtl = '\u0600' < t[0] < '\u06ff'
             s.text(x + 18 + (0 if not rtl else 0), y + 6, t, 18, c == 'coral', 'end' if rtl else 'start', rtl=rtl)
-    s.line(136, 122, 158, 154, 'teal', head=False, width=3)
-    s.line(140, 122, 392, 358, head=False, dash=True)
-    s.text(92, 148, '0.79', 18, True, tone='teal')
-    s.text(236, 320, '0.52', 18, True, tone='muted')
+    s.line(141, 118, 240, 183, 'teal', head=False, width=3)
+    s.line(129, 124, 111, 360, head=False, dash=True)
+    s.text(172, 172, '0.79', 18, True, tone='teal')
+    s.text(86, 262, '0.52', 18, True, tone='muted')
     return s.out()
 
 
 @fig('pairs', wide=True)
 def pairs():
     a = 'I want to drop a course'
-    return hbars([(f'{a}  /  Withdrawing from a course', .82, '0.82'), (f'{a}  /  أريد أن أحذف مادة', .71, '0.71, across two languages'),
-                  ('The bank of the river  /  The bank closed my account', .63, '0.63, one word with two meanings', 'amber'),
-                  (f'{a}  /  The library closes at ten tonight', .51, '0.51, nothing in common', 'coral')], top=1.35, width='25em')
+    return hbars([(f'{a}  /  Withdrawing from a course', .82, '0.82'), (f'{a}  /  أريد أن أحذف مادة', .71, '0.71  two languages'),
+                  ('The bank of the river  /  The bank closed my account', .63, '0.63  one word, two meanings', 'amber'),
+                  (f'{a}  /  The library closes at ten tonight', .51, '0.51  nothing shared', 'coral')], top=1.75, width='25em')
 
 
 @fig('opposites', wide=True)
@@ -433,7 +433,7 @@ def hybrid():
 def merge_worse():
     return cols(stack(panel('question', 'I missed 25% of my classes without an excuse. What happens?', 'warn'),
                       hbars([('by meaning', 20, '20 of 20'), ('by words', 16, '16 of 20', 'amber'), ('merged', 19, '19 of 20', 'coral')], top=27, width='7em')),
-                table([['', 'by meaning', 'by words', 'merged'], ['place of the right rule', '{{in the first three}}', '[[not found]]', '[[pushed out]]'], ['average (MRR)', '0.95', '0.59', '0.87']]), widths='1fr 1.1fr')
+                table([['', 'by meaning', 'by words', 'merged'], ['place of the right rule', '{{1}}', '[[not in the first 20]]', '[[7]]'], ['average (MRR)', '0.95', '0.59', '0.87']]), widths='1fr 1.1fr')
 
 
 @fig('rerank', wide=True)
@@ -577,8 +577,8 @@ def pipeline():
         if i < 5:
             s.line(x + 137, 108, x + 155, 108)
     s.path('M387,170 L387,250', 'coral')
-    s.path('M701,170 L701,226 L560,250', 'coral')
-    s.box(290, 236, 270, 56, '"I cannot find this. Ask the registrar."', '', 'warm', 16)
+    s.path('M701,170 L701,262 L606,262', 'coral')
+    s.box(270, 236, 330, 56, '"I cannot find this. Ask the registrar."', '', 'warm', 17)
     s.path('M544,170 L544,196 L470,230', 'coral')
     s.text(560, 206, 'found = false', 17, True, 'start', 'coral')
     s.text(376, 212, 'no', 18, True, 'end', 'coral')
@@ -590,3 +590,75 @@ def pipeline():
 @fig('tomorrow2')
 def tomorrow2():
     return chat([('user', 'Please register me in SWE 363, section 2.'), ('model', '[[I have successfully registered you]] in SWE 363, section 2. Please check your student portal for your updated schedule and fee details.')])
+
+
+@fig('change-rule', wide=True)
+def change_rule():
+    s = Svg(940, 300, 'What happens on the day a rule changes')
+    s.text(10, 30, 'Monday, 8:00: the minimum load changes from 12 to 13', 20, True, 'start')
+    for y, name, steps, end, tone in ((60, 'paste or search', ['edit one line'], 'answers 13 at 8:05', 'alt'),
+                                      (185, 'fine-tuned', ['write new\nexamples', 'train again', 'test again', 'swap the\nmodel'], 'days later', 'warm')):
+        s.text(10, y + 46, name, 19, True, 'start')
+        x = 190
+        for st in steps:
+            s.box(x, y, 122, 78, st, '', '' if tone == 'warm' else 'alt', 17)
+            s.line(x + 125, y + 39, x + 143, y + 39)
+            x += 146
+        s.box(x, y, 160, 78, end, '', tone, 17)
+    return s.out()
+
+
+@fig('pile', wide=True)
+def pile():
+    s = Svg(940, 300, 'Tokens for one question when the pile of documents grows')
+    s.text(10, 30, 'tokens in, for one question', 18, True, 'start')
+    rows = [('our 41 rules', '1,681', 8, '$0.50'), ('10 times more', '16,810', 56, '$5'), ('100 times more', '168,100', 560, '$50')]
+    s.text(925, 30, '1,000 questions', 18, True, 'end')
+    for i, (n, tk, w, c) in enumerate(rows):
+        y = 52 + i * 58
+        s.text(10, y + 28, n, 18, anchor='start')
+        s.fill(180, y, w, 42, 'coral', 5)
+        s.text(188 + w, y + 28, tk, 18, True, 'start')
+        s.text(925, y + 28, c, 20, True, 'end', 'coral')
+    s.line(10, 232, 930, 232, head=False, dash=True)
+    s.text(10, 270, 'search, any size', 18, True, 'start', 'teal')
+    s.fill(180, 244, 4, 42, 'teal', 2)
+    s.text(192, 272, '234', 18, True, 'start', 'teal')
+    s.text(925, 272, '$0.07', 20, True, 'end', 'teal')
+    return s.out()
+
+
+@fig('needles', wide=True)
+def needles():
+    cells = ['up to 21 credit hours', 'at least 12 credit hours', 'at most 15 credit hours', 'at most 8 credit hours', 'at least **13** credit hours', 'at most 19 credit hours', 'up to 20 credit hours', '16 or 17 credit hours', 'fewer than 13 credit hours']
+    return stack(cols(panel('easy to find', 'the menu of the cafeteria ... parking zones ... {{at least 13 credit hours}} ... opening hours of the gym', 'good')),
+                 panel('hard to find, and this is our rule book', ' ... '.join(f'[[{c}]]' if '**' not in c else '{{' + c.replace('**', '') + '}}' for c in cells), 'bad'))
+
+
+@fig('sizes', wide=True)
+def sizes():
+    return cols(panel('one sentence', 'The minimum load does not apply in [[that semester]].', 'bad'),
+                panel('one rule with its title', '{{Last semester before graduation}}\nIn the last semester before graduation a student may take up to 20 credit hours, or 9 in summer. This needs a GPA of at least 2.00 over the last 28 credit hours. The minimum load does not apply in that semester.', 'good'),
+                panel('the whole page', 'Minimum load ... Taking up to 21 credits ... Summer ... Warning or probation ... Last semester before graduation ... Maximum load ...  [[six topics, one position]]', 'bad'), widths='.8fr 1.5fr 1fr')
+
+
+@fig('two-prices', wide=True)
+def two_prices():
+    s = Svg(940, 290, 'Products placed between rather refuse and rather answer')
+    s.line(30, 150, 910, 150, head=False, width=4)
+    s.text(30, 40, 'rather refuse', 21, True, 'start', 'coral')
+    s.text(30, 66, 'a wrong answer is expensive', 17, anchor='start', tone='muted')
+    s.text(910, 40, 'rather answer', 21, True, 'end', 'teal')
+    s.text(910, 66, 'a refusal is annoying', 17, anchor='end', tone='muted')
+    for x, n, d, up in ((100, 'medicine dose', 'someone is hurt', 0), (280, 'loan conditions', 'a contract', 1), (450, 'our adviser', 'a missed deadline', 0), (640, 'help for a printer', 'try the next tip', 1), (830, 'film search', 'a boring evening', 0)):
+        s.dot(x, 150, 11, 'amber' if n != 'our adviser' else 'coral')
+        y = 106 if up else 196
+        s.text(x, y, n, 19, True)
+        s.text(x, y + 24, d, 16, tone='muted')
+    return s.out()
+
+
+@fig('scoreboard', wide=True)
+def scoreboard():
+    return hbars([('shared words, just counted', 13, '13 of 20', 'grey'), ('words, rare ones count more', 16, '16 of 20, MRR 0.59', 'amber'),
+                  ('both, merged', 19, '19 of 20, MRR 0.87', 'amber'), ('meaning', 20, '20 of 20, MRR 0.95')], top=29, width='17em')

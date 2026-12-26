@@ -47,7 +47,7 @@ Type: diagram
 Screen: fig:old-rule · The old number is still on a public page · The new one is on another page
 Notes: The model did not make 12 up. The university Bulletin still shows 12 on its page, and the registrar's page says 13. A model reads the web once, long before you ask, and it cannot see which of two pages is newer. Remember this picture, because our own search will fall into the same hole this afternoon.
 
-### 2.09 · Ask it about things nobody published
+### 2.09 · Ask it for exact facts
 Type: diagram
 Screen: fig:invented · Nobody gave it these facts · Notice how exact the wrong ones sound
 Notes: These are real replies to one-line questions about KFUPM. We could not find a source for any of the three, and neither could the model, but it wrote hours, prices and a list of reasons. Exact numbers make people stop checking. Ask the room which of the three a new student would act on without calling anyone.
@@ -57,10 +57,10 @@ Type: diagram
 Screen: fig:three-ways · Paste and search change what the model reads · Training changes the model
 Notes: Take the example of a new employee at the front desk. You can put the whole rule book in front of them for each question. You can put the right page in front of them. Or you can send them on a six month course and take the book away. Most products use the first two. We build the second one today, and measure it against the first.
 
-### 2.11 · Training teaches a style, not this week's rules
-Type: compare
-Screen: Fine-tuning is good at · a fixed way of answering, your labels, your tone, a small model doing one narrow job | Fine-tuning is bad at · rules that change in March, naming the page it read, forgetting something you now know is wrong
-Notes: Fine-tuning means more training on your own examples, usually hundreds or thousands of question and answer pairs. The model gets better at behaving like the examples. It does not become a place where you can look things up. When the minimum load changes from 12 to 13, you cannot open the model and edit one number. You collect new examples, train again and test again.
+### 2.11 · The day a rule changes
+Type: diagram
+Screen: fig:change-rule · Training is for a way of answering: your labels, your tone, one narrow job
+Notes: Fine-tuning means more training on your own solved examples, usually hundreds or thousands of them. The model gets better at behaving like the examples. It does not become a place where you can look things up. So when the number changes, there is no 12 inside it that you can find and edit. You write new examples, train and test again. With documents outside the model, you edit one line and the next answer is right.
 
 ### 2.12 · One job for each way
 Type: table
@@ -70,12 +70,12 @@ Notes: Ask them to cover the middle column and guess. The third row surprises pe
 ### 2.13 · We tried pasting everything
 Type: worked
 Screen: 41 rules that are valid today, in every request · 26 test questions: 26 right, and it said "not found" to all 6 that have no rule · Tokens in for one question: 1,681 · 1,000 questions: 1.68 million in and 57,000 out = $0.50 + $0.14 = $0.65 · Time: 0.8 seconds, the same as with four rules
-Notes: Be honest with them here, because many courses are not. For our 41 short rules, pasting everything works. It answered all 26 test questions, and it costs less than a dollar for a thousand of them. If your project has six pages of policy, do this, and spend your week on something else. Prices checked on 26 December 2026.
+Notes: Many courses skip this slide. For our 41 short rules, pasting everything works. It answered all 26 test questions, it was not slower, and a thousand questions cost less than a dollar. If your project has six pages of policy, do this and spend your week on something else. So why does anyone build a search? Because of the next slide. Prices checked on 26 December 2026.
 
 ### 2.14 · Then the pile grows
-Type: worked
-Screen: Our 41 rules: 1,681 tokens in · A whole university: perhaps 100 times more, 168,100 tokens · One question: 168,100 × $0.30 per million = $0.05 · 1,000 questions: $50, for text the model mostly ignores · With search: 234 tokens in, however big the pile is
-Notes: The 100 is a guess to make the sum easy, and you should put in your own number. The point is the last line. With search, the cost for each question stays the same when the pile grows, because you always send four pieces. The price is only one reason. The next act shows that a model also reads worse when you give it more. Price checked on 26 December 2026.
+Type: diagram
+Screen: fig:pile · Pasting costs more with every page you add · Search always sends four pieces
+Notes: The ten and the hundred are guesses to make the sum easy, a real rule book of a university may be anywhere in between. Do the last one on the board: 168,100 times $0.30 per million is 5 cents for a question, so $50 for a thousand. The green line does not move, because four pieces are four pieces. Money is only one reason. The next act shows that a model also reads worse when you give it more. Input prices only, checked on 26 December 2026.
 
 ### 2.15 · Paste or search?
 Type: table
@@ -112,18 +112,17 @@ Notes: Example numbers, and the students should do the sum: 400 + 1,200 + 600 + 
 ### 2.21 · Fill the window until something falls out
 Type: live
 Screen: visuals/context-window.html · Add turns until the course name falls out, then switch to "summarise"
-Notes: Press "add a turn" slowly and say what each block is. Around the sixth turn the first message leaves the window, and that message held the course name. Ask the room what the model will answer now to "which course did I want?". Then switch to summarise and do the same again. The course name survives, but the summary costs a little room each time.
+Notes: Press "add a turn" slowly and say what each block is. When turn 9 arrives there is no room left, and the first message leaves the window. That message held the course name. Ask the room what the model will answer now to "which course did I want?". Then switch to summarise. The course name comes back inside the summary, and the summary takes the room of about one turn. Add documents too, and see how fast they push the conversation out.
 
 ### 2.22 · More text, worse reading
 Type: diagram
 Screen: fig:middle · A published test: 20 documents, one of them holds the answer · With the answer in the middle, GPT-3.5 did worse than with no documents at all
 Notes: The study is called "Lost in the Middle", by Liu and others, published in 2024. They moved the document with the answer to different places. At the start or the end the model found it. In the middle, its score went under the score it had without any documents, which was 56%. So twenty helpful pages made it worse. The curve on the slide shows the shape, not exact values.
 
-### 2.23 · Are the new models better?
-Type: cards
-Screen: Longer before it breaks · In 2025 Chroma tested 18 newer models, and all of them got less reliable as the text grew | Similar is worse than unrelated · Text that looks like the answer and is not hurts more than random text | Our own small test · 41 rules, 26 questions, no mistakes. Our pile is still tiny
-Notes: The report is called "Context Rot" and it is worth reading, it is short. The middle card matters most for us. In a rule book every page looks like every other page: 12, 13, 15, 19, 20, 21, all of them credit hours. So our documents are the hard kind. That is a reason to send four good pieces and leave out the other thirty-seven.
-
+### 2.23 · Everything looks like the answer
+Type: diagram
+Screen: fig:needles · In 2025 Chroma tested 18 newer models: all got less reliable with longer text, and similar text hurt more than random text
+Notes: The report is called "Context Rot", and it is short enough to read tonight. Newer models hold on for longer than GPT-3.5 did, but the direction is the same. The lower box is why this matters for us. In a rule book every sentence is about credit hours, and only one of them is the minimum. In our own small test, 41 rules and 26 questions, pasting everything made no mistake. Our pile is tiny, so do not read too much into that. (cut first)
 ### 2.24 · Old text argues with new text
 Type: diagram
 Screen: fig:three-six · Same question, once with 3 sections and once with 6
@@ -132,11 +131,10 @@ Notes: With three sections only the old rule was in the window, so the model sai
 ### 2.25 · What the extra pages cost
 Type: worked
 Screen: You send 10 pages of 500 tokens: 5,000 tokens · The answer needed 2 of them: 1,000 tokens · 8,000 questions a day: 40 million tokens against 8 million · At $0.30 per million: $12.00 a day against $2.40 · In 30 days: $360 against $72
-Notes: The sum is easy, so let them do it. The interesting part is that nobody notices this on a laptop, where one question costs a fraction of a cent. It appears in the first monthly bill. And you pay the extra $288 for pages that make the answers worse. Price checked on 26 December 2026.
-
+Notes: The sum is easy, so let them do it. The interesting part is that nobody notices this on a laptop, where one question costs a fraction of a cent. It appears in the first monthly bill. And you pay the extra $288 for pages that make the answers worse. Price checked on 26 December 2026. (cut first)
 ### 2.26 · Four moves
 Type: diagram
-Screen: fig:four-moves · Every trick you will read about is one of these four
+Screen: fig:four-moves · Most tricks with a new name are one of these four
 Notes: Write it down: put facts in a file or a database, and bring back only what is needed. Select: search, and send four pieces. Compress: turn forty lines of chat into eight. Isolate: let a second call read the long thing and give back a short answer. New product names appear every month for these, so when you read about one, ask which of the four it is.
 
 ### 2.27 · Isolate: send someone else to read
@@ -156,7 +154,7 @@ Notes: The $0.03 is the list price for reused input on this model, checked on 26
 
 ### 2.30 · One clock breaks it
 Type: code
-Screen: # the first line is different every minute, so nothing after it can be reused | system = f"It is {now}. You answer questions about rules." + RULES | # the same text, in an order that can be reused | system = "You answer questions about rules." + RULES | user = f"It is {now}.\nQuestion: {question}"
+Screen: `system = f"It is {now}. You answer from these rules." + RULES` new every minute · `system = "You answer from these rules." + RULES` always the same · `user = f"It is {now}.\nQuestion: {question}"` clock moved here · With the clock in front, nothing after it can be reused.
 Notes: This is a real and very common bug. Somebody adds the date to the first line because the model does not know what day it is. That is a good reason, and a bad place. From that minute the whole request is new every time. Move the date down beside the question. The model reads it there just as well.
 
 ### 2.31 · Quick check: which move?
@@ -188,7 +186,7 @@ Notes: We ran this chat with a real model and wrote down the input tokens of eac
 
 ### 2.36 · Keep only the last turns
 Type: code
-Screen: history.append({"role": "user", "content": question}) | # two turns are four messages, plus the new question | to_send = [system] + history[-5:] | reply = llm.chat(to_send) | history.append({"role": "assistant", "content": reply.content})
+Screen: `history.append({"role": "user", "content": question})` · `to_send = [system] + history[-5:]` 2 turns + the new one · `reply = llm.chat(to_send)` · `history.append({"role": "assistant",` · `                "content": reply.content})` · The whole history stays in our list. Only the end of it is sent.
 Notes: Read it line by line. The full history stays in our list, we only send the end of it. The minus five means the last five items. The system message is added each time, because it is the first thing that would fall out. Ask what happens if someone writes minus four. Then the first message sent is an answer without its question.
 
 ### 2.37 · Then it forgot the course
@@ -203,7 +201,7 @@ Notes: We asked five times for a one-sentence summary of a short chat. All five 
 
 ### 2.39 · Keep facts as data
 Type: code
-Screen: facts = {} | # after each message, the form from Lab 1B finds new facts | facts = {"gpa": 3.4, "wants": ["SWE 363"], "not_wanted": ["ICS 353"], "busy": ["Thursday"]} | # send the facts, the last two turns, and the new question | system = INSTRUCTIONS + "\nKnown about this student: " + json.dumps(facts)
+Screen: `facts = {"gpa": 3.4,` · `         "wants": ["SWE 363"],` · `         "not_wanted": ["ICS 353"],` a wish, with its own name · `         "busy": ["Thursday"]}` · `system = INSTRUCTIONS + "\nKnown about this student: "` · `system += json.dumps(facts)` about 30 tokens · The form from Lab 1B fills this in after each message.
 Notes: This is the form from yesterday with a new job. Facts that software needs go in named fields. A number stays 3.4 forever, and it cannot turn into "a good GPA" after three summaries. "Not wanted" has its own field, so it cannot become a rule. Lab 2B keeps the GPA this way. The limit is clear too: a fact without a field is lost.
 
 ### 2.40 · What each one forgets
@@ -230,8 +228,8 @@ Notes: It suggests nuts, so allergies must be stored as data. The second one is 
 
 ### 2.44 · Preparing the documents
 Type: section
-Screen: 04 · Preparing the documents · Most bad answers start here, long before the model
-Notes: We decided to search first and send four pieces. So we need pieces. This act is about scissors, and it is the least glamorous part of the whole week. It also decides more than the choice of model does, and you will see one bad cut turn a right answer into a wrong one.
+Screen: 04 · Preparing the documents · From a web page to 43 pieces that make sense alone
+Notes: We decided to search first and send four pieces. So we need pieces. This act is about scissors, and nobody finds it exciting. But one bad cut turns a right answer into a wrong one, and you will see it happen with a real rule.
 
 ### 2.45 · RAG in one picture
 Type: diagram
@@ -241,8 +239,7 @@ Notes: RAG stands for retrieval-augmented generation. In plain words: look it up
 ### 2.46 · A web page is mostly not the rule
 Type: diagram
 Screen: fig:webpage · Left: what a program downloads · Right: what you want to search
-Notes: This page is made up, but every university page looks like it. Menus, cookie notice, "related links", and one useful sentence in the middle. If you store all of it, then a search for "exam" finds the menu of every page, because "Exams" is in every menu. Clean first. For our course the rules were rewritten as short clean text, one by one. That is slow, and for a small pile it gives the best result.
-
+Notes: This page is made up, but every university page looks like it. Menus, cookie notice, "related links", and one useful sentence in the middle. If you store all of it, then a search for "exam" finds the menu of every page, because "Exams" is in every menu. Clean first. For our course the rules were rewritten as short clean text, one by one. That is slow, and for a small pile it gives the best result. (cut first)
 ### 2.47 · A table without its head
 Type: diagram
 Screen: fig:table-head · We asked: how many seats are left in SWE 363? · Three tries each
@@ -269,9 +266,9 @@ Screen: fig:exception · Three tries each, always the same result
 Notes: The student has 6 credits left and graduates. On the left the model only received the piece with the rule. It answers "yes, 13", cites the right section, and it is wrong. On the right it received both pieces. Nothing in the left answer looks strange, so no user will report it. This is why cutting deserves an act of its own.
 
 ### 2.52 · Too small, too big
-Type: table
-Screen: Piece · What goes right · What goes wrong | One sentence · the search is very exact · "this does not apply in summer". What does not? | One rule with its title · it makes sense alone · you need documents with headings | A whole page · nothing is missing · one position for many topics, and you pay for all of it | Test it · cover the rest of the page and read the piece alone. Do you understand it?
-Notes: People ask for the best number of tokens. There is none, because it depends on how your documents are written. The last row works for any document: print five pieces and give them to someone who has not seen the page. If they ask "what is this about?", the model has the same question. Common starting points are 200 to 500 tokens, and then you measure.
+Type: diagram
+Screen: fig:sizes · Cover the rest of the page and read the piece alone. Do you understand it?
+Notes: The left piece is a real sentence from our rules. Which semester? Nobody knows, because the title stayed behind. The right one has six topics, so its position on the map is somewhere between all of them, and you pay for all of it. People ask for the best number of tokens. It depends on how your documents are written. A common starting point is 200 to 500, and then you print five pieces and give them to someone who has not seen the page.
 
 ### 2.53 · Overlap: say it twice
 Type: worked
@@ -280,13 +277,13 @@ Notes: Overlap means that the end of one piece is repeated at the start of the n
 
 ### 2.54 · Cut where the author cut
 Type: code
-Screen: head, body = text.split("---", 2)[1:]   # facts about the file, then the text | parts = body.split("\n## ")[1:]          # one part for each numbered rule | first_line, rest = part.strip().split("\n", 1) | id, _, title = first_line.partition(" · ") | sections.append(dict(id=id, title=title, text=rest.strip()))
+Screen: `head, body = text.split("---", 2)[1:]` file facts, then text · `parts = body.split("\n## ")[1:]` one part for each rule · `for part in parts:` · `    first_line, rest = part.strip().split("\n", 1)` · Our 17 files give 43 pieces.
 Notes: This is the cutting code of Lab 2A, and you will write the second line. The person who wrote the rules already decided where one ends and the next begins. A heading, a numbered article, a question in an FAQ: those are the best scissors. For our 17 files this gives 43 pieces with about 20 words each. They are short because the rules are short.
 
 ### 2.55 · A passport for each piece
 Type: code
-Screen: {"id": "load-registrar.1", | "title": "Minimum credit hours", | "text": "Every undergraduate must register for at least 13 credit hours each term.", | "source": "https://registrar.kfupm.edu.sa/faq/faq-registration/", | "retrieved": "2026-12-26", | "outdated": false}
-Notes: Cover the lines one at a time and ask what breaks without each. Without the id, the model cannot say where it read this. Without the title, the search loses the best words. Without the source, a student cannot check. Without the date, nobody knows that the page is two years old. The last line looks boring now. In Act 7 it is the hero of the day.
+Screen: `{"id": "load-registrar.1",` so that an answer can name it · `"title": "Minimum credit hours",` the best words for the search · `"text": "Every undergraduate must register ...",` · `"source": "https://registrar.kfupm.edu.sa/faq/...",` so that a student can check · `"retrieved": "2026-12-26",` when somebody last read the page · `"outdated": false}` keep an eye on this one · Everything except the text is there for the day something goes wrong.
+Notes: Cover the lines one at a time and ask what breaks without each. Without the id, the model cannot say where it read this. Without the title, the search loses the best words. Without the source, a student cannot check. Without the date, nobody knows that the page is two years old. The last line looks boring now. In Act 7 we will need it.
 
 ### 2.56 · Quick check: bad pieces
 Type: quiz
@@ -302,7 +299,7 @@ Notes: The question is "what is the minimum number of credits I must register?".
 
 ### 2.58 · Count the shared words
 Type: diagram
-Screen: fig:shared · The waitlist rule wins 6 to 3, thanks to "is", "the" and "of"
+Screen: fig:shared · The waitlist rule wins 6 to 3, with the help of "is", "the" and "of"
 Notes: The simplest search: how many words of the question are also in the rule? Count them together on the slide. The waitlist rule has six, and at least three of them mean nothing. Our rule has only three, but they are the ones that matter. So the wrong rule comes first. In Lab 2A you write this count yourself and get the same wrong winner.
 
 ### 2.59 · A rare word is worth more
@@ -323,7 +320,7 @@ Notes: Imagine a map where every sentence has a place, and sentences about the s
 ### 2.62 · What an embedding is
 Type: definition
 Screen: Embedding · A list of numbers that gives the position of a text. Texts that are used in similar ways get similar lists. · Ours have 3,072 numbers: [0.009, −0.002, −0.003, −0.034, 0.021, ...]
-Notes: These are the first five numbers of "Can I drop out of a class?" from our own run. No single number means anything to a person, so do not look for "the number for registration". Only the distance between two lists is useful. The embedding model learned this from huge amounts of text, by pulling texts together that belong together. It is a different and much cheaper model than the one that writes.
+Notes: These are the first five numbers of "Can I drop out of a class?" from our own run. Nobody can read them, and no single number stands for "registration". Only the distance between two lists is useful. The embedding model learned from huge amounts of text to give similar lists to texts that belong together. It is a separate model, and it costs much less than the one that writes.
 
 ### 2.63 · Walk on the map
 Type: live
@@ -337,7 +334,7 @@ Notes: This is cosine similarity, and it is the only formula you need today. Dra
 
 ### 2.65 · The same thing in Python
 Type: code
-Screen: def cosine(x, y): |     dot = sum(a * b for a, b in zip(x, y)) |     length_x = math.sqrt(sum(a * a for a in x)) |     length_y = math.sqrt(sum(b * b for b in y)) |     return dot / (length_x * length_y) | cosine([3, 4], [4, 3])   # 0.96
+Screen: `def cosine(x, y):` · `    dot = sum(a * b for a, b in zip(x, y))` 24 · `    length_x = math.sqrt(sum(a * a for a in x))` 5 · `    length_y = math.sqrt(sum(b * b for b in y))` 5 · `    return dot / (length_x * length_y)` · `cosine([3, 4], [4, 3])` 0.96 · The same four lines work for 3,072 numbers.
 Notes: Four lines and you have the heart of a search engine for meaning. In the lab you write the last line. Point at zip: it walks through both lists together, so 3 meets 4 and 4 meets 3. Everything else you will hear today, vector database, vector index, nearest neighbours, is about doing this fast when there are millions of texts.
 
 ### 2.66 · Real pairs, real numbers
@@ -385,7 +382,7 @@ Type: live
 Screen: visuals/rank-merge.html · Choose a question and see which rule wins
 Notes: These are the real lists from Lab 2A. Start with "minimum number of credits": the waitlist rule is first by words and nowhere by meaning, and our rule is second and first. Press merge and follow the green one. Then choose "I missed 25%". The word list is full of nonsense there, and the nonsense pushes the right rule down. That is the next slide.
 
-### 2.75 · On our questions, merging made it worse
+### 2.75 · On our questions, merging lost
 Type: diagram
 Screen: fig:merge-worse · 20 alone, 19 after merging · The word list was guessing, and the merge gave its guesses a vote
 Notes: Every article tells you that hybrid search is better, and we expected that too. We measured it, and it lost one question and its average place got worse. When one list has nothing good, its first places are random, and RRF cannot know that. With product codes in the questions the result would turn around. So this slide does not say "never merge". It says measure it on your own questions before you believe an article, or me.
@@ -412,7 +409,7 @@ Notes: Students arrive with a list of vector databases they read about and ask w
 
 ### 2.80 · Quick check: words or meaning?
 Type: quiz
-Screen: "error 0x80070005 when installing" · "my phone gets hot when I charge it" · "contracts signed by Al-Harbi in 2023" · Two scores: 8.2 from words, 0.79 from meaning. Which one is higher?
+Screen: The user types an error code: 0x80070005 · The user writes that the phone gets hot when it is charging · Contracts that Al-Harbi signed in 2023 · Two scores for one rule: 8.2 from words, 0.79 from meaning. Which is higher?
 Notes: Words, the code must match exactly. Meaning, the manual says "temperature rises". Neither alone: the name and the year are fields to filter on, and that is a normal database query. The last one cannot be answered, they are different scales. If someone starts to calculate, go back to the slide about places.
 
 ## Act 6 · Is the search any good?
@@ -429,7 +426,7 @@ Notes: Go through the four boxes. Found and written well, fine. Found but writte
 
 ### 2.83 · A test question for a search
 Type: code
-Screen: {"question": "Can I change my major twice?", | "sources": ["change-major.2"], | "expect": "answer"} | {"question": "How much is the parking fine on campus?", | "sources": [], | "expect": "abstain"}
+Screen: `{"question": "Can I change my major twice?",` · `"sources": ["change-major.2"],` the section that answers it · `"expect": "answer"}` · `{"question": "How much is the parking fine?",` · `"sources": [],` nothing we have answers it · `"expect": "abstain"}` so it must say so · No model is needed to check the search. It takes a second and costs nothing.
 Notes: A question, and the id of the section that answers it. No model is needed to check it, so this test is free and takes a second. Look at the second one. It has no answer in our rules, and that is on purpose, because users will ask it. "Abstain" means the right reaction is to say so. We wrote 26 of these, 20 with an answer and 6 without.
 
 ### 2.84 · In the first three, yes or no
@@ -440,22 +437,21 @@ Notes: We say "hit at three". The 3 is the number of pieces you plan to send to 
 ### 2.85 · How high on the list?
 Type: worked
 Screen: The same places: 1, 3, missing, 2 · Points: 1 ÷ 1 = 1, 1 ÷ 3 = 0.33, missing = 0, 1 ÷ 2 = 0.5 · Average: (1 + 0.33 + 0 + 0.5) ÷ 4 = 0.46 · This is MRR. Always first gives 1.0, always second gives 0.5
-Notes: MRR stands for mean reciprocal rank, which only means the average of one divided by the place. It tells you something hit@3 hides: two searches can both have 100% hit@3, and one of them puts the right rule first while the other always puts it third. If you send four pieces, hit@4 matters more. If you show one result to a user, MRR does.
+Notes: MRR stands for mean reciprocal rank, which only means the average of one divided by the place. Why a second number? Two searches can both have 100% hit@3, and one of them puts the right rule first while the other always puts it third. If you send four pieces, hit@4 matters more. If you show one result to a user, MRR does.
 
 ### 2.86 · Our scoreboard
-Type: table
-Screen: Search · In the first three, of 20 · MRR | Shared words, just counted · 13 · not measured | Words, rare ones count more · 16 · 0.59 | Meaning · 20 · 0.95 | Both, merged · 19 · 0.87
-Notes: This is Lab 2A in four lines, and your own numbers should be the same, because the vectors of the rules are saved. If yours are different, find out why before going on. Ask the room which one they would use on Monday morning. The answer is meaning, on this data, today. The table is also a good example of a slide for your presentation on Thursday.
+Type: diagram
+Screen: fig:scoreboard · The right rule in the first three, for the same 20 questions
+Notes: This is Lab 2A in four lines, and your own numbers should be the same, because the vectors of the rules are saved. If yours are different, find out why before going on. Ask the room which one they would use on Monday morning. The answer is meaning, on this data, today. The table is also a good example of a slide for your presentation on Thursday. MRR for the first line is missing because we did not measure it.
 
 ### 2.87 · Read every miss
 Type: table
 Screen: It missed · Because · Repair | "missed 25% of my classes" · the rule says "unexcused absence" · search by meaning | "major twice" · the answer is one line, "at most two changes" · put the title in the piece | two Arabic questions · no shared letters · embeddings that know Arabic | "25%" again, after merging · the word list was guessing · do not merge, or give words less weight
-Notes: Four misses are little enough to read, so read them. The number says how often it fails, and only reading says why. Notice that each repair is different, and none of them is "a better model". In your project, keep a list like this from the first day. It is also what you will be asked about in the presentation.
-
+Notes: Four misses are little enough to read, so read them. The number says how often it fails, and only reading says why. Notice that each repair is different, and none of them is "a better model". In your project, keep a list like this from the first day. It is also what you will be asked about in the presentation. (cut first)
 ### 2.88 · 20 of 20, and still a problem
 Type: diagram
 Screen: fig:perfect-cut · We cut the same rules every 300 characters, in the middle of words · The search still scores 20 of 20
-Notes: This was a surprise for us. We destroyed the headings, cut the text every 300 characters, and the search was still perfect. But look at the piece that it found. The exception is cut in the middle of the word "council". The number asks "was the right piece found?". It never asks "was the piece any good?". So use both: a number for every change, and your eyes on ten pieces.
+Notes: This was a surprise for us. We destroyed the headings, cut the text every 300 characters, and the search was still perfect. But look at the piece that it found. The exception is cut in the middle of the word "council". The number asks "was the right piece found?". It never asks "was the piece any good?". So after every change, run the number, and then read ten pieces yourself.
 
 ### 2.89 · Write twenty questions tonight
 Type: list
@@ -491,7 +487,7 @@ Notes: People relax when they see a source. But the model produces the id token 
 
 ### 2.95 · Let code check it
 Type: code
-Screen: sent = {s["id"] for s in sections}          # what we really put in the prompt | cited = [c.strip("[] ") for c in a.citations]   # it once wrote "[incomplete.1]" | bad = [c for c in cited if c not in sent] | if bad or not cited: |     return SORRY                           # nothing without a source reaches the student
+Screen: `sent = {s["id"] for s in sections}` what we really sent · `cited = [c.strip("[] ") for c in a.citations]` it once wrote "[incomplete.1]" · `bad = [c for c in cited if c not in sent]` · `if bad or not cited:` · `    return SORRY` · An answer without a checked source never reaches the student.
 Notes: Compare with what we sent in this request, not with the whole rule book. A rule that exists but was not in the window cannot be where the answer came from. The second line has a story: in one of our 26 test answers the model wrote the id with its brackets, and the check threw away a perfect answer. That is why you test the checks too. You write the third line in the lab.
 
 ### 2.96 · The source exists and says something else
@@ -502,7 +498,7 @@ Notes: You know this answer from the cut piece in Act 4: the student graduates w
 ### 2.97 · Two chances to say "I don't know"
 Type: diagram
 Screen: fig:two-gates · The first gate is free, the second one costs a call
-Notes: Follow three questions through the picture. The parking fine stops at the first gate, because no rule comes near it: the best score is 0.60. The cat question passes, since it talks about the dorm and the GPA and that sounds like our rules. Then the model reads the four sections and finds nothing about cats. The third question passes both. Use both gates, because each one catches what the other lets through.
+Notes: Follow three questions through the picture. The parking fine stops at the first gate, because no rule comes near it: the best score is 0.60. The cat question passes, since it talks about the dorm and the GPA and that sounds like our rules. Then the model reads the four sections and finds nothing about cats. The third question passes both. The first gate also saves the money for a call.
 
 ### 2.98 · Where would you put the line?
 Type: live
@@ -510,15 +506,14 @@ Screen: visuals/refuse-line.html · Drag the line and count both kinds of mistak
 Notes: Each dot is one of our 26 real questions, at the height of its best search score. Coral dots have no rule. Drag the line to 0.63 and both counts are zero, which looks wonderful. Then point at how narrow the gap is, 0.61 to 0.65. One new question will land in it. The Arabic question about coop is the lowest green dot, so a strict line hurts exactly the students who write in Arabic.
 
 ### 2.99 · Two mistakes with two prices
-Type: compare
-Screen: It answers and should not · a wrong rule, a missed deadline, a student who trusts nobody after that. Worse for medicine, law, money | It refuses and should not · a short walk to the registrar, and people stop using it. Worse for a film search or a help page
-Notes: You cannot push both to zero, you choose which one you prefer. Ask each team where their project stands. For our adviser we prefer refusing, and we make the refusal useful: it says who to ask. A refusal without a next step feels like a closed door. (cut first)
+Type: diagram
+Screen: fig:two-prices · Where does your project stand on this line?
+Notes: You cannot push both mistakes to zero, so you choose which one you prefer. Let each team put their project on the line and say why, one sentence each. Our adviser stands left of the middle: a wrong rule can cost a semester, and the registrar is a short walk away. When you prefer refusing, make the refusal useful. That is the next slide. (cut first)
 
 ### 2.100 · Sorry, but useful
 Type: diagram
 Screen: fig:sorry · All three refuse · Only one of them helps
-Notes: The third one comes from an extra task in Lab 2B. The code takes the titles of the nearest rules, even though they were not near enough, and shows them. Nothing is invented, because titles come from our data. The student sees what the assistant knows about and can ask again in better words.
-
+Notes: The third one comes from an extra task in Lab 2B. The code takes the titles of the nearest rules, even though they were not near enough, and shows them. Nothing is invented, because titles come from our data. The student sees what the assistant knows about and can ask again in better words. (cut first)
 ### 2.101 · A perfect citation for an old rule
 Type: diagram
 Screen: fig:old-perfect · Every check we built says yes
@@ -527,11 +522,11 @@ Notes: Now the trap from this morning. Go down the list of checks with them: a r
 ### 2.102 · A better prompt does not save it
 Type: worked
 Screen: 3 sections in the window, only the old rule is there: it says 12 · 6 sections, both rules are there: it says 12, and also 13 · Asked five times with both rules: both numbers, five times · Old rules removed from the pile: 13, and only 13
-Notes: Somebody always suggests adding "use the newest rule" to the prompt. But the model has to know which one is newest, and in the first case the new rule is not even there. How many sections we send decided whether the student saw 12 or both. That is not a design, that is luck. Only the last line is a repair.
+Notes: Somebody always suggests adding "use the newest rule" to the prompt. But the model has to know which one is newest, and in the first case the new rule is not even there. Look at the first two lines again. The student sees 12, or sees both, depending on whether we send three sections or six, and nobody chose three or six for that reason. The last line is the repair, and it happens before the prompt.
 
 ### 2.103 · Repair the data
 Type: code
-Screen: # at the top of the file, written by a person | outdated_sections: [load-bulletin.1, load-bulletin.5] | replaced_by: [load-registrar.1, overload-registrar.1] | # in the search, one line | sections = [s for s in everything if not s["outdated"]]
+Screen: `outdated_sections: [load-bulletin.1, load-bulletin.5]` a person wrote this in the file · `replaced_by: [load-registrar.1, overload-registrar.1]` · `sections = [s for s in everything` · `            if not s["outdated"]]` · Two marks and one line of code. After that, all our test questions about the load were right.
 Notes: A person marked two of our 43 sections as old, and one line of code leaves them out. That took a minute and it repaired something no prompt could. We keep the old sections in the file instead of deleting them, so that we can explain to a student why their friend was told 12 last year. You write the filter in the lab.
 
 ### 2.104 · Who tells you that a rule changed?

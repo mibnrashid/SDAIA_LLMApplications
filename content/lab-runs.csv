@@ -21,3 +21,5 @@ when,lab,kind,provider,key,seconds,errors,open checks,usage
 2026-12-27 00:32,1B,solved,google,paid used,23,0,0,27 calls · 987 tokens in · 961 tokens out · 14.8 s
 2026-12-27 00:32,2B,solved,google,paid used,27,0,0,"21 calls · 3,891 tokens in · 973 tokens out · 12.2 s"
 2026-12-27 00:33,1A,solved,google,paid used,51,0,0,"28 calls · 1,976 tokens in · 707 tokens out · 14.4 s"
+2026-12-27 00:37,2A,solved,claude,free,19,0,0,
+2026-12-27 00:38,2B,solved,claude,free,55,0,0,"21 calls · 10,523 tokens in · 3,331 tokens out · 30.7 s"

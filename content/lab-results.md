@@ -52,6 +52,8 @@ Keyword search missed "missed 25%", "major twice" and both Arabic questions. Mer
 - Best search score, 20 questions with a rule: 0.65 to 0.90. The 6 without: 0.57 to 0.61. A line at 0.63 separates them.
 - All 26 questions, four sections each: 26 of 26 in the first run, 25 of 26 in the second (it refused the Arabic coop question). Pasting all 41 current rules instead: 26 of 26, with 1,681 tokens in for each question instead of 234, and the same time (0.8 s).
 
+- Claude Haiku 5.5, whole notebooks: 2A 5 of 5 checks in 19 s, 2B 5 of 5 checks in 55 s (21 calls, 10,523 tokens in, 3,331 out).
+
 ## Not run
 
 - `groq`: **NOT RUN**, no key.
@@ -63,4 +65,4 @@ Keyword search missed "missed 25%", "major twice" and both Arabic questions. Mer
 | | Estimate |
 |---|---|
 | Paid Google key | under $0.30 so far |
-| Claude key | about 60 requests, under $0.15 |
+| Claude key | about 85 requests, under $0.20 |

@@ -25,3 +25,27 @@ Schema | A form with rules: which fields, which type, which values are allowed. 
 Pydantic | A Python library that describes a form as a class and checks data against it. | 1.100
 Repair | Sending the model its own wrong output with the error message, so that it can correct it. At most twice. | 1.105
 Valid rate, correct rate | Valid: the share of replies that fit the form. Correct: the share that say the right thing. You need both. | 1.109
+
+## Day 2
+
+Context engineering | Choosing what goes into the window for one request: which instructions, rules, old messages and tools, and in which order. | 2.18
+Fine-tuning | More training of a finished model on your own solved examples. Good for a way of answering, bad for facts that change. | 2.11
+Prompt caching | The provider reuses the beginning of a request if it is exactly the same as before, and charges less for it. | 2.28
+Short-term memory | The old messages that your code sends again, all of them or only the last ones. | 2.33
+Fact store | What the user told you, kept as data with field names and not as text. | 2.39
+RAG (retrieval-augmented generation) | Look it up first, then write from what was found. | 2.45
+Chunk | One piece of a document, small enough to search for and complete enough to understand alone. | 2.49
+Overlap | The end of one piece repeated at the start of the next, so that a sentence on the border stays whole somewhere. | 2.53
+Metadata | The facts about a piece: id, title, source, date, and whether it is outdated. | 2.55
+Keyword search, BM25 | Search by shared words, where a rare word counts more than a common one. | 2.59
+Embedding | A list of numbers that gives the position of a text. Texts used in similar ways get similar lists. | 2.62
+Cosine similarity | How much two lists of numbers point in the same direction: 1 the same, 0 a right angle. | 2.64
+Hybrid search | Asking the word search and the meaning search, then joining the two lists. | 2.72
+RRF (reciprocal rank fusion) | Joining lists by place: every list gives 1 ÷ (60 + place) points. | 2.73
+Reranker | A slower second look that reads the question and each found piece together and puts them in a better order. | 2.76
+Query rewriting | Turning a half sentence from a chat into a complete question before searching. | 2.78
+hit@3 | The part of the test questions whose right piece is among the first three results. | 2.84
+MRR (mean reciprocal rank) | The average of 1 ÷ place of the right piece. Always first gives 1, always second gives 0.5. | 2.85
+Grounded answer | An answer written only from the text in front of the model, with the source named. | 2.92
+Citation | The id of the piece an answer came from. The model writes it like any other word, so code has to check it. | 2.94
+Abstain | To say "I cannot find this" when no piece is close enough or none contains the answer. | 2.97

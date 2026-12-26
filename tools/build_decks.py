@@ -387,8 +387,9 @@ def highlight(code):
     def keep(m, cls):
         toks.append(f'<span class="{cls}">{m.group(0)}</span>')
         return f'\x00{len(toks) - 1}\x00'
-    code = re.sub(r'#.*$', lambda m: keep(m, 'c'), code)
-    code = re.sub(r'(&quot;|"|\')[^"\']*\1', lambda m: keep(m, 's'), code)
+    # one pass, so a # inside a string stays a string
+    code = re.sub(r'(&quot;|"|\')[^"\']*\1|#.*$',
+                  lambda m: keep(m, 'c' if m.group(0)[0] == '#' else 's'), code)
     code = re.sub(PY_KW, lambda m: keep(m, 'k'), code)
     code = re.sub(r'\b[a-zA-Z_][\w.]*(?=\()', lambda m: keep(m, 'f'), code)
     code = re.sub(r'(?<![\w\x00])\d+(?:\.\d+)?', lambda m: keep(m, 'n'), code)
