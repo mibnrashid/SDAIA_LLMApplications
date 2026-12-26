@@ -169,12 +169,12 @@ class Usage:
 
 
 class LLM:
-    def __init__(self, provider="google", model=None, base_url=None, api_key=None, max_wait=60, verbose=True):
+    def __init__(self, provider="google", model=None, base_url=None, api_key=None, max_wait=60, verbose=True, timeout=90):
         if provider not in PROVIDERS:
             raise ValueError(f"PROVIDER must be one of {list(PROVIDERS)}, not {provider!r}")
         self.provider, self.cfg = provider, PROVIDERS[provider]
         self.model = model or self.cfg["model"]
-        self.max_wait, self.verbose = max_wait, verbose
+        self.max_wait, self.verbose, self.timeout = max_wait, verbose, timeout
         self.usage = Usage()
         self._told = set()
         self._keys = [api_key] if api_key else find_keys(self.cfg["key"])
@@ -189,7 +189,7 @@ class LLM:
             print(f"Ready: {provider} · {self.model}")
 
     def _use(self, key):
-        self.client = OpenAI(api_key=key, base_url=self._url, timeout=90, max_retries=0)
+        self.client = OpenAI(api_key=key, base_url=self._url, timeout=self.timeout, max_retries=0)
 
     def _next_key(self, reason):
         """Move to the backup key, if there is one. True when we moved."""

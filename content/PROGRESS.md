@@ -1,6 +1,6 @@
 # Progress
 
-- [ ] Stage 1 · Set up
+- [x] Stage 1 · Set up
 - [ ] Stage 2 · Day 1 slides, with 3 revision passes
 - [ ] Stage 3 · Site, names list, pre-test
 - [ ] Stage 4 · Labs 1A and 1B, Day 1 notes
