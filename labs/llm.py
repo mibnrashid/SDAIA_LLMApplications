@@ -31,6 +31,8 @@ from pydantic import BaseModel, ValidationError
 #              prompt  = we put the schema in the prompt and check the reply ourselves
 # temperature: False   = the model ignores it or rejects it, so we never send it
 # effort:      the reasoning_effort words this provider accepts (empty = do not send)
+# quick:       what to send when no effort is asked for. Gemma writes pages of notes before a
+#              one-word answer unless we say "none"; with effort medium or high we let it think.
 PROVIDERS = {
     "google": dict(
         base_url="https://generativelanguage.googleapis.com/v1beta/openai/",
@@ -40,7 +42,7 @@ PROVIDERS = {
     "gemma": dict(
         base_url="https://generativelanguage.googleapis.com/v1beta/openai/",
         key="GEMINI_API_KEY", model="gemma-4-31b-it",
-        schema="prompt", temperature=True, effort=set(),
+        schema="prompt", temperature=True, effort=set(), quick="none",
         get_key="https://aistudio.google.com/apikey"),
     "groq": dict(
         base_url="https://api.groq.com/openai/v1",
@@ -68,6 +70,10 @@ class InvalidOutput(Exception):
     def __init__(self, message, raw=""):
         super().__init__(message)
         self.raw = raw
+
+
+class LimitReached(Exception):
+    """All requests of today are used up. Waiting a minute will not help."""
 
 
 def find_key(name):
@@ -220,6 +226,8 @@ class LLM:
                                           f"Use PROVIDER = 'gemma' to see its effect.")
         if effort and self.cfg["effort"]:
             args["reasoning_effort"] = effort if effort in self.cfg["effort"] else "low"
+        elif self.cfg.get("quick") and effort not in ("medium", "high"):
+            args["reasoning_effort"] = self.cfg["quick"]
 
         attempt = 0
         while True:
@@ -228,33 +236,53 @@ class LLM:
                 reply = client.chat.completions.create(**args)
                 self.usage.add(reply, time.time() - start)
                 self.finish_reason = reply.choices[0].finish_reason
-                return reply.choices[0].message
+                message = reply.choices[0].message
+                if message.content and "<thought>" in message.content:  # Gemma puts its notes in the answer
+                    message.content = re.sub(r"<thought>.*?(</thought>|$)\s*", "", message.content, flags=re.S)
+                return message
             except (RateLimitError, APITimeoutError, APIConnectionError, APIStatusError) as err:
                 status = getattr(err, "status_code", None)
                 if status in (401, 403, 429) and client is not self.client:
                     continue  # another thread already moved to the backup key
-                bad_key = status in (401, 403) or (status == 400 and "api key" in str(err).lower())
+                bad_key = status in (401, 403) or (status == 400 and "api key" in self._words(err).lower())
                 can_retry = status is None or status == 429 or status >= 500
                 wait = self._wait_time(err, attempt)
-                used_up = status == 429 and (attempt == retries or wait > self.max_wait)  # waiting will not help
+                today = status == 429 and bool(re.search("PerDay|per day", self._words(err)))
+                # a busy server, or one key and a full minute: stay a little over a minute before giving up
+                patient = retries and ((status or 0) >= 500 or (status == 429 and len(self._keys) < 2))
+                last = retries + 2 if patient else retries
+                used_up = status == 429 and (today or attempt >= last or wait > self.max_wait)
                 if (bad_key or used_up) and self._next_key("not accepted" if bad_key else "limit reached"):
                     attempt = 0
                     continue
-                if not can_retry or attempt == retries or wait > self.max_wait:
+                if today:
+                    raise LimitReached(f"Today's free requests for {self.model} are used up. Change PROVIDER in the first "
+                                       f"cell (gemma works with the same key), or continue tomorrow.") from None
+                if not can_retry or attempt >= last or wait > self.max_wait:
                     raise
                 if self.verbose:
-                    print(f"  {status or 'connection problem'}: waiting {wait:.0f} s, then trying again")
+                    why = "429, too many requests in one minute" if status == 429 else f"{status or 'connection problem'}"
+                    print(f"  {why}: waiting {wait:.0f} s, then trying again")
                 time.sleep(wait)
                 attempt += 1
 
     @staticmethod
-    def _wait_time(err, attempt):
+    def _words(err):
+        """Everything the service said. Google sends its errors in a list, and str(err) leaves that out."""
+        response = getattr(err, "response", None)
+        return str(err) + (" " + response.text if response is not None else "")
+
+    @classmethod
+    def _wait_time(cls, err, attempt):
         response = getattr(err, "response", None)
         header = response.headers.get("retry-after") if response is not None else None
         try:
             return float(header)
         except (TypeError, ValueError):
-            return 2 ** attempt * 2  # 2, 4, 8, 16 seconds
+            pass
+        backoff = min(20, 2 ** attempt * 2)  # 2, 4, 8, 16, 20 seconds
+        told = re.search(r"retry in ([\d.]+)s", cls._words(err))  # Google writes the seconds in the message
+        return max(backoff, float(told.group(1)) + 1) if told else backoff
 
     def _note(self, key, text):
         if self.verbose and key not in self._told:

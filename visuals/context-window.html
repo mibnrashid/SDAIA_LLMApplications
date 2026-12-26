@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>What fits in the window · Building Applications on Large Language Models</title>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/theme.css">
+  <link rel="stylesheet" href="../assets/visual.css">
+  <style>
+    .frame { fill: none; stroke: var(--ink); stroke-width: 4; }
+    .b-fix { fill: #e4e9f0; } .b-turn { fill: #cfeee1; } .b-key { fill: var(--coral); } .b-doc { fill: #fbe3b4; } .b-sum { fill: var(--teal); } .b-ans { fill: #fff; stroke: var(--border); stroke-width: 2; stroke-dasharray: 7 5; }
+  </style>
+</head>
+<body>
+<main class="v">
+  <header class="v__head">
+    <h1>What fits in the window</h1>
+    <p>A window of 3,000 tokens. The sizes are examples, the rule is real: what does not fit is not read. <a href="../index.html">Course home</a></p>
+  </header>
+  <div class="v__controls">
+    <button class="v__btn" id="turn" type="button">Add a turn</button>
+    <button class="v__btn" id="doc" type="button">Add a document</button>
+    <label for="how">When it is full</label>
+    <select id="how"><option value="drop">drop the oldest turn</option><option value="sum">summarise the oldest turns</option></select>
+    <button class="v__btn v__btn--ghost" id="reset" type="button">Start again</button>
+  </div>
+  <div class="v__scroll"><svg id="pic" viewBox="0 0 1100 306" role="img" aria-label="A window filling with blocks of text"></svg></div>
+  <p class="v__say" id="say" aria-live="polite"></p>
+</main>
+<script src="../assets/visual.js"></script>
+<script>
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); }, say = $('say');
+  var FIX = 340, ANS = 400, SIZE = 3000, TURN = 260, DOC = 520, X0 = 20, K = 1060 / SIZE, TOP = 42, H = 112;
+  var turns, docs, was = {};
+
+  function plan() {                                  // which blocks are inside, and which had to leave
+    var gone = 0, sum = function () { return $('how').value === 'sum' && gone ? 215 + 12 * gone : 0; };
+    while (gone < turns && FIX + ANS + sum() + docs * DOC + (turns - gone) * TURN > SIZE) gone++;
+    var b = [], x = X0, put = function (id, size, cls, text, small) { b.push({ id: id, x: x, y: TOP, w: size * K - 4, cls: cls, t: text, s: small, n: size }); x += size * K; };
+    put('fix', FIX, 'b-fix', 'instructions', FIX);
+    if (sum()) put('sum', sum(), 'b-sum', 'summary', sum());
+    for (var d = 0; d < docs; d++) put('d' + d, DOC, 'b-doc', 'document ' + (d + 1), DOC);
+    for (var i = gone; i < turns; i++) put('t' + i, TURN, i ? 'b-turn' : 'b-key', i ? 'turn ' + (i + 1) : 'SWE 363', i ? TURN : 'turn 1');
+    var used = b.reduce(function (a, c) { return a + c.n; }, 0);
+    b.push({ id: 'ans', x: X0 + 1060 - ANS * K, y: TOP, w: ANS * K, cls: 'b-ans', t: 'the answer', s: 'kept free' });
+    for (i = 0; i < gone; i++) b.push({ id: 't' + i, x: X0 + i * (TURN * K + 2), y: 204, w: TURN * K - 6, cls: i ? 'b-turn' : 'b-key', t: i ? 'turn ' + (i + 1) : 'SWE 363', s: i ? '' : 'turn 1', out: 1 });
+    return { b: b, gone: gone, used: used, sum: sum() };
+  }
+  function draw(ms) {
+    var p = plan(), from = [], to = [];
+    p.b.forEach(function (c) { var o = was[c.id] || { x: 1100, y: c.y, w: c.w }; from.push(o.x, o.y, o.w); to.push(c.x, c.y, c.w); });
+    V.glide(from, to, function (v) {
+      var s = '<text x="20" y="26" font-size="20" font-weight="700">The window: ' + SIZE.toLocaleString('en-US') + ' tokens, ' + p.used.toLocaleString('en-US') + ' in use</text>';
+      p.b.forEach(function (c, i) {
+        var x = v[i * 3], y = v[i * 3 + 1], w = v[i * 3 + 2], h = c.out ? 54 : H, lite = c.cls === 'b-key' || c.cls === 'b-sum' ? ' class="lite"' : '';
+        was[c.id] = { x: x, y: y, w: w };
+        s += '<rect class="' + c.cls + '" x="' + x + '" y="' + (y + (c.out ? 0 : 8)) + '" width="' + w + '" height="' + (h - (c.out ? 0 : 16)) + '" rx="8" opacity="' + (c.out ? .75 : 1) + '"/>' +
+          '<text' + lite + ' x="' + (x + w / 2) + '" y="' + (y + h / 2 + (c.s ? -2 : 7)) + '" text-anchor="middle" font-size="18" font-weight="700">' + c.t + '</text>' +
+          (c.s ? '<text' + (lite || ' class="mut"') + ' x="' + (x + w / 2) + '" y="' + (y + h / 2 + 19) + '" text-anchor="middle" font-size="17">' + c.s + '</text>' : '');
+      });
+      s += '<rect class="frame" x="16" y="' + TOP + '" width="1068" height="' + H + '" rx="12"/>';
+      s += '<text class="' + (p.gone ? 'cor' : 'mut') + '" x="20" y="190" font-size="19" font-weight="700">' + (p.gone ? (p.sum ? 'Now only inside the summary:' : 'Fell out. The model cannot see these:') : 'Nothing has left the window yet.') + '</text>';
+      s += '<text x="20" y="294" font-size="19">"Which course did I say I want?"   <tspan font-weight="700">' +
+        (!p.gone ? 'SWE 363.' : p.sum ? 'SWE 363. (from the summary)' : 'You have not mentioned a course yet.') + '</tspan></text>';
+      $('pic').innerHTML = s;
+    }, ms || 380);
+    say.textContent = !p.gone ? 'Turn 1 holds the course name. Keep adding until something has to leave.'
+      : p.sum ? 'The course name survives in ' + p.sum + ' tokens. The exact words of ' + p.gone + (p.gone > 1 ? ' turns are' : ' turn is') + ' gone.'
+      : 'The first message left, and the course name left with it. The student will say "but I told you".';
+    $('doc').disabled = docs >= 4; $('turn').disabled = turns >= 11;
+  }
+  $('turn').onclick = function () { turns = Math.min(11, turns + 1); draw(); };
+  $('doc').onclick = function () { docs = Math.min(4, docs + 1); draw(); };
+  $('how').addEventListener('change', function () { draw(); });
+  $('reset').onclick = function () { turns = 3; docs = 0; was = {}; draw(1); };
+  $('reset').click();
+})();
+</script>
+</body>
+</html>

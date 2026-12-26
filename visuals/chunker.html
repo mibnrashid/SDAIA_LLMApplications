@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Where to cut a document · Building Applications on Large Language Models</title>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/theme.css">
+  <link rel="stylesheet" href="../assets/visual.css">
+  <style>
+    .doc { font-size: 20px; line-height: 2.05; background: var(--card, #fff); border: 1px solid var(--border); border-radius: 12px; padding: 14px 20px; white-space: pre-wrap; }
+    .doc span { padding: 3px 0; }
+    .p0 { background: #eef2f7; } .p1 { background: #dfe6f5; }
+    .rule, .exc { font-weight: 700; text-decoration: underline 4px; text-underline-offset: 5px; text-decoration-skip-ink: none; } .rule { text-decoration-color: var(--teal-bright); } .exc { text-decoration-color: #f0a03c; }
+    .cut { display: inline-block; width: 0; height: 1.5em; vertical-align: middle; border-left: 5px solid var(--coral); margin: 0 3px; }
+    .twice { background: repeating-linear-gradient(135deg, #f9d2c3 0 7px, #fdeee7 7px 14px); }
+    .got { display: grid; grid-template-columns: 200px 1fr; gap: 12px; font-size: 18px; align-items: start; }
+    .got b { color: var(--text-muted); } .got div { border-left: 5px solid var(--teal); padding: 6px 14px; background: rgba(14,130,100,.07); border-radius: 6px; }
+    .got.bad div { border-color: var(--coral); background: rgba(232,96,60,.09); }
+    body.embed .doc { font-size: 17.5px; line-height: 1.68; padding: 6px 16px; }
+    body.embed .got { font-size: 17px; grid-template-columns: 170px 1fr; } body.embed .got div { padding: 4px 12px; line-height: 1.4; }
+    @media (max-width: 640px) { .got { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+<main class="v">
+  <header class="v__head">
+    <h1>Where to cut a document</h1>
+    <p>A real file with three rules about absence. Green is a rule, amber is its exception. <a href="../index.html">Course home</a></p>
+  </header>
+  <div class="v__controls">
+    <label for="size">Piece size</label><input id="size" type="range" min="83" max="523" step="10" value="423"><span class="v__val" id="sizev"></span>
+    <label for="over">Overlap</label><input id="over" type="range" min="0" max="150" step="10" value="0" style="width:170px"><span class="v__val" id="overv"></span>
+    <button class="v__btn v__btn--ghost" id="head" type="button" aria-pressed="false">Cut at headings</button>
+  </div>
+  <div class="doc" id="doc"></div>
+  <div class="got" id="got"><b>What the model gets</b><div id="piece"></div></div>
+  <p class="v__say" id="say" aria-live="polite"></p>
+</main>
+<script src="../assets/visual.js"></script>
+<script>
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); }, say = $('say');
+  var T = "attendance.1 · Unexcused absence\nA student with more than 20% unexcused absences in a course may not enter the final exam and receives the grade DN.\nattendance.2 · Absence with an excuse\nA student who attends less than two thirds of the sessions also receives DN, even with excuses. The college council may cancel the DN if it accepts the excuse.\nattendance.3 · What DN does to the GPA\nDN counts as 0.00 grade points.";
+  var R = "A student who attends less than two thirds of the sessions also receives DN, even with excuses.", E = "The college council may cancel the DN if it accepts the excuse.";
+  var r0 = T.indexOf(R), r1 = r0 + R.length, e0 = T.indexOf(E), e1 = e0 + E.length, heads = false;
+
+  function cuts() {
+    var out = [], i;
+    if (heads) { [0, T.indexOf('attendance.2'), T.indexOf('attendance.3')].forEach(function (a, k, all) { out.push([a, all[k + 1] || T.length]); }); return out; }
+    var size = +$('size').value, step = size - Math.min(+$('over').value, size - 40);
+    for (i = 0; i < T.length; i += step) { out.push([i, Math.min(T.length, i + size)]); if (i + size >= T.length) break; }
+    return out;
+  }
+  function draw() {
+    var P = cuts(), marks = [0, T.length, r0, r1, e0, e1], html = '', i, k;
+    P.forEach(function (p) { marks.push(p[0], p[1]); });
+    marks = marks.filter(function (x, i) { return marks.indexOf(x) === i; }).sort(function (a, b) { return a - b; });
+    for (i = 0; i < marks.length - 1; i++) {
+      var a = marks[i], b = marks[i + 1], inside = [];
+      P.forEach(function (p, k) { if (p[0] <= a && b <= p[1]) inside.push(k); });
+      if (a && P.some(function (p) { return p[0] === a; })) html += '<i class="cut"></i>';
+      html += '<span class="' + (inside.length > 1 ? 'twice' : 'p' + inside[0] % 2) + (a >= r0 && b <= r1 ? ' rule' : a >= e0 && b <= e1 ? ' exc' : '') + '">' + V.esc(T.slice(a, b)) + '</span>';
+    }
+    $('doc').innerHTML = html;
+    var best = P[0], most = -1;                       // the piece that holds most of the rule
+    P.forEach(function (p) { var n = Math.min(p[1], r1) - Math.max(p[0], r0); if (n > most) { most = n; best = p; } });
+    var whole = best[0] <= r0 && best[1] >= r1, exc = Math.max(0, Math.min(best[1], e1) - Math.max(best[0], e0)), all = exc === e1 - e0 && best[0] <= e0;
+    var text = T.slice(best[0], best[1]), stored = P.reduce(function (n, p) { return n + p[1] - p[0]; }, 0);
+    $('piece').textContent = (best[0] ? '... ' : '') + (text.length > 215 ? text.slice(0, text.lastIndexOf(' ', 60)) + ' [...] ' + text.slice(text.indexOf(' ', text.length - 135)) : text) + (best[1] < T.length ? ' ...' : '');
+    $('got').className = 'got' + (whole && all ? '' : ' bad');
+    var extra = stored > T.length ? ' Overlap stores ' + Math.round(100 * (stored / T.length - 1)) + '% more text.' : '';
+    say.textContent = heads ? '3 pieces. The author already marked where each rule ends, and the exception stays with its rule.'
+      : P.length + (P.length > 1 ? ' pieces. ' : ' piece. ') + (whole && all ? (best[1] - best[0] > 380 ? 'Nothing is cut, but the model also gets rules it did not need.' : 'The rule still has its exception.')
+        : whole && !exc ? 'The rule looks complete, and its exception is in another piece. The model will say: DN, no way out.'
+        : whole ? 'The exception is cut in the middle.' : 'The rule itself is cut in the middle.') + extra;
+    $('sizev').textContent = heads ? '–' : $('size').value; $('overv').textContent = heads ? '–' : $('over').value;
+    $('head').setAttribute('aria-pressed', heads);
+  }
+  ['size', 'over'].forEach(function (id) { $(id).addEventListener('input', function () { heads = false; draw(); }); });
+  $('head').onclick = function () { heads = !heads; draw(); };
+  draw();
+})();
+</script>
+</body>
+</html>

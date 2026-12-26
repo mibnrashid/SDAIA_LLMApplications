@@ -128,7 +128,7 @@
             <tr><td>400, API key not valid</td><td>The key was copied with a piece missing or with a space.</td><td>Copy it again with the copy button and replace the value.</td></tr>
             <tr><td>401 or 403</td><td>Google does not accept this key: it was deleted, blocked, or belongs to an account that is not allowed.</td><td>Make a new key. If it happens again, use a personal Gmail account.</td></tr>
             <tr><td>403, key reported as leaked</td><td>Somebody found the key in a public place, and Google closed it.</td><td>Make a new key, and find out where the old one was visible.</td></tr>
-            <tr><td>429</td><td>Too many requests in one minute, or the free requests of today are used up.</td><td>Wait one minute. If it still says 429, change <code>PROVIDER</code> to <code>"gemma"</code> in the first cell. It uses the same key and has its own limit.</td></tr>
+            <tr><td>429</td><td>Too many requests in one minute, or the free requests of today are used up.</td><td>Wait one minute. The free key allows 15 requests a minute and 500 a day (checked 27 December), and a lab needs about 30. If it still says 429, change <code>PROVIDER</code> to <code>"gemma"</code> in the first cell. It uses the same key and has its own limit, but it is often slow or busy.</td></tr>
             <tr><td>500 or 503</td><td>Google is overloaded. It is not your fault.</td><td>Nothing. The notebook waits and tries again by itself.</td></tr>
             <tr><td>Secret access was not granted</td><td>Colab asked a question and it was closed or answered with no.</td><td>Run the cell again and allow access, or turn on Notebook access in Secrets.</td></tr>
           </tbody>

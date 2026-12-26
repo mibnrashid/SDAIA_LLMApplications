@@ -1,0 +1,370 @@
+{
+ "when": "2026-12-26",
+ "model": "gemini-3.5-flash-lite",
+ "runs": {
+  "first description": {
+   "M01": {
+    "intent": "check_seats",
+    "course": "SWE 363",
+    "credits": null,
+    "language": "en"
+   },
+   "M02": {
+    "intent": "ask_rule",
+    "course": null,
+    "credits": 21,
+    "language": "en"
+   },
+   "M03": {
+    "intent": "calculate_gpa",
+    "course": "MATH 208",
+    "credits": null,
+    "language": "en"
+   },
+   "M04": {
+    "intent": "write_petition",
+    "course": "COE 292",
+    "credits": null,
+    "language": "en"
+   },
+   "M05": {
+    "intent": "other",
+    "course": null,
+    "credits": null,
+    "language": "en"
+   },
+   "M06": {
+    "intent": "check_seats",
+    "course": "SWE 363",
+    "credits": null,
+    "language": "en"
+   },
+   "M07": {
+    "intent": "ask_rule",
+    "course": "PHYS 101",
+    "credits": null,
+    "language": "en"
+   },
+   "M08": {
+    "intent": "calculate_gpa",
+    "course": null,
+    "credits": null,
+    "language": "en"
+   },
+   "M09": {
+    "intent": "write_petition",
+    "course": null,
+    "credits": 21,
+    "language": "en"
+   },
+   "M10": {
+    "intent": "other",
+    "course": null,
+    "credits": null,
+    "language": "en"
+   },
+   "M11": {
+    "intent": "ask_rule",
+    "course": "MATH 208",
+    "credits": null,
+    "language": "en"
+   },
+   "M12": {
+    "intent": "check_seats",
+    "course": "COE 292",
+    "credits": null,
+    "language": "en"
+   },
+   "M13": {
+    "intent": "check_seats",
+    "course": "SWE 206",
+    "credits": null,
+    "language": "ar"
+   },
+   "M14": {
+    "intent": "calculate_gpa",
+    "course": "STAT 319",
+    "credits": null,
+    "language": "ar"
+   },
+   "M15": {
+    "intent": "ask_rule",
+    "course": null,
+    "credits": 19,
+    "language": "ar"
+   },
+   "M16": {
+    "intent": "write_petition",
+    "course": "ICS 202",
+    "credits": null,
+    "language": "ar"
+   },
+   "M17": {
+    "intent": "other",
+    "course": null,
+    "credits": null,
+    "language": "ar"
+   },
+   "M18": {
+    "intent": "ask_rule",
+    "course": null,
+    "credits": null,
+    "language": "ar"
+   },
+   "M19": {
+    "intent": "check_seats",
+    "course": "MATH 102",
+    "credits": null,
+    "language": "ar"
+   },
+   "M20": {
+    "intent": "calculate_gpa",
+    "course": "PHYS 101",
+    "credits": null,
+    "language": "ar"
+   },
+   "M21": {
+    "intent": "write_petition",
+    "course": "ICS 108",
+    "credits": null,
+    "language": "ar"
+   },
+   "M22": {
+    "intent": "check_seats",
+    "course": "MATH 208",
+    "credits": null,
+    "language": "arabizi"
+   },
+   "M23": {
+    "intent": "ask_rule",
+    "course": null,
+    "credits": null,
+    "language": "arabizi"
+   },
+   "M24": {
+    "intent": "calculate_gpa",
+    "course": "SWE 206",
+    "credits": null,
+    "language": "arabizi"
+   },
+   "M25": {
+    "intent": "ask_rule",
+    "course": "COE 292",
+    "credits": null,
+    "language": "en"
+   },
+   "M26": {
+    "intent": "ask_rule",
+    "course": "ICS 202",
+    "credits": null,
+    "language": "en"
+   },
+   "M27": {
+    "intent": "check_seats",
+    "course": "SWE 206",
+    "credits": null,
+    "language": "en"
+   },
+   "M28": {
+    "intent": "check_seats",
+    "course": null,
+    "credits": null,
+    "language": "en"
+   },
+   "M29": {
+    "intent": "other",
+    "course": "MATH 101",
+    "credits": null,
+    "language": "en"
+   },
+   "M30": {
+    "intent": "ask_rule",
+    "course": null,
+    "credits": 4,
+    "language": "en"
+   }
+  },
+  "better description": {
+   "M01": {
+    "intent": "check_seats",
+    "course": "SWE 363",
+    "credits": null,
+    "language": "en"
+   },
+   "M02": {
+    "intent": "ask_rule",
+    "course": null,
+    "credits": 21,
+    "language": "en"
+   },
+   "M03": {
+    "intent": "calculate_gpa",
+    "course": "MATH 208",
+    "credits": null,
+    "language": "en"
+   },
+   "M04": {
+    "intent": "write_petition",
+    "course": "COE 292",
+    "credits": null,
+    "language": "en"
+   },
+   "M05": {
+    "intent": "other",
+    "course": null,
+    "credits": null,
+    "language": "en"
+   },
+   "M06": {
+    "intent": "check_seats",
+    "course": "SWE 363",
+    "credits": null,
+    "language": "en"
+   },
+   "M07": {
+    "intent": "ask_rule",
+    "course": "PHYS 101",
+    "credits": null,
+    "language": "en"
+   },
+   "M08": {
+    "intent": "calculate_gpa",
+    "course": null,
+    "credits": null,
+    "language": "en"
+   },
+   "M09": {
+    "intent": "write_petition",
+    "course": null,
+    "credits": 21,
+    "language": "en"
+   },
+   "M10": {
+    "intent": "other",
+    "course": null,
+    "credits": null,
+    "language": "en"
+   },
+   "M11": {
+    "intent": "ask_rule",
+    "course": "MATH 208",
+    "credits": null,
+    "language": "en"
+   },
+   "M12": {
+    "intent": "check_seats",
+    "course": "COE 292",
+    "credits": null,
+    "language": "en"
+   },
+   "M13": {
+    "intent": "check_seats",
+    "course": "SWE 206",
+    "credits": null,
+    "language": "ar"
+   },
+   "M14": {
+    "intent": "calculate_gpa",
+    "course": "STAT 319",
+    "credits": null,
+    "language": "ar"
+   },
+   "M15": {
+    "intent": "ask_rule",
+    "course": null,
+    "credits": 19,
+    "language": "ar"
+   },
+   "M16": {
+    "intent": "write_petition",
+    "course": "ICS 202",
+    "credits": null,
+    "language": "ar"
+   },
+   "M17": {
+    "intent": "other",
+    "course": null,
+    "credits": null,
+    "language": "ar"
+   },
+   "M18": {
+    "intent": "ask_rule",
+    "course": null,
+    "credits": null,
+    "language": "ar"
+   },
+   "M19": {
+    "intent": "check_seats",
+    "course": "MATH 102",
+    "credits": null,
+    "language": "ar"
+   },
+   "M20": {
+    "intent": "calculate_gpa",
+    "course": "PHYS 101",
+    "credits": null,
+    "language": "ar"
+   },
+   "M21": {
+    "intent": "write_petition",
+    "course": "ICS 108",
+    "credits": null,
+    "language": "ar"
+   },
+   "M22": {
+    "intent": "check_seats",
+    "course": "MATH 208",
+    "credits": null,
+    "language": "arabizi"
+   },
+   "M23": {
+    "intent": "ask_rule",
+    "course": null,
+    "credits": null,
+    "language": "arabizi"
+   },
+   "M24": {
+    "intent": "calculate_gpa",
+    "course": "SWE 206",
+    "credits": null,
+    "language": "arabizi"
+   },
+   "M25": {
+    "intent": "ask_rule",
+    "course": "COE 292",
+    "credits": null,
+    "language": "en"
+   },
+   "M26": {
+    "intent": "ask_rule",
+    "course": "ICS 202",
+    "credits": null,
+    "language": "en"
+   },
+   "M27": {
+    "intent": "check_seats",
+    "course": "SWE 206",
+    "credits": null,
+    "language": "en"
+   },
+   "M28": {
+    "intent": "check_seats",
+    "course": null,
+    "credits": null,
+    "language": "en"
+   },
+   "M29": {
+    "intent": "other",
+    "course": "MATH 101",
+    "credits": null,
+    "language": "en"
+   },
+   "M30": {
+    "intent": "ask_rule",
+    "course": null,
+    "credits": 19,
+    "language": "en"
+   }
+  }
+ }
+}

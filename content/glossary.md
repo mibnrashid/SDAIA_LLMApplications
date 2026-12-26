@@ -18,10 +18,10 @@ Reasoning model | A model that writes hidden notes before its answer. Better on 
 System message | The part of a request where you, the developer, say what the application is and how it must behave. | 1.58
 Rate limit | How many requests or tokens you may use in a minute or a day. Over it, you get error 429. | 1.64
 API key | A password that tells the provider who is calling and who pays. It goes in Colab Secrets, never in a notebook. | 1.67
-Prompt | The text you send: the task, the rules, the examples and the data. Treat it like code, with versions and tests. | 1.77
-Few-shot | Putting a few solved examples in the prompt, so that the model copies the pattern. | 1.75
-JSON | A text format with names and values that programs can read. | 1.94
-Schema | A form with rules: which fields, which type, which values are allowed. | 1.97
-Pydantic | A Python library that describes a form as a class and checks data against it. | 1.99
-Repair | Sending the model its own wrong output with the error message, so that it can correct it. At most twice. | 1.104
-Valid rate, correct rate | Valid: the share of replies that fit the form. Correct: the share that say the right thing. You need both. | 1.108
+Prompt | The text you send: the task, the rules, the examples and the data. Treat it like code, with versions and tests. | 1.78
+Few-shot | Putting a few solved examples in the prompt, so that the model copies the pattern. | 1.76
+JSON | A text format with names and values that programs can read. | 1.95
+Schema | A form with rules: which fields, which type, which values are allowed. | 1.98
+Pydantic | A Python library that describes a form as a class and checks data against it. | 1.100
+Repair | Sending the model its own wrong output with the error message, so that it can correct it. At most twice. | 1.105
+Valid rate, correct rate | Valid: the share of replies that fit the form. Correct: the share that say the right thing. You need both. | 1.109

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Questions among the rules · Building Applications on Large Language Models</title>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/theme.css">
+  <link rel="stylesheet" href="../assets/visual.css">
+  <style>
+    .lab { paint-order: stroke; stroke: #fff; stroke-width: 5px; }
+    .dot { fill: #9db1c9; } .dot--on { fill: var(--teal); } .dot--right { stroke: var(--ink); stroke-width: 3; }
+    .ln { stroke: var(--teal); stroke-width: 3; } .q { fill: var(--coral); }
+    .card { fill: #f3f6fa; stroke: #d5dde7; } .card--right { fill: #ddf4ea; stroke: var(--teal); stroke-width: 2.5; }
+  </style>
+</head>
+<body>
+<main class="v">
+  <header class="v__head">
+    <h1>Questions among the rules</h1>
+    <p>43 rules from Lab 2A. Rules about the same thing stand close together, and your question lands among them. <a href="../index.html">Course home</a></p>
+  </header>
+  <div class="v__controls">
+    <label for="pick">Question</label><select id="pick"></select>
+    <button class="v__btn" id="mean" type="button" aria-pressed="true">By meaning</button>
+    <button class="v__btn" id="word" type="button" aria-pressed="false">By words</button>
+  </div>
+  <div class="v__scroll"><svg id="pic" viewBox="0 0 1100 316" role="img" aria-label="A map of 43 rules with a question among them"></svg></div>
+  <p class="v__say" id="say" aria-live="polite"></p>
+</main>
+<script src="../assets/visual.js"></script>
+<script src="data/day2.js"></script>
+<script>
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); }, say = $('say');
+  var ASK = ['Q15', 'Q17', 'Q19', 'Q07', 'Q13', 'Q18', 'Q21'], by = 'meaning', last = null;
+  var TOPIC = { attendance: 'absence', 'change-major': 'changing major', exams: 'exams', gpa: 'GPA', honors: 'honors', 'load-bulletin': 'how many credits', repeat: 'repeating a course', training: 'training', waitlist: 'waitlist', 'drop-withdraw': 'dropping a course', confirm: 'confirming', incomplete: 'incomplete', 'closed-sections': 'full sections' };
+  var X = function (r) { return 40 + r.x * 600; }, Y = function (r) { return 26 + r.y * 280; }, rule = {};
+  DAY2.rules.forEach(function (r) { rule[r.id] = r; });
+  ASK.forEach(function (id) { var q = find(id), o = document.createElement('option'); o.value = id; o.textContent = q.q; $('pick').appendChild(o); });
+  function find(id) { return DAY2.questions.filter(function (q) { return q.id === id; })[0]; }
+  function wrap(t, n) { var out = [''], w = t.split(' '); w.forEach(function (x) { if ((out[out.length - 1] + ' ' + x).length > n) out.push(x); else out[out.length - 1] += (out[out.length - 1] ? ' ' : '') + x; }); if (out.length > 2) out = [out[0], out[1].replace(/\W*\w*$/, '') + ' ...']; return out; }
+
+  function draw() {
+    var q = find($('pick').value), top = q[by].slice(0, 3), none = by === 'words' && !top[0][1];
+    var to = [X(q), Y(q)]; top.forEach(function (t) { to.push(X(rule[t[0]]), Y(rule[t[0]])); });
+    if (none) for (var i = 2; i < 8; i += 2) { to[i] = to[0]; to[i + 1] = to[1]; }
+    V.glide(last, to, function (v) {
+      last = v.slice();
+      var s = '', groups = {};
+      DAY2.rules.forEach(function (r) { var g = r.id.split('.')[0]; (groups[g] = groups[g] || []).push(r); });
+      if (!none) for (var i = 2; i < 8; i += 2) s += '<line class="ln" x1="' + v[0] + '" y1="' + v[1] + '" x2="' + v[i] + '" y2="' + v[i + 1] + '"/>';
+      DAY2.rules.forEach(function (r) {
+        var on = !none && top.some(function (t) { return t[0] === r.id; });
+        s += '<circle class="dot' + (on ? ' dot--on' : '') + (q.right.indexOf(r.id) >= 0 ? ' dot--right' : '') + '" cx="' + X(r) + '" cy="' + Y(r) + '" r="' + (on ? 11 : 7) + '"/>';
+      });
+      Object.keys(TOPIC).forEach(function (g) {
+        var rs = groups[g], x = rs.reduce(function (a, r) { return a + X(r); }, 0) / rs.length, y = Math.min.apply(0, rs.map(Y)) - 14;
+        s += '<text class="mut lab" x="' + Math.max(60, Math.min(590, x)) + '" y="' + Math.max(16, y) + '" text-anchor="middle" font-size="17">' + TOPIC[g] + '</text>';
+      });
+      s += '<circle class="q" cx="' + v[0] + '" cy="' + v[1] + '" r="13"/><text class="lite" x="' + v[0] + '" y="' + (v[1] + 6) + '" text-anchor="middle" font-size="17" font-weight="700">?</text>';
+      s += '<text x="672" y="18" font-size="19" font-weight="700">The three ' + (by === 'meaning' ? 'nearest rules' : 'rules with the best word score') + '</text>';
+      top.forEach(function (t, i) {
+        var r = rule[t[0]], y = 32 + i * 95, ok = q.right.indexOf(t[0]) >= 0;
+        if (none) return;
+        s += '<rect class="card' + (ok ? ' card--right' : '') + '" x="676" y="' + y + '" width="418" height="86" rx="10"/>' +
+          '<text x="688" y="' + (y + 25) + '" font-size="18" font-weight="700">' + (i + 1) + '. ' + t[0] + (r.old ? ' (old)' : '') + '</text><text x="1078" y="' + (y + 25) + '" text-anchor="end" font-size="19" font-weight="700" class="teal">' + t[1].toFixed(2) + '</text>';
+        wrap(r.title + ': ' + r.text, 47).forEach(function (l, k) { s += '<text x="688" y="' + (y + 50 + k * 23) + '" font-size="17">' + V.esc(l) + '</text>'; });
+      });
+      if (none) s += '<text class="cor" x="672" y="80" font-size="19" font-weight="700">Every rule gets 0 points.</text><text x="672" y="110" font-size="18">The question and the rules share no letters.</text>';
+      $('pic').innerHTML = s;
+    }, 420);
+    var hit = q.right.length && top.some(function (t) { return q.right.indexOf(t[0]) >= 0; });
+    say.textContent = !q.right.length ? 'No rule answers this one, and still three rules are "nearest". Something is always nearest.'
+      : none ? 'Word search is blind here. Switch back to meaning.'
+      : hit && !(by === 'words') ? 'The right rule (black ring) is among the three. Scores use all 3,072 numbers. The flat map only shows part of that.'
+      : hit ? 'Words are enough for this question: the right rule (black ring) is among the three.'
+      : 'The right rule (black ring) is not among the three. The words do not match, although the meaning does.';
+    $('mean').setAttribute('aria-pressed', by === 'meaning'); $('word').setAttribute('aria-pressed', by === 'words');
+  }
+  $('pick').addEventListener('change', draw);
+  $('mean').onclick = function () { by = 'meaning'; draw(); };
+  $('word').onclick = function () { by = 'words'; draw(); };
+  draw();
+})();
+</script>
+</body>
+</html>

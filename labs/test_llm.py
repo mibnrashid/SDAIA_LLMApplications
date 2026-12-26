@@ -32,11 +32,13 @@ class Fake(BaseHTTPRequestHandler):
         body = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
         Fake.seen.append(body)
         step = Fake.plan.pop(0) if Fake.plan else "ok"
-        if isinstance(step, int):
-            self.send_response(step)
-            self.send_header("retry-after", "0")
+        if isinstance(step, (int, tuple)):
+            status, text = step if isinstance(step, tuple) else (step, "planned")
+            self.send_response(status)
+            if isinstance(step, int):
+                self.send_header("retry-after", "0")
             self.end_headers()
-            self.wfile.write(b'{"error":{"message":"planned"}}')
+            self.wfile.write(json.dumps([{"error": {"message": text}}]).encode())  # in a list, as Google does it
             return
         msg = step if isinstance(step, dict) else {"role": "assistant", "content": step}
         out = {"id": "x", "object": "chat.completion", "created": 0, "model": body["model"],
@@ -91,6 +93,14 @@ def test_effort_words(make):
     assert "reasoning_effort" not in Fake.seen[0]
 
 
+def test_gemma_answers_without_its_notes(make):
+    gemma = make("gemma", "<thought>* Jeddah is by the sea.\nFinal choice: Coral.</thought>Coral", "ok")
+    assert gemma.ask("a name") == "Coral"
+    assert Fake.seen[-1]["reasoning_effort"] == "none"
+    gemma.ask("a hard question", effort="high")
+    assert "reasoning_effort" not in Fake.seen[-1]
+
+
 def test_schema_goes_where_the_provider_wants_it(make):
     good = '{"intent":"rules","course":null,"credits":19}'
     make("groq", good).ask_json("x", Request)
@@ -129,6 +139,29 @@ def test_retries_429_and_500_but_not_400(make):
     with pytest.raises(Exception):
         m.ask("x")
     assert len(Fake.seen) == 1
+
+
+def test_one_key_waits_for_the_next_minute(make, monkeypatch):
+    waits = []
+    monkeypatch.setattr(L.time, "sleep", waits.append)
+    busy = (429, "Generate content requests per minute limit exceeded. Please retry in 31.5s.")
+    m = make("google", busy, (429, "per minute, Please retry in 55.3ms."), 429, 429, 429, 429, "at last")
+    assert m.ask("hi") == "at last"
+    assert waits[0] == 32.5 and waits[1] == 4
+
+
+def test_the_daily_limit_is_said_in_plain_words(make, monkeypatch):
+    monkeypatch.setattr(L.time, "sleep", lambda s: pytest.fail("waiting does not help here"))
+    with pytest.raises(L.LimitReached, match="used up"):
+        make("google", (429, "quotaId: GenerateRequestsPerDayPerProjectPerModel-FreeTier")).ask("hi")
+
+
+def test_the_daily_limit_in_googles_own_words(make, monkeypatch):
+    monkeypatch.setattr(L.time, "sleep", lambda s: pytest.fail("waiting does not help here"))
+    text = ("You exceeded your current quota. Quota exceeded for metric: generate_content_free_tier_requests, limit: 500, "
+            "description: Generate content requests per day limit exceeded on Free Tier. Please retry in 10h29m13.7s.")
+    with pytest.raises(L.LimitReached, match="used up"):
+        make("google", (429, text)).ask("hi")
 
 
 def test_tool_turn_keeps_the_hidden_signature(make):

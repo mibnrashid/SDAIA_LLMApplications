@@ -2,6 +2,7 @@
 
     python tools/check_slop.py            # all days
     python tools/check_slop.py 1          # one day
+    python tools/check_slop.py teacher_notes/day1.md index.html     # any text file: phrases and dashes only
 
 It finds suspects. It cannot tell you a slide is good. Fix each suspect by
 rewriting the idea, not by swapping one word. Exit code 1 while anything is left.
@@ -93,8 +94,26 @@ def check(day):
     return S, found
 
 
+def check_file(path):
+    text = open(path, encoding="utf-8").read()
+    if path.endswith(".html"):
+        text = re.sub(r"<(script|style)\b.*?</\1>", lambda m: "\n" * m[0].count("\n"), text, flags=re.S)
+        text = re.sub(r"<[^>]+>", "", text)
+    bad = 0
+    for n, line in enumerate(text.splitlines(), 1):
+        for name, rx in PATTERNS + [("long dash", re.compile("\u2014"))]:
+            for m in rx.finditer(line):
+                print(f"   {path}:{n}  {name:14} …{line[max(0, m.start() - 30):m.end() + 30].strip()}…")
+                bad += 1
+    print(f"{path}: {bad} suspects")
+    return bad
+
+
 def main():
     sys.stdout.reconfigure(encoding="utf-8")
+    files = [a for a in sys.argv[1:] if not a.isdigit()]
+    if files:
+        return 1 if sum([check_file(f) for f in files]) else 0
     days = [int(a) for a in sys.argv[1:]] or [d for d in range(1, 6)
             if os.path.exists(os.path.join(ROOT, "content", f"slides-day{d}.md"))]
     bad = 0

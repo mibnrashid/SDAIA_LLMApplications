@@ -137,7 +137,7 @@ def write_md(built, report):
             for k, o in enumerate(it['options']):
                 mark = ' ✔' if k == it['answer'] else ''
                 out.append(f'- {L[k]}. {o}{mark}')
-            out.append(f'- *Answer {it["letter"]} — {it["why"]}*')
+            out.append(f'- *Answer {it["letter"]}: {it["why"]}*')
             out.append('')
     out += ['## Pre-test ↔ post-test concept map', '', '| # | Concept | Pre-test | Post-test |', '|---|---|---|---|']
     for i, (a, b) in enumerate(zip(built['pretest'], built['posttest']), 1):

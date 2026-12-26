@@ -35,6 +35,11 @@ STATES = {
     'next-token': [click('many', 3), slide('temp', 0.2) + click('many'), slide('temp', 2) + click('many')],
     'tokens': [sel('pick', 0), sel('pick', 1), sel('pick', 3), sel('pick', 4) + click('cut')],
     'schema-gate': [sel('pick', 1), sel('pick', 0), sel('pick', 3), sel('pick', 2) + click('out'), sel('pick', 3) + click('out'), sel('pick', 1) + click('pat')],
+    'context-window': [click('turn', 7), click('reset'), click('turn', 7) + sel('how', 'sum'), click('doc', 3) + click('turn', 2)],
+    'chunker': [slide('size', 283), slide('size', 263), slide('size', 423), slide('size', 283) + slide('over', 150), click('head'), slide('size', 93)],
+    'meaning-map': [sel('pick', 'Q15'), sel('pick', 'Q15') + click('word'), sel('pick', 'Q17'), sel('pick', 'Q17') + click('word'), sel('pick', 'Q21'), sel('pick', 'Q19'), sel('pick', 'Q18')],
+    'rank-merge': [sel('pick', 'Q19') + click('go'), sel('pick', 'Q19'), sel('pick', 'Q07'), sel('pick', 'Q07') + click('go'), sel('pick', 'Q14') + click('go')],
+    'refuse-line': [slide('line', .70), slide('line', .63), slide('line', .58), slide('line', .80)],
 }
 
 

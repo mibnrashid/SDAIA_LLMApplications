@@ -48,3 +48,7 @@ Built 119 slides, then three passes. 118 left: 5 cut or merged, 3 new, 40 rewrit
 | 1.98 | The three backticks were drawn wrongly | Shown as they come back |
 
 `(cut first)` is in the Notes of 10 slides, `[STRETCH]` in 2.
+
+## After Lab 1A was run (27 December)
+
+1.66 now says the limit is 15 a minute, because the error message prints that number. New slide 1.68 shows the real bill of Lab 1A. Slides from 1.68 on moved by one; the tables above use the older numbers.

@@ -1,0 +1,23 @@
+when,lab,kind,provider,key,seconds,errors,open checks,usage
+2026-12-26 23:57,1B,solved,google,free only,89,1,0,"29 calls · 1,131 tokens in · 1,018 tokens out · 32.0 s"
+2026-12-27 00:06,2A,solved,google,free,14,0,0,
+2026-12-27 00:07,1B,solved,google,free only,349,1,0,"28 calls · 1,096 tokens in · 1,042 tokens out · 33.9 s"
+2026-12-27 00:07,1B,solved,google,free only,276,1,0,26 calls · 959 tokens in · 950 tokens out · 29.4 s
+2026-12-27 00:07,2A,solved,google,free,15,0,0,
+2026-12-27 00:08,2B,solved,google,paid used,61,0,0,"21 calls · 3,870 tokens in · 985 tokens out · 14.7 s"
+2026-12-27 00:10,1A,solved,google,paid used,73,0,0,"28 calls · 1,976 tokens in · 673 tokens out · 15.3 s"
+2026-12-27 00:12,1B,solved,google,free only,184,0,1,27 calls · 987 tokens in · 981 tokens out · 29.0 s
+2026-12-27 00:13,2B,solved,google,paid used,73,0,0,"21 calls · 3,925 tokens in · 968 tokens out · 20.0 s"
+2026-12-27 00:14,2A,unsolved,google,free,6,4,5,
+2026-12-27 00:15,1B,unsolved,google,paid used,49,0,5,"27 calls · 1,039 tokens in · 1,021 tokens out · 14.8 s"
+2026-12-27 00:15,2B,unsolved,google,paid used,50,0,5,"20 calls · 3,269 tokens in · 839 tokens out · 11.4 s"
+2026-12-27 00:15,1A,unsolved,google,paid used,68,0,5,"28 calls · 1,780 tokens in · 1,020 tokens out · 15.3 s"
+2026-12-27 00:16,2A,unsolved,google,free,6,0,5,
+2026-12-27 00:17,2A,solved,google,paid used,46,0,0,
+2026-12-27 00:17,2B,solved,google,paid used,57,0,0,"21 calls · 3,911 tokens in · 996 tokens out · 11.7 s"
+2026-12-27 00:17,1B,solved,claude,free,34,0,0,"26 calls · 11,506 tokens in · 1,445 tokens out · 23.2 s"
+2026-12-27 00:18,1A,solved,claude,free,93,0,0,"28 calls · 2,941 tokens in · 1,873 tokens out · 23.9 s"
+2026-12-27 00:20,1A,solved,google,free only,471,5,1,9 calls · 253 tokens in · 668 tokens out · 12.2 s
+2026-12-27 00:32,1B,solved,google,paid used,23,0,0,27 calls · 987 tokens in · 961 tokens out · 14.8 s
+2026-12-27 00:32,2B,solved,google,paid used,27,0,0,"21 calls · 3,891 tokens in · 973 tokens out · 12.2 s"
+2026-12-27 00:33,1A,solved,google,paid used,51,0,0,"28 calls · 1,976 tokens in · 707 tokens out · 14.4 s"

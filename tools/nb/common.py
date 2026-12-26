@@ -1,15 +1,13 @@
 """Shared building blocks for the lab notebooks.
 
-A lab is a list of Cell objects. Each code cell can contain TODO lines
-written as
+A lab is a module with META and CELLS. In a code cell, a line written as
 
     @@ <solved code> ||| <unsolved code with a # TODO comment>
 
-The builder writes the solved notebook with the left side and the
-unsolved notebook with the right side. Extra-task answer cells carry an
-explicit `unsolved=` source. Every cell also carries the spec columns
-used to generate content/notebooks-spec.md, so the spec and the
-notebooks are always in the same order.
+becomes the left side in the solved notebook and the right side in the
+unsolved one. The unsolved side always runs: it gives a wrong or empty
+result, never a crash, and the check cell below it says what is missing.
+Answers of the extra tasks carry their own `unsolved=` source.
 """
 
 REPO = 'mibnrashid/SDAIA_LLMApplications'
@@ -17,93 +15,93 @@ RAW = f'https://raw.githubusercontent.com/{REPO}/main'
 
 
 class Cell:
-    def __init__(self, kind, src, what, expect='—', breaks='—', unsolved=None, run=False, extra=False):
-        self.kind = kind            # 'md' or 'code'
-        self.src = src.strip('\n')
-        self.what = what
-        self.expect = expect
-        self.breaks = breaks
+    def __init__(self, kind, src, unsolved=None, tag=''):
+        self.kind, self.src, self.tag = kind, src.strip('\n'), tag
         self.unsolved = unsolved.strip('\n') if unsolved is not None else None
-        self.run = run              # Musa must run this on Colab before class
-        self.extra = extra
 
     @property
     def is_todo(self):
-        return '@@ ' in self.src
+        return any(l.lstrip().startswith('@@ ') for l in self.src.split('\n'))
 
     def source(self, solved):
         if self.unsolved is not None and not solved:
             return self.unsolved
         out = []
         for line in self.src.split('\n'):
-            stripped = line.lstrip()
-            if stripped.startswith('@@ '):
-                indent = line[:len(line) - len(stripped)]
-                left, right = stripped[3:].split(' ||| ', 1)
-                out.append(indent + (left if solved else right))
-            else:
-                out.append(line)
+            s = line.lstrip()
+            if s.startswith('@@ '):
+                left, right = s[3:].split(' ||| ', 1)
+                line = line[:len(line) - len(s)] + (left if solved else right)
+            out.append(line)
         return '\n'.join(out)
 
-    def todo_lines(self):
-        return [l.strip()[3:].split(' ||| ', 1)[1] for l in self.src.split('\n') if l.strip().startswith('@@ ')]
+
+def md(src):
+    return Cell('md', src)
 
 
-def md(src, what='Explains the next step', **kw):
-    return Cell('md', src, what, **kw)
+def code(src, **kw):
+    return Cell('code', src, **kw)
 
 
-def code(src, what, expect='—', breaks='—', **kw):
-    return Cell('code', src, what, expect, breaks, **kw)
+def extra(answer, start='# Your code here'):
+    """The answer of an extra task: only in the solved notebook."""
+    return Cell('code', answer, unsolved=start, tag='extra')
 
 
-def how_to_use(lab, title, goal, day_block, minutes, colab_gpu=True):
-    gpu = ('Switch the runtime to a **T4 GPU** first: *Runtime → Change runtime type → T4 GPU*.'
-           if colab_gpu else 'A GPU is not needed for this lab; the CPU runtime is fine.')
+def how_to_use(lab, title, goal, day, minutes, needs='your free key in Colab Secrets (the setup page on the course site shows how)'):
     return md(f'''# Lab {lab} · {title}
 
-**Building Applications on Large Language Models** · {day_block} · by **Musa Ibn Rashid**, SDAIA Academy
+**Building Applications on Large Language Models** · Day {day} · Musa Ibn Rashid, SDAIA Academy
 
-**Goal:** {goal}
+{goal}
 
-## How to use this notebook
+**You need:** {needs}. No graphics card.
 
-1. {gpu}
-2. Run the cells **from top to bottom** with *Shift + Enter*. Do not skip cells: later cells use variables from earlier ones.
-3. Cells with a **TODO** comment need **one line** from you. The cell right after each TODO is a check: it prints ✅ when your line is right, or a hint when it is not.
-4. Nobody writes a cell from empty. If you are stuck for more than five minutes, open the *solved* version of this notebook and compare.
-5. Colab forgets files when the session ends. If you come back later, run everything again from the top.
-6. The **Extra tasks** at the end are optional and are not graded.
+**How it works**
 
-Expected time: about {minutes} minutes in class; finish the rest at home.''',
-              'Title, goal and how to work through the notebook')
+1. Run the cells from top to bottom with *Shift + Enter*. Later cells use results from earlier ones.
+2. A line with **TODO** is yours. It is one or two lines, and the next cell prints ✅ or a hint.
+3. Stuck for five minutes? Open the solved version of this lab and compare.
+4. If you see *429: waiting*, too many requests went out in one minute. The notebook waits and goes on by itself.
+5. Colab forgets everything when you close it. Come back later, run again from the top.
 
-
-def gpu_check(fast_note='smaller settings'):
-    return code(f'''# GPU check, with a CPU fallback
-import os, torch
-DEVICE = "cuda" if torch.cuda.is_available() else "cpu"
-if DEVICE == "cuda":
-    print("✅ GPU:", torch.cuda.get_device_name(0))
-else:
-    print("⚠️ No GPU found. Runtime → Change runtime type → T4 GPU, then Runtime → Restart.")
-    print("   You can keep going on CPU: the notebook switches to {fast_note}.")
-# FAST mode shrinks data and epochs so everything still finishes on a CPU.
-FAST = DEVICE == "cpu" or os.environ.get("CVD_FAST") == "1"
-print("DEVICE =", DEVICE, "| FAST =", FAST)''',
-                'Detects the GPU; sets DEVICE and the FAST flag for the CPU fallback',
-                '"✅ GPU: Tesla T4" and "DEVICE = cuda | FAST = False" (on CPU: a warning and FAST = True)',
-                'No GPU assigned (Colab quota) → keep going in FAST mode, or try again later')
+About {minutes} minutes in class. The extra tasks at the end are for those who are ahead, or for tonight.''')
 
 
-def check(cond, ok, hint, setup=''):
-    """An assert cell that prints ✅ or a hint, never a traceback."""
-    body = (setup + '\n' if setup else '')
-    return code(f'''# Check
-{body}try:
-    assert {cond}
-    print({("✅ " + ok)!r})
-except Exception as e:
-    print({("❌ Not yet. Hint: " + hint)!r})''',
-                'Checks the TODO above and prints ✅ or a hint',
-                f'✅ {ok}', 'Prints the hint until the TODO line is right')
+def switch(more=''):
+    """The first code cell. The same five lines in every lab."""
+    return Cell('code', f'''PROVIDER = "google"  # @param ["google", "gemma", "groq", "claude", "local"]
+!pip -q install openai pydantic{more}
+!wget -q -nc {RAW}/labs/llm.py
+from llm import LLM
+llm = LLM(PROVIDER)''', tag='setup')
+
+
+def files(*paths, more=''):
+    """Downloads the course files and defines check(). Files that are already there are kept."""
+    listed = ''.join(f'\n    "{p}",' for p in paths)
+    return Cell('code', f'''# Course files for this lab, and the small function that checks your TODOs
+import json, os, urllib.request
+BASE = "{RAW}/"
+for path in [{listed}
+]:
+    if not os.path.exists(path):
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        urllib.request.urlretrieve(BASE + path, path)
+
+def check(test, good, hint):
+    try:
+        ok = test()
+    except Exception:
+        ok = False
+    print("✅ " + good if ok else "❌ Not yet. " + hint)
+{more}
+print("Files ready")''', tag='files')
+
+
+def check(test, good, hint):
+    return Cell('code', f'''# Check
+check(lambda: {test},
+      {good!r},
+      {hint!r})''', tag='check')

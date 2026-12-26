@@ -1,0 +1,21 @@
+{
+ "model": "gemma-4-31b-it",
+ "when": "2026-12-27 00:26",
+ "prompt": "Finish this sentence with a few words: The student opened the door and found",
+ "answers": {
+  "0.0": [
+   "the classroom empty.",
+   "the classroom empty.",
+   "the classroom empty.",
+   "the classroom empty.",
+   "the classroom empty."
+  ],
+  "1.5": [
+   "a surprise waiting for them.",
+   "a surprise waiting for them.",
+   "a surprise waiting for them.",
+   "the room completely empty.",
+   "an empty classroom."
+  ]
+ }
+}
