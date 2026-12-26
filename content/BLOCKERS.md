@@ -9,6 +9,7 @@
 - [x] KFUPM numbers confirmed by Musa: minimum 13, graduating maximum 21. The old 12 and 20 stay in the data as outdated sections.
 - [ ] **Rule texts are rewritten** from KFUPM pages read on 26 Dec 2026. Musa should skim `data/kfupm/rules/`.
 - [ ] `local` (Ollama) is not tested.
+- [ ] **Before Wednesday: read the 20 labels** in `labs/saved/graded_answers.json` (question, answer, ok, why). They were written while preparing the course, and slides 4.33 to 4.35 call them "our labels". If you change one, run `python tools/run_notebooks.py 4A --save`.
 
 ## Not pushed yet
 
@@ -20,6 +21,7 @@ GitHub is blocked on this wifi (26 Dec 2026, night). Every stage is committed on
 These need GitHub, so tonight they were tested with the local file only.
 
 - [ ] Lab 3B starts a small server inside Colab (`desk_server.py`, port 8765). Tested on this laptop only. Run its Part 1 once in Colab.
-- [ ] The first cells of every notebook download `labs/llm.py`, `labs/rules.py`, `labs/agent.py`, the rules and the saved files. Open Lab 1A from the site in Colab and run the first three cells.
+- [ ] Lab 4B, Part 7: the public Gradio link (`share=True`) in Colab. On the laptop the page works in Chrome.
+- [ ] The first cells of every notebook download `labs/llm.py`, `labs/rules.py`, `labs/agent.py`, `labs/testing.py`, the rules and the saved files. Open Lab 1A from the site in Colab and run the first three cells.
 - [ ] The names list, the tests, the project form and the results page against the **real** database. Supabase is also blocked on this wifi, so tonight they were tested in Chrome with a small fake server (`python tools/check_names.py`, 30 of 30 checks). On another network: open the pre-test, type the class code, add a test name, send, then look at the results page and remove the name in the Names tab.
 - [ ] Four links on the resources page did not open on this wifi: openai-python on GitHub, docs.ollama.com, modelcontextprotocol.io, genai.owasp.org.

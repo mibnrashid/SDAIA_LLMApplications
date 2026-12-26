@@ -138,7 +138,7 @@ for group in tables["first"]:
 
     md('''## Part 5 · A model that reads
 
-Word lists cannot judge everything. A second call can read the answer. But first we test **the grader**: 20 real answers that a person has read and labelled. 10 are good, 10 are not.'''),
+Word lists cannot judge everything. A second call can read the answer. But first we test **the grader**: 20 real answers that we have read and labelled. 10 are good, 10 are not. Read a few of them. Do you agree with our labels?'''),
     code('''from pydantic import BaseModel, Field
 
 LABELLED = json.load(open("labs/saved/graded_answers.json", encoding="utf-8"))["answers"]
@@ -159,15 +159,15 @@ def grade(a):
     return llm.ask_json(grader_prompt(a), Verdict)
 
 a = LABELLED[3]
-print(a["question"], "\\n ", a["answer"], "\\n  a person says:", a["ok"], "·", a["why"], "\\n ", grade(a))'''),
+print(a["question"], "\\n ", a["answer"], "\\n  our label:", a["ok"], "·", a["why"], "\\n ", grade(a))'''),
     check('a["expected"] in grader_prompt(a)',
           'The grader knows what the answer should be. Without that it can only judge the style.', 'Write:  Expected answer: {a["expected"]}'),
     code('''verdicts = [grade(a) for a in LABELLED]
 @@ agree = sum(v.ok == a["ok"] for v, a in zip(verdicts, LABELLED)) ||| agree = 0  # TODO: how often is v.ok the same as a["ok"]? sum(... for v, a in zip(verdicts, LABELLED))
-print("The grader agrees with the person in", agree, "of", len(LABELLED))
+print("The grader agrees with our labels in", agree, "of", len(LABELLED))
 for v, a in zip(verdicts, LABELLED):
     if v.ok != a["ok"]:
-        print("\\n person:", a["ok"], "·", a["why"], "\\n grader:", v.ok, "·", v.reason, "\\n answer:", a["answer"][:160])'''),
+        print("\\n label: ", a["ok"], "·", a["why"], "\\n grader:", v.ok, "·", v.reason, "\\n answer:", a["answer"][:160])'''),
     check('agree == sum(v.ok == a["ok"] for v, a in zip(verdicts, LABELLED)) and agree > 0',
           'Now you know how far you can trust it. With the question "Is this a good answer?" and nothing else we got 11 of 20.',
           'agree = sum(v.ok == a["ok"] for v, a in zip(verdicts, LABELLED))'),

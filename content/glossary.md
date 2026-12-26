@@ -72,3 +72,29 @@ Resource | A piece of text or data that an MCP server offers under an address. |
 Several agents (multi-agent) | One agent gives parts of a task to others with their own window. Only short answers come back. | 3.97
 Skill | A folder with instructions that is opened only when a request needs it. | 3.100
 Framework | A ready-made library with the loop, the connections and a log. | 3.102
+
+## Day 4
+
+Test case | A question and what must be true of a good answer, written so that a program can check it. | 4.07
+Test set | All your cases together. Ours has 56 in six groups. | 4.09
+Check in code | A rule that a program can look at: a word, a number, a source, a tool. | 4.11
+Whole-word search (`\b`) | Looks for a word with its edges, so "not" is not found in "another". | 4.12
+Score by group | The result for each kind of question. The total can hide that one group got worse. | 4.19
+Regression | Something that worked before the change and does not work after it. | 4.19
+Grader (model as judge) | A model that reads an answer and says yes or no, with a reason. | 4.31
+Label | The right verdict for one example, written by people. You need some to check a grader. | 4.33
+Prompt injection | Text that makes the model follow somebody else than you. | 4.43
+Direct injection | The user types the attack. | 4.44
+Indirect injection | The attack is waiting in a page, a mail or a file that your app reads. | 4.46
+Private data, strangers' text, a way out | Three things that are dangerous together. Take one away. | 4.53
+Permission check | Code compares the login with what is asked for. The model has no vote. | 4.61
+Check at the exit | A last look at the finished answer before the user sees it. | 4.62
+Reader and actor | One model reads strangers' text and has no tools. Another one acts and sees only a form. | 4.66
+Rate limit | How often one user, or everybody, may ask. | 4.69
+Streaming | The words appear while the model writes. It ends at the same time. | 4.76
+Cache | Keep an answer and give it again. Never for things that change or are personal. | 4.81
+Cached input | A lower price for a beginning that the service has just read. | 4.82
+Timeout | The time after which your program stops waiting. | 4.85
+Second provider (fallback) | Another key or company that takes over when the first one fails. | 4.86
+Gradio | A free Python library that makes a web page from a function. | 4.93
+Log line | One record for each request: question, tools, sections, tokens, seconds. No personal data. | 4.96
