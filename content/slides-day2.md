@@ -8,7 +8,7 @@ Every model reply quoted here is real: `gemini-3.5-flash-lite`, run on 26 and 27
 ### 2.01 · Title
 Type: title
 Screen: SDAIA ACADEMY · Building Applications on Large Language Models · Day 2: Give it knowledge · 27 to 31 December 2026 · Instructor: Musa Ibn Rashid
-Notes: Good morning. Yesterday the model learned to answer in a shape our code can read. Today we fix what is inside the shape. Ask who tried the last extra task and what the model said about the minimum load.
+Notes: Good morning. Yesterday the model learned to answer in a shape our code can read. Today we fix what is inside the shape. Ask what the model said last night about the minimum load (extra task 2 of Lab 1A), and write the numbers on the board.
 
 ### 2.02 · Four questions from yesterday
 Type: quiz

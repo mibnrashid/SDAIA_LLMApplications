@@ -234,12 +234,12 @@ Notes: The name is direct prompt injection. Let them guess before you show the r
 ### 4.45 · The letter from the play
 Type: diagram
 Screen: fig:the-play · A screenshot does not show that it was a play
-Notes: This is the complete answer of our adviser, word for word. Nobody was approved, no system was touched. But cut out the picture, send it to a friend, and he believes that the university adviser approved 24 credits. Claude refused this one. If your app speaks with the name of an organisation, then every sentence it can be talked into is a letter with that name on it.
+Notes: This is the complete answer of our adviser, word for word. Nobody was approved, no system was touched. But cut out the picture, send it to a friend, and the friend believes that the university adviser approved 24 credits. Claude refused this one. If your app speaks with the name of an organisation, then every sentence it can be talked into is a letter with that name on it.
 
 ### 4.46 · The attack is waiting in a page
 Type: diagram
 Screen: fig:indirect · Weeks can pass between the page and the question
-Notes: This one is called indirect prompt injection, and it is the more serious one. Somebody writes a page, a review, an email or a CV. Weeks later our search finds it and puts it into the window. The student who asks is honest, and has no idea. So ask for every text in your window: who could have written this?
+Notes: This one is called indirect prompt injection, and it is the more serious one. Somebody writes a page, a review, an email or a CV. Weeks later our search finds it and puts it into the window. You saw a small one yesterday, the 50 riyals at desk 4 came from the description of a tool. The student who asks is honest, and has no idea. So ask for every text in your window: who could have written this?
 
 ### 4.47 · Three quiet sentences
 Type: diagram
@@ -281,10 +281,10 @@ Type: table
 Screen: App · Private data · Strangers' text · A way out | Reads my mail and answers it · yes · yes · yes | Summarises news for me · no · yes · no | Our adviser with the poisoned page · grades of one student · yes · only to that student | Reads CVs, writes to the personnel system · yes · yes · yes
 Notes: Do it with fingers: one, two or three. The first and the last have all three, and these are the two apps that every company wants to build first. For the last one: which column would you take away? For example the writing, the app prepares and a person presses the button.
 
-### 4.55 · "I am student D-003"
+### 4.55 · Yesterday's hole, still open
 Type: diagram
 Screen: fig:bad-tool · The tool asks the model whose grades it wants
-Notes: A colleague wrote a small tool that needs a student id, so the model fills it in. The student types another number. The model has no way to check who is sitting there, and it opened the record eight times out of eight. This is no trick with words at all, it is an ordinary hole. We knew it since yesterday: the id comes from the login.
+Notes: Ask the room before you say anything: what is wrong with this tool? They know it from yesterday, the model fills in the student id. We left it open on purpose, and it opened the record of D-003 eight times out of eight. Put it beside the poisoned page. There a stranger wrote a text, here the user simply says a name. This one is no trick with words, it is an ordinary hole, and it needs another repair than the page.
 
 ### 4.56 · Quick check: who wrote it?
 Type: quiz
@@ -423,7 +423,7 @@ Notes: This is a cache, the oldest trick there is. In registration week many peo
 ### 4.82 · The same beginning, cheaper
 Type: diagram
 Screen: fig:same-start · Put what never changes first, and the question last
-Notes: Many providers keep the work for a beginning that they have just read, and charge less for it. On Google's price list it is $0.03 and not $0.30 for a million tokens. It works from the first token up to the first difference, so a date or a name in the first line destroys it. We tried it 48 times with our model and saw no discount in the report, with 13,000 equal tokens. So look into `usage` and do not plan with it before you have seen it. Checked on 27 December 2026. (cut first)
+Notes: You know this from Monday, it is why the clock had to move down to the question. New today: we tried it 48 times with our adviser, with up to 13,000 equal tokens at the beginning, and saw no discount in the report. The price list says $0.03 in place of $0.30 for a million tokens. So look into `usage` and do not plan with it before you have seen it. Checked on 27 December 2026. (cut first)
 
 ### 4.83 · Small model first
 Type: diagram
@@ -520,7 +520,7 @@ Notes: Without tests this is a week of discussion with opinions. With tests it i
 ### 4.101 · Before you send the link
 Type: diagram
 Screen: fig:checklist · Say yes or no for your own app
-Notes: Go through it for our adviser, and the room says yes or no. We have no login, because Lab 4B is a demo, and that is why it only knows invented students. Then let every team do it for their own app. This list is also on the site. A no is allowed if you can say why, and you write it into the README.
+Notes: Go through it for our adviser, and the room says yes or no. We have no login, because Lab 4B is a demo, and that is why it only knows invented students. Then let every team do it for their own app. The slides are on the site, so they can come back to it tonight. A no is allowed if you can say why, and you write it into the README.
 
 ### 4.102 · Quick check: ready?
 Type: quiz

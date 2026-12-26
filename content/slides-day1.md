@@ -254,7 +254,7 @@ Notes: Start low and go up only when your own test cases show a gain. We asked a
 ### 1.49 · Reading a price list
 Type: diagram
 Screen: fig:pricelist · Two prices, and the second is usually several times higher · Always per million tokens · Free plan: a limit on requests instead of a bill
-Notes: The price of the model we use, checked on the 26th of December. Two numbers matter: what you send, and what it writes. Writing costs about eight times more here. The third row, cached input, is a discount when the start of your request is the same as last time, and we use it on Wednesday. Hidden thinking is billed at the output price, which people forget.
+Notes: The price of the model we use, checked on the 26th of December. Two numbers matter: what you send, and what it writes. Writing costs about eight times more here. The third row, cached input, is a discount when the start of your request is the same as last time, and we look at it tomorrow. Hidden thinking is billed at the output price, which people forget.
 
 ### 1.50 · The price of one answer
 Type: worked
@@ -356,7 +356,7 @@ Notes: These are the real numbers from our own run on 27 December, with the paid
 ### 1.69 · Lab 1A: your first calls
 Type: activity
 Screen: Lab 1A · Get your free key and put it in Colab Secrets, before lunch · Count the same text in English and Arabic · See it forget · Two prompts, ten messages, count the right ones · Do not add a payment card
-Notes: The goal before lunch is small: everyone sees the word "ready" printed by the first cell. Walk around and look for people stuck on the key, and pair them with someone who is done. The setup page on the site has pictures of each error. The part with the two prompts waits until after lunch, because Act 5 explains it.
+Notes: The goal before lunch is small: everyone sees the word "ready" printed by the first cell. Walk around and look for people stuck on the key, and pair them with someone who is done. The setup page on the site says what each error means. The part with the two prompts waits until after lunch, because Act 5 explains it.
 
 ### 1.70 · Quick check: what would you do?
 Type: quiz
@@ -606,8 +606,8 @@ Notes: Answers: it is consistent, and that says nothing about truth. Wrong shape
 
 ### 1.118 · Tonight
 Type: list
-Screen: Finish Labs 1A and 1B. The solved versions are on the site, but try first. · Form a team of 2 or 3, and send your team and idea on the project page. · Bring five real examples of text your application would receive, typos included. · Keep your key. Tomorrow's labs use the same one.
-Notes: The team form is the only thing with a deadline tonight. An idea is one sentence: who it helps, what goes in, what comes out. The five examples are the best homework of the week, because people discover that their real inputs are messier than the ones in their head. Remind them not to bring private data.
+Screen: Finish Labs 1A and 1B. The solved versions are on the site, but try first. · Form a team of 2 or 3, and send your team and idea on the project page. · Bring five real examples of text your application would receive, typos included. · Keep your key. Tomorrow's labs use the same one. · Lab 1A, extra task 2: ask for the minimum course load at KFUPM, and bring the number.
+Notes: The team form is the only thing with a deadline tonight. An idea is one sentence: who it helps, what goes in, what comes out. The five examples are the best homework of the week, because people discover that their real inputs are messier than the ones in their head. Remind them not to bring private data. The last line takes one minute, and tomorrow starts with their numbers.
 
 ### 1.119 · Tomorrow it has to know the rule
 Type: diagram
