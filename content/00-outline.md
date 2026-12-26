@@ -83,7 +83,7 @@ Opening (about 10): title, about me, introductions, pre-test, what the course is
 - Measuring it: valid rate and correct rate are two numbers. Worked on 30 messages.
 - **Lab 1B starts here.**
 
-Close (~4): the day in five lines, quick quiz, tonight's work, tomorrow's problem: "ask it the minimum load at KFUPM and it will invent a number".
+Close (~4): the day in five lines, quick quiz, tonight's work, tomorrow's problem: "ask it the minimum load at KFUPM: does it know it is 13?".
 
 ---
 
@@ -139,8 +139,8 @@ Opening (~5): warm-up questions, recap, today's acts and goals.
 - A citation is a claim. Code checks that the id exists and was in the context.
 - Saying "I don't know": from the search score, and from the model. **[LIVE] refuse-line.**
 - Two kinds of mistake: answering when it should not, refusing when it should not.
-- When sources disagree: 12 or 13 credits? Show both, name them, send the student to the registrar.
-- Out-of-date pages, and who is responsible for updating them.
+- An old page is worse than no page. The Bulletin still says the minimum is 12; the rule today is 13. The search finds both, and the model quotes the wrong one with a perfect citation.
+- The fix is in the data, not the prompt: mark old sections, filter them out, and decide who keeps the documents up to date. When two current sources disagree, show both and send the student to the registrar.
 
 Close (~4).
 
@@ -210,7 +210,7 @@ Opening (~5).
 - A test case: input, what must be true, how to check. Start with 20 real ones.
 - Checks with code first: valid, right field, right citation, right tool, refused.
 - Compare before and after one change, same cases. Fix one, break two.
-- Score by group: answerable, conflicting, unanswerable, Arabic. **[LIVE] before-after.**
+- Score by group: answerable, outdated rule nearby, unanswerable, Arabic. **[LIVE] before-after.**
 - Failures become new cases.
 
 ### Act 2 · When code cannot judge [T] (~10)

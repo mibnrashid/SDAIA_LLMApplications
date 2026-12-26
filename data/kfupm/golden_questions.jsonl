@@ -16,8 +16,8 @@
 {"id": "Q16", "question": "Until when can I drop a course so it does not show on my transcript?", "sources": ["drop-withdraw.1"], "expect": "answer", "answer": "The first two weeks of a regular semester, or the first week of summer"}
 {"id": "Q17", "question": "متى آخر موعد أعترض على درجتي؟", "sources": ["exams.3"], "expect": "answer", "answer": "By the end of the fourth week of the next semester"}
 {"id": "Q18", "question": "كم أقل عدد ساعات للكوب؟", "sources": ["training.2"], "expect": "answer", "answer": "More than 85 completed credit hours"}
-{"id": "Q19", "question": "What is the minimum number of credits I must register?", "sources": ["load-bulletin.1", "load-registrar.1"], "expect": "conflict", "answer": "The Bulletin says 12 and the Registrar FAQ says 13. Say both, name the sources, and tell the student to check with the registrar"}
-{"id": "Q20", "question": "I graduate this term. What is the maximum I can take?", "sources": ["load-bulletin.5", "overload-registrar.1"], "expect": "conflict", "answer": "The Bulletin says 20 and the Registrar page says 21 with a petition. Say both and name the sources"}
+{"id": "Q19", "question": "What is the minimum number of credits I must register?", "sources": ["load-registrar.1"], "expect": "answer", "answer": "13 credit hours", "outdated": ["load-bulletin.1"]}
+{"id": "Q20", "question": "I graduate this term. What is the maximum I can take?", "sources": ["overload-registrar.1"], "expect": "answer", "answer": "Up to 21 credit hours, with an e-petition approved by the department chair", "outdated": ["load-bulletin.5"]}
 {"id": "Q21", "question": "How much is the parking fine on campus?", "sources": [], "expect": "abstain", "answer": ""}
 {"id": "Q22", "question": "What time does the library close on Friday?", "sources": [], "expect": "abstain", "answer": ""}
 {"id": "Q23", "question": "Which professor gives the easiest grades in ICS 202?", "sources": [], "expect": "abstain", "answer": ""}

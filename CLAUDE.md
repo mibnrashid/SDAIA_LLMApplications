@@ -10,6 +10,7 @@ Start with `content/prompts.md` (the stages) and `content/PROGRESS.md` (where we
 | `content/01-plan.md` | Clock, grading, project, tests, site, names list |
 | `content/02-slide-style.md` | How slides are written |
 | `content/03-visuals.md` | Moving visuals. **They replace the old activities. No games** |
+| `content/05-revision.md` | The three revision passes after every deck. Not optional |
 | `content/04-labs-and-models.md` | The model switch, the eight labs, limits, real testing |
 | `data/kfupm/README.md` | The case data: what is real and what is invented |
 
@@ -37,6 +38,9 @@ If two files disagree, the one higher in this list wins. If Musa says something 
 
 ## Working style
 
+- Work through all stages without stopping. Musa is asleep and will not answer. If your context gets full, continue from `content/PROGRESS.md`, which you keep exact.
+- The website theme is the Computer Vision course theme: `theme.css`, `site.css`, `deck.css` and `deck.js` are the same files. Do not redesign it.
+- When something needs doing (install, run, test, fix), do it yourself. Leave Musa only what truly needs his password, his key or his decision.
 - Do the work yourself, in order. Do not hand stages to subagents; the CV course was better that way.
 - Windows laptop, folder inside OneDrive: use `python`, write files as UTF-8 with `\n`, and quote paths, because they contain spaces.
 - English everywhere. Arabic only as example data with `lang="ar" dir="rtl"`.

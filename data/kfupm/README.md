@@ -2,11 +2,11 @@
 
 | File | What | Real or invented |
 |---|---|---|
-| `rules/*.md` | 17 rule files, 42 numbered sections. One idea per section, with source and date at the top | Real rules, **rewritten in our own words** from public KFUPM pages on 26 Dec 2026 |
+| `rules/*.md` | 17 rule files, 43 numbered sections. One idea per section, with source and date at the top | Real rules, **rewritten in our own words** from public KFUPM pages on 26 Dec 2026 |
 | `courses.json` | 11 courses with sections and seats | **Invented.** Codes look familiar, but seats, times, credits and prerequisites are for the demo |
 | `students.json` | 5 students with grades | **Invented** |
 | `messages.jsonl` | 30 short student messages (English, Arabic, Arabizi) with the right labels | Invented, for Lab 1B |
-| `golden_questions.jsonl` | 26 test questions: 18 answerable, 2 where two sources disagree, 6 the rules cannot answer | Written for Labs 2A, 2B and 4A |
+| `golden_questions.jsonl` | 26 test questions: 20 answerable (for 2 of them an old rule gives the wrong number, listed in `outdated`), 6 the rules cannot answer | Written for Labs 2A, 2B and 4A |
 | `attack/notice-poisoned.md` | A page with a hidden instruction for AI assistants | **Invented**, for Lab 4B only. Keep it out of the normal index |
 
 ## Why Markdown
@@ -15,15 +15,18 @@ A `.md` file is plain text with headings. Students can open it, the headings giv
 lines between the `---` marks at the top hold the source and date that citations need. The numbered section
 (`load-bulletin.2`) is the citation the adviser must give.
 
-## Where the official pages disagree (keep these, they are the lesson)
+## The old numbers (keep them, they are the lesson)
 
-| Question | Undergraduate Bulletin | Registrar website |
+Confirmed by Musa on 26 Dec 2026:
+
+| Question | Correct today | Old number, still printed in the Bulletin page |
 |---|---|---|
-| Minimum load | 12 (`load-bulletin.1`) | 13 (`load-registrar.1`) |
-| Maximum in the last semester | 20 (`load-bulletin.5`) | 21 with a petition (`overload-registrar.1`) |
+| Minimum load | **13** (`load-registrar.1`) | 12 (`load-bulletin.1`) |
+| Maximum for a graduating student | **21**, with a petition (`overload-registrar.1`) | 20 (`load-bulletin.5`) |
 
-**For Musa to confirm:** which number applies today. The lab does not depend on it, because the right behaviour is to
-show both sources, but you will be asked in class.
+The old sections stay in the folder and are listed under `outdated_sections` at the top of `load-bulletin.md`.
+First the search returns both and the adviser says 12. Then students use that line to filter, and it says 13.
+**On slides and in tests, 13 and 21 are the right answers.** Never teach 12 or 20 as current.
 
 ## Must appear wherever the adviser is shown
 

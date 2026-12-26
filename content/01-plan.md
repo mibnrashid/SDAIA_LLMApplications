@@ -92,7 +92,7 @@ One shared list replaces typing a name. Database side is ready and tested: `cont
 
 ## Revision sheets for Musa
 
-`teacher_notes/dayN.md`, one per day, about one hour to read. He is good at software and a little rusty on the theory.
+`teacher_notes/dayN.md`, one per day. He taught a GenAI course in August, so this is a refresh, not a first lesson. **He has one hour before class**, so the file opens with that hour planned minute by minute: what to read, which slides to look at, which lab cells to run. Mark what is **new since August** (typed repair, context engineering, outdated documents, MCP version 2, graders) and spend the words there. The first part must work alone in 30 minutes if he is late.
 - Each act: the idea in plain words, why it matters, the one example to draw, what students get wrong, two likely questions with answers.
 - Each lab: what happens in each part, where people get stuck, how to unblock them.
 - Complete sentences he can say aloud. Start with a list of the 10 things to be sure of before 9:00.
