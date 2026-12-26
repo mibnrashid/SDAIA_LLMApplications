@@ -14,6 +14,12 @@ def e(s):
     return html.escape(str(s), quote=False)
 
 
+def arabic(s):
+    """Mark an Arabic text, or the Arabic half of a label in two languages."""
+    import re
+    return re.sub(r'(^|  /  )([\u0600-\u06ff][^<>/]*[\u0600-\u06ff؟])$', r'\1<span lang="ar" dir="rtl">\2</span>', s)
+
+
 def rich(s):
     """**bold**, [[coral mark]], {{teal mark}} and `code` inside escaped text."""
     import re
@@ -21,6 +27,7 @@ def rich(s):
     s = re.sub(r'\*\*(.+?)\*\*', r'<b>\1</b>', s)
     s = re.sub(r'\[\[(.+?)\]\]', r'<mark class="bad">\1</mark>', s, flags=re.S)
     s = re.sub(r'\{\{(.+?)\}\}', r'<mark class="good">\1</mark>', s, flags=re.S)
+    s = arabic(s)
     return re.sub(r'`([^`]+)`', r'<code>\1</code>', s)
 
 
@@ -30,7 +37,7 @@ def panel(label, text, tone='', mono=False, rtl=False):
     """One real thing on a card: a prompt, a reply, a file."""
     cls = f'fx-panel {("fx-" + tone) if tone else ""} {"fx-mono" if mono else ""}'
     d = ' lang="ar" dir="rtl"' if rtl else ''
-    lab = f'<span class="fx-label">{e(label)}</span>' if label else ''
+    lab = f'<span class="fx-label">{arabic(e(label))}</span>' if label else ''
     return f'<div class="{cls.strip()}">{lab}<div class="fx-text"{d}>{rich(text)}</div></div>'
 
 

@@ -13,7 +13,7 @@ import sys
 import tempfile
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from browser_check import chrome, file_url  # noqa: E402
+from _chrome import chrome, file_url  # noqa: E402
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from course import DAYS  # noqa: E402
@@ -26,7 +26,7 @@ NAMES = {d: x['pdf'] for d, x in DAYS.items()}
 def export(day):
     os.makedirs(OUT, exist_ok=True)
     out = os.path.join(OUT, NAMES[day])
-    profile = tempfile.mkdtemp(prefix='cvd-pdf-')
+    profile = tempfile.mkdtemp(prefix='llm-pdf-')
     subprocess.run([chrome(), '--headless=new', '--disable-gpu', '--no-first-run', f'--user-data-dir={profile}',
                     '--no-pdf-header-footer', '--virtual-time-budget=8000', f'--print-to-pdf={out}',
                     file_url(os.path.join(ROOT, 'slides', f'day{day}.html'))], capture_output=True, timeout=300)

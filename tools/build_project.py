@@ -115,7 +115,8 @@ STYLE = '''    .brief { margin-bottom: var(--s4); }
     .panel { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: var(--s4); }
     .brief p, .brief li { max-width: 78ch; }
     .tablewrap { overflow-x: auto; margin: var(--s3) 0; }
-    .brief table { width: 100%; border-collapse: collapse; min-width: 34rem; }
+    .brief table { width: 100%; border-collapse: collapse; }
+    @media (min-width: 641px) { .brief table { min-width: 34rem; } }
     .brief th, .brief td { text-align: left; padding: 0.6rem 0.75rem; border-bottom: 1px solid var(--border); vertical-align: top; font-size: var(--fs-small); }
     .brief thead th { background: var(--ink); color: var(--text-on-dark); font-size: 0.72rem; letter-spacing: .08em; text-transform: uppercase; }
     .brief tbody tr:nth-child(even) td { background: var(--card-2); }

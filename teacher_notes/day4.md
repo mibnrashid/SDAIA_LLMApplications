@@ -139,7 +139,7 @@ About 60 requests, so a free key pauses three or four times. Use the pauses: ask
 | 6 The bill | Two products (TODO) | Dividing by a million |
 | 7 On the web | The page and the link | The link works only while the notebook runs |
 
-About 50 requests. Parts 1 to 5 after Act 4, Parts 6 and 7 at the end of the day.
+About 50 requests. Parts 1 to 5 after Act 4, Parts 6 and 7 as the last lab block.
 
 **If you are late:** show Part 7 on your screen and let them do it at home.
 

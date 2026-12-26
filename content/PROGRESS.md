@@ -10,4 +10,4 @@
 - [x] Stage 8 · Day 5 slides, project page
 - [x] Stage 9 · Theory exam and post-test
 - [x] Stage 10 · Read the whole course again
-- [ ] Stage 11 · Full check
+- [x] Stage 11 · Full check

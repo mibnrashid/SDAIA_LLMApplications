@@ -24,5 +24,7 @@ These need GitHub, so tonight they were tested with the local file only.
 - [ ] Lab 3B starts a small server inside Colab (`desk_server.py`, port 8765). Tested on this laptop only. Run its Part 1 once in Colab.
 - [ ] Lab 4B, Part 7: the public Gradio link (`share=True`) in Colab. On the laptop the page works in Chrome.
 - [ ] The first cells of every notebook download `labs/llm.py`, `labs/rules.py`, `labs/agent.py`, `labs/testing.py`, the rules and the saved files. Open Lab 1A from the site in Colab and run the first three cells.
-- [ ] The names list, the tests, the project form and the results page against the **real** database. Supabase is also blocked on this wifi, so tonight they were tested in Chrome with a small fake server (`python tools/check_names.py`, 30 of 30 checks). On another network: open the pre-test, type the class code, add a test name, send, then look at the results page and remove the name in the Names tab.
+- [ ] The names list, the tests, the project form and the results page against the **real** database. Supabase is also blocked on this wifi, so tonight they were tested in Chrome with a small fake server (`python tools/check_names.py`, 31 of 31 checks). On another network: open the pre-test, type the class code, add a test name, send, then look at the results page and remove the name in the Names tab.
 - [ ] Four links on the resources page did not open on this wifi: openai-python on GitHub, docs.ollama.com, modelcontextprotocol.io, genai.owasp.org.
+- [ ] GitHub Pages: whether it is switched on for this repository was **not checked**. See line 2 of `content/RUN-BEFORE-CLASS.md`.
+- [ ] Colab itself: no notebook was opened in Colab. All eight ran from top to bottom on this laptop (Python 3.14).

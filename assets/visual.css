@@ -34,7 +34,8 @@ body.embed .v svg { flex: 1 1 0; min-height: 0; }
 .v svg .lite { fill: #fff; }
 .v svg .teal { fill: var(--teal-dark); }
 .v svg .cor { fill: var(--coral-ink); }
-@media (max-width: 640px) { .v { padding: 14px; } .v__scroll { overflow-x: auto; } .v__scroll svg { min-width: 760px; } }
+@media (max-width: 640px) { .v { padding: 14px; } .v__scroll { overflow-x: auto; } .v__scroll svg { min-width: 760px; }
+  .v__scroll:has(svg)::before { content: 'Move the drawing sideways \2192'; position: sticky; left: 0; display: block; width: max-content; font-size: .9rem; font-weight: 700; color: var(--teal); margin-bottom: 4px; } }
 body.embed .v__scroll { flex: 1 1 0; min-height: 0; display: flex; }
 body.embed .v__scroll svg { height: 100%; }
 body.embed .v__controls { gap: 10px 14px; }

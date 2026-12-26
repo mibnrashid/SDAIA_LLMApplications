@@ -68,8 +68,12 @@ def visible(s):
     return re.sub(r'\s{2,}', ' ', s).strip()
 
 
+ARABIC = re.compile(r'[\u0600-\u06ff][\u0600-\u06ff\u060c\u061f\s\d؟،.]*(?:[A-Z]{2,4} \d{3}[\u0600-\u06ff\s؟،.]*)?[\u0600-\u06ff؟]')
+
+
 def esc(s):
-    return html.escape(s, quote=False)
+    """Escape. Arabic examples get their language and direction."""
+    return ARABIC.sub(lambda m: f'<span lang="ar" dir="rtl">{m.group(0)}</span>', html.escape(s, quote=False))
 
 
 def fmt(s):

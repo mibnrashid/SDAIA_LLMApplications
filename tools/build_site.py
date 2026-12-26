@@ -371,7 +371,8 @@ SETUP_CSS = '''    .wrap { max-width: 60rem; }
     thead th { background: var(--ink); color: var(--text-on-dark); font-size: 0.72rem; letter-spacing: .08em; text-transform: uppercase; }
     td:first-child { font-weight: 700; }
     code { font-family: var(--font-mono); font-size: 0.92em; }
-    @media (max-width: 560px) { .steps > li { grid-template-columns: 1fr; gap: var(--s2); } }'''
+    @media (max-width: 560px) { .steps > li { grid-template-columns: 1fr; gap: var(--s2); } }
+    @media (max-width: 640px) { table { min-width: 0; } table, tbody, tr, td { display: block; } thead { display: none; } tbody tr { padding: 0.5rem 0; border-bottom: 1px solid var(--border); } tbody td { border: 0; padding: 0.15rem 0.85rem; } }'''
 
 SETUP = '''    <section class="section--tight">
       <div class="container wrap">
