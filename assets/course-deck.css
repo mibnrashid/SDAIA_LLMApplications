@@ -390,6 +390,10 @@
 }
 
 /* ---- live: a moving visual inside the slide ---------------- */
+/* All slide wrappers lie on top of each other. Only the slide you see may take a click,
+   otherwise its visuals and links are covered by the empty wrappers of later slides. */
+.slide-wrap { pointer-events: none; }
+.slide { pointer-events: auto; }
 .live { position: relative; flex: 1 1 auto; min-height: 0; margin-top: 10px; }
 .live__frame { width: 100%; height: 392px; border: 0; border-radius: 14px; background: transparent; display: block; }
 .live__still { display: none; max-width: 100%; max-height: 392px; margin: 0 auto; }

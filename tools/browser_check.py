@@ -55,6 +55,13 @@ USE = """(done) => {
 }"""
 
 
+COVERED = """() => [...document.querySelectorAll('.slide.is-active iframe, .slide.is-active a')].filter(e => {
+  const r = e.getBoundingClientRect(); if (!r.width) return false;
+  const top = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2);
+  return !(top === e || e.contains(top));
+}).map(e => e.tagName + ' ' + (e.src || e.href)).join(', ')"""
+
+
 def check(browser, base, page_name, screen, out, servers):
     w, h = SCREENS[screen]
     ctx = browser.new_context(viewport={'width': w, 'height': h}, has_touch=screen == 'phone', accept_downloads=True)
@@ -88,6 +95,9 @@ def check(browser, base, page_name, screen, out, servers):
     clicks = 0
     if page_name.startswith('slides/'):
         for _ in range(int(page.evaluate("document.querySelectorAll('.slide').length"))):
+            covered = page.evaluate(COVERED)
+            if covered:
+                problems.append(f'slide {clicks + 1}: covered, cannot be clicked: {covered}')
             page.keyboard.press('ArrowRight')
             page.wait_for_timeout(15)
             clicks += 1
