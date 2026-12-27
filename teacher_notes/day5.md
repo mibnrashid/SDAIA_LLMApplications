@@ -1,6 +1,6 @@
 # Day 5 · Show it · notes for Musa
 
-Slides: `slides/day5.html`, 24 of them (press **N** for the notes). No labs. Today you mostly listen, watch the clock and write points.
+Slides: `slides/day5.html`, 24 of them (press **P** for the notes). No labs. Today you mostly listen, watch the clock and write points.
 
 ---
 

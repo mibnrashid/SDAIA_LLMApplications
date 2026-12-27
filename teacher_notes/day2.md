@@ -1,6 +1,6 @@
 # Day 2 · Give it knowledge · notes for Musa
 
-Slides: `slides/day2.html` (press **N** for the notes of each slide). Labs: 2A and 2B. **New** marks what your August course did not have.
+Slides: `slides/day2.html` (press **P** for the notes of each slide). Labs: 2A and 2B. **New** marks what your August course did not have.
 
 ---
 

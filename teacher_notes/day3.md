@@ -1,6 +1,6 @@
 # Day 3 · Give it hands · notes for Musa
 
-Slides: `slides/day3.html` (press **N** for the notes of each slide). Labs: 3A and 3B. **New** marks what your August course did not have.
+Slides: `slides/day3.html` (press **P** for the notes of each slide). Labs: 3A and 3B. **New** marks what your August course did not have.
 
 ---
 

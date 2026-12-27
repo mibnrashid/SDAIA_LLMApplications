@@ -1,6 +1,6 @@
 # Day 1 · Talk to the model · notes for Musa
 
-Slides: `slides/day1.html` (press **N** for the notes of each slide). Labs: 1A and 1B. **New** marks what your August course did not have.
+Slides: `slides/day1.html` (press **P** for the notes of each slide). Labs: 1A and 1B. **New** marks what your August course did not have.
 
 ---
 

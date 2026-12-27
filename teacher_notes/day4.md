@@ -1,6 +1,6 @@
 # Day 4 · Prove it, protect it, ship it · notes for Musa
 
-Slides: `slides/day4.html` (press **N** for the notes of each slide). Labs: 4A and 4B. **New** marks what your August course did not have. Nearly everything today is new, so take the full hour.
+Slides: `slides/day4.html` (press **P** for the notes of each slide). Labs: 4A and 4B. **New** marks what your August course did not have. Nearly everything today is new, so take the full hour.
 
 ---
 
