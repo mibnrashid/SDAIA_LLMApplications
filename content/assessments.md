@@ -225,11 +225,11 @@ Key: `BDACCABDBCADBDACABCD`
 - D. The application asked the user a second time, in the background
 - *Answer A: The model keeps nothing. The application sends the conversation, or a saved fact, with every request.*
 
-**7. [Day 2 · Cutting documents into pieces]** A shop's page lists "Refunds within 14 days" and, right below, "Not for opened software". You cut it into pieces of one line. What is the risk?
+**7. [Day 2 · Cutting documents into pieces]** A shop's page lists "Refunds within 14 days" and, right below, "Not for opened software". You cut it into chunks of one line. What is the risk?
 
 - A. The two lines are found together, and the model reads neither one
 - B. The first line is found alone, and opened software gets a refund ✔
-- C. The pieces are too short to be stored, so the search stays empty
+- C. The chunks are too short to be stored, so the search stays empty
 - D. The number 14 is lost, because numbers cannot be searched at all
 - *Answer B: The condition belongs to the rule. Cut apart, the rule is found without it and looks complete.*
 

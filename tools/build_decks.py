@@ -49,8 +49,8 @@ ACTIVITY_LINKS = {
     'Post-test': ('../assessment/posttest.html', 'Post-test'),
     'Theory exam': ('../assessment/exam.html', 'Theory exam'),
     **{f'Lab {d}{x}': (f'../notebooks/index.html#day{d}', 'Lab') for d in (1, 2, 3, 4) for x in 'AB'},
-    'project': ('../project/index.html', 'Project'),
     **{f'Review {n}': (f'../notebooks/index.html#day{n + 1}', 'Review lab') for n in (1, 2, 3)},
+    'project': ('../project/index.html', 'Project'),
 }
 
 LABEL_RE = re.compile(r'^(Act|Day|Stage|Step|Lab|Layer|Position|Route) \d+$')

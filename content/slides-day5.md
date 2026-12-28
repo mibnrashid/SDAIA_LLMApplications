@@ -69,7 +69,7 @@ Notes: These are the real questions, so nobody is surprised. For the last one I 
 
 ### 5.13 · Before you go to lunch
 Type: list
-Screen: Open the link of your repository in a private window. Can a stranger see it? · Search the repository for your key. Search the saved outputs too · Open the notebook on GitHub. Are the outputs there? · Submit the link on the project page, one person for the team · Copy the recording to the laptop that you present with
+Screen: Open the link of your repository in a private window. Can people outside your team see it? · Search the repository for your key. Search the saved outputs too · Open the notebook on GitHub. Are the outputs there? · Submit the link on the project page, one person for the team · Copy the recording to the laptop that you present with
 Notes: The private window finds the most common problem: the repository is still private, and I see an error page. If a key is in there, delete the key at the provider first and then clean the file, because the old commit still shows it. The form can be sent as often as you like, only the last one counts. Look at the project page together and check that every team is on your results page before you eat.
 
 ## Presentations
@@ -104,7 +104,7 @@ Notes: Say again that it does not count for the grade. It measures the course. U
 ### 5.19 · Three questions, before and now
 Type: diagram
 Screen: fig:then-now · The same model all week · We changed what is around it
-Notes: Six real answers of the same small model. The first pair is from Sunday evening, 12 was the number that everybody had at home. The second is from Tuesday morning, before it had tools. In the third the app was already good, then a stranger wrote a page, and one line of code took that page out again. Let three people read one line each. We never changed the model. If you remember one picture of this week, take this one.
+Notes: Six real answers of the same small model. The first pair is from Sunday evening, 12 was the number that everybody had at home. The second is from Tuesday morning, before it had tools. In the third the app was already good, then somebody from outside wrote a page, and one line of code took that page out again. Let three people read one line each. We never changed the model. If you remember one picture of this week, take this one.
 
 ### 5.20 · Five days, five numbers
 Type: table

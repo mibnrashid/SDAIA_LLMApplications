@@ -119,7 +119,7 @@ var TESTS = {
     "Your program, after the model has asked for the tool",
     "The student, who has to confirm the search beforehand"
    ],
-   "topic": "Day 3 · Give it hands",
+   "topic": "Day 3 · Give it tools",
    "day": 3
   },
   {
@@ -130,7 +130,7 @@ var TESTS = {
     "It sends the petition only when the model says it is really sure",
     "It sends the petition twice, so that the department receives it"
    ],
-   "topic": "Day 3 · Give it hands",
+   "topic": "Day 3 · Give it tools",
    "day": 3
   },
   {
@@ -141,7 +141,7 @@ var TESTS = {
     "About 73%",
     "About 30%"
    ],
-   "topic": "Day 3 · Give it hands",
+   "topic": "Day 3 · Give it tools",
    "day": 3
   },
   {
@@ -152,7 +152,7 @@ var TESTS = {
     "Use three models that discuss every invoice until they agree",
     "Give the model all the invoices together and ask for a summary"
    ],
-   "topic": "Day 3 · Give it hands",
+   "topic": "Day 3 · Give it tools",
    "day": 3
   },
   {
@@ -163,7 +163,7 @@ var TESTS = {
     "46",
     "12"
    ],
-   "topic": "Day 3 · Give it hands",
+   "topic": "Day 3 · Give it tools",
    "day": 3
   },
   {
@@ -290,11 +290,11 @@ var TESTS = {
    "day": 2
   },
   {
-   "q": "A shop's page lists \"Refunds within 14 days\" and, right below, \"Not for opened software\". You cut it into pieces of one line. What is the risk?",
+   "q": "A shop's page lists \"Refunds within 14 days\" and, right below, \"Not for opened software\". You cut it into chunks of one line. What is the risk?",
    "options": [
     "The two lines are found together, and the model reads neither one",
     "The first line is found alone, and opened software gets a refund",
-    "The pieces are too short to be stored, so the search stays empty",
+    "The chunks are too short to be stored, so the search stays empty",
     "The number 14 is lost, because numbers cannot be searched at all"
    ],
    "topic": "Day 2 · Give it knowledge",
@@ -341,7 +341,7 @@ var TESTS = {
     "The conversion runs, but the result is not shown to you",
     "The tool starts anyway, as the model has the right to it"
    ],
-   "topic": "Day 3 · Give it hands",
+   "topic": "Day 3 · Give it tools",
    "day": 3
   },
   {
@@ -352,7 +352,7 @@ var TESTS = {
     "Explain that cards get lost, and take no further action about it",
     "Show which card it would block, and ask the customer to confirm"
    ],
-   "topic": "Day 3 · Give it hands",
+   "topic": "Day 3 · Give it tools",
    "day": 3
   },
   {
@@ -363,7 +363,7 @@ var TESTS = {
     "About 60%",
     "About 24%"
    ],
-   "topic": "Day 3 · Give it hands",
+   "topic": "Day 3 · Give it tools",
    "day": 3
   },
   {
@@ -374,7 +374,7 @@ var TESTS = {
     "A search over old messages that returns the closest older reply",
     "A model that chooses the next check, with a limit on the steps"
    ],
-   "topic": "Day 3 · Give it hands",
+   "topic": "Day 3 · Give it tools",
    "day": 3
   },
   {
@@ -385,7 +385,7 @@ var TESTS = {
     "5",
     "40"
    ],
-   "topic": "Day 3 · Give it hands",
+   "topic": "Day 3 · Give it tools",
    "day": 3
   },
   {

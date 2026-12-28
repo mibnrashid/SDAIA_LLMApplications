@@ -45,6 +45,8 @@ LABS = [
      'Give the model four tools, run one call yourself step by step, break a tool description on purpose, then write the loop with a step limit and read its trace.'),
     ('3B', 3, 'Afternoon', 'The same tools with MCP',
      'Move the tools to a small MCP server, call them with no model at all, let the agent use them, and compare the agent with a fixed workflow: steps, tokens and time.'),
+    ('R3', 4, 'First hour, in pairs', 'Build the skeleton of your project',
+     'Reviews Day 3. From an almost empty notebook you build an agent for a small hotel: two functions, their descriptions, the loop with a limit and a trace. Then you put in the tools of your own project.'),
     ('4A', 4, 'Morning', 'Test it',
      'Turn questions into test cases, check answers with code, score by group, change one thing and compare, then test a model as grader against people.'),
     ('4B', 4, 'Afternoon', 'Break it, fix it, ship it',
@@ -52,20 +54,20 @@ LABS = [
 ]
 
 VISUALS = [
-    ('next-token', 1, 'Five possible next words', 'Move the temperature and watch the odds change. The scores stay the same.'),
-    ('tokens', 1, 'One sentence, cut into tokens', 'The same meaning in English and Arabic, with the pieces counted.'),
-    ('schema-gate', 1, 'The gate that reads the form', 'A message becomes a form. Loosen a rule and see what slips through.'),
-    ('context-window', 2, 'What fits in the window', 'Add turns and documents until something has to leave.'),
-    ('chunker', 2, 'Where to cut a document', 'Change the size and the overlap. Watch the rule and its exception.'),
-    ('meaning-map', 2, 'Questions among the rules', 'A question lands near the sections that mean the same, in either language.'),
-    ('rank-merge', 2, 'Two lists become one', 'Keyword search and meaning search slide together.'),
-    ('refuse-line', 2, 'Where to say I do not know', 'Drag one line and trade one kind of mistake for the other.'),
-    ('tool-call', 3, 'Who runs the tool?', 'Follow one message between the student, the app, the model and the tool.'),
-    ('agent-loop', 3, 'An agent, step by step', 'Reason, act, observe, and a list of messages that keeps growing.'),
+    ('next-token', 1, 'Temperature changes the probabilities', 'Move the temperature and watch the probabilities change. The scores stay the same.'),
+    ('tokens', 1, 'Tokens in English and Arabic', 'The same meaning in English and Arabic, with the tokens counted.'),
+    ('schema-gate', 1, 'Validation, repair and exit value', 'A message becomes a form. Loosen a rule and see what slips through.'),
+    ('context-window', 2, 'What fits in the context window', 'Add turns and documents until something has to leave.'),
+    ('chunker', 2, 'Chunk size and overlap', 'Change the size and the overlap. Watch the rule and its exception.'),
+    ('meaning-map', 2, 'Embeddings: a map of the rules', 'A question lands near the sections that mean the same, in either language.'),
+    ('rank-merge', 2, 'Reciprocal rank fusion', 'Keyword search and meaning search give two lists, and the ranks make one.'),
+    ('refuse-line', 2, 'Refusal threshold', 'Move the threshold and see both kinds of mistake.'),
+    ('tool-call', 3, 'A tool call, message by message', 'Follow one message between the student, the app, the model and the tool.'),
+    ('agent-loop', 3, 'The agent loop', 'Reason, act, observe, and a list of messages that keeps growing.'),
     ('mcp-wiring', 3, 'The N × M problem', 'Add an app or a tool, with MCP and without it.'),
-    ('before-after', 4, 'Better in total, worse in one group', 'Two versions on the same test cases.'),
-    ('one-stream', 4, 'Orders hidden in a document', 'Everything becomes one line of text. Turn on each defence.'),
-    ('request-timeline', 4, 'Where the seconds go', 'Which change saves time, and which one only feels faster.'),
+    ('before-after', 4, 'Results by group', 'Two versions on the same test cases.'),
+    ('one-stream', 4, 'Indirect prompt injection', 'A false sentence in a page reaches the model. Turn on each defence.'),
+    ('request-timeline', 4, 'Latency of one request', 'Which change saves time, and which one only feels faster.'),
 ]
 
 

@@ -34,7 +34,7 @@ DOCS = [
 DEEPER = [
     ('Building effective agents', 'https://www.anthropic.com/engineering/building-effective-agents', 'Article', 'When a fixed workflow is enough, and when an agent is worth it. Read it after Day 3.'),
     ('Prompting guide for Gemini', 'https://ai.google.dev/gemini-api/docs/prompting-strategies', 'Guide', 'Google\'s own advice for the models we use. Compare it with what you measured in Lab 1A.'),
-    ('OWASP Top 10 for LLM applications', 'https://genai.owasp.org/llm-top-10/', 'Checklist', 'The ten risks security people look for. Read it after Day 4, with your own project beside you.'),
+    ('OWASP Top 10 for LLM applications', 'https://genai.owasp.org/resource/owasp-genai-llm-top-10-2026/', 'Checklist', 'The ten risks security people look for. Read it after Day 4, with your own project beside you.'),
     ('Hugging Face LLM Course', 'https://huggingface.co/learn/llm-course', 'Free course', 'Open models, tokenizers and fine-tuning: the parts we left out on purpose.'),
 ]
 

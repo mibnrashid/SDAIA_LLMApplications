@@ -27,7 +27,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from assess.items import KEYS, PRETEST, POSTTEST  # noqa: E402
 from course import DAYS  # noqa: E402
 try:
-    from assess.exam import KEY as EXAM_KEY, EXAM  # noqa: E402
+    from assess.exam import CHANGES, EXAM, KEY as EXAM_KEY  # noqa: E402
 except ImportError:                      # the exam is written after Day 4
     EXAM_KEY, EXAM = '', []
 
@@ -96,6 +96,8 @@ def main():
         problems.append('post-test items are not in the same order of ideas as the pre-test')
     if EXAM:
         write_md({'exam': built['exam']}, [x for x in report if x[0] == 'exam'], 'exam-private.md')
+        with open(os.path.join(ROOT, 'content', 'exam-private.md'), 'a', encoding='utf-8', newline='\n') as fh:
+            fh.write(CHANGES)
     public = {n: x for n, x in built.items() if n != 'exam'}
     write_md(public, [x for x in report if x[0] != 'exam'])
     write_js(built if '--open-exam' in sys.argv else public)
