@@ -20,14 +20,16 @@ Students see 9:00 to 3:00 on every page. **Never write 9:15 on anything a studen
 | B5 | 2:00 – 2:50 | 50 |
 | Close | 2:50 – 3:00 | 10 |
 
+The first block of Days 2, 3 and 4 is a **review lab**: in pairs, the students build something small with the ideas of the day before. Musa walks around and does not teach. It ends at about 10:00.
+
 | Day | B1 | B2 | B3 | B4 | B5 |
 |---|---|---|---|---|---|
-| 1 | Welcome, introductions (20), pre-test (15), Act 1 | Act 2, Act 3 | Act 4, **Lab 1A** starts (get a key before lunch) | Act 5, finish 1A | Act 6, **Lab 1B** starts |
-| 2 | Warm-up, Act 1, Act 2 | Act 3, Act 4 | Act 5 part 1, **Lab 2A** starts | Act 5 part 2, Act 6, finish 2A | Act 7, **Lab 2B** starts |
-| 3 | Warm-up, Act 1, Act 2 | Act 3, **Lab 3A** starts | Act 4, Lab 3A | Act 5, finish 3A | Act 6, **Lab 3B** starts, Act 7 |
-| 4 | Warm-up, Act 1 | Act 2, **Lab 4A** starts | Act 3 | Act 4, **Lab 4B** starts | Act 5, Act 6, finish 4B |
+| 1 | Welcome, introductions (20), pre-test (15), Act 1 | Act 2 | Act 3, **Lab 1A** starts (get a key before lunch) | Act 4, finish 1A | Act 5, **Lab 1B**, Act 6 |
+| 2 | **Review 1** | Acts 1 and 2 | Acts 3 and 4 | Act 5, **Lab 2A** | Acts 6 and 7, **Lab 2B** starts |
+| 3 | **Review 2** | Act 1, Act 2 | Act 3, **Lab 3A** starts | Act 4, Act 5, finish 3A | Act 6, **Lab 3B** starts, Act 7 |
+| 4 | **Review 3** | Act 1, **Lab 4A** starts | Act 2, Act 3 | Act 4, **Lab 4B** starts | Act 5, Act 6, finish 4B |
 
-Tag `[STRETCH]` (use if there is time) and `(cut first)` (drop if late) in **Notes only**, never on screen. Mark about 10 slides a day as cut first.
+Every slide is tagged `[CORE]` or `[DEEPER]` in **Notes only**, never on screen. The core path of a day is about 70 slides and tells the whole story alone. The deeper slides fill the time when he is fast.
 
 ## Grading (100)
 
