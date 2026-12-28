@@ -229,6 +229,18 @@ Solved notebook, paid key, 28 December: **0 errors, 8 of 8 checks, 21 seconds.**
 
 A tester in the role of a weak pair tried about 160 answers, right and wrong ones (about 300 requests, estimated). Before the repairs, eleven kinds of wrong solutions got a ✅, two good projects in Part 6 got a ❌, and one lost connection in the setup made the rest of the notebook red. The new checks find them. Estimated time for a slow pair: 52 minutes to the stopping place, 68 minutes for everything. Nobody was timed. In Colab: **NOT RUN**.
 
+## The three review labs, lighter version of 28 December
+
+The Python is given now, and a pair writes about 15 lines about the topic of the day. The results above this section are from the older, longer versions. All runs with the real model and the paid key.
+
+| Lab | Solved, final version | Unsolved, "Run all" |
+|---|---|---|
+| Review 1 | 3 runs, 0 errors, 9 of 9 checks | runs through, 0 errors, no false ✅ |
+| Review 2 | 3 runs, 0 errors, 8 of 8 checks, about 40 seconds | runs through, 0 errors, no false ✅ |
+| Review 3 | 3 runs, 0 errors, 7 of 7 checks, about 40 seconds | runs through, 0 errors, no false ✅ |
+
+Also tested: every catch-up box ticked, half-finished notebooks, about 40 typical mistakes, and one tester in the role of a weak pair for each lab. The testers found three wrong ✅ (a comparison with a text in Review 1, a prompt without a way out in Review 2, the number of breakfasts in Review 3). The checks find them now. The testers estimate about 70 minutes for a slow pair in Reviews 2 and 3, so the clock counts on the catch-up boxes. Nobody was timed. In Colab: **NOT RUN**.
+
 ## Judge, two runs on slide 4.39
 
 The right picture (1 false pass, 0 false fails, 19 of 20) is the saved output of Lab 4A. The left one (0 and 2, 18 of 20) stands only in our notes of 27 December, its answers are not saved. The ten tries of slide 4.03, the four direct attacks of 4.49 and the Haiku run with 53 of 56 also exist only as totals.
@@ -244,5 +256,5 @@ The right picture (1 false pass, 0 false fails, 19 of 20) is the saved output of
 | | Estimate |
 |---|---|
 | Paid Google key | about $1.50 for Days 1 to 4 with all experiments (limit: £4) |
-| Paid Google key, rework from 28 December | about $0.65 so far: 10 runs of Review 1 with about 20 small requests, and about 50 embedding requests for the order test, and about 70 small requests for the Day 2 tests, and about 330 requests for the Day 3 tests, and about 440 requests for the project example and starter, and about 20 runs of Review 2 with about 25 small requests, and about 130 requests for the Day 1 tests, and about 550 requests for Review 3 with its tester, and 40 for the play of Day 4. Estimated, not read from the bill (limit: £2) |
+| Paid Google key, rework from 28 December | about $1.25 so far: 10 runs of Review 1 with about 20 small requests, and about 50 embedding requests for the order test, and about 70 small requests for the Day 2 tests, and about 330 requests for the Day 3 tests, and about 440 requests for the project example and starter, and about 20 runs of Review 2 with about 25 small requests, and about 130 requests for the Day 1 tests, and about 550 requests for Review 3 with its tester, and 40 for the play of Day 4. Then about $0.60 more for the lighter review labs: about 60 runs and three testers, about 2,500 small requests. Estimated, not read from the bill (limit: £2) |
 | Claude key | about 550 requests, about $1 |

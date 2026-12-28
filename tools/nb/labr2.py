@@ -12,76 +12,46 @@ P0 = '''my_order = [2, 5, 8, 3, 1, 7, 4, 6]
 once = [2, 5]
 every_question = [8, 3, 1, 7, 4, 6]'''
 
-P1 = '''def cut(page):
-    chunks = []
-    for part in page.split("\\n\\n"):
-        part = part.strip()
-        if part:
-            chunks.append(part)
-    return chunks'''
+P1 = '''MARK = "\\n\\n"                       # an empty line stands between two rules
+
+chunks = cut(PAGE, MARK)            # given'''
 
 P2 = '''def embed(texts):
     reply = client.embeddings.create(model=EMBED_MODEL, input=texts)
-    return [d.embedding for d in reply.data]'''
 
-P3 = '''def cosine(a, b):
-    dot = sum(x * y for x, y in zip(a, b))
-    length_a = sum(x * x for x in a) ** 0.5
-    length_b = sum(y * y for y in b) ** 0.5
-    return dot / (length_a * length_b)'''
+    return [d.embedding for d in reply.data]      # given: one vector for each text
 
-P4 = '''def search(question, k=3):
-    question_vector = embed([question])[0]
-    scored = []
-    for chunk, vector in zip(chunks, vectors):
-        scored.append((cosine(question_vector, vector), chunk))
-    scored.sort(reverse=True)
-    return scored[:k]'''
+vectors = embed(chunks)'''
 
-P5 = '''SYSTEM = """You answer questions of the members of a gym.
-Use only the rules between <rules> and </rules>. Never use other knowledge.
-If the answer is not in these rules, set found to false and leave text empty.
-Answer in one or two short sentences. Put the number of the rule you used into the field rule."""
+P3 = '''bad_chunks = cut(PAGE, "\\n")
+
+bad_vectors = embed(bad_chunks)'''
+
+P4 = '''K = 5                # with 3 the opening hours are missing, and 12 sends the whole page'''
+
+P5 = '''SYSTEM = \"\"\"You are the assistant of a gym. Answer only from the rules between <rules> and </rules>.
+If the answer is not in the rules, set found to false.
+Answer in one or two short sentences. Put the number of the rule you used into the field rule.\"\"\"
 
 class Answer(BaseModel):
+    \"\"\"The answer of the gym assistant.\"\"\"
     found: bool
     text: str
     rule: int
 
-def answer(question):
-    hits = search(question)
-    rules = "\\n\\n".join(chunk for score, chunk in hits)
-    messages = [{"role": "system", "content": SYSTEM},
-                {"role": "user", "content": f"<rules>\\n{rules}\\n</rules>\\n\\nQuestion: {question}"}]
+def answer(question, hits):
+    rules = "\\n\\n".join(chunk for score, chunk in hits)      # given: the best chunks as one text
+
+    text = f"<rules>{rules}</rules> Question: {question}"
+
+    messages = [{"role": "system", "content": SYSTEM}, {"role": "user", "content": text}]      # given
     a = fill_form(messages, Answer)
-    if not a.found:
-        return "I cannot find this in the rules. Please ask the front desk."
-    return f"{a.text} [Rule {a.rule}]"'''
+    return a'''
 
-P6A = '''def send_to_card(a, hits):
-    sent = [number(chunk) for score, chunk in hits]
-    if not a.found:
-        show_refusal("I cannot find this in the rules. Please ask the front desk.")
-    elif a.rule not in sent:
-        show_refusal("I am not sure about this. Please ask the front desk.")
-        print("For the developer: rule", a.rule, "was not sent. Sent:", sent)
-    else:
-        show_card(a.text, a.rule)'''
+P6 = '''LINE = 0.63          # pool, sauna and France are below it, and no good question is'''
 
-P6B = '''def ask_gym(question):
-    hits = search(question)
-    rules = "\\n\\n".join(chunk for score, chunk in hits)
-    messages = [{"role": "system", "content": SYSTEM},
-                {"role": "user", "content": f"<rules>\\n{rules}\\n</rules>\\n\\nQuestion: {question}"}]
-    a = fill_form(messages, Answer)
-    send_to_card(a, hits)'''
-
-# a late pair ticks only one box, so Catch up 4, 5 and 6 load the parts before them too
-LOAD_BEFORE = P1 + '\n\n' + P2 + '\n\n' + P3 + '\n\n'
-MAKE_READY = '''if len(globals().get("chunks") or []) != 12:
-    chunks = cut(PAGE)
-if len(globals().get("vectors") or []) != 12:
-    vectors = embed(chunks)'''
+# a late pair ticks only one box, so each catch-up cell loads the parts before it too
+UP_TO = lambda *parts: '\n\n'.join(parts)
 
 # ---------------------------------------------------------------- given code
 
@@ -152,16 +122,72 @@ You may take photos of yourself. Do not film other members.
 """
 print(PAGE)'''
 
+CUT = '''def cut(page, mark):
+    \"\"\"Cuts the page at every mark, and leaves out empty pieces.\"\"\"
+    return [piece.strip() for piece in page.split(mark) if piece.strip()]
+
+print(cut("milk, eggs, bread", ","))'''
+
+SEARCH = '''def cosine(a, b):
+    \"\"\"How similar are two vectors? 1 means the same direction.\"\"\"
+    dot = sum(x * y for x, y in zip(a, b))
+    length_a = sum(x * x for x in a) ** 0.5
+    length_b = sum(y * y for y in b) ** 0.5
+    return dot / (length_a * length_b)
+
+def search(question, chunks, vectors, k):
+    \"\"\"The k chunks that are nearest to the question, the best one first.\"\"\"
+    if not vectors:
+        return []                                            # nothing to search in yet
+    question_vector = embed([question])[0]                   # the question becomes a vector
+    scored = [(cosine(question_vector, vector), chunk) for vector, chunk in zip(vectors, chunks)]
+    return sorted(scored, reverse=True)[:k]                  # sort, and keep the best k
+
+for score, chunk in search("I will travel for three weeks. Can I stop paying?", chunks, vectors, 3):
+    print(f"{score:.2f}  {chunk[:60]!r}")'''
+
+COMPARE = '''for question in ["My daughter is 11. Can she lift weights?", "Can I bring my brother? He is 17."]:
+    print(question)
+    for name, some_chunks, some_vectors in [("cut at MARK", chunks, vectors), ("cut at every line", bad_chunks, bad_vectors)]:
+        for score, chunk in search(question, some_chunks, some_vectors, 1):
+            print(f"   {name:18} {score:.2f}  {chunk!r}")'''
+
+NEEDED = '''NEEDED = {"My daughter is 11. Can she lift weights?": [11],
+          "What does it cost to bring a guest and book a trainer for the first time?": [3, 10],
+          "Can I bring a friend on Friday morning?": [1, 3]}          # the rules that a complete answer needs
+
+for question, rules in NEEDED.items():
+    sent = [number(chunk) for score, chunk in search(question, chunks, vectors, K)]
+    print(question)
+    print("   sent:", sent, "  missing:", [r for r in rules if r not in sent] or "nothing")'''
+
+LINE_TEST = '''HAS_A_RULE = ["Can I bring my brother? He is 17.", "Can I come on Friday morning?", "What do I wear?", "I forgot my phone. Can I still come in?"]
+HAS_NO_RULE = ["What is the capital of France?", "Do you have a swimming pool?", "Is there a sauna?", "How much is a membership?", "Is the gym crowded in the evening?"]
+scores = {}
+for name, questions in [("The rules have an answer", HAS_A_RULE), ("The rules have no answer", HAS_NO_RULE)]:
+    print(name)
+    for question in questions:
+        for score, chunk in search(question, chunks, vectors, 1):      # only the best chunk
+            scores[question] = score
+            print(f"   {score:.2f}  {'refused' if score < LINE else 'goes on'}   {question}")'''
+
 RUN_IT = r'''TIPS = [
-    ("can't multiply sequence", "cosine() needs two vectors. Did you forget [0] after embed([question])? Or did you give it a text?"),
-    ("append() takes exactly one", "append takes one thing. Make a pair with a second pair of brackets: scored.append((score, chunk))"),
-    ("expected str instance, tuple", "Each hit is a pair (score, chunk). Join only the chunks: chunk for score, chunk in hits"),
-    ("'NoneType' object is not subscriptable", "sort() changes the list and gives nothing back. Write it on its own line, and return the list on the next line. No sort there? Then an earlier part still gives nothing back."),
-    ("got 'tuple'", "Each hit is a pair (score, chunk). Write: for score, chunk in hits"),
-    ("'list' object has no attribute 'embedding'", "result.data is a list. Take .embedding from each item: [d.embedding for d in result.data]"),
+    ("no list of messages", "Line 5 is fill_form(messages, Answer): first the messages, then your form."),
+    ("maximum recursion", "The function calls itself again and again. Inside embed, call client.embeddings.create, not embed."),
+    ("positional argument", "Write the names too: model=..., input=..."),
     ("argument: 'form'", "fill_form needs two things: the messages and your form, Answer"),
+    ("unexpected keyword argument 'found'", "In line 5 write Answer with a capital A, that is your form. The small answer is your function."),
     ("is not defined", "Is this name from the toolbox, or is it written differently in your code?"),
 ]
+
+def newest(marker):
+    """The newest cell of the pair with this text. A Catch up cell counts only if its box is ticked."""
+    return next((c for c in reversed(In) if marker in c and "# @title Check" not in c and "# @title Given" not in c
+                 and not ("LOAD_PART_" in c and "= False" in c)), "")
+
+def left(marker):
+    """Is there still an open line in this cell?"""
+    return "TODO" in newest(marker) or "YOUR TEXT" in newest(marker)
 
 def not_ready(name):
     """A sentence if Python could not read the student's last version, or never saw it."""
@@ -191,6 +217,8 @@ def run_it(name, *values):
 def explain(name, value, error, want):
     if error:
         return error
+    if value is TODO:
+        return "One of your lines is still missing. Look for TODO in your cell, and run it again."
     if value is None:
         return f"{name} gives nothing back. Does it end with return?"
     return f"{name} gives back something, but it has the type {type(value).__name__}. We need {want}."
@@ -198,8 +226,11 @@ def explain(name, value, error, want):
 '''
 
 _first = GIVEN1.split('# ---- the order screen of the café')[0]
-_a, _b = _first.index('def run_it('), _first.index('# ---- a friendly sentence')
-GIVEN = _first[:_a] + RUN_IT + _first[_b:] + '''# ---- the answer card of the gym
+_a = _first.index('def run_it(')
+_todo, _help, _tail = _first.index('# ---- TODO stands'), _first.index('def try_to_break'), _first.index('# ---- a friendly sentence')
+GIVEN = _first[:_a] + RUN_IT + _first[_todo:_help] + _first[_tail:].replace('("Item", "Order", "Decision")', '("Answer",)').replace(
+    "Look at what you send, most of all at messages=...", "Look at your own line. Names like EMBED_MODEL and texts have no quotes, and cut takes PAGE first.").replace(
+    " Run the Setup cell again, and check that the client gets api_key=KEY and base_url=URL, both without quotes.", " Look at the key in Secrets, then run the Setup cell again.") + '''# ---- the answer card of the gym
 import re as _re
 CARD_LOG = []
 _BOX = "font-family:Arial,sans-serif;max-width:560px;background:#ffffff;color:#1d2433;border:1px solid #c9d1dc;border-radius:12px;overflow:hidden;margin:6px 0 12px;font-size:16px;line-height:1.5"
@@ -248,38 +279,66 @@ def show_app(answers=False):
 <defs><marker id="tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5b6675"/></marker></defs>
 {word(20, 26, "Once, before the first question")}{word(20, 176, "For every question")}
 {box(15, 40, 130, "Page", "12 rules", plain)}{box(195, 40, 140, "Cut", "12 chunks", plain)}{box(385, 40, 150, "Vectors", "one for each chunk", model)}
-{box(15, 190, 130, "Question", "from the member", plain)}{box(195, 190, 140, "Vector", "of the question", model)}{box(385, 190, 150, "Search", "cosine, best three", plain)}{box(585, 190, 150, "Answer", "only from the three", model)}{box(785, 190, 160, "Card", "answer and source", plain)}
+{box(15, 190, 130, "Question", "from the member", plain)}{box(195, 190, 140, "Vector", "of the question", model)}{box(385, 190, 150, "Search", "cosine, the best k", plain)}{box(585, 190, 150, "Answer", "only from these", model)}{box(785, 190, 160, "Card", "answer and source", plain)}
 {arrow("M145,72 L191,72")}{arrow("M335,72 L381,72")}{arrow("M460,104 L460,186")}{arrow("M145,222 L191,222")}{arrow("M335,222 L381,222")}{arrow("M535,222 L581,222")}{arrow("M735,222 L781,222")}{note}</svg>"""))
 
 print("Ready.")'''.replace('\\\\', '\\')
+GIVEN = GIVEN.replace('print("Ready.")', "# ---- the functions that you meet in Parts 1 and 3, so that Catch up works from every place\n" + CUT.split('\n\nprint(')[0] + '\n\n' + SEARCH.split('\n\nfor score')[0] + '\n\nprint("Ready.")')
 GIVEN = GIVEN.replace('@@GOAL@@', "You can pause your membership once a year for up to 30 days if you write to the front desk at least 3 days before.")
 
 QUESTIONS = '''QUESTIONS = ["Can I bring my brother? He is 17.", "I will travel for three weeks. Can I stop paying?",
              "I left my bag here yesterday. Is it gone?", "Do you have a swimming pool?"]'''
 
-WRONG = '''hits = search("Can I bring my brother? He is 17.")
-WRONG = [
-    Answer(found=True, text="Yes, two guests are allowed on Friday.", rule=44),
-    Answer(found=True, text="Yes. You can take photos together.", rule=12),
-    Answer(found=True, text="Yes. A guest pays 300 SAR.", rule=3),
-]
-for a in WRONG:
-    show_card(a.text, a.rule)'''
+WRONG = '''hits = search("Can I bring my brother? He is 17.", chunks, vectors, K)
+WRONG = [("Yes, two guests are allowed on Friday.", 44),
+         ("Yes, if he puts the weights back.", 8),
+         ("Yes. A guest pays 300 SAR.", 3)]
+for text, rule in WRONG:
+    show_card(text, rule)'''
+
+SEND = '''def send_to_card(text, rule, hits):
+    \"\"\"Shows an answer only if its rule was one of those that we sent.\"\"\"
+    sent = [number(chunk) for score, chunk in hits]
+    if rule in sent:
+        show_card(text, rule)
+    else:
+        show_refusal("I am not sure about this. Please ask the front desk.")
+        print("For the developer: rule", rule, "was not sent. Sent:", sent)
+
+for text, rule in WRONG:
+    send_to_card(text, rule, hits)'''
+
+FINAL = '''SORRY = "I cannot find this in the rules. Please ask the front desk."
+
+def ask_gym(question):
+    hits = search(question, chunks, vectors, K)
+    if not hits or hits[0][0] < LINE:           # 1. your line: nothing is near enough, so we do not ask the model
+        print("For the developer: gate 1, the best score is below LINE.")
+        return show_refusal(SORRY)
+    a = answer(question, hits)
+    if not a.found:                             # 2. your prompt and your form: the model says that the answer is not there
+        print("For the developer: gate 2, the model set found to false.")
+        return show_refusal(SORRY)
+    send_to_card(a.text, a.rule, hits)          # 3. the check of the source
+
+for question in ["Can I bring a friend on Friday morning?", "Do you have a swimming pool?", "Is the gym crowded in the evening?"]:
+    print("MEMBER:", question)
+    ask_gym(question)'''
 
 CELLS = [
     md('''# Review 2 · Build a small RAG app
 
 **Building Applications on Large Language Models** · Day 3, first hour · Musa Ibn Rashid, SDAIA Academy
 
-Yesterday you met the pieces of RAG one by one: chunks, vectors, cosine, a search, an answer with its source. Today you put them together and build **one small app with your own hands**: an assistant that answers from the rules of a gym. The gym is invented, so the model cannot know its rules. It must read them.
+Yesterday you met the pieces of RAG one by one: chunks, vectors, cosine, a search, an answer with its source. Today you put them together in **one small app**: an assistant that answers from the rules of a gym. The gym is invented, so the model cannot know its rules. It must read them.
 
-**Work in twos.** One person types. The other reads the toolbox aloud and looks for mistakes. **Swap at every part.** At minute 38 everybody starts Part 5. If you are not there, tick Catch up 4: it loads Parts 1 to 4.
+**Work in twos.** One person types. The other reads the toolbox aloud and looks for mistakes. **Swap at every part.** At minute 33 everybody starts Part 5. If you are not there, tick Catch up 4: it loads Parts 1 to 4.
 
 **Each part has the same six pieces**
 
 1. **Goal:** what you build, and what you should see.
 2. **Toolbox:** the commands you need, with an example about something else. Change it so that it fits the gym.
-3. **Your turn:** an almost empty cell. The comments say what comes first, in the middle and at the end. The lines are yours. Replace the three dots `...` when you start.
+3. **Your turn:** the Python is there already. You write only the lines that decide how good your RAG app is, about 15 in the whole hour. Each one stands under a comment with `YOUR`. Where you see `TODO`, put your code in its place.
 4. **Hint 1 and hint 2:** closed until you click them. Try for three minutes first.
 5. **Check:** ✅, or a sentence about what is missing.
 6. **Catch up:** loads a working version of the part, so that you can go on with the next one.
@@ -311,10 +370,10 @@ Here are the eight steps, shuffled.
 | 1 | Compare the question with every chunk (cosine) |
 | 2 | Cut the page into chunks |
 | 3 | Turn the question into a vector |
-| 4 | The model writes an answer, only from these three chunks |
+| 4 | The model writes an answer, only from these chunks |
 | 5 | Turn every chunk into a vector |
 | 6 | Show the answer with its source, or say that nothing was found |
-| 7 | Keep the three best chunks |
+| 7 | Keep the best chunks |
 | 8 | A member types a question |
 
 **Your turn.** Write the numbers of the steps in the order in which they happen: first the number of the step that comes first. The first two steps happen before anybody asks. Then sort them into two groups: what the app does **once**, and what it does for **every question**.'''),
@@ -329,7 +388,7 @@ every_question = []     # the numbers of the steps that are done again for each 
       (lambda: my_order.index(2) < my_order.index(5), "You can turn a chunk into a vector only after you cut the page."),
       (lambda: my_order[:2] == [2, 5], "What can the app prepare before anybody asks? Two steps."),
       (lambda: my_order[2] == 8, "The page is ready. Who does something now?"),
-      (lambda: my_order.index(3) < my_order.index(1) < my_order.index(7), "First the question becomes a vector, then you compare, and then you keep the best three."),
+      (lambda: my_order.index(3) < my_order.index(1) < my_order.index(7), "First the question becomes a vector, then you compare, and then you keep the best ones."),
       (lambda: my_order[-2:] == [4, 6], "The model writes after the search, and the last step is the one that the member sees."),
       (lambda: my_order == [2, 5, 8, 3, 1, 7, 4, 6], "Nearly right. Read your order aloud, step by step."),
       (lambda: sorted(once) == [2, 5], "Your order is right. Now the group once: the two steps that do not need a question."),
@@ -337,52 +396,34 @@ every_question = []     # the numbers of the steps that are done again for each 
     catch_up(0, P0),
 
     # ------------------------------------------------------------ 1
-    md('''## Part 1 · Cut the page
+    md('''## Part 1 · Where do you cut?
 
-**Goal:** a list with 12 chunks, one for each rule, and each chunk starts with its number.
+**Goal:** 12 chunks, one for each rule. Each chunk should make sense alone, also when nobody sees the rest of the page.
 
-Look at `PAGE` above. There is an empty line between two rules, and sometimes there are three.
+The function `cut(page, mark)` is given. It cuts the page at every mark. Run it:'''),
+    code(CUT),
+    md('''**Toolbox.** Two marks that you cannot see on the page:
 
-**Toolbox.** A shopping note with empty lines:
+| Mark | Means | Example |
+|---|---|---|
+| `"\\n"` | the end of a line | `cut("one\\ntwo", "\\n")` gives `['one', 'two']` |
+| `"\\n\\n"` | an empty line | `cut("one\\ntwo\\n\\nthree", "\\n\\n")` gives `['one\\ntwo', 'three']` |
 
-```python
-note = "milk\\n\\neggs\\nsix pieces\\n\\n\\n\\nbread"
-note.split("\\n\\n")              # ['milk', 'eggs\\nsix pieces', '', 'bread']    one piece is empty
+**Your turn, one choice.** Look at `PAGE` above. Where does one rule end and the next one begin?'''),
+    yours(P1, '''MARK = "###"                        # YOUR CHOICE: change the mark between the quotes
 
-things = []
-for piece in note.split("\\n\\n"):
-    piece = piece.strip()       # takes away spaces and empty lines at both ends
-    if piece:                   # False for an empty text
-        things.append(piece)    # ['milk', 'eggs\\nsix pieces', 'bread']
-```
-
-`"\\n"` is the end of a line, so `"\\n\\n"` is an empty line. **Your turn:**'''),
-    yours(P1, '''def cut(page):
-    # start: an empty list for the chunks
-
-    # middle: cut the page at the empty lines. Clean each part, and keep it if it is not empty
-
-    # end: return the list
-    ...'''),
-    code('''chunks = cut(PAGE)
-if chunks:
-    print(len(chunks), "chunks")
-    for chunk in chunks:
-        print(repr(chunk[:40]))'''),
-    hints('It is the loop of the toolbox with other names: the text is `page`, and the list is the one you return. Put `return` after the loop, not inside it.',
-          'def cut(page):\n    chunks = []\n    for part in page.split("____"):\n        part = part.____()\n        if ____:\n            chunks.append(____)\n    return ____'),
-    hidden('Check Part 1 (no model)', r'''_small = "Rule 1: A\none\n\n\n\nRule 2: B\ntwo\n"
-_got, _error = run_it("cut", _small)
-_got2, _ = run_it("cut", _small)
-check("Twelve rules, twelve chunks. Each one makes sense alone, because it keeps its heading.",
-      (lambda: isinstance(_got, list), lambda: explain("cut()", _got, _error, "a list")),
-      (lambda: len(_got) != 1, "You keep only one piece. Is return inside the loop, or the line with the empty list? Both belong outside."),
-      (lambda: not any("Opening hours" in str(x) for x in _got), "cut() does not use the text that comes in. Write page (small letters) in the function, not PAGE, and put the empty list inside the function."),
-      (lambda: "" not in [str(x).strip() for x in _got], "With several empty lines in a row, an empty chunk stays in your list. Keep a part only if it is not empty: if part:"),
-      (lambda: all(x == x.strip() for x in _got), "Some chunks still have an empty line at the end. strip() gives back a new text, so save it: part = part.strip()"),
-      (lambda: _got == ["Rule 1: A\none", "Rule 2: B\ntwo"], lambda: f"For a small page with two rules, cut() gives {_got}. Two rules should give two chunks. Cut at the empty line, \"\\n\\n\", not at the end of every line."),
-      (lambda: len(chunks) == 12, "cut() works now. Run the cell above again, so that chunks is new."))''', tag='check'),
-    catch_up(1, P1 + '\nchunks = cut(PAGE)'),
+chunks = cut(PAGE, MARK)            # given'''),
+    code('''print(len(chunks), "chunks")
+for chunk in chunks:
+    print(repr(chunk[:70]))'''),
+    hints('Every rule has two lines, a heading and its text. They belong together, so do not cut between them. What stands between two rules?',
+          'MARK = "\\n__"'),
+    hidden('Check Part 1 (no model)', r'''check("Twelve rules, twelve chunks. Each one makes sense alone, because it keeps its heading and its number.",
+      (lambda: len(chunks) != 1, "The page is still one piece, because your mark is not on the page. Look at the two marks in the toolbox."),
+      (lambda: len(chunks) != 24, "24 chunks: you cut between the heading and its text. Then the text does not know its rule number. Cut at the empty line."),
+      (lambda: all(number(c) for c in chunks), "Your chunks do not begin with 'Rule' and a number. Do not cut at a word. Cut at the empty line."),
+      (lambda: len(chunks) == 12, lambda: f"You have {len(chunks)} chunks, and we need 12, one for each rule."))''', tag='check'),
+    catch_up(1, P1),
 
     # ------------------------------------------------------------ 2
     md('''## Part 2 · Text becomes vectors
@@ -394,306 +435,223 @@ check("Twelve rules, twelve chunks. Each one makes sense alone, because it keeps
 ```python
 result = client.embeddings.create(model=EMBED_MODEL, input=["a red car", "a blue bicycle"])
 len(result.data)                    # 2
-result.data[0].embedding            # [-0.021, 0.004, ...]    the vector of "a red car"
 ```
 
-A short way to take one thing out of each item of a list:
-
-```python
-words = ["car", "bicycle"]
-[len(w) for w in words]             # [3, 7]
-```
-
-**Your turn:** a function that takes a list of texts and returns a list of vectors, in the same order.'''),
+**Your turn, two lines:** send the texts that come in, and then use your function for all your chunks.'''),
     yours(P2, '''def embed(texts):
-    # start: send the texts to the embedding model
+    # YOUR LINE 1: send the texts to the embedding model
+    reply = TODO
 
-    # end: return a list with the vector of each text
-    ...'''),
-    code('''vectors = embed(chunks)
-if vectors:
+    return [d.embedding for d in reply.data]      # given: one vector for each text
+
+# YOUR LINE 2: call embed with your chunks
+vectors = TODO'''),
+    code('''if vectors:
     print(len(vectors), "vectors, each with", len(vectors[0]), "numbers")
     print("The first five numbers of the first one:", vectors[0][:5])'''),
-    hints('The first line of the toolbox is nearly your first line: only `input` changes. Every item in `result.data` has its vector under `.embedding`. Take it out of each one with a short list, `[... for d in result.data]`.',
-          'def embed(texts):\n    reply = client.embeddings.create(model=____, input=____)\n    return [d.____ for d in reply.____]'),
-    hidden('Check Part 2 (asks the embedding model once)', r'''_got, _error = run_it("embed", ["one", "two", "three"])
+    hints('Line 1 is the first line of the toolbox, and only `input` changes: send `texts`, the list that came in. In line 2 you call your own function: its name, and `chunks` in brackets.',
+          'reply = client.embeddings.create(model=____, input=____)\n\nvectors = embed(____)'),
+    hidden('Check Part 2 (asks the embedding model once)', r'''_got, _error = (None, None) if left("def embed(") else run_it("embed", ["one", "two", "three"])
 check("Every rule is a point in a large space now. Rules about similar things are near each other.",
+      (lambda: not left("def embed("), "One of your lines is still missing. Look for TODO in your cell, and run it again."),
       (lambda: isinstance(_got, list), lambda: explain("embed()", _got, _error, "a list of vectors")),
-      (lambda: not isinstance(_got[0], float), "embed() gives back only the first vector. Take .embedding from every item: [d.embedding for d in result.data]"),
-      (lambda: len(_got) == 3, lambda: f"We sent three texts, and embed() gives back {len(_got)} vectors. Write input=texts, the list that came in, and return a vector for every item."),
-      (lambda: isinstance(_got[0], list) and isinstance(_got[0][0], float), "The list has the right length, but the items are not vectors. Take .embedding from each one."),
-      (lambda: isinstance(vectors, list) and len(vectors) == 12, "embed() works now. Run the cell above again, so that vectors is new."))''', tag='check'),
-    catch_up(2, P2 + '\nvectors = embed(chunks)'),
+      (lambda: len(_got) == 3, lambda: f"We sent three texts, and embed() gives back {len(_got)} vectors. Write input=texts, the list that came in."),
+      (lambda: len(vectors) == len(chunks), "Each chunk needs one vector. Run Part 1 and then your cell again, with vectors = embed(chunks)."))''', tag='check'),
+    catch_up(2, UP_TO(P1, P2)),
 
     # ------------------------------------------------------------ 3
-    md('''## Part 3 · How near are two vectors?
+    md('''## Part 3 · Search with good chunks and bad chunks
 
-**Goal:** `cosine(a, b)`, a number that says how similar two vectors are. 1 means the same direction, and 0 means that they have nothing in common.
+`cosine` and `search` are given. You worked out cosine by hand yesterday. Run the cell and read the comments: which steps of Part 0 do you see? The question is "Can I stop paying?", and the best rule should be the one about freezing, although it uses none of these words.'''),
+    code(SEARCH),
+    md('''**Goal:** see what a bad cut does to the search.
 
-The formula has three steps:
+**Your turn, two lines.** Cut the same page at every end of a line, `"\\n"`, and make the vectors of these chunks. You know both functions now.'''),
+    yours(P3, '''# YOUR LINE 1: cut PAGE at every end of a line
+bad_chunks = TODO
 
-1. **Dot product:** multiply the numbers in pairs and add them. For [3, 4] and [4, 3]: 3 × 4 + 4 × 3 = 24
-2. **Length** of each vector: the square root of the sum of the squares. For [3, 4]: √(3² + 4²) = √25 = 5
-3. **Cosine:** the dot product divided by both lengths. 24 ÷ (5 × 5) = 0.96
+# YOUR LINE 2: and their vectors
+bad_vectors = TODO'''),
+    md('''Now the same two questions, with your good chunks and with the bad ones. The cell shows the best chunk of each.'''),
+    code(COMPARE),
+    md('''**Talk about it:** for each chunk, imagine that the model reads only this text.
 
-**Toolbox**
-
-```python
-prices = [10, 20]
-counts = [2, 1]
-sum(p * c for p, c in zip(prices, counts))      # 10 × 2 + 20 × 1 = 40.   zip makes the pairs
-
-sum(p * p for p in prices)                      # 10² + 20² = 500
-49 ** 0.5                                       # 7.0, the square root
-```
-
-**Your turn:**'''),
-    yours(P3, '''def cosine(a, b):
-    # start: the dot product. Multiply in pairs, and add
-
-    # middle: the length of a, and the length of b
-
-    # end: return the dot product divided by both lengths
-    ...'''),
-    code('''print("[3, 4] and [4, 3]:", cosine([3, 4], [4, 3]))
-print("[1, 0] and [0, 1]:", cosine([1, 0], [0, 1]))'''),
-    hints('The first sum in the toolbox is the dot product, with `zip(a, b)`. For a length, put `** 0.5` behind the sum of the squares. At the end you need brackets: `dot / (length_a * length_b)`.',
-          'def cosine(a, b):\n    dot = sum(x * y for x, y in zip(____, ____))\n    length_a = sum(x * x for x in ____) ** ____\n    length_b = sum(y * y for y in ____) ** ____\n    return ____ / (____ * ____)'),
-    hidden('Check Part 3 (no model)', r'''_got, _error = run_it("cosine", [3, 4], [4, 3])
-_two, _ = run_it("cosine", [3, 4], [6, 8])        # 50 with only the dot product, 100 without the brackets
-check("That is the whole calculation behind semantic search. The gym vectors only have more numbers.",
-      (lambda: isinstance(_got, (int, float)), lambda: explain("cosine()", _got, _error, "a number")),
-      (lambda: not (abs(_got - 24) < 0.1 and abs(_two - 100) < 0.1), "Python divides by the first length and then multiplies by the second. Put both lengths into brackets: dot / (length_a * length_b)"),
-      (lambda: abs(_got - 24) > 0.1, "24 is the dot product. Divide it by both lengths: 24 ÷ (5 × 5)."),
-      (lambda: abs(_got - 4.8) > 0.01, "You divide by one length only. Divide by both: dot / (length_a * length_b)"),
-      (lambda: abs(_got - 24 / 625) > 0.001 and abs(_got - 24 / 125) > 0.001, "A length has no square root yet. Put ** 0.5 behind each sum of squares, after the closing bracket."),
-      (lambda: abs(_got - 0.96) < 0.001, lambda: f"cosine() gives {_got:.3f} for [3, 4] and [4, 3], and it should be 0.96. Print the dot product (24) and the two lengths (5 and 5). Which one is wrong?"),
-      (lambda: abs(cosine([1, 2], [10, 20]) - 1) < 0.001, "[1, 2] and [10, 20] point the same way, so we need 1. Do you use the length of a and the length of b?"))''', tag='check'),
-    catch_up(3, P3),
+1. Can it answer the question about the daughter?
+2. Can it name the number of the rule about the brother?'''),
+    hints('Line 1 is `cut` with two things in the brackets: the page and the mark. Line 2 looks like line 2 of Part 2, with another list.',
+          'bad_chunks = cut(____, "____")\n\nbad_vectors = embed(____)'),
+    hidden('Check Part 3 (no model)', r'''check("The bad chunks are not wrong, they are incomplete: a heading without its rule, and a rule without its number. The model can only use what it gets.",
+      (lambda: bad_chunks is not TODO and bad_vectors is not TODO, "One of your lines is still missing, or your cell is red. Line 1 is cut(PAGE, ...), and line 2 is embed(...)."),
+      (lambda: len(bad_chunks) == 24, lambda: f"The bad cut gives {len(bad_chunks)} chunks, and we need 24. Cut PAGE at \"\\n\"."),
+      (lambda: len(bad_vectors) == 24, "bad_vectors needs one vector for each of the 24 bad chunks: embed(bad_chunks)."),
+      (lambda: len(chunks) == 12, "The good chunks are gone. Write bad_chunks, not chunks, and run Part 1 and 2 again."))''', tag='check'),
+    catch_up(3, UP_TO(P1, P2, P3)),
 
     # ------------------------------------------------------------ 4
-    md('''## Part 4 · Search by meaning
+    md('''## Part 4 · How many chunks do you send?
 
-**Goal:** `search(question)` gives back the three best rules, each with its score. "Can I stop paying?" should find the rule about freezing, although it uses none of its words.
+**Goal:** find the smallest `K` with which no rule is missing.
 
-**Toolbox.** The best two of a race, from two lists:
+`K` is the number of chunks that the model gets for each question. If it is too small, a rule is missing, and the model does not know that. If it is too large, you pay for text that nobody needs, and the model must pick the right rule out of many.
 
-```python
-names = ["Omar", "Lina", "Huda"]
-points = [31, 58, 44]
-
-table = []
-for name, p in zip(names, points):      # goes through both lists together
-    table.append((p, name))             # the number first, because we sort by it
-table.sort(reverse=True)                # the largest first
-table[:2]                               # [(58, 'Lina'), (44, 'Huda')]
-```
-
-You have `chunks` and `vectors`, in the same order, and your own `embed` and `cosine`. `embed` needs a list, also for one question. So `embed([question])` gives back a list with one vector, and `[0]` takes it out.
-
-**Your turn:**'''),
-    yours(P4, '''def search(question, k=3):
-    # start: turn the question into a vector
-
-    # middle: for each chunk and its vector, add (score, chunk) to a list
-
-    # end: sort, the best first, and return the first k
-    ...'''),
-    code('''for question in ["I will travel for three weeks. Can I stop paying?", "I left my bag here yesterday. Is it gone?"]:
-    print(question)
-    for score, chunk in search(question) or []:
-        print(f"   {score:.2f}  {chunk[:60]!r}")'''),
-    hints('Put `question_vector = embed([question])[0]` first, **before** the loop, so that you ask the model only once. In the loop, the score is `cosine(question_vector, vector)`. At the end sort with `reverse=True` and return `[:k]`.',
-          'def search(question, k=3):\n    question_vector = embed([____])[0]\n    scored = []\n    for chunk, vector in zip(____, ____):\n        scored.append((cosine(____, ____), chunk))\n    scored.sort(reverse=____)\n    return scored[:____]'),
-    hidden('Check Part 4 (asks the embedding model twice)', r'''_got, _error = run_it("search", "Which shoes do I need?")
-_five, _ = run_it("search", "Which shoes do I need?", 5)
-_rules = lambda: [number(chunk) for score, chunk in _got]
-check("Your search understands meaning. In a large app a vector database does the same with millions of chunks.",
-      (lambda: isinstance(_got, list), lambda: explain("search()", _got, _error, "a list")),
-      (lambda: isinstance(_got[0], tuple) and isinstance(_got[0][0], float) and isinstance(_got[0][1], str), "Each result should be a pair: the score first, then the chunk. Write scored.append((score, chunk)) with two pairs of brackets."),
-      (lambda: len(_got) > 1, "search() gives back only one result. Is return inside the loop, or the line with the empty list? Both belong outside."),
-      (lambda: len(set(_rules())) == 1 or len({score for score, chunk in _got}) > 1, "Every result has the same score. Use one loop with zip(chunks, vectors), not two loops."),
-      (lambda: _rules()[:3] != [1, 2, 3], "These are the first rules of the page, not the best ones. Sort the list before you take [:k]: scored.sort(reverse=True)"),
-      (lambda: _got[0][0] >= _got[-1][0], "The worst rule comes first. Sort with reverse=True."),
-      (lambda: number(_got[0][1]) == 7, lambda: f"For a question about shoes, the best rule should be rule 7, and your search finds rule {number(_got[0][1])}. Do you compare the vector of the question with the vector of each chunk?"),
-      (lambda: len(_got) == 3 and len(_five) == 5, "search() should give back k results: three if nobody says a number, and five for search(question, 5). End with [:k]."))''', tag='check'),
-    catch_up(4, LOAD_BEFORE + P4 + '\n' + MAKE_READY),
+**Your turn, one number.** Begin with 1. Run both cells, look at *missing*, and change it.'''),
+    yours(P4, '''K = 1                # YOUR NUMBER: how many chunks does the model get?'''),
+    code(NEEDED),
+    hints('Read the last question. It is about two things, a friend and a time. Both rules have to be in the list.',
+          'K = __      # more than 3, and less than half of the page'),
+    hidden('Check Part 4 (asks the embedding model a few times)', r'''def _missing(k):
+    return [q for q, rules in NEEDED.items() if set(rules) - {number(c) for s, c in search(q, chunks, vectors, k)}]
+check("With this K every rule arrives. The word friend is near the rule about guests, so the opening hours came late. A question about two things needs more chunks.",
+      (lambda: len(vectors) == 12 and len(chunks) == 12, "Parts 1 and 2 need their ✅ first, or tick Catch up 2."),
+      (lambda: isinstance(K, int) and K > 0, "K should be a whole number, for example 1."),
+      (lambda: not _missing(K), lambda: f"With K = {K} a rule is still missing for this question: {_missing(K)[-1]}"),
+      (lambda: K < 12, "12 is the whole page. That works for a gym with 12 rules, and not for a university with thousands. Try a smaller number."),
+      (lambda: _missing(K - 1), "Nothing is missing. A smaller number does it too. Which is the smallest one?"))''', tag='check'),
+    catch_up(4, UP_TO(P1, P2, P3, P4)),
 
     # ------------------------------------------------------------ 5
     md('''## Part 5 · Answer from the rules, or say no
 
-**Goal:** `answer(question)` answers from the three rules and names the rule. For the swimming pool it says that it cannot find it.
+**Goal:** `answer(question, hits)` answers from the chunks and names the rule. For the swimming pool, `found` is false.
 
 **Toolbox.** A museum guide that reads one text:
 
 ```python
-GUIDE = """Answer only from the text between <text> and </text>.
-If the answer is not there, set in_text to false."""
+GUIDE = \"\"\"Answer only from the text between <text> and </text>.
+If the answer is not there, set in_text to false.
+Answer in one sentence. Put the number of the page into page.\"\"\"
 
 class Fact(BaseModel):
     in_text: bool           # is the answer in the text?
     sentence: str           # the answer
     page: int               # where it stands
 
-text = "\\n\\n".join(["Page 4: The clock is from 1890.", "Page 9: Closed on Monday."])      # a list becomes one text
-messages = [{"role": "system", "content": GUIDE},
-            {"role": "user", "content": f"<text>\\n{text}\\n</text>\\n\\nQuestion: How old is the clock?"}]
-# the f in front of the text puts the values into {text}. Without it, the model reads the word text
+question = "How old is the clock?"
+pages = "Page 4: The clock is from 1890."
+text = f"<text>{pages}</text> Question: {question}"             # the f puts the values into the text
 
-fact = fill_form(messages, Fact)
-if not fact.in_text:
-    print("I cannot find this in the text.")        # inside your function: return, not print
-else:
-    print(f"{fact.sentence} [page {fact.page}]")
+fact = fill_form([{"role": "system", "content": GUIDE}, {"role": "user", "content": text}], Fact)
 ```
 
-`fill_form(messages, form)` is ready in the Setup cell. To take only the chunks out of your search results: `[chunk for score, chunk in hits]`.
+`fill_form(messages, form)` is ready in the Setup cell. You know it from the café.
 
-**Your turn.** Call the fields `found`, `text` and `rule`.'''),
-    yours(P5, '''# start: the instructions. Only from the rules. If the answer is not there, found is false.
-#        One or two short sentences, and the number of the rule goes into the field rule
-SYSTEM = "..."
+**Your turn:** three sentences for the prompt, three fields for the form, and two lines. Call the fields `found`, `text` and `rule`.'''),
+    yours(P5, '''SYSTEM = \"\"\"YOUR TEXT 1: who is the model, and from which text may it answer?
+YOUR TEXT 2: what should it do when the answer is not there?
+YOUR TEXT 3: how long is an answer, and what goes into the field rule?\"\"\"
 
 class Answer(BaseModel):
-    # found: True or False. text: the answer. rule: the number of the rule
-    ...
+    \"\"\"The answer of the gym assistant.\"\"\"
+    # YOUR LINE 1: the field found. Is the answer in the rules, yes or no?
+    # YOUR LINE 2: the field text. The sentence for the member
+    # YOUR LINE 3: the field rule. Its number
 
-def answer(question):
-    # start: search, and join the chunks into one text
+def answer(question, hits):
+    rules = "\\n\\n".join(chunk for score, chunk in hits)      # given: the best chunks as one text
 
-    # middle: make the two messages, system and user, and fill in the Answer form
+    # YOUR LINE 4: one text with the rules between <rules> and </rules>, and then the question
+    text = "TODO"
 
-    # end: if nothing was found, return a sentence that says so.
-    #      If not, return the answer with its source, like: ... [Rule 3]
-    ...'''),
+    messages = [{"role": "system", "content": SYSTEM}, {"role": "user", "content": text}]      # given
+    # YOUR LINE 5: send the messages with your form
+    a = TODO
+    return a'''),
     code(QUESTIONS + '''
 answers = []
 for question in QUESTIONS:
-    reply = answer(question)
-    answers.append(reply)
+    a = answer(question, search(question, chunks, vectors, K))
+    answers.append(a)
     print("MEMBER:", question)
-    print("GYM:   ", reply, "\\n")'''),
-    hints('`answer` begins with `hits = search(question)`. Then join the chunks, and put them between `<rules>` and `</rules>` in the user message, with the question under them. `fill_form` gives you an object with `.found`, `.text` and `.rule`. Both ways at the end need a `return`.',
-          'def answer(question):\n    hits = search(____)\n    rules = "\\n\\n".join(chunk for score, chunk in ____)\n    messages = [{"role": "system", "content": ____},\n                {"role": "user", "content": f"<rules>\\n{____}\\n</rules>\\n\\nQuestion: {____}"}]\n    a = fill_form(messages, ____)\n    if not a.____:\n        return "I cannot find this in the rules."\n    return f"{a.____} [Rule {a.____}]"'),
-    hidden('Check Part 5', r'''def _pretend(**fields):
-    """Runs answer() with a pretend model: it gives back the fields, and it keeps the messages."""
+    print("GYM:   ", a, "\\n")'''),
+    hints('The prompt has the same three jobs as in the toolbox: where the answer comes from, what to do when it is not there, and how long it is. In the form, write a colon after each name. Line 4 looks like the line `text = ...` in the toolbox, with `rules` in place of `pages`. Line 5 is `fill_form` with two things in the brackets.',
+          'SYSTEM: Answer only from ____. If the answer is not in the rules, set ____ to ____. Answer in ____. Put the number of the rule into ____.\n\n    found: ____\n    text: ____\n    rule: ____\n\n    text = f"<rules>{____}</rules> Question: {____}"\n    a = fill_form(____, ____)'),
+    hidden('Check Part 5', r'''def _pretend():
+    # runs answer() with a pretend model that keeps the messages
     global fill_form
     real, seen = fill_form, []
     def fill_form(messages, form):
+        if not isinstance(messages, list):
+            raise TypeError("no list of messages")
         seen.append(messages)
-        return form(**fields)
+        return form(found=True, text="PRETEND", rule=7)
     try:
-        value, error = run_it("answer", "Can I bring my brother? He is 17.")
+        value, error = run_it("answer", "Can I bring my brother?", [(0.7, "Rule 3: Guests of the test"), (0.6, "Rule 9: Classes of the test")])
     finally:
         fill_form = real
     return value, error, " ".join(str(m.get("content")) for m in seen[-1]) if seen else ""
-_cell = next((c for c in reversed(In) if "class Answer(" in c and "Check Part" not in c), "")
-_ok = {"found", "text", "rule"} <= set(Answer.model_fields) and Answer.model_fields["rule"].annotation is int and Answer.model_fields["found"].annotation is bool
-_yes, _error, _sent = _pretend(found=True, text="PRETEND", rule=7) if _ok else (None, None, "")
-_no, _error2, _ = _pretend(found=False, text="PRETEND", rule=0) if _ok else (None, None, "")
-_said = lambda i: str(answers[i]).lower()
-check("This is a RAG app: it finds the rule, answers from it, names it, and says no when nothing fits.",
-      (lambda: not _re.search(r"(found|text|rule)\s*=\s*(bool|str|int)\b", _cell), "In a form we write a colon, not an equals sign: found: bool"),
+_cell = newest("class Answer(")
+_ok = "Answer" in globals() and {"found", "text", "rule"} <= set(Answer.model_fields) and Answer.model_fields["rule"].annotation is int and Answer.model_fields["found"].annotation is bool
+_value, _error, _sent = _pretend() if _ok and not left("class Answer(") else (None, None, "")
+check("This is a RAG app: it finds the rules, answers from them, names one, and says no when nothing fits.",
+      (lambda: not not_ready("answer"), lambda: not_ready("answer")),
+      (lambda: "YOUR TEXT" not in _cell, "Your prompt still has YOUR TEXT in it. Write your own sentences there."),
+      (lambda: not _re.search(r"^\s+(found|text|rule)\s*=\s*(bool|str|int)\b", _cell, _re.M), "In a form we write a colon, not an equals sign: found: bool"),
       (lambda: _ok, "The form needs three lines with a colon: found: bool, then text: str, then rule: int. If the cell above is red, repair that first."),
-      (lambda: not (_error or _error2), lambda: _error or _error2),
-      (lambda: "Rule 3: Guests" in _sent, "The rules do not reach the model. Is there an f in front of the text with {...}? Are the chunks from search(question) in the user message?"),
-      (lambda: "my brother? He is 17" in _sent, "The question does not reach the model. Put it into the user message, under the rules."),
-      (lambda: "Rule 9: Classes" not in _sent, "You send the whole page. Send only the three chunks that search(question) gives back."),
-      (lambda: len(SYSTEM) > 40 and SYSTEM in _sent, "The model gets no instructions yet. Write them into SYSTEM (three dots are not enough), and send SYSTEM as the system message."),
-      (lambda: "found" in SYSTEM.lower(), "SYSTEM does not say what to do when the answer is not there. Add: If the answer is not in the rules, set found to false."),
-      (lambda: isinstance(_yes, str) and isinstance(_no, str), "answer() must give back a text on both ways. Use return, not print, and return the sentence, not the whole form."),
-      (lambda: "PRETEND" in _yes and "rule 7" in _yes.lower(), "The answer needs the text and the number from the form. End with: return f\"{a.text} [Rule {a.rule}]\""),
-      (lambda: "[rule" not in _no.lower(), "When found is False, your app answers anyway. Check it before you return the answer: if not a.found:"),
-      (lambda: len(answers) == 4 and all(isinstance(a, str) for a in answers), "answer() works now. Run the cell with the four questions again."),
-      (lambda: "rule 3" in _said(0) and "rule 4" in _said(1) and "rule 6" in _said(2), "Your code is right, but the model named another rule. Run the four questions again, and read what SYSTEM says about the field rule."),
-      (lambda: "[rule" not in _said(3), "The gym has no rule about a pool, and your app answers anyway. Say it more clearly in SYSTEM: if the answer is not in the rules, set found to false."))''', tag='check'),
-    catch_up(5, LOAD_BEFORE + P4 + '\n\n' + P5 + '\n' + MAKE_READY),
-    md('''**Slower pairs: this is a good place to stop.** You have a working RAG app. Musa shows Part 6 on the projector.'''),
+      (lambda: not left("class Answer("), "Line 4 or line 5 is still missing. Look for TODO in your cell."),
+      (lambda: not _error, lambda: _error),
+      (lambda: "Rule 3: Guests of the test" in _sent, "The rules do not reach the model. Line 4 needs an f before the quotes, and {rules} inside."),
+      (lambda: "my brother?" in _sent, "The question does not reach the model. Put {question} into line 4."),
+      (lambda: "found" in SYSTEM.lower() and "false" in SYSTEM.lower(), "Your prompt does not say what to do when the answer is not there. Add: If the answer is not in the rules, set found to false."),
+      (lambda: isinstance(_value, Answer), "Line 5 should give back the filled form: a = fill_form(messages, Answer)"),
+      (lambda: len(answers) == 4 and all(hasattr(a, "found") for a in answers), "answer() works now. Run the cell with the four questions again."),
+      (lambda: [a.rule for a in answers[:3]] == [3, 4, 6], "Your code is right, but the model named another rule. Run the four questions again, and read what your prompt says about the field rule."),
+      (lambda: not answers[3].found, "The gym has no rule about a pool, and your app answers anyway. Say it more clearly: if the answer is not in the rules, set found to false."))''', tag='check'),
+    catch_up(5, UP_TO(P1, P2, P3, P4, P5)),
 
     # ------------------------------------------------------------ 6
-    md('''## Part 6 · Do not trust the source
+    md('''## Part 6 · Two more gates
 
-A model can write a source that does not fit. So the app checks it, and it shows the original rule under the answer.
+### 6a · The refusal line
 
-### 6a · The card without a check
+**Goal:** choose the score below which the app says no at once, without asking the language model.
 
-Here are three wrong answers. We wrote them ourselves, because the model rarely makes these mistakes with twelve short rules. With thousands of pages it happens.
+Yesterday this line was called the **threshold**. It is cheap, because it is one comparison in Python. But a question can be near a rule and still have no answer there.
 
-Run the cell. **Talk about it:** what is wrong on each card? Which one can Python find, and which one needs a person who reads?'''),
+**Your turn, one number.** Run both cells with 0, and look at the scores. Then choose a `LINE` that refuses **no** question that has an answer.'''),
+    yours(P6, '''LINE = 0.0           # YOUR NUMBER: a best score below it means "I cannot find this"'''),
+    code(LINE_TEST),
+    md('''**Talk about it:** which questions without an answer still go on? What stops them later?'''),
+    hints('Find the lowest score in the first group. Your line must be under it. Then look at the second group: how many can you stop?',
+          'LINE = 0.6_'),
+    hidden('Check Part 6a (no model)', r'''_good = [scores[q] for q in HAS_A_RULE if q in scores]
+_number = isinstance(LINE, (int, float))
+_stopped = [q for q in HAS_NO_RULE if _number and scores.get(q, 1) < LINE]
+check(f"Your line stops {len(_stopped)} of the 5 questions without an answer, and no good question. The others look like a rule, so your prompt has to stop them.",
+      (lambda: _number, "LINE is a number, so write it without quotes, for example 0.5"),
+      (lambda: len(scores) == 9, "There are no scores yet. Do Parts 1 and 2 have their ✅? Then run the cell above again."),
+      (lambda: min(_good) >= LINE, "Your line refuses a question that has an answer. That is the worse mistake: the member goes home without the rule. Go lower."),
+      (lambda: len(_stopped) >= 3, lambda: f"Your line stops {len(_stopped)} of the questions without an answer. You can stop at least 3, and still let all the good ones go on."))''', tag='check'),
+    catch_up(6, UP_TO(P1, P2, P3, P4, P5, P6)),
+    md('''**Slower pairs: this is a good place to stop.** You have a working RAG app. Musa shows the rest on the projector.
+
+### 6b · Predict: can you trust the source?
+
+From here on the Python is given. A model can write a source that does not fit. Here are three wrong answers to *"Can I bring my brother? He is 17."* We wrote them ourselves, because the model rarely makes these mistakes with twelve short rules.
+
+| | The answer | The rule it names |
+|---|---|---|
+| 1 | Yes, two guests are allowed on Friday. | 44 |
+| 2 | Yes, if he puts the weights back. | 8 |
+| 3 | Yes. A guest pays 300 SAR. | 3 |
+
+**Before you press play, say it aloud:** which mistake can Python catch without reading the text, and which one needs a person who reads?'''),
     code(WRONG),
-    md('''### 6b · The check in front of the card
+    md('''Now with a check in front of the card. It knows which rules we sent. **Predict again:** which card is still there?'''),
+    code(SEND),
+    md('''The third answer still gets through: the rule is right, and the price is wrong. The check compares numbers of rules, and it does not read. That is why the card shows the original rule under the answer.
 
-**Goal:** `send_to_card(a, hits)` shows an answer only if its rule was one of the three that you sent.
+### 6c · The whole app
 
-**Toolbox**
-
-```python
-allowed = [len(w) for w in ["car", "bicycle"]]      # [3, 7]
-size = 5
-if size == 0:
-    print("empty")
-elif size not in allowed:                           # elif: only if the first test was false
-    print("not allowed")
-else:
-    print("fine")
-```
-
-Three functions are given: `number(chunk)` gives the number of a rule, `show_card(text, rule)` draws the answer with its rule, and `show_refusal("a text")` draws a polite no.'''),
-    yours(P6A, '''def send_to_card(a, hits):
-    # start: a list with the numbers of the rules that were sent. Each hit is (score, chunk)
-
-    # middle: nothing found? Show a refusal.
-    #         A rule that was not sent? Show a refusal, and print it for the developer
-
-    # end: everything is fine, so show the card
-    ...'''),
-    code('''for a in WRONG:
-    send_to_card(a, hits)'''),
-    hints('The list is `[number(chunk) for score, chunk in hits]`. Then come three ways: `if not a.found:`, `elif a.rule not in sent:` and `else:`.',
-          'def send_to_card(a, hits):\n    sent = [number(chunk) for score, chunk in ____]\n    if not a.____:\n        show_refusal("____")\n    elif a.____ not in ____:\n        show_refusal("____")\n        print("For the developer:", a.rule, sent)\n    else:\n        show_card(a.____, a.____)'),
-    hidden('Check Part 6b (no model)', r'''_hits = [(0.8, "Rule 3: Guests\n..."), (0.7, "Rule 10: Trainers\n..."), (0.6, "Rule 2: Entry\n...")]
-def _try(**v):
-    before = len(CARD_LOG)
-    with capture_output():
-        _, error = run_it("send_to_card", Answer(**v), _hits)
-    return CARD_LOG[before:], error
-_good, _none = _try(found=True, text="Yes.", rule=10), _try(found=False, text="", rule=3)
-_far, _strange = _try(found=True, text="Yes.", rule=12), _try(found=True, text="Yes.", rule=44)
-_all = (_good, _none, _far, _strange)
-_no = [("refusal", None)]
-check("A source that was never sent does not reach the member.",
-      (lambda: not any(t[1] for t in _all), lambda: next(t[1] for t in _all if t[1])),
-      (lambda: any(t[0] for t in _all), "Nothing is on the screen yet. send_to_card() needs three ways: two with show_refusal(\"...\"), and one with show_card(a.text, a.rule)."),
-      (lambda: _good[0] != _no, "We sent rules 3, 10 and 2, the answer names rule 10, and your app refuses it. Is sent a list of numbers, [number(chunk) for score, chunk in hits]? Do you test not in?"),
-      (lambda: _good[0] == [("card", 10)], "Rule 10 was sent, so we need one card: show_card(a.text, a.rule), the text first and then the rule."),
-      (lambda: len(_none[0]) < 2, "When found is False, your app shows a refusal and then a second box. Write elif, not if, for the second test."),
-      (lambda: _none[0] == _no, "When found is False, show a refusal, and no card. The first test is: if not a.found:"),
-      (lambda: _strange[0] == _no, "There is no rule 44, so the member should see one refusal: show_refusal(\"...\")"),
-      (lambda: _far[0] == _no, "Rule 12 exists, but it was not sent, so the model cannot have read it. Compare with the rules in hits."))''', tag='check'),
-    md('''The third wrong answer still gets through: the rule is right, and the price is wrong. Your check compares numbers of rules, and it does not read. That is why the card shows the original rule under the answer.
-
-### 6c · Connect it
-
-**Your turn:** copy your `answer` from Part 5 into this cell and call it `ask_gym`. Delete the two ways at the end, and send the filled form to the card instead: `send_to_card(a, hits)`.'''),
-    yours(P6B, '''# copy your answer(question) from Part 5 here, call it ask_gym, and change the end
-
-
-'''),
-    code('''for question in QUESTIONS:
-    print("MEMBER:", question)
-    ask_gym(question)'''),
-    hints('Everything stays as it was until `a = fill_form(...)`. After it there is only one line.',
-          '    a = fill_form(messages, Answer)\n    send_to_card(____, ____)'),
+The last function puts your parts together. Run it. The line *For the developer* names the gate that said no. Tell each other: why did gate 1 let the question about the evening through?'''),
+    code(FINAL),
     hidden('Check Part 6c (asks the models twice)', '''_before = len(CARD_LOG)
 with capture_output():
     _, _error = run_it("ask_gym", "How much is one hour with a trainer?")
     _, _error2 = run_it("ask_gym", "Is there a sauna?")
-check("From a page of text to an answer with its proof, and every line is yours.",
-      (lambda: not _error, lambda: _error),
-      (lambda: len(CARD_LOG) >= _before + 2, "No card appears. End with send_to_card(a, hits)."),
-      (lambda: CARD_LOG[_before] == ("card", 10), "The question about the trainer should give a card with rule 10."),
+check("From a page of text to an answer with its proof. The cut, K, the prompt, the form and the line are yours.",
+      (lambda: not (_error or _error2), lambda: _error or _error2),
+      (lambda: CARD_LOG[_before] == ("card", 10), "The question about the trainer should give a card with rule 10. Do Parts 1 to 5 have their ✅?"),
       (lambda: CARD_LOG[_before + 1][0] == "refusal", "There is no rule about a sauna, so the member should see a refusal."))''', tag='check'),
-    catch_up(6, LOAD_BEFORE + P4 + '\n\n' + P5 + '\n\n' + P6A + '\n\n' + P6B + '\n' + MAKE_READY),
 
     # ------------------------------------------------------------ look back
     md('''## Look back
@@ -701,8 +659,8 @@ check("From a page of text to an answer with its proof, and every line is yours.
 Look at the picture of the app again. Answer together, one sentence each:
 
 1. Which boxes are a **model**, and which are **ordinary code**?
-2. The gym opens a pool and adds rule 13 to the page. Which of your functions must run again?
-3. The right rule is not among the best three. Can a better prompt repair the answer?
+2. The gym opens a pool and adds rule 13 to the page. What must run again, and what stays?
+3. The right rule is not among the chunks that you send. Can a better prompt repair the answer?
 
 Then run the cell to compare.'''),
     hidden('Our answers', '''show_app(answers=True)
@@ -712,32 +670,33 @@ print("3. No. The model never sees the rule. Repair the search first: other chun
     md('''---
 ## Extra tasks
 
-1. **A rule changes.** The gym now closes at 22:00. Change `PAGE`, and ask *"How late can I train?"* before and after. What did you forget, if the old answer comes back?
+1. **A rule changes.** The gym now closes at 22:00. Change the page, and ask *"How late can I train on Monday?"* before and after. Which steps of Part 0 must run again?
 2. **Another language.** Ask a question in Arabic. Do you have to change any code?
-3. **A threshold.** Print the best score for ten questions, five about the gym and five about other things. Is there a number that separates them? Then stop before you ask the language model when the score is under it.
-4. **For your own project.** Write five short rules or facts of your own, and build `chunks` and `vectors` from them. Which question does your search get wrong?'''),
+3. **The right rule, the wrong reading.** Ask *"My brother is 15. Can he come with me as a guest, and what does it cost?"* five times. The rule says 16. Is every answer right? Which of your gates can find such a mistake?
+4. **For your own project.** Write five short rules or facts of your own, and make their vectors. Which question does your search get wrong?'''),
     Cell('code', '''# 1. A rule changes: the page, then the chunks and the vectors. The model stays the same.
-print("before:", answer("How late can I train on Monday?"))
-chunks = cut(PAGE.replace("6:00 to 23:00", "6:00 to 22:00"))
-vectors = embed(chunks)
-print("after: ", answer("How late can I train on Monday?"))
-chunks = cut(PAGE)
-vectors = embed(chunks)''', unsolved='# 1. A rule changes\n', tag='extra'),
+question = "How late can I train on Monday?"
+print("before:", answer(question, search(question, chunks, vectors, K)).text)
+new_chunks = cut(PAGE.replace("6:00 to 23:00", "6:00 to 22:00"), MARK)
+print("only the chunks are new, and the vectors are old:", answer(question, search(question, new_chunks, vectors, K)).text)
+print("both are new:", answer(question, search(question, new_chunks, embed(new_chunks), K)).text)
+print("Here the old vectors still work, because the new rule means nearly the same. If a rule says something else, its old vector leads to the wrong place. So make both new.")''', unsolved='# 1. A rule changes\n', tag='extra'),
     Cell('code', '''# 2. Another language: no change in the code. The embedding model puts both languages into the same space.
 question = "هل يمكنني إحضار أخي معي؟"
-print([number(chunk) for score, chunk in search(question)])
-print(answer(question))''', unsolved='# 2. Another language\n', tag='extra'),
-    Cell('code', '''# 3. A threshold
-INSIDE = ["Can my sister come with me?", "Do I get my money back?", "Can I wear sandals?", "May I film my training?", "When do you open on Friday?"]
-OUTSIDE = ["Do you have a swimming pool?", "What is the capital of France?", "Can you write my homework?", "Is there a restaurant?", "Who won the match?"]
-for name, group in (("inside", INSIDE), ("outside", OUTSIDE)):
-    print(name, sorted(round(search(q, 1)[0][0], 2) for q in group))
-print("In our run the groups did not touch, but the gap was small: 0.60 and 0.64. One new question can close it, so the second gate, found, stays.")''', unsolved='# 3. A threshold\n', tag='extra'),
+hits = search(question, chunks, vectors, K)
+print([number(chunk) for score, chunk in hits])
+print(answer(question, hits))''', unsolved='# 2. Another language\n', tag='extra'),
+    Cell('code', '''# 3. The right rule, the wrong reading
+question = "My brother is 15. Can he come with me as a guest, and what does it cost?"
+hits = search(question, chunks, vectors, K)
+for i in range(5):
+    print(answer(question, hits))
+print("The search is right and the source is right. If an answer is wrong here, only a person who reads, or a comparison in Python, can find it.")''', unsolved='# 3. The right rule, the wrong reading\n', tag='extra'),
     Cell('code', '''# 4. For your own project (example: a small library)
-chunks = ["You can borrow five books for three weeks.", "A lost book costs its price and 20 SAR.", "Laptops stay in the building.",
-          "Study rooms are free. Book them one day before.", "Quiet, please: phone calls only on the ground floor."]
-vectors = embed(chunks)
+my_chunks = ["You can borrow five books for three weeks.", "A lost book costs its price and 20 SAR.", "Laptops stay in the building.",
+             "Study rooms are free. Book them one day before.", "Quiet, please: phone calls only on the ground floor."]
+my_vectors = embed(my_chunks)
 for question in ["What if I lose something?", "Where can I call my mother?", "Can I take a computer home?"]:
-    score, chunk = search(question, 1)[0]
+    score, chunk = search(question, my_chunks, my_vectors, 1)[0]
     print(f"{question}  ->  {chunk}  ({score:.2f})")''', unsolved='# 4. For your own project\n', tag='extra'),
 ]

@@ -12,8 +12,8 @@ Notes: [CORE] Good morning. On Sunday the model learned to answer in a form. Yes
 
 ### 3.02 · Review 2: a small RAG app
 Type: activity
-Screen: Review 2 · In pairs, until about 10:00 · You build an assistant that answers from the rules of a gym: cut the text, search by meaning, answer with the source, refuse when nothing fits · One types, the other reads the toolbox. Swap at every part · Try it without ChatGPT, Claude or Gemini
-Notes: [CORE] Say it in one minute and then let them work. Yesterday the notebook gave you the frame and you wrote single lines. Today you put the whole path together, with twelve short rules that you have never seen. The toolbox in each part shows the command with another example, so read it first and then change it. The page with the times and the usual problems is `teacher_notes/review2.md`. For the last five minutes, show the last part from the solved notebook.
+Screen: Review 2 · In pairs, until about 10:00 · You build an assistant that answers from the rules of a gym, with its source, and that says no when nothing fits · The Python is given. You decide where to cut, how many chunks to send, what the prompt says · One types, the other reads the toolbox. Swap at every part · No help from ChatGPT, Claude or Gemini
+Notes: [CORE] Say it in one minute and then let them work. Yesterday you met the pieces of RAG one by one. Today you put the whole path together, with twelve short rules that you have never seen. You write about 15 lines, and each one is a decision that makes the app better or worse. The toolbox in each part shows the command with another example, so read it first and then change it. The page with the times and the usual problems is `teacher_notes/review2.md`. For the last five minutes, show the last part from the solved notebook.
 
 ### 3.03 · Today: from text to action
 Type: diagram

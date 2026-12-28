@@ -31,7 +31,7 @@ def review(lab, nbs, bad):
     n, cells = lab.META['id'], lab.CELLS
     mine = [i for i, c in enumerate(cells) if c.tag == 'yours']
     for i in mine:
-        if not any(x.tag == 'check' for x in cells[i + 1:i + 5]):
+        if not any(x.tag == 'check' for x in cells[i + 1:i + 6]):
             bad.append(f'cell {i + 1}: a part without a check after it')
     given = {i: set((cells[i].unsolved or '').split('\n')) for i in mine}        # lines that stand in the unsolved cell already
     lines = sum(bool(l.strip()) and not l.strip().startswith('#') and l not in given[i] for i in mine for l in cells[i].src.split('\n'))

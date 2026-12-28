@@ -12,8 +12,8 @@ Notes: [CORE] Good morning. The adviser can read rules, name its source, calcula
 
 ### 4.02 · Review 3: the skeleton of a project
 Type: activity
-Screen: Review 3 · In pairs, until about 10:00 · You join the pieces of the week: one search tool, two normal tools, an agent loop with a step limit, and a trace that you can read · One types, the other reads the toolbox. Swap at every part · Try it without ChatGPT, Claude or Gemini
-Notes: [CORE] Say it in one minute and then let them work. The topic is new again, so nothing can be copied from the labs. The parts are the ones that your project needs too: something that searches, something that calculates or looks up, the loop that joins them, and a record of what happened. If your project looks different, keep the loop and change the tools. The page with the times and the usual problems is `teacher_notes/review3.md`. For the last five minutes, show the last part from the solved notebook.
+Screen: Review 3 · In pairs, until about 10:00 · You put an agent together for a small hotel: three tools, a loop with a limit, and a trace that you can read. Then you put in your own project · The Python is given. You describe the tools, set the limit and repair a bad tool · One types, the other reads the toolbox. Swap at every part · No help from ChatGPT, Claude or Gemini
+Notes: [CORE] Say it in one minute and then let them work. The Python is given, and they write about 15 lines: what the model reads about each tool, the system message, the limit, and the repair of two bad tools. The parts are the ones that your project needs too: something that searches, something that calculates or looks up, the loop that joins them, and a record of what happened. If your project looks different, keep the loop and change the tools. The page with the times and the usual problems is `teacher_notes/review3.md`. For the last five minutes, show the last part from the solved notebook.
 
 ### 4.03 · Variation: one question, ten tries
 Type: diagram

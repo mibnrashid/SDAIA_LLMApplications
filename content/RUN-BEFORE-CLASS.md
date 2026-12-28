@@ -1,14 +1,14 @@
 # Wednesday 30 December, before 9:00
 
-1. **New:** Review lab 3 (9:00 to 10:00, `teacher_notes/review3.md`): pairs build an agent for a small hotel, then exchange the hotel for their project. And a new Day 4 deck: 125 slides, 64 core.
-2. **Look at first:** `teacher_notes/day4.md`. It is the fullest day, with about 5 free minutes. At 9:38 everybody starts Part 4 of Review 3.
+1. **New:** Review lab 3 (9:00 to 10:00, `teacher_notes/review3.md`): pairs put an agent for a small hotel together, repair two bad tools, then exchange the hotel for their project. The Python is given. And a new Day 4 deck: 125 slides, 64 core.
+2. **Look at first:** `teacher_notes/day4.md`. It is the fullest day, with about 5 free minutes. In Review 3 everybody starts Part 4 at 9:29, and Part 6, the own project, at 9:46.
 3. **Only you can do this:** read the 20 labels in `labs/saved/graded_answers.json`, and Articles 11 and 29 of the PDPL (slide 4.79).
 4. **Not tested:** Review 3 in Colab, and the public link in Lab 4B, Part 7. Open both once.
 
 # Tuesday 29 December, before 9:00
 
-1. **New:** Review lab 2 (9:00 to 10:00, `teacher_notes/review2.md`): pairs build a small RAG app about the rules of a gym. And a new Day 3 deck, now called "Give it tools": 117 slides, 70 of them core.
-2. **Look at first:** `teacher_notes/day3.md`, then the clock in `review2.md`. At 9:38 everybody starts Part 5.
+1. **New:** Review lab 2 (9:00 to 10:00, `teacher_notes/review2.md`): pairs put a small RAG app about the rules of a gym together. The Python is given, and they make the decisions. And a new Day 3 deck, now called "Give it tools": 117 slides, 70 of them core.
+2. **Look at first:** `teacher_notes/day3.md`, then the clock in `review2.md`. At 9:33 everybody starts Part 5.
 3. **Not tested:** Review 2 and Labs 3A and 3B inside Colab with a real key, and the times with a real class. Open Review 2 once in Colab and run the first cells.
 
 # Monday 28 December, before 9:00

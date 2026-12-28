@@ -26,6 +26,10 @@ The order and the rules are in `content/rework.md` (only on this laptop). Work h
 - [x] Stage 7 · Exam, post-test, glossary, resources, Day 5
 - [x] Stage 8 · Read everything once more. The reading across the days is in `content/review/whole-course-2.md`: 32 points, all repaired
 
+### After Stage 8
+
+- [x] The three review labs are lighter (28 December, asked by Musa): the Python is given, pairs write about 15 lines about the topic of the day. Every solved notebook has its outputs saved.
+
 ### Decisions
 
 - **Day 2 begins with memory, then context, then RAG.** The class has just built a chat that remembers in Review 1. RAG begins at about 10:50.
