@@ -16,7 +16,7 @@
 
 The order and the rules are in `content/rework.md` (only on this laptop). Work happens on the branch `rework` and is merged into `main` when a stage is finished and checked. No push to that day's deck, labs, `assets/` or the home page from 9:00 to 15:00 on teaching days.
 
-- [ ] Stage 0 · New rules, clean start
+- [x] Stage 0 · New rules, clean start
 - [ ] Stage 1 · Review lab 1
 - [ ] Stage 2 · Day 2 slides
 - [ ] Stage 3 · Day 1 slides
