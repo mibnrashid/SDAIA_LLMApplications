@@ -182,14 +182,17 @@ def reply(message, history):
 
 demo = gr.ChatInterface(
     reply, title="KFUPM adviser, a course demo",
-    description="You are talking to an AI. It answers from 41 public rules and names the rule. **Not an official KFUPM service: check every rule with the registrar.** It answers each question alone. Do not type personal data.",
+    description="You are talking to an AI. It answers from 41 public rules and names the rule. "
+                "**Not an official KFUPM service: check every rule with the registrar.** "
+                "It answers each question alone. Do not type personal data.",
     examples=["What is the minimum load?", "Is there a free seat in SWE 363?", "I failed a course once. Can I still get honors?"])
 demo.launch(share="google.colab" in sys.modules, quiet=True)
 print("Open here:", demo.share_url or demo.local_url)'''),
     code('''print(reply("What is the minimum load?", []))
 print()
+import textwrap
 for line in LOG[-3:]:
-    print(json.dumps(line, ensure_ascii=False)[:230])
+    print(textwrap.fill(json.dumps(line, ensure_ascii=False)[:230], 100, subsequent_indent="   "))
 print("\\n" + str(llm.usage))'''),
     md('''Send the link to a neighbour and look at `LOG` afterwards. What did they ask that you did not expect? Each of these is a test case.
 
