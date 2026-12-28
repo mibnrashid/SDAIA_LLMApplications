@@ -112,7 +112,7 @@ def d2a5_cosine():
 def d2a5_scores():
     return hbars([('minimum load is {{12}} hours  /  minimum load is {{13}} hours', .95, '0.95  another number', 'coral'),
                   ('You may enter the exam  /  You may {{not}} enter the exam', .88, '0.88  the opposite', 'coral'),
-                  ('I want to drop a course  /  Withdrawing from a course', .82, '0.82  the same wish'),
+                  ('I want to drop a course  /  Withdrawing from a course', .82, '0.82  a similar wish'),
                   ('I want to drop a course  /  I want to add a course', .76, '0.76  the opposite', 'coral'),
                   ('I want to drop a course  /  The library closes at ten tonight', .51, '0.51  nothing in common', 'grey')], top=1.9, width='26em')
 

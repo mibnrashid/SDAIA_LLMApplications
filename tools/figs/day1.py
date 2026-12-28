@@ -374,7 +374,7 @@ def json_map():
 @fig('loose-json', wide=True)
 def loose_json():
     return cols(panel('"give me JSON with the intent, the course and the credits"', '[[```json]]\n{\n  "intent": [["request_credit_overload"]],\n  "course": null,\n  "credits": 21\n}\n[[```]]', 'warn', True),
-                panel('next message, same prompt', '[[```json]]\n{\n  "intent": [["check_availability"]],\n  "course": "SWE 363",\n  "credits": null\n}\n[[```]]', 'warn', True))
+                panel('same prompt, message: "swe363 full?? any other section"', '[[```json]]\n{\n  "intent": [["check_availability"]],\n  "course": "SWE 363",\n  "credits": null\n}\n[[```]]', 'warn', True))
 
 
 @fig('form')

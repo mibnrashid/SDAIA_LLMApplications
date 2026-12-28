@@ -244,9 +244,9 @@ def attention():
 def calc():
     return table([['Example numbers', 'thing', 'person', 'action', 'just mentioned', 'Match', '÷ 2', 'eˣ', 'Share'],
                   ['**Query** of "it": what it looks for', '2', '0', '0', '1', '', '', '', ''],
-                  ['**Key** of "student": what it offers', '0', '2', '0', '0', '0', '0', '1.0', '4.2%'],
-                  ['**Key** of "petition"', '3', '0', '0', '0', '6', '3', '20.1', '84.4%'],
-                  ['**Key** of "sent"', '0', '0', '2', '2', '2', '1', '2.7', '11.4%']],
+                  ['**Key** of "student": what it offers', '0', '2', '0', '0', '0', '0', '1.00', '4.2%'],
+                  ['**Key** of "petition"', '3', '0', '0', '0', '6', '3', '20.09', '84.4%'],
+                  ['**Key** of "sent"', '0', '0', '2', '2', '2', '1', '2.72', '11.4%']],
                  marks={**{(1, c): 'warn' for c in range(9)}, **{(3, c): 'good' for c in range(9)}})
 
 

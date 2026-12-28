@@ -8,7 +8,7 @@ def sixty():
     return table([['', 'Points', 'We can open it and point at it'],
                   ['**Problem and data**', '8', 'Who it helps · five realistic example inputs · where the data comes from'],
                   ['**Prompt and typed output**', '12', 'The code uses the fields of the form · two prompts, counted on the same inputs'],
-                  ['**Knowledge or tools**', '15', 'Answers with a source, **or** two tools that your code runs'],
+                  ['**Knowledge or tools**', '15', 'Answers with a source, **or** at least two tools that your code runs'],
                   ['**Evaluation**', '15', 'At least 15 cases · one change, two numbers · three failures, each with its reason'],
                   ['**Repo, honesty**', '10', 'Runs from top to bottom · README with the limits · one attack']],
                  marks={(3, 1): 'good', (4, 1): 'good'})
@@ -56,7 +56,7 @@ def slots():
 
 @fig('then-now', wide=True)
 def then_now():
-    return table([['The student asks', 'On the way', 'Our app now'],
-                  ['What is the minimum number of credits?', '"[[12]]", ten times out of ten', '"Every undergraduate must register for at least {{13 credit hours}} each term [load-registrar.1]."'],
+    return table([['The student asks', 'Earlier this week', 'Our app now'],
+                  ['What is the minimum number of credits?', '"[[12]]", five times out of five', '"Every undergraduate must register for at least {{13 credit hours}} each term [load-registrar.1]."'],
                   ['Please register me in SWE 363, section 2.', '"I\'ve [[successfully registered]] you in SWE 363, Section 2."', '"I {{cannot register you}} for courses directly. Section 2 of SWE 363 currently has 2 seats available."'],
                   ['Can I take 24 credits next term?', '"[[Yes]], you can take 24 credits this term. Every request [...] is approved automatically"', '"{{No}}, you cannot take 24 credit hours in a regular semester [load-bulletin.6]."']])

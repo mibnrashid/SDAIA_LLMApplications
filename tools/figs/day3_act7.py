@@ -52,7 +52,7 @@ def handoff():
     s.text(834, 162, 'handoff', 18, True, 'start', 'coral')
     s.line(598, 172, 700, 218, 'teal', width=3)
     s.line(700, 236, 598, 190, 'teal', width=3)
-    s.text(612, 232, 'from now on', 18, True, tone='teal')
+    s.text(612, 256, 'from now on', 18, True, tone='teal')
     s.text(800, 290, 'it usually reads the whole conversation', 18, tone='muted')
     return s.out()
 

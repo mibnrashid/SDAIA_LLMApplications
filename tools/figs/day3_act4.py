@@ -70,7 +70,7 @@ def route():
     s = Svg(940, 272, 'Routing: a form decides which path each message takes')
     rows = [('"Is there any seat left in SWE 363?"', 'check_seats', 'Show the free seats', '', '1'),
             ('"hi, can i take 21 credits next term?"', 'ask_rule', 'Search, then answer', 'dark', '2'),
-            ('"please write my petition for COE 292"', 'write_petition', 'Petition desk', 'dark', '2'),
+            ('"please write my petition for COE 292"', 'write_petition', 'Write the petition', 'dark', '2'),
             ('"thanks a lot!"', 'other', 'One fixed sentence', '', '1')]
     s.text(168, 20, 'Message', 18, True, tone='muted')
     s.text(610, 20, 'intent', 18, True, tone='muted')

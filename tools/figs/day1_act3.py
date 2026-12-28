@@ -85,7 +85,7 @@ def history():
 def prices():
     return stack(hbars([('Input', 0.30, '$0.30', 'teal'), ('Output', 2.50, '$2.50', 'amber')], top=3.4, width='4.2em'),
                  panel('gemini-3.5-flash-lite', 'Dollars for one million tokens, paid plan', ''),
-                 panel('how much text is that?', 'One million tokens are roughly 750,000 English words or 550,000 Arabic words.', ''))
+                 panel('how much text is that?', 'One million tokens are about 775,000 English words or 600,000 Arabic words.', ''))
 
 
 @fig('d1a3-keys', wide=True)
