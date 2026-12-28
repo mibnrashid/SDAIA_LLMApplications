@@ -20,7 +20,7 @@ The order and the rules are in `content/rework.md` (only on this laptop). Work h
 - [x] Stage 1 · Review lab 1
 - [x] Stage 2 · Day 2 slides (125 slides, 96 core, two review rounds)
 - [ ] Stage 3 · Day 1 slides
-- [ ] Stage 4 · Project page and starter notebook
+- [x] Stage 4 · Project page, finished example, starter notebook
 - [ ] Stage 5 · Day 3 slides, review lab 2
 - [ ] Stage 6 · Day 4 slides, review lab 3
 - [ ] Stage 7 · Exam, post-test, glossary, resources, Day 5
@@ -33,4 +33,5 @@ The order and the rules are in `content/rework.md` (only on this laptop). Work h
 - **The disclaimer of the adviser stands in the footer** (`Demo: yes`). It is on every slide with an answer of the adviser and takes no room.
 - **The glossary names slides by their title.** `tools/build_resources.py` looks up the number, so a moved slide cannot break it.
 - **Small claims on Day 2 slides were run again** on 28 December 2026. What did not repeat is said in the notes (2.12, 2.36). The numbers are in `content/lab-results.md`.
-
+- **Project page:** the page knows the evening (a night ends at 5:00) and shows its three steps. A fresh reader who played an absent team could plan the evening from it. Its remarks about missing links, the hour of the deadline and the form are repaired. Fields and storage keys of the form are unchanged.
+- **The example and the starter are built from one list of cells** (`tools/build_project_nb.py`), so they cannot drift apart. The page checks its numbers against the README of the example.

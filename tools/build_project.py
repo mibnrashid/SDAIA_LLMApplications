@@ -3,7 +3,8 @@
     python tools/build_project.py
 
 The markdown is converted with a tiny converter (headings, paragraphs,
-lists, tables, code blocks, bold) so the page never drifts from the brief.
+lists, tables, code blocks, bold, links, folded parts, evenings) so the page never
+drifts from the brief. Numbers of the finished example are compared with its README.
 The page adds the "Project submission" form (saved to localStorage, exportable as
 text). Also checks that the rubric adds to 60 and the grading to 100.
 """
@@ -18,20 +19,73 @@ from _page import page  # noqa: E402
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
+COLAB = 'https://colab.research.google.com/github/mibnrashid/SDAIA_LLMApplications/blob/main/project/'
+LINKS = {'STARTER': COLAB + 'starter.ipynb', 'EXAMPLE': COLAB + 'example/project.ipynb'}
+
+
+def link(text, href, cls=''):
+    href = LINKS.get(href, href)
+    new = ' target="_blank" rel="noopener"' if href.startswith('http') else ''
+    return f'<a{cls} href="{href}"{new}>{text}</a>'
+
+
 def inline(s):
     s = html.escape(s, quote=False)
+    s = re.sub(r'\[\[([^|\]]+)\|([^\]]+)\]\]', lambda m: link(m[1], m[2], ' class="btn"'), s)
+    s = re.sub(r'\[([^\]]+)\]\(([^)]+)\)', lambda m: link(m[1], m[2]), s)
+    s = re.sub(r'[\u0600-\u06ff][\u0600-\u06ff\u0660-\u0669 ،.؟]*[\u0600-\u06ff\u0660-\u0669؟]', lambda m: f'<span lang="ar" dir="rtl">{m[0]}</span>', s)
     s = re.sub(r'`([^`]+)`', r'<code>\1</code>', s)
     s = re.sub(r'\*\*([^*]+)\*\*', r'<strong>\1</strong>', s)
     s = re.sub(r'(?<![\w*])\*([^*]+)\*(?!\w)', r'<em>\1</em>', s)
     return s
 
 
+FLOW = [('A message comes in', 'five realistic examples', 'your idea'), ('The model fills in a form', 'and your code reads it', 'Labs 1A, 1B'),
+        ('Your documents or tools', 'add the facts', 'Labs 2A, 2B or 3A'), ('An answer goes out', 'with its source', 'Lab 2B')]
+
+
+def flow():
+    """The project as a row of boxes, with the test under it."""
+    boxes = ''.join(f'<li><b>{a}</b><span>{b}</span><i>{c}</i></li>' for a, b, c in FLOW)
+    return (f'<div class="flow"><ol>{boxes}</ol><p><b>A test counts how many answers are right,</b> before and after one change <i>Lab 4A</i></p>'
+            '<p><b>One attack</b> shows where the app breaks <i>Lab 4B</i></p></div>')
+
+
+def week(rows):
+    """One card for each evening, from the table below {{week}}."""
+    out = ''
+    for day, do, lab, done, points in rows:
+        pts = f'<span class="wk__p">{points} points</span>' if points else ''
+        out += (f'<li class="wk" data-night="{day.split()[0]}"><h3>{day}{pts}</h3><p><b>{inline(do)}</b></p>'
+                f'<p><span>Copy from</span>{inline(lab)}</p><p><span>Done when</span>{inline(done)}</p></li>')
+    return f'<ol class="week">{out}</ol>'
+
+
 def md_to_html(md):
     lines = md.split('\n')
     out, i = [], 0
+    cards = False
     while i < len(lines):
         l = lines[i]
-        if l.startswith('```'):
+        if l.startswith(':::fold '):
+            out.append(f'<details class="fold"><summary>{inline(l[8:])}</summary><div>')
+            i += 1
+        elif l.startswith(':::night '):
+            day, short = l[9:].split(' | ')
+            out.append(f'<div class="night" data-night="{day}" data-short="{html.escape(short)}"><h3>{day}</h3>')
+            i += 1
+        elif l == ':::':
+            j = max((k for k, x in enumerate(out) if x.startswith(('<details', '<div class="night"')) and '<!--end-->' not in x), default=0)
+            out[j] += '<!--end-->'
+            out.append('</div></details>' if out[j].startswith('<details') else '</div>')
+            i += 1
+        elif l == '{{flow}}':
+            out.append(flow())
+            i += 1
+        elif l == '{{week}}':
+            cards = True
+            i += 1
+        elif l.startswith('```'):
             j = i + 1
             while not lines[j].startswith('```'):
                 j += 1
@@ -48,8 +102,12 @@ def md_to_html(md):
                 rows.append([c.strip() for c in lines[i].strip('|').split('|')])
                 i += 1
             head, body = rows[0], [r for r in rows[2:]]
+            if cards:
+                out.append(week(body))
+                cards = False
+                continue
             t = '<div class="tablewrap"><table><thead><tr>' + ''.join(f'<th>{inline(c)}</th>' for c in head) + '</tr></thead><tbody>'
-            t += ''.join('<tr>' + ''.join(f'<td>{inline(c)}</td>' for c in r) + '</tr>' for r in body)
+            t += ''.join('<tr>' + ''.join(f'<td data-h="{html.escape(h)}">{inline(c)}</td>' for h, c in zip(head, r)) + '</tr>' for r in body)
             out.append(t + '</tbody></table></div>')
         elif re.match(r'^(\d+\.|-) ', l):
             ordered = l[0].isdigit()
@@ -59,7 +117,11 @@ def md_to_html(md):
                 i += 1
             tag = 'ol' if ordered else 'ul'
             out.append(f'<{tag}>' + ''.join(f'<li>{inline(x)}</li>' for x in items) + f'</{tag}>')
-        elif l.strip() == '' or l.startswith('# ') or l.startswith('<!--'):
+        elif l.startswith('<!--'):
+            while '-->' not in lines[i]:
+                i += 1
+            i += 1
+        elif l.strip() == '' or l.startswith('# '):
             i += 1
         else:
             out.append(f'<p>{inline(l)}</p>')
@@ -70,19 +132,33 @@ def md_to_html(md):
 
 
 def check_points(md):
-    rub = re.search(r'## Project rubric \(60\).*?\n\n(\|.*?)\n\n', md, re.S).group(1)
-    rubric = sum(int(r.split('|')[2]) for r in rub.split('\n')[2:])
-    grade = re.search(r'## Grading.*?\n\n.*?\n\n(\|.*?)\n\n', md, re.S).group(1).split('\n')[2:]
-    base = sum(int(re.sub(r'\D', '', r.split('|')[2])) for r in grade if '**Total**' not in r)
-    print(f'rubric = {rubric} (must be 60) · grading = {base} (must be 100)')
-    assert rubric == 60 and base == 100
-    return rubric, base
+    rows = [[c.strip() for c in l.strip('|').split('|')] for l in re.search(r'## Grading\n\n(\|.*?)\n\n', md, re.S).group(1).split('\n')[2:]]
+    points = {re.sub(r'\*', '', r[0]): int(re.sub(r'\D', '', r[1])) for r in rows}
+    project, total = points.pop('Project'), points.pop('Course total')
+    exam, talk = points.pop('Theory exam'), points.pop('Presentation')
+    print(f'rubric = {sum(points.values())} (must be 60) · grading = {project + exam + talk} (must be 100)')
+    assert sum(points.values()) == project == 60 and total == project + exam + talk == 100 and (talk, exam) == (10, 30)
+    assert list(points.values()) == [8, 12, 15, 15, 10]
+    return project, total
+
+
+def check_example(md):
+    """Every number and quote of the example must stand in the README of the real project."""
+    part = md[md.index('## A finished example'):md.index('## The starter notebook')]
+    readme = open(os.path.join(ROOT, 'project', 'example', 'README.md'), encoding='utf-8').read()
+    for group, before, after in re.findall(r'\| \**([\w ]+?)\** \| \**(\d+ of \d+)\** \| \**(\d+ of \d+)\** \|', part):
+        row = f'| {"ALL" if group == "all" else group} | {before} | {after} |'
+        assert row in readme, row
+    for quote in ['hi, water comming from the celing in the bathroom since 10 min, its getting worse!! flat 14', 'مكيف غرفة النوم ما يبرد من أمس',
+                  'Close the main water valve beside the front door, then phone extension 5. The technician will come within 60 minutes.',
+                  'problem = water, room = bathroom, urgency = now, needs_person = True', '17 of 20', '20 of 20']:
+        assert quote in part and quote in readme, quote
 
 
 FORM = '''    <section class="panel brief" id="team">
       <div>
         <h2>Project form</h2>
-        <p>One person per team fills this in. Submit it on <strong>Sunday night</strong> with your team and idea, and <strong>again on Thursday before 1:00</strong> with the final repo link. You can submit as often as you like. Musa sees the latest one. What you type is also kept on this computer.</p>
+        <p>One person per team fills this in. Submit it on <strong>Sunday night</strong> with your team and idea, on <strong>Monday night</strong> with the repo link, and on <strong>Thursday before 1:00 pm</strong> when everything is in the repo. Musa sees the latest one. What you type is also kept on this computer.</p>
         <div class="nm-gate" id="p-gate"></div>
         <form id="team-form" class="tform" data-name-field>
           <div class="f wide"><label for="p-team">Team name</label><input type="text" id="p-team" name="team" maxlength="60"></div>
@@ -98,7 +174,7 @@ FORM = '''    <section class="panel brief" id="team">
               <option value="">Choose one</option>
               <option>Knowledge with sources</option><option>Tools</option><option>Both</option><option>Not decided yet</option>
             </select></div>
-          <div class="f wide"><label for="p-repo">GitHub repo link (needed by Thursday at 1:00)</label><input type="text" id="p-repo" name="repo" maxlength="200" placeholder="https://github.com/..."></div>
+          <div class="f wide"><label for="p-repo">GitHub repo link (from Monday night, final by Thursday 1:00 pm)</label><input type="text" id="p-repo" name="repo" maxlength="200" placeholder="https://github.com/..."></div>
         </form>
         <div class="rowline" style="margin-top:var(--s3)" id="p-buttons">
           <button type="button" class="btn" id="send">Submit</button>
@@ -121,6 +197,39 @@ STYLE = '''    .brief { margin-bottom: var(--s4); }
     .brief thead th { background: var(--ink); color: var(--text-on-dark); font-size: 0.72rem; letter-spacing: .08em; text-transform: uppercase; }
     .brief tbody tr:nth-child(even) td { background: var(--card-2); }
     pre.tree { background: var(--ink); color: #e8ecf5; padding: var(--s3); border-radius: var(--radius-sm); overflow-x: auto; font-size: 0.85rem; }
+    .brief h3 { font-size: var(--fs-h3); margin: 0 0 var(--s2); }
+    .brief ol, .brief ul { padding-left: 1.4rem; }
+    .brief li + li { margin-top: var(--s2); }
+    [hidden] { display: none !important; }
+    .page-hero .btn--on-dark { color: var(--ink); margin: 0 var(--s2) var(--s2) 0; }
+    .brief .btn { margin: var(--s2) var(--s2) 0 0; }
+    .flow ol { list-style: none; padding: 0; margin: var(--s3) 0; display: grid; gap: 1.6rem; grid-template-columns: repeat(4, 1fr); }
+    .flow li { margin: 0 !important; position: relative; background: var(--card-2); border: 2px solid var(--teal); border-radius: var(--radius-sm); padding: var(--s3); display: grid; gap: 4px; align-content: start; }
+    .flow li:first-child { border-color: var(--amber); }
+    .flow li + li::before { content: "→"; position: absolute; left: -1.45rem; top: 50%; transform: translateY(-50%); font-size: 1.3rem; font-weight: 700; color: var(--teal); }
+    .flow li span { font-size: var(--fs-small); color: var(--text-muted); }
+    .flow i { font-style: normal; font-size: 0.78rem; font-weight: 700; color: var(--teal-dark); }
+    .flow p { max-width: none; margin: var(--s2) 0; padding: var(--s2) var(--s3); border-left: 4px solid var(--coral); background: var(--card-2); border-radius: 0 var(--radius-sm) var(--radius-sm) 0; }
+    .flow p i { float: right; }
+    .week { list-style: none; padding: 0 !important; display: grid; gap: var(--s3); grid-template-columns: repeat(auto-fit, minmax(11.5rem, 1fr)); }
+    .wk { margin: 0 !important; border: 1px solid var(--border); border-top: 5px solid var(--teal); border-radius: var(--radius-sm); padding: var(--s3); background: var(--card); }
+    .wk p { font-size: var(--fs-small); margin: 0 0 var(--s2); }
+    .wk p span { display: block; font-size: 0.72rem; font-weight: 700; color: var(--text-muted); }
+    .wk__p { display: block; font-size: 0.78rem; font-weight: 700; color: var(--teal-dark); }
+    .wk.now { border-color: var(--coral); background: #fff8f4; }
+    .wk.now h3::before { content: "Now · "; color: var(--coral-ink); }
+    .night + .night { margin-top: var(--s4); }
+    .nights { display: flex; flex-wrap: wrap; gap: var(--s2); margin-bottom: var(--s3); }
+    .nights button { font: inherit; font-size: var(--fs-small); font-weight: 600; padding: 0.3rem 0.9rem; border: 1px solid var(--border); border-radius: 999px; background: var(--card); cursor: pointer; }
+    .nights button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+    .night[hidden] { display: none; }
+    .fold { border: 1px solid var(--border); border-radius: var(--radius-sm); margin: var(--s2) 0; background: var(--card); }
+    .fold summary { cursor: pointer; font-weight: 700; padding: 0.7rem 1rem; }
+    .fold > div { padding: 0 1rem 0.6rem; }
+    @media (max-width: 640px) { .brief table:has(th:nth-child(4)), .brief table:has(th:nth-child(4)) tbody, .brief table:has(th:nth-child(4)) tr, .brief table:has(th:nth-child(4)) td { display: block; } .brief table:has(th:nth-child(4)) thead { display: none; } .brief table:has(th:nth-child(4)) td { border: 0; padding: 0.15rem 0.75rem; } .brief table:has(th:nth-child(4)) td:first-child { font-weight: 700; padding-top: 0.7rem; } .brief table:has(th:nth-child(4)) tr { border-bottom: 1px solid var(--border); padding-bottom: 0.6rem; } .brief table:has(th:nth-child(4)) td:not(:first-child)::before { content: attr(data-h) ": "; color: var(--text-muted); } .brief td:empty { display: none !important; } }
+    .copy { position: relative; }
+    .copy button { position: absolute; top: 8px; right: 8px; font: inherit; font-size: 0.78rem; font-weight: 700; padding: 0.25rem 0.7rem; border: 0; border-radius: 999px; background: var(--teal-bright); color: var(--ink); cursor: pointer; }
+    @media (max-width: 760px) { .flow ol { grid-template-columns: 1fr; } .flow li + li::before { content: "↓"; left: 50%; top: -0.85rem; transform: translate(-50%, -50%); } .flow p i { float: none; display: block; } }
     .toc { display: flex; flex-wrap: wrap; gap: var(--s2); margin-bottom: var(--s4); }
     .toc a { font-size: var(--fs-small); font-weight: 600; text-decoration: none; padding: 0.3rem 0.8rem; border: 1px solid var(--border); border-radius: 999px; background: var(--card); }
     .tform { display: grid; gap: var(--s3); grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); }
@@ -139,6 +248,26 @@ SCRIPT = '''  <script src="../assets/store.js"></script>
     (function () {
       'use strict';
       var $ = function (id) { return document.getElementById(id); };
+
+      // Tonight: show one evening. A night ends at 5:00 in the morning, Riyadh time (UTC+3)
+      var nights = Array.prototype.slice.call(document.querySelectorAll('.night')), names = nights.map(function (n) { return n.getAttribute('data-night'); });
+      var day = Math.floor((Date.now() + (3 - 5) * 3600000 - Date.UTC(2026, 11, 27)) / 86400000);
+      day = Math.max(0, Math.min(names.length - 1, day));
+      var bar = document.createElement('div'); bar.className = 'nights';
+      function pick(k) {
+        nights.forEach(function (n, i) { n.hidden = i !== k; });
+        Array.prototype.forEach.call(bar.children, function (b, i) { b.setAttribute('aria-pressed', i === k); });
+      }
+      names.forEach(function (n, i) { var b = document.createElement('button'); b.type = 'button'; b.textContent = n; b.onclick = function () { pick(i); }; bar.appendChild(b); });
+      nights[0].parentNode.insertBefore(bar, nights[0]); pick(day);
+      $('hero-tonight').textContent = 'For ' + names[day] + (day < 4 ? ' night: ' : ': ') + nights[day].getAttribute('data-short') + '.';
+      document.querySelectorAll('.wk')[day].classList.add('now');
+      document.querySelectorAll('.night pre').forEach(function (p) {
+        var box = document.createElement('div'), b = document.createElement('button'); box.className = 'copy'; b.type = 'button'; b.textContent = 'Copy';
+        p.parentNode.insertBefore(box, p); box.appendChild(p); box.appendChild(b);
+        b.onclick = function () { navigator.clipboard.writeText(p.textContent).then(function () { b.textContent = 'Copied'; }, function () { b.textContent = 'Select the text and copy it'; }); };
+      });
+
       var form = $('team-form'), out = $('out'), status = $('status'), busy = true;
       var KEY = 'project-team', LAST = 'project-submitted', saved = Store.get(KEY, {});
       var FIELDS = Array.prototype.filter.call(form.elements, function (el) { return el.name; });
@@ -190,6 +319,7 @@ SCRIPT = '''  <script src="../assets/store.js"></script>
 def main():
     md = open(os.path.join(ROOT, 'content', 'project-brief.md'), encoding='utf-8').read()
     check_points(md)
+    check_example(md)
     body_html = md_to_html(md)
     sections = re.findall(r'<section class="panel brief" id="([^"]+)"><div><h2>(.*?)</h2>', body_html)
     toc = '<nav class="toc" aria-label="On this page">' + ''.join(f'<a href="#{s}">{t}</a>' for s, t in sections) + '<a href="#team">Project form</a></nav>'
@@ -202,8 +332,9 @@ def main():
     </section>
 '''
     out = page('../', 'Project', 'Build an LLM application for a real problem',
-               'Teams of 2–3 choose their own problem, build, test and present on Thursday. This page has the steps, the grading, the deadlines, ten ideas, the repo template and the form.',
-               body, css_links=['../assets/names.css'], style=STYLE, scripts=SCRIPT)
+               'A team of 2 or 3 builds one app that answers one kind of message, and shows with a test how often it is right.',
+               body, css_links=['../assets/names.css'], style=STYLE, scripts=SCRIPT,
+               hero_extra=f'\n        <p id="hero-tonight" style="color:#fff;font-weight:600"></p>\n        <p><a class="btn btn--on-dark" href="#tonight">The steps for tonight</a> <a class="btn btn--on-dark" href="{LINKS["STARTER"]}" target="_blank" rel="noopener">Starter notebook, from Tuesday</a></p>')
     with open(os.path.join(ROOT, 'project', 'index.html'), 'w', encoding='utf-8', newline='\n') as fh:
         fh.write(out)
     print('wrote project/index.html')

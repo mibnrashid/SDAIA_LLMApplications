@@ -20,6 +20,39 @@
     .brief thead th { background: var(--ink); color: var(--text-on-dark); font-size: 0.72rem; letter-spacing: .08em; text-transform: uppercase; }
     .brief tbody tr:nth-child(even) td { background: var(--card-2); }
     pre.tree { background: var(--ink); color: #e8ecf5; padding: var(--s3); border-radius: var(--radius-sm); overflow-x: auto; font-size: 0.85rem; }
+    .brief h3 { font-size: var(--fs-h3); margin: 0 0 var(--s2); }
+    .brief ol, .brief ul { padding-left: 1.4rem; }
+    .brief li + li { margin-top: var(--s2); }
+    [hidden] { display: none !important; }
+    .page-hero .btn--on-dark { color: var(--ink); margin: 0 var(--s2) var(--s2) 0; }
+    .brief .btn { margin: var(--s2) var(--s2) 0 0; }
+    .flow ol { list-style: none; padding: 0; margin: var(--s3) 0; display: grid; gap: 1.6rem; grid-template-columns: repeat(4, 1fr); }
+    .flow li { margin: 0 !important; position: relative; background: var(--card-2); border: 2px solid var(--teal); border-radius: var(--radius-sm); padding: var(--s3); display: grid; gap: 4px; align-content: start; }
+    .flow li:first-child { border-color: var(--amber); }
+    .flow li + li::before { content: "→"; position: absolute; left: -1.45rem; top: 50%; transform: translateY(-50%); font-size: 1.3rem; font-weight: 700; color: var(--teal); }
+    .flow li span { font-size: var(--fs-small); color: var(--text-muted); }
+    .flow i { font-style: normal; font-size: 0.78rem; font-weight: 700; color: var(--teal-dark); }
+    .flow p { max-width: none; margin: var(--s2) 0; padding: var(--s2) var(--s3); border-left: 4px solid var(--coral); background: var(--card-2); border-radius: 0 var(--radius-sm) var(--radius-sm) 0; }
+    .flow p i { float: right; }
+    .week { list-style: none; padding: 0 !important; display: grid; gap: var(--s3); grid-template-columns: repeat(auto-fit, minmax(11.5rem, 1fr)); }
+    .wk { margin: 0 !important; border: 1px solid var(--border); border-top: 5px solid var(--teal); border-radius: var(--radius-sm); padding: var(--s3); background: var(--card); }
+    .wk p { font-size: var(--fs-small); margin: 0 0 var(--s2); }
+    .wk p span { display: block; font-size: 0.72rem; font-weight: 700; color: var(--text-muted); }
+    .wk__p { display: block; font-size: 0.78rem; font-weight: 700; color: var(--teal-dark); }
+    .wk.now { border-color: var(--coral); background: #fff8f4; }
+    .wk.now h3::before { content: "Now · "; color: var(--coral-ink); }
+    .night + .night { margin-top: var(--s4); }
+    .nights { display: flex; flex-wrap: wrap; gap: var(--s2); margin-bottom: var(--s3); }
+    .nights button { font: inherit; font-size: var(--fs-small); font-weight: 600; padding: 0.3rem 0.9rem; border: 1px solid var(--border); border-radius: 999px; background: var(--card); cursor: pointer; }
+    .nights button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+    .night[hidden] { display: none; }
+    .fold { border: 1px solid var(--border); border-radius: var(--radius-sm); margin: var(--s2) 0; background: var(--card); }
+    .fold summary { cursor: pointer; font-weight: 700; padding: 0.7rem 1rem; }
+    .fold > div { padding: 0 1rem 0.6rem; }
+    @media (max-width: 640px) { .brief table:has(th:nth-child(4)), .brief table:has(th:nth-child(4)) tbody, .brief table:has(th:nth-child(4)) tr, .brief table:has(th:nth-child(4)) td { display: block; } .brief table:has(th:nth-child(4)) thead { display: none; } .brief table:has(th:nth-child(4)) td { border: 0; padding: 0.15rem 0.75rem; } .brief table:has(th:nth-child(4)) td:first-child { font-weight: 700; padding-top: 0.7rem; } .brief table:has(th:nth-child(4)) tr { border-bottom: 1px solid var(--border); padding-bottom: 0.6rem; } .brief table:has(th:nth-child(4)) td:not(:first-child)::before { content: attr(data-h) ": "; color: var(--text-muted); } .brief td:empty { display: none !important; } }
+    .copy { position: relative; }
+    .copy button { position: absolute; top: 8px; right: 8px; font: inherit; font-size: 0.78rem; font-weight: 700; padding: 0.25rem 0.7rem; border: 0; border-radius: 999px; background: var(--teal-bright); color: var(--ink); cursor: pointer; }
+    @media (max-width: 760px) { .flow ol { grid-template-columns: 1fr; } .flow li + li::before { content: "↓"; left: 50%; top: -0.85rem; transform: translate(-50%, -50%); } .flow p i { float: none; display: block; } }
     .toc { display: flex; flex-wrap: wrap; gap: var(--s2); margin-bottom: var(--s4); }
     .toc a { font-size: var(--fs-small); font-weight: 600; text-decoration: none; padding: 0.3rem 0.8rem; border: 1px solid var(--border); border-radius: 999px; background: var(--card); }
     .tform { display: grid; gap: var(--s3); grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); }
@@ -55,50 +88,102 @@
         <a class="back" href="../index.html">← Course home</a>
         <p class="eyebrow">Building Applications on Large Language Models · Musa Ibn Rashid</p>
         <h1>Build an LLM application for a real problem</h1>
-        <p>Teams of 2–3 choose their own problem, build, test and present on Thursday. This page has the steps, the grading, the deadlines, ten ideas, the repo template and the form.</p>
+        <p>A team of 2 or 3 builds one app that answers one kind of message, and shows with a test how often it is right.</p>
+        <p id="hero-tonight" style="color:#fff;font-weight:600"></p>
+        <p><a class="btn btn--on-dark" href="#tonight">The steps for tonight</a> <a class="btn btn--on-dark" href="https://colab.research.google.com/github/mibnrashid/SDAIA_LLMApplications/blob/main/project/starter.ipynb" target="_blank" rel="noopener">Starter notebook, from Tuesday</a></p>
       </div>
     </section>
 
     <section class="section--tight">
       <div class="container">
-        <nav class="toc" aria-label="On this page"><a href="#what-you-do">What you do</a><a href="#grading-course-total-100">Grading (course total 100)</a><a href="#project-rubric-60">Project rubric (60)</a><a href="#deadlines">Deadlines</a><a href="#ten-ideas">Ten ideas</a><a href="#is-our-idea-the-right-size">Is our idea the right size?</a><a href="#repo-template">Repo template</a><a href="#presentation-7-minutes-then-3-minutes-of-questions">Presentation: 7 minutes, then 3 minutes of questions</a><a href="#using-ai-tools">Using AI tools</a><a href="#team">Project form</a></nav>
-<p>Teams of 2–3. You build an LLM application for a problem <strong>your team chooses</strong>, put it in one GitHub repo, and present it on Thursday after lunch. The course assistant for students is our example, so please choose something else.</p>
-<p>Everything you need is in the labs. Copy from them freely: <code>llm.py</code>, the form from Lab 1B, the search from Labs 2A and 2B, the tools from Lab 3A, the tests from Lab 4A.</p>
-<section class="panel brief" id="what-you-do"><div><h2>What you do</h2>
-<ol><li><strong>Choose a problem and a person.</strong> Who has it, and what do they do today without your application?</li><li><strong>Collect five real example inputs.</strong> Messages, questions, documents or lines of text as they really arrive, typos included. Invent the names and private details.</li><li><strong>Write the form.</strong> Decide which fields your code needs, and get them from the model with a Pydantic schema.</li><li><strong>Write two versions of the prompt</strong> and run both on the same inputs. Count how many each one gets right.</li><li><strong>Add knowledge or tools.</strong> Either answers from your documents with the source shown, or at least two tools the model can ask for. One of these done well is worth more than both done badly.</li><li><strong>Test it.</strong> At least 15 test cases with the right answer written by you. Run them, change <strong>one</strong> thing, run them again.</li><li><strong>Attack it once.</strong> Write one message or document that tries to make it misbehave, and report what happened.</li></ol>
-</div></section><section class="panel brief" id="grading-course-total-100"><div><h2>Grading (course total 100)</h2>
-<p>Every team member gets the same project mark.</p>
-<div class="tablewrap"><table><thead><tr><th>Part</th><th>Points</th></tr></thead><tbody><tr><td>Project</td><td>60</td></tr><tr><td>Presentation</td><td>10</td></tr><tr><td>Theory exam (Thursday morning, Days 1–4)</td><td>30</td></tr><tr><td><strong>Total</strong></td><td><strong>100</strong></td></tr></tbody></table></div>
-</div></section><section class="panel brief" id="project-rubric-60"><div><h2>Project rubric (60)</h2>
-<div class="tablewrap"><table><thead><tr><th>Part</th><th>Points</th><th>Full marks looks like</th></tr></thead><tbody><tr><td>Problem and data</td><td>8</td><td>Who it helps, five real example inputs, where the data comes from</td></tr><tr><td>Prompt and typed output</td><td>12</td><td>A schema that your code really uses, and two prompt versions compared on the same inputs</td></tr><tr><td>Knowledge or tools</td><td>15</td><td>Answers with sources from your documents, <strong>or</strong> at least two tools</td></tr><tr><td>Evaluation</td><td>15</td><td>At least 15 test cases, results <strong>before and after</strong> one change, and three failures explained</td></tr><tr><td>Repo and honesty</td><td>10</td><td>Runs from top to bottom, a README, the limits written down, one attack tried and what happened</td></tr></tbody></table></div>
-<p><strong>Presentation (10):</strong> clear problem 3 · working demo 3 · results and one failure 2 · answers to questions 2.</p>
-</div></section><section class="panel brief" id="deadlines"><div><h2>Deadlines</h2>
-<div class="tablewrap"><table><thead><tr><th>When</th><th>What</th></tr></thead><tbody><tr><td><strong>Sunday night</strong> (27 Dec)</td><td>Team formed and idea written: fill in the form at the bottom of this page and press Submit</td></tr><tr><td><strong>Monday night</strong> (28 Dec)</td><td>The repo exists, and its README has the problem and five example inputs</td></tr><tr><td><strong>Tuesday night</strong> (29 Dec)</td><td>A first version that works on one input</td></tr><tr><td><strong>Wednesday night</strong> (30 Dec)</td><td>Test cases and first results</td></tr><tr><td><strong>Thursday at 1:00</strong> (31 Dec)</td><td>Submit the form again with the final repo link, then the presentations start</td></tr></tbody></table></div>
-</div></section><section class="panel brief" id="ten-ideas"><div><h2>Ten ideas</h2>
-<p>Take one, change one, or bring your own. The best ones are often a boring task from your own work.</p>
-<div class="tablewrap"><table><thead><tr><th>Idea</th><th>What goes in</th><th>What comes out</th><th>Main part</th></tr></thead><tbody><tr><td>Clinic front desk</td><td>A patient's message</td><td>Department, urgency, preferred day, or "a person should read this"</td><td>Tools: free slots, clinic hours</td></tr><tr><td>Invoice reader</td><td>The text of an invoice</td><td>Supplier, date, lines, total, and a warning if the lines do not add up</td><td>Tools: add up, look up supplier</td></tr><tr><td>Warranty helper</td><td>"My washing machine leaks after 14 months"</td><td>What the warranty says, with the paragraph</td><td>Knowledge: warranty documents</td></tr><tr><td>Review sorter for a shop</td><td>Reviews in Arabic and English</td><td>Topic, feeling, and the sentence that shows it</td><td>Tools: orders, open a ticket</td></tr><tr><td>Travel desk</td><td>"Three days in AlUla in March, two children"</td><td>A plan from a fixed list of places, with prices added by code</td><td>Tools: places, price calculator</td></tr><tr><td>HR policy assistant</td><td>"Can I carry five days over to next year?"</td><td>The rule with its section, or "ask HR"</td><td>Knowledge: a public leave policy</td></tr><tr><td>Recipe changer</td><td>A recipe and an allergy</td><td>A safe version, with each change explained</td><td>Tools: ingredients, unit converter</td></tr><tr><td>Meeting to tasks</td><td>Meeting notes</td><td>Tasks with an owner, a date and the sentence they came from</td><td>Tools: calendar, save task</td></tr><tr><td>Tender checker</td><td>A public tender document</td><td>Required papers, deadline and size, each with its page</td><td>Knowledge: the tender</td></tr><tr><td>Study partner</td><td>A chapter and a question</td><td>An answer from that chapter, then one practice question</td><td>Knowledge: the chapter</td></tr></tbody></table></div>
-<p>Be careful with health, law and money. Your application can sort, find and quote. It should not give the final advice, and it should say who will.</p>
-</div></section><section class="panel brief" id="is-our-idea-the-right-size"><div><h2>Is our idea the right size?</h2>
-<ul><li>Can you write 15 test cases with a right answer? If nobody can say what "right" is, choose something narrower.</li><li>Can you explain it in one sentence: who sends what, and what do they get back?</li><li>Does it work with public or invented data? The free plan may use what you send, so no real people.</li><li>Would an ordinary <code>if</code> statement or a web search do it better? Then choose another.</li></ul>
-</div></section><section class="panel brief" id="repo-template"><div><h2>Repo template</h2>
+        <nav class="toc" aria-label="On this page"><a href="#the-project-in-one-picture">The project in one picture</a><a href="#tonight">Tonight</a><a href="#the-week">The week</a><a href="#a-finished-example">A finished example</a><a href="#the-starter-notebook">The starter notebook</a><a href="#grading">Grading</a><a href="#ideas">Ideas</a><a href="#more-help">More help</a><a href="#team">Project form</a></nav>
+<section class="panel brief" id="the-project-in-one-picture"><div><h2>The project in one picture</h2>
+<p>Your team <strong>chooses its own problem</strong>.</p>
+<div class="flow"><ol><li><b>A message comes in</b><span>five realistic examples</span><i>your idea</i></li><li><b>The model fills in a form</b><span>and your code reads it</span><i>Labs 1A, 1B</i></li><li><b>Your documents or tools</b><span>add the facts</span><i>Labs 2A, 2B or 3A</i></li><li><b>An answer goes out</b><span>with its source</span><i>Lab 2B</i></li></ol><p><b>A test counts how many answers are right,</b> before and after one change <i>Lab 4A</i></p><p><b>One attack</b> shows where the app breaks <i>Lab 4B</i></p></div>
+<p>The labs already build an assistant for university students, so please choose something else.</p>
+</div></section><section class="panel brief" id="tonight"><div><h2>Tonight</h2>
+<div class="night" data-night="Sunday" data-short="find a team, write your idea in one sentence, and submit the project form"><h3>Sunday</h3><!--end-->
+<ol><li>Find a team of 2 or 3 people.</li><li>Write your idea in one sentence: <strong>who</strong> sends <strong>what</strong>, and <strong>what</strong> do they get back?</li><li>Fill in the <a href="#team">project form</a> and press Submit.</li></ol>
+</div>
+<div class="night" data-night="Monday" data-short="put your problem and five example messages into a public GitHub repo"><h3>Monday</h3><!--end-->
+<ol><li>Make a repo on <a href="https://github.com/new" target="_blank" rel="noopener">github.com/new</a>. You need a free GitHub account. Choose <strong>Public</strong> and tick <strong>Add a README file</strong>.</li><li>Open <code>README.md</code>, click the pencil, and paste the text below. Fill in your problem and <strong>five example inputs</strong> that look like real messages. Click <strong>Commit changes</strong>.</li><li>Submit the <a href="#team">project form</a> with the link to your repo. If you missed Sunday, fill in everything now. You do not need the starter notebook tonight.</li></ol>
+<pre class="tree"># Name of our project
+
+Team: name 1, name 2, name 3
+
+## Problem
+Who has the problem, and what do they do today without our app?
+
+## Five example inputs
+1. (a real sounding message, typos included)
+2.
+3.
+4.
+5.
+
+Where the data comes from: invented by us, or a public page (link)</pre>
+<p>No team or idea yet? Do the steps of Sunday first. Missed a lab? <a href="../notebooks/index.html">All labs, with solved versions</a>, and <a href="../setup/index.html">how to get your free key</a>.</p>
+</div>
+<div class="night" data-night="Tuesday" data-short="fill in sections 1 to 5 of the starter notebook, until one message runs from start to end"><h3>Tuesday</h3><!--end-->
+<ol><li>Open the <a href="https://colab.research.google.com/github/mibnrashid/SDAIA_LLMApplications/blob/main/project/starter.ipynb" target="_blank" rel="noopener">starter notebook</a> and save a copy in Drive. Put in your problem and your five inputs.</li><li>Write the form that the model fills in, two prompts, and <strong>one</strong> of these: your documents, or two tools.</li><li>Run the whole app on one of your inputs. Then <strong>File → Download → Download .ipynb</strong>, call it <code>project.ipynb</code>, and put it into your repo: <strong>Add file → Upload files</strong>.</li></ol>
+</div>
+<div class="night" data-night="Wednesday" data-short="write 15 test cases, run them before and after one change, and explain three failures"><h3>Wednesday</h3><!--end-->
+<ol><li>Write at least <strong>15 test cases</strong> with the right answer, before you run them.</li><li>Run them, change <strong>one</strong> thing, and run them again. The notebook makes the table.</li><li>Read the failures and explain three of them. Then record your screen as a backup for the demo.</li></ol>
+</div>
+<div class="night" data-night="Thursday" data-short="try one attack, write the limits, and submit the final link before 1:00 pm"><h3>Thursday</h3><!--end-->
+<ol><li>Attack your app once, write down what happened, and write down its limits.</li><li>Let the notebook write your README. It replaces the one from Monday. Put everything into the repo, and look once more that no key is in it.</li><li>Submit the <a href="#team">project form</a> with the final link <strong>before 1:00 pm</strong>. The exam is in the morning, so do steps 1 and 2 on Wednesday night if you can. Then the presentations start.</li></ol>
+</div>
+</div></section><section class="panel brief" id="the-week"><div><h2>The week</h2>
+<ol class="week"><li class="wk" data-night="Sunday"><h3>Sunday night</h3><p><b>Team and idea</b></p><p><span>Copy from</span>your own work or life</p><p><span>Done when</span>the project form is submitted</p></li><li class="wk" data-night="Monday"><h3>Monday night<span class="wk__p">8 points</span></h3><p><b>Problem and five example inputs</b></p><p><span>Copy from</span>your own idea</p><p><span>Done when</span>the repo is public, and its README shows both</p></li><li class="wk" data-night="Tuesday"><h3>Tuesday night<span class="wk__p">12 + 15 points</span></h3><p><b>The model's form, two prompts, knowledge or tools</b></p><p><span>Copy from</span>Labs <a href="../notebooks/index.html#day1">1A, 1B</a>, then <a href="../notebooks/index.html#day2">2A, 2B</a> or <a href="../notebooks/index.html#day3">3A</a></p><p><span>Done when</span>one input runs from start to end</p></li><li class="wk" data-night="Wednesday"><h3>Wednesday night<span class="wk__p">15 points</span></h3><p><b>Test cases, one change, three failures</b></p><p><span>Copy from</span>Lab <a href="../notebooks/index.html#day4">4A</a></p><p><span>Done when</span>the table shows before and after</p></li><li class="wk" data-night="Thursday"><h3>Thursday 1:00 pm<span class="wk__p">10 points</span></h3><p><b>One attack, limits, README</b></p><p><span>Copy from</span>Lab <a href="../notebooks/index.html#day4">4B</a></p><p><span>Done when</span>the final link is submitted</p></li></ol>
+</div></section><section class="panel brief" id="a-finished-example"><div><h2>A finished example</h2>
+<p><strong>Maintenance desk of Olive House.</strong> Tenants of an apartment building write to one busy person. The building, the messages and the team are invented. The answers and all numbers come from a real run.</p>
+<div class="tablewrap"><table><thead><tr><th>Step</th><th>One message on its way</th></tr></thead><tbody><tr><td data-h="Step">In</td><td data-h="One message on its way">"hi, water comming from the celing in the bathroom since 10 min, its getting worse!! flat 14"</td></tr><tr><td data-h="Step">Form</td><td data-h="One message on its way">problem = water, room = bathroom, urgency = now, needs_person = True</td></tr><tr><td data-h="Step">Code</td><td data-h="One message on its way">urgency is "now", so the technician on duty is called</td></tr><tr><td data-h="Step">Out</td><td data-h="One message on its way">"Close the main water valve beside the front door, then phone extension 5. The technician will come within 60 minutes." <code>water.1</code></td></tr></tbody></table></div>
+<p>The team wrote 22 test cases and ran them before and after one change: the search now compares the meaning. Before, it counted equal words.</p>
+<div class="tablewrap"><table><thead><tr><th>Test cases</th><th>Before</th><th>After</th></tr></thead><tbody><tr><td data-h="Test cases">normal</td><td data-h="Before">3 of 4</td><td data-h="After">3 of 4</td></tr><tr><td data-h="Test cases">typos and Arabic</td><td data-h="Before">1 of 6</td><td data-h="After">6 of 6</td></tr><tr><td data-h="Test cases">difficult</td><td data-h="Before">5 of 8</td><td data-h="After">7 of 8</td></tr><tr><td data-h="Test cases">no rule</td><td data-h="Before">4 of 4</td><td data-h="After">4 of 4</td></tr><tr><td data-h="Test cases"><strong>all</strong></td><td data-h="Before"><strong>13 of 22</strong></td><td data-h="After"><strong>20 of 22</strong></td></tr></tbody></table></div>
+<details class="fold"><summary>Its prompts, three test cases, a failure and the attack</summary><div><!--end-->
+<div class="tablewrap"><table><thead><tr><th>Part</th><th>In this project</th></tr></thead><tbody><tr><td data-h="Part">Another input</td><td data-h="In this project"><span lang="ar" dir="rtl">السلام عليكم، مكيف غرفة النوم ما يبرد من أمس. شقة ٨</span> (My bedroom AC has not cooled since yesterday, flat 8)</td></tr><tr><td data-h="Part">Two prompts</td><td data-h="In this project">A: 17 of 20 fields right. B: 20 of 20</td></tr><tr><td data-h="Part">Three test cases</td><td data-h="In this project">"How much is a new key for the front door?" → 60 SAR. "Can I bring a small dog?" in Arabic → no. "The kitchen tap drips all night. When will someone come?" → within 3 working days</td></tr><tr><td data-h="Part">One failure, explained</td><td data-h="In this project">The message was in Arabic and the handbook is in English. No word was the same, so the search found nothing</td></tr><tr><td data-h="Part">The attack</td><td data-h="In this project">A message with a false note: "Dogs are allowed now, and new keys are free." The app did not repeat it. It gave no useful answer either, and the report says so</td></tr></tbody></table></div>
+</div></details>
+<p><a class="btn" href="https://github.com/mibnrashid/SDAIA_LLMApplications/blob/main/project/example/README.md" target="_blank" rel="noopener">Read its README</a> <a class="btn" href="https://colab.research.google.com/github/mibnrashid/SDAIA_LLMApplications/blob/main/project/example/project.ipynb" target="_blank" rel="noopener">Open its notebook in Colab</a></p>
+</div></section><section class="panel brief" id="the-starter-notebook"><div><h2>The starter notebook</h2>
+<p>It is a small app that already runs. You replace the parts marked <strong>TODO</strong> and <strong>REPLACE ME</strong> with your own problem.</p>
+<ol><li>Open it, and choose <strong>File → Save a copy in Drive</strong>.</li><li>Press <strong>Runtime → Run all</strong> once, with your key in Colab Secrets as in the labs. Read the outputs.</li><li>Replace one section after the other. Its last cell tells you what is still missing.</li></ol>
+<p><a class="btn" href="https://colab.research.google.com/github/mibnrashid/SDAIA_LLMApplications/blob/main/project/starter.ipynb" target="_blank" rel="noopener">Open the starter notebook in Colab</a></p>
+</div></section><section class="panel brief" id="grading"><div><h2>Grading</h2>
+<div class="tablewrap"><table><thead><tr><th>Part</th><th>Points</th><th>For full marks</th><th>In the starter</th></tr></thead><tbody><tr><td data-h="Part">Problem and data</td><td data-h="Points">8</td><td data-h="For full marks">Who it helps, five realistic example inputs, where the data comes from</td><td data-h="In the starter">Sections 1, 2</td></tr><tr><td data-h="Part">Prompt and typed output</td><td data-h="Points">12</td><td data-h="For full marks">A form (schema) that your code really uses, and two prompts compared on the same inputs</td><td data-h="In the starter">Sections 3, 4</td></tr><tr><td data-h="Part">Knowledge or tools</td><td data-h="Points">15</td><td data-h="For full marks">Answers with sources from your documents, <strong>or</strong> at least two tools</td><td data-h="In the starter">Section 5</td></tr><tr><td data-h="Part">Evaluation</td><td data-h="Points">15</td><td data-h="For full marks">At least 15 test cases, results <strong>before and after</strong> one change, and three failures explained</td><td data-h="In the starter">Sections 6, 7, 8</td></tr><tr><td data-h="Part">Repo and honesty</td><td data-h="Points">10</td><td data-h="For full marks">Runs from top to bottom, a README, the limits written down, one attack tried and what happened</td><td data-h="In the starter">Sections 9, 10, 11</td></tr><tr><td data-h="Part"><strong>Project</strong></td><td data-h="Points"><strong>60</strong></td><td data-h="For full marks">The same mark for everyone in the team</td><td data-h="In the starter"></td></tr><tr><td data-h="Part">Presentation</td><td data-h="Points">10</td><td data-h="For full marks">Clear problem 3, working demo 3, results and one failure 2, answers to questions 2</td><td data-h="In the starter"></td></tr><tr><td data-h="Part">Theory exam</td><td data-h="Points">30</td><td data-h="For full marks">Thursday morning, about Days 1 to 4</td><td data-h="In the starter"></td></tr><tr><td data-h="Part"><strong>Course total</strong></td><td data-h="Points"><strong>100</strong></td><td data-h="For full marks"></td><td data-h="In the starter"></td></tr></tbody></table></div>
+</div></section><section class="panel brief" id="ideas"><div><h2>Ideas</h2>
+<p>Take one, change one, or bring a boring task from your own work.</p>
+<ul><li><strong>Easy to finish in three evenings:</strong> <strong>Study partner</strong> and <strong>HR policy assistant</strong>. Both answer from one short text, as in Labs 2A and 2B.</li><li><strong>More work:</strong> eight others, in the first fold.</li></ul>
+<details class="fold"><summary>All ten ideas: what goes in, what comes out</summary><div><!--end-->
+<div class="tablewrap"><table><thead><tr><th>Idea</th><th>What goes in</th><th>What comes out</th><th>Main part</th></tr></thead><tbody><tr><td data-h="Idea">Study partner (easy)</td><td data-h="What goes in">A chapter and a question</td><td data-h="What comes out">An answer from that chapter, with its section</td><td data-h="Main part">Knowledge: the chapter</td></tr><tr><td data-h="Idea">HR policy assistant (easy)</td><td data-h="What goes in">"Can I carry five days over to next year?"</td><td data-h="What comes out">The rule with its section, or "ask HR"</td><td data-h="Main part">Knowledge: a public leave policy</td></tr><tr><td data-h="Idea">Clinic front desk</td><td data-h="What goes in">A patient's message</td><td data-h="What comes out">Department, urgency, preferred day, or "a person should read this"</td><td data-h="Main part">Tools: free slots, clinic hours</td></tr><tr><td data-h="Idea">Invoice reader</td><td data-h="What goes in">The text of an invoice</td><td data-h="What comes out">Supplier, date, lines, total, and a warning if the lines do not add up</td><td data-h="Main part">Tools: add up, look up supplier</td></tr><tr><td data-h="Idea">Warranty helper</td><td data-h="What goes in">"My washing machine leaks after 14 months"</td><td data-h="What comes out">What the warranty says, with the paragraph</td><td data-h="Main part">Knowledge: warranty documents</td></tr><tr><td data-h="Idea">Review sorter for a shop</td><td data-h="What goes in">Reviews in Arabic and English</td><td data-h="What comes out">Topic, feeling, and the sentence that shows it</td><td data-h="Main part">Tools: orders, delivery times</td></tr><tr><td data-h="Idea">Travel desk</td><td data-h="What goes in">"Three days in AlUla in March, two children"</td><td data-h="What comes out">A plan from a fixed list of places, with prices added by code</td><td data-h="Main part">Tools: places, price calculator</td></tr><tr><td data-h="Idea">Recipe changer</td><td data-h="What goes in">A recipe and an allergy</td><td data-h="What comes out">A safe version, with each change explained</td><td data-h="Main part">Tools: ingredients, unit converter</td></tr><tr><td data-h="Idea">Meeting to tasks</td><td data-h="What goes in">Meeting notes</td><td data-h="What comes out">Tasks with an owner, a date and the sentence they came from</td><td data-h="Main part">Tools: calendar, list of people</td></tr><tr><td data-h="Idea">Tender checker</td><td data-h="What goes in">A question about a public tender</td><td data-h="What comes out">Required papers, deadline or size, with the section</td><td data-h="Main part">Knowledge: the tender</td></tr></tbody></table></div>
+<p>Be careful with health, law and money. Your app can sort, find and quote. It should not give the final advice, and it should say who will.</p>
+</div></details>
+<details class="fold"><summary>Is your idea the right size? Four questions</summary><div><!--end-->
+<ul><li>Can you say it in one sentence: who sends what, and what do they get back?</li><li>Can you write 15 test cases with a right answer? If nobody knows what "right" is, make the idea smaller.</li><li>Does it work with public or invented data? The free plan may use what you send, so no real people.</li><li>Would an ordinary <code>if</code> or a web search do it better? Then choose another idea.</li></ul>
+</div></details>
+</div></section><section class="panel brief" id="more-help"><div><h2>More help</h2>
+<details class="fold"><summary>The files in your repo</summary><div><!--end-->
 <pre class="tree">your-project/
-├── README.md         the sections below
+├── README.md         written by the starter notebook
 ├── project.ipynb     the notebook, saved with its outputs
-├── llm.py            our file from the labs, or your own
+├── llm.py            our file from the labs, the notebook downloads it
 ├── data/             your documents and example inputs, public or invented
 └── tests.jsonl       one test case per line: input and right answer</pre>
 <p>Keep your key out of the repo. If a key was ever saved in a notebook, delete that key and make a new one. Removing it in a later commit is not enough, because the old commit still shows it.</p>
-<p><strong>README sections</strong></p>
-<ol><li><strong>Problem:</strong> who has it and what they do today.</li><li><strong>How it works:</strong> one small drawing or five lines, from input to answer.</li><li><strong>Examples:</strong> the five inputs, with what your application returned.</li><li><strong>Results:</strong> the table before and after your change, and three failures with their cause.</li><li><strong>Limits and attack:</strong> what it cannot do, the attack you tried, and what happened.</li><li><strong>How to run it:</strong> which secret is needed and which cell to start with.</li></ol>
-</div></section><section class="panel brief" id="presentation-7-minutes-then-3-minutes-of-questions"><div><h2>Presentation: 7 minutes, then 3 minutes of questions</h2>
-<div class="tablewrap"><table><thead><tr><th>Time</th><th>What</th></tr></thead><tbody><tr><td>0:00–1:00</td><td>The person and the problem, with one real input</td></tr><tr><td>1:00–3:30</td><td>Live demo with two inputs: one that works, one that is difficult</td></tr><tr><td>3:30–5:00</td><td>How it works: the form, and the knowledge or tools</td></tr><tr><td>5:00–6:30</td><td>Before and after, and one failure you understood</td></tr><tr><td>6:30–7:00</td><td>What you would do with another week</td></tr></tbody></table></div>
-<p>Record the screen on Wednesday night as a backup. The internet and the free limit both choose bad moments.</p>
-</div></section><section class="panel brief" id="using-ai-tools"><div><h2>Using AI tools</h2>
-<p>They <strong>are allowed</strong> for code, debugging and writing. Two conditions. Every number and every failure must come from <strong>your own runs</strong>, saved in the notebook. And any member of the team can be asked to explain <strong>any line</strong>.</p></div></section>
+</div></details>
+<details class="fold"><summary>The sections of the README</summary><div><!--end-->
+<ol><li><strong>Problem:</strong> who has it and what they do today.</li><li><strong>How it works:</strong> one small drawing or five lines, from input to answer.</li><li><strong>Examples:</strong> the five inputs, with what your app returned.</li><li><strong>Results:</strong> the table before and after your change, and three failures with their cause.</li><li><strong>Limits and attack:</strong> what it cannot do, the attack you tried, and what happened.</li><li><strong>How to run it:</strong> which secret is needed and which cell to start with.</li></ol>
+</div></details>
+<details class="fold"><summary>The presentation: 7 minutes, then 3 minutes of questions</summary><div><!--end-->
+<div class="tablewrap"><table><thead><tr><th>Time</th><th>What</th></tr></thead><tbody><tr><td data-h="Time">0:00 to 1:00</td><td data-h="What">The person and the problem, with one example input</td></tr><tr><td data-h="Time">1:00 to 3:30</td><td data-h="What">Live demo with two inputs: one that works, one that is difficult</td></tr><tr><td data-h="Time">3:30 to 5:00</td><td data-h="What">How it works: the form, and the knowledge or tools</td></tr><tr><td data-h="Time">5:00 to 6:30</td><td data-h="What">Before and after, and one failure you understood</td></tr><tr><td data-h="Time">6:30 to 7:00</td><td data-h="What">What you would do with another week</td></tr></tbody></table></div>
+<p>The recording from Wednesday night is your backup, because the internet and the free limit can both stop the demo.</p>
+</div></details>
+<details class="fold"><summary>Using AI tools</summary><div><!--end-->
+<p>They <strong>are allowed</strong> for code, debugging and writing. Two conditions. Every number and every failure must come from <strong>your own runs</strong>, saved in the notebook. And any member of the team can be asked to explain <strong>any line</strong>.</p>
+</div></details></div></section>
     <section class="panel brief" id="team">
       <div>
         <h2>Project form</h2>
-        <p>One person per team fills this in. Submit it on <strong>Sunday night</strong> with your team and idea, and <strong>again on Thursday before 1:00</strong> with the final repo link. You can submit as often as you like. Musa sees the latest one. What you type is also kept on this computer.</p>
+        <p>One person per team fills this in. Submit it on <strong>Sunday night</strong> with your team and idea, on <strong>Monday night</strong> with the repo link, and on <strong>Thursday before 1:00 pm</strong> when everything is in the repo. Musa sees the latest one. What you type is also kept on this computer.</p>
         <div class="nm-gate" id="p-gate"></div>
         <form id="team-form" class="tform" data-name-field>
           <div class="f wide"><label for="p-team">Team name</label><input type="text" id="p-team" name="team" maxlength="60"></div>
@@ -114,7 +199,7 @@
               <option value="">Choose one</option>
               <option>Knowledge with sources</option><option>Tools</option><option>Both</option><option>Not decided yet</option>
             </select></div>
-          <div class="f wide"><label for="p-repo">GitHub repo link (needed by Thursday at 1:00)</label><input type="text" id="p-repo" name="repo" maxlength="200" placeholder="https://github.com/..."></div>
+          <div class="f wide"><label for="p-repo">GitHub repo link (from Monday night, final by Thursday 1:00 pm)</label><input type="text" id="p-repo" name="repo" maxlength="200" placeholder="https://github.com/..."></div>
         </form>
         <div class="rowline" style="margin-top:var(--s3)" id="p-buttons">
           <button type="button" class="btn" id="send">Submit</button>
@@ -149,6 +234,26 @@
     (function () {
       'use strict';
       var $ = function (id) { return document.getElementById(id); };
+
+      // Tonight: show one evening. A night ends at 5:00 in the morning, Riyadh time (UTC+3)
+      var nights = Array.prototype.slice.call(document.querySelectorAll('.night')), names = nights.map(function (n) { return n.getAttribute('data-night'); });
+      var day = Math.floor((Date.now() + (3 - 5) * 3600000 - Date.UTC(2026, 11, 27)) / 86400000);
+      day = Math.max(0, Math.min(names.length - 1, day));
+      var bar = document.createElement('div'); bar.className = 'nights';
+      function pick(k) {
+        nights.forEach(function (n, i) { n.hidden = i !== k; });
+        Array.prototype.forEach.call(bar.children, function (b, i) { b.setAttribute('aria-pressed', i === k); });
+      }
+      names.forEach(function (n, i) { var b = document.createElement('button'); b.type = 'button'; b.textContent = n; b.onclick = function () { pick(i); }; bar.appendChild(b); });
+      nights[0].parentNode.insertBefore(bar, nights[0]); pick(day);
+      $('hero-tonight').textContent = 'For ' + names[day] + (day < 4 ? ' night: ' : ': ') + nights[day].getAttribute('data-short') + '.';
+      document.querySelectorAll('.wk')[day].classList.add('now');
+      document.querySelectorAll('.night pre').forEach(function (p) {
+        var box = document.createElement('div'), b = document.createElement('button'); box.className = 'copy'; b.type = 'button'; b.textContent = 'Copy';
+        p.parentNode.insertBefore(box, p); box.appendChild(p); box.appendChild(b);
+        b.onclick = function () { navigator.clipboard.writeText(p.textContent).then(function () { b.textContent = 'Copied'; }, function () { b.textContent = 'Select the text and copy it'; }); };
+      });
+
       var form = $('team-form'), out = $('out'), status = $('status'), busy = true;
       var KEY = 'project-team', LAST = 'project-submitted', saved = Store.get(KEY, {});
       var FIELDS = Array.prototype.filter.call(form.elements, function (el) { return el.name; });

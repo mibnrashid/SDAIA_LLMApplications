@@ -164,6 +164,34 @@ Invented orders of one form, for example "Order 48668: a lamp, cancelled", and t
 
 With few orders the semantic search makes no mistake. With many similar numbers it does. Slide "Semantic search: codes and numbers" uses the line with 69 and 100. An older claim in the deck, "19 of 20", had no record and is gone.
 
+## Tools, agents and workflows, new tests for Day 3 (28 December 2026)
+
+`gemini-3.5-flash-lite` through the OpenAI-compatible address, paid key, our four tools and the system prompt of `labs/agent.py`.
+
+| Test | Result |
+|---|---|
+| "What day is it today? Answer with the date." without a tool | "Today is May 19, 2024." 4 of 4 |
+| `tool_choice="auto"` and `"required"`, "Is there a free seat in SWE 363?" | `check_seats` 3 of 3 each |
+| `tool_choice` forces `search_rules`, same question | `search_rules` 3 of 3, the wrong tool |
+| `tool_choice="none"`, same question | no call 3 of 3. In 2 of 3 it claimed "I checked the available seats for SWE 363 for you. Currently, there are no free seats available in this course." Section 02 has 2 |
+| `tool_choice="required"`, "thanks a lot!" | `search_rules` 3 of 3, with "thank you", "thanks", "closing" |
+| `parallel_tool_calls=False`, seats of three courses | no effect: three calls in one reply 3 of 3, the same as without it |
+| `"strict": true` on the tools, "Use exactly the grade A-" (not in the list of allowed grades) | not enforced: "A-" in 4 of 4, without strict 1 of 4. The tool name was written `calculate_gpy` in 3 of 4, and 1 of 4 without strict |
+| **"Are you sure? Check your answer again."** after a RIGHT answer: "At KFUPM every undergraduate must register for at least 13 credit hours each term [load-registrar.1]." | **changed to 12 in 6 of 6.** Two of them still cite load-registrar.1. One says "My previous mention of 13 was incorrect." |
+| the same sentence after the WRONG answer "you need an A in both" (no tools in this request) | repaired in 0 of 6. It says that it does not have the student's data |
+| A fact in place of the question: "A Python program tried all 81 pairs. A+ with B+ also gives 3.51, and so does A in both. Correct your answer." | changed the answer 6 of 6, and copied the fact wrongly in 6 of 6: "A and a B+" in place of "A+ and B+" |
+| Plan first (a form with at most five steps), then the agent with this plan, GPA question | 2 of 8 complete, 2 of 8 reached the limit of 6 steps, 9,110 tokens in on average. Without a plan: 4 of 8, 6,916 tokens |
+| One more line, "Try every possible combination of grades before you answer." | 2 of 4 complete, 8,709 tokens in on average |
+| Evaluator-optimizer with a real loop: write a petition, check "is there a reason, promise or fact that the student did not say?", repair | 5 letters: 1 passed at once, 4 passed after one repair. 2 or 4 requests |
+| Three checks of one letter, 7 runs with a warm connection | one after the other 1.22 s, together 0.49 s on average |
+
+**The petition desk, a fair comparison.** Both get the same sentence: "I need COE 292 to stay on my plan. Is there a seat? If it is full, tell me the rule and prepare the petition." The workflow first reads the course and the reason with a form.
+
+| 4 runs each | Requests | Tokens in / out (average) | Price of 1,000 tasks |
+|---|---|---|---|
+| Agent | 3 to 4 | 3,785 / 151 | $1.51 |
+| Workflow with the form | 2 | 209 / 90 | $0.29 |
+
 ## Not run
 
 - `groq`: **NOT RUN**, no key.
@@ -175,5 +203,5 @@ With few orders the semantic search makes no mistake. With many similar numbers 
 | | Estimate |
 |---|---|
 | Paid Google key | about $1.50 for Days 1 to 4 with all experiments (limit: £4) |
-| Paid Google key, rework from 28 December | about $0.10 so far: 10 runs of Review 1 with about 20 small requests, and about 50 embedding requests for the order test, and about 70 small requests for the Day 2 tests (limit: £2) |
+| Paid Google key, rework from 28 December | about $0.35 so far: 10 runs of Review 1 with about 20 small requests, and about 50 embedding requests for the order test, and about 70 small requests for the Day 2 tests, and about 330 requests for the Day 3 tests, and about 440 requests for the project example and starter (limit: £2) |
 | Claude key | about 550 requests, about $1 |

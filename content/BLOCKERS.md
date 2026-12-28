@@ -1,5 +1,6 @@
 # Open points
 
+- [ ] **Project starter and example in Colab: NOT RUN.** On the laptop both ran from top to bottom with the paid key, the starter also with tools. Not tested: the zip download at the end, and the free key.
 - [ ] **Review lab 1 inside Colab with a real key: NOT RUN.** On the laptop the solved version ran three times with the real model. Musa opens it once in Colab before class.
 - [ ] **Day 2 with a class: NOT TESTED.** The times in `teacher_notes/day2.md` are an estimate, the morning is full.
 - [x] Models tested with real keys on 26 Dec 2026, 23:09 (`content/model-check.md`). `google`, `claude` and embeddings pass every check.
