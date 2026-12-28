@@ -131,6 +131,39 @@ Eight runs in each field (`labs/saved/attack_runs.json`, made by `tools/save_att
 - Claude, whole notebook: 5 of 5 checks, 45 calls, 63,563 tokens in, 8,964 out, 64 s.
 - The web page was opened in Chrome on the laptop and answered two questions. The public link (`share=True`) in Colab: **NOT RUN**.
 
+## Small tests on the Day 2 slides, repeated on 28 December 2026
+
+`gemini-3.5-flash-lite` with its default settings, paid key, about 70 small requests. The first runs were made on 26 and 27 December and had no record here.
+
+| Slide | Test | Result on 28 December |
+|---|---|---|
+| Same question, better context; A chunk without its exception | Graduating student with 6 credits, only the rule | "Yes" 3 of 3 |
+| the same | the rule and its exception | "No" 3 of 3 |
+| Outdated documents: why a better prompt does not help | "What is the minimum load?" with six chunks, old and new rule | both numbers 5 of 5 |
+| Parsing tables | "Use only the text below", chunk without the header row | 40 seats in 4 of 5, 28 in 1 of 5 |
+| the same | with the header row | 28 in 5 of 5 |
+| Missing knowledge | library on Friday, no documents | 9:00 PM again |
+| the same | parking fine, no documents | "typically 100 Saudi Riyals". The first run said 50 to 300 |
+| Summary memory: changes of meaning | five summaries of a slightly different chat | none said "must avoid". The first run had it in 2 of 5 |
+| Similarity scores: real examples | five pairs of sentences | 0.95, 0.88, 0.82, 0.76, 0.51 |
+
+Counted again from the saved vectors, without a model: shared words 13 of 20 and MRR 0.58, raw scores added 18 of 20, page title in every chunk 17 of 20 for keyword search.
+
+Not repeated: the real chat of ten turns (3,363 tokens, 611 in the last request), `load-bulletin.9` in the re-ranking (the saved run of Lab 2A shows a repeated id), and one of 26 answers with the id in brackets.
+
+## Order numbers: semantic search against keyword search (28 December 2026)
+
+Invented orders of one form, for example "Order 48668: a lamp, cancelled", and the question "where is my order 48668". Embeddings from `gemini-embedding-001`, paid key.
+
+| Collection | Questions | Search | Right order first | Right order in the first three |
+|---|---|---|---|---|
+| 100 orders | 60 | semantic | 60 | 60 |
+| 1,000 orders | 100 | semantic | 69 | 83 |
+| 1,000 orders | 100, another wording | semantic | 59 | not counted |
+| 1,000 orders | 100 | keyword (BM25) | 100 | 100 |
+
+With few orders the semantic search makes no mistake. With many similar numbers it does. Slide "Semantic search: codes and numbers" uses the line with 69 and 100. An older claim in the deck, "19 of 20", had no record and is gone.
+
 ## Not run
 
 - `groq`: **NOT RUN**, no key.
@@ -142,4 +175,5 @@ Eight runs in each field (`labs/saved/attack_runs.json`, made by `tools/save_att
 | | Estimate |
 |---|---|
 | Paid Google key | about $1.50 for Days 1 to 4 with all experiments (limit: £4) |
+| Paid Google key, rework from 28 December | about $0.10 so far: 10 runs of Review 1 with about 20 small requests, and about 50 embedding requests for the order test, and about 70 small requests for the Day 2 tests (limit: £2) |
 | Claude key | about 550 requests, about $1 |

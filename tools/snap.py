@@ -7,13 +7,13 @@
     python tools/snap.py visuals/tokens.html       # any page, desktop + projector + phone
     options: --out FOLDER (default: a temp folder), --size 1280x800
 
-One browser opens the deck once and walks through it, so 100 slides take
-well under a minute.
+A long deck is shared between four browsers, so 100 slides take about 20 seconds.
 """
 import os
 import re
 import sys
 import tempfile
+from concurrent.futures import ProcessPoolExecutor
 
 from PIL import Image, ImageDraw
 from playwright.sync_api import sync_playwright
@@ -39,22 +39,36 @@ def positions(name, args):
     return ids, out or list(range(1, len(ids) + 1))
 
 
-def deck(page, day, args, out, big):
+def shoot(day, name, wanted, ids, out, w, h):
+    files, small = [], []
+    with sync_playwright() as p:
+        browser = p.chromium.launch(channel='chrome', args=['--allow-file-access-from-files'])
+        page = browser.new_page(viewport={'width': w, 'height': h}, reduced_motion='reduce')
+        page.goto(url(f'slides/{name}.html') + f'#{wanted[0]}')
+        page.wait_for_timeout(500)
+        for n in wanted:
+            page.evaluate('n => { location.hash = "#" + n; }', n)
+            live = page.evaluate('() => !!document.querySelector(".slide.is-active iframe")')
+            page.wait_for_timeout(700 if live else 60)
+            f = os.path.join(out, f'd{day}-{n:03d}.png')
+            page.locator('.slide.is-active').screenshot(path=f)
+            files.append((n, ids[n - 1], f))
+            size = page.evaluate('() => parseFloat(getComputedStyle(document.querySelector(".slide.is-active .slide__body")).fontSize)')
+            if size < 21:
+                small.append(f'{ids[n - 1]} ({size:g}px)')
+        browser.close()
+    return files, small
+
+
+def deck(day, args, out, big, w, h):
     name = f'day{day}' if day.isdigit() else '_' + day
     ids, wanted = positions(name, args)
-    page.goto(url(f'slides/{name}.html') + f'#{wanted[0]}')
-    page.wait_for_timeout(500)
-    files, small = [], []
-    for n in wanted:
-        page.evaluate('n => { location.hash = "#" + n; }', n)
-        live = page.evaluate('() => !!document.querySelector(".slide.is-active iframe")')
-        page.wait_for_timeout(700 if live else 60)
-        f = os.path.join(out, f'd{day}-{n:03d}.png')
-        page.locator('.slide.is-active').screenshot(path=f)
-        files.append((n, ids[n - 1], f))
-        size = page.evaluate('() => parseFloat(getComputedStyle(document.querySelector(".slide.is-active .slide__body")).fontSize)')
-        if size < 21:
-            small.append(f'{ids[n - 1]} ({size:g}px)')
+    jobs = min(4, -(-len(wanted) // 15))
+    size = -(-len(wanted) // jobs)
+    parts = [wanted[i:i + size] for i in range(0, len(wanted), size)]
+    with ProcessPoolExecutor(jobs) as pool:
+        done = [f.result() for f in [pool.submit(shoot, day, name, part, ids, out, w, h) for part in parts]]
+    files, small = [f for d in done for f in d[0]], [x for d in done for x in d[1]]
     print('text shrunk under 21px (normal is 26):', ', '.join(small) or 'none')
     if big:
         return [f for _, _, f in files]
@@ -81,10 +95,12 @@ def main(argv):
     args = [a for a in argv[1:] if a not in skip]
     os.makedirs(out, exist_ok=True)
     w, h = map(int, size.split('x'))
-    with sync_playwright() as p:
-        browser = p.chromium.launch(channel='chrome', args=['--allow-file-access-from-files'])
-        page = browser.new_page(viewport={'width': w, 'height': h}, reduced_motion='reduce')
-        if args[0].endswith('.html'):
+    if not args[0].endswith('.html'):
+        files = deck(args[0], args[1:], out, big, w, h)
+    else:
+        with sync_playwright() as p:
+            browser = p.chromium.launch(channel='chrome', args=['--allow-file-access-from-files'])
+            page = browser.new_page(viewport={'width': w, 'height': h}, reduced_motion='reduce')
             files = []
             for name, vw, vh in (('desktop', 1280, 900), ('projector', 1280, 720), ('phone', 390, 844)):
                 page.set_viewport_size({'width': vw, 'height': vh})
@@ -93,9 +109,7 @@ def main(argv):
                 f = os.path.join(out, args[0].replace('/', '_')[:-5] + f'-{name}.png')
                 page.screenshot(path=f, full_page=name != 'projector')
                 files.append(f)
-        else:
-            files = deck(page, args[0], args[1:], out, big)
-        browser.close()
+            browser.close()
     print('\n'.join(files))
 
 

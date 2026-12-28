@@ -1,6 +1,6 @@
 # Glossary
 
-One line per term: `Term | plain meaning | slide`. `tools/build_resources.py` puts these on the resources page.
+One line per term: `Term | plain meaning | slide`. The slide is the title of the slide, so that a new order breaks nothing. A number also works. `tools/build_resources.py` puts these on the resources page.
 
 ## Day 1
 
@@ -28,27 +28,47 @@ Valid rate, correct rate | Valid: the share of replies that fit the form. Correc
 
 ## Day 2
 
-Context engineering | Choosing what goes into the window for one request: which instructions, rules, old messages and tools, and in which order. | 2.18
-Fine-tuning | More training of a finished model on your own solved examples. Good for a way of answering, bad for facts that change. | 2.11
-Prompt caching | The provider reuses the beginning of a request if it is exactly the same as before, and charges less for it. | 2.28
-Short-term memory | The old messages that your code sends again, all of them or only the last ones. | 2.33
-Fact store | What the user told you, kept as data with field names and not as text. | 2.39
-RAG (retrieval-augmented generation) | Look it up first, then write from what was found. | 2.45
-Chunk | One piece of a document, small enough to search for and complete enough to understand alone. | 2.49
-Overlap | The end of one piece repeated at the start of the next, so that a sentence on the border stays whole somewhere. | 2.53
-Metadata | The facts about a piece: id, title, source, date, and whether it is outdated. | 2.55
-Keyword search, BM25 | Search by shared words, where a rare word counts more than a common one. | 2.59
-Embedding | A list of numbers that gives the position of a text. Texts used in similar ways get similar lists. | 2.62
-Cosine similarity | How much two lists of numbers point in the same direction: 1 the same, 0 a right angle. | 2.64
-Hybrid search | Asking the word search and the meaning search, then joining the two lists. | 2.72
-RRF (reciprocal rank fusion) | Joining lists by place: every list gives 1 ÷ (60 + place) points. | 2.73
-Reranker | A slower second look that reads the question and each found piece together and puts them in a better order. | 2.76
-Query rewriting | Turning a half sentence from a chat into a complete question before searching. | 2.78
-hit@3 | The part of the test questions whose right piece is among the first three results. | 2.84
-MRR (mean reciprocal rank) | The average of 1 ÷ place of the right piece. Always first gives 1, always second gives 0.5. | 2.85
-Grounded answer | An answer written only from the text in front of the model, with the source named. | 2.92
-Citation | The id of the piece an answer came from. The model writes it like any other word, so code has to check it. | 2.94
-Abstain | To say "I cannot find this" when no piece is close enough or none contains the answer. | 2.97
+Stateless | The model keeps nothing after a call. Your code sends the old messages again. | Stateless model
+Sliding window memory | Only the last few turns are sent. Older turns are lost for the model. | Sliding window memory
+Summary memory | A model turns the old turns into a short text, and the text is sent in their place. | Summary memory
+Structured memory | Chosen facts about the user, kept in named fields outside the conversation. | Structured memory
+Short-term and long-term memory | Short-term: this conversation. Long-term: a database that keeps facts from one conversation to the next. | Short-term and long-term memory
+Context engineering | Choosing, for each request, which text goes into the context window: instructions, rules, old messages, facts. | Context engineering
+Lost in the middle | Models often use information at the start or the end of a long context better than information in the middle. | Lost in the middle
+Context rot | The longer the context gets, the less reliably the model uses it. | Context rot
+Prompt caching | The provider reuses the beginning of a request if it is exactly the same as before, and charges less for it. | Prompt caching
+Parametric knowledge | What a model learned in training. It is stored in its weights, and it has no source. | Knowledge inside the weights
+Fine-tuning | Training an existing model further on your own examples. Good for behaviour, bad for facts that change. | Fine-tuning
+RAG (retrieval-augmented generation) | The program first looks up text that fits the question, and the model then writes the answer from this text. | Retrieval-augmented generation (RAG)
+Indexing phase and query phase | Indexing prepares the documents once: clean, cut, embed, store. The query phase runs for every question. | The RAG pipeline: indexing phase and query phase
+Parsing | Turning a file into plain text and keeping its structure, such as headings and tables. | Parsing and cleaning documents
+Chunk | A part of a document that is stored, found and sent to the model as one unit. | Chunk
+Chunk overlap | The end of one chunk is repeated at the start of the next. | Fixed-size chunking and chunk overlap
+Recursive chunking | Cutting at the biggest border that fits: paragraph, line, then space. | Recursive chunking
+Semantic chunking | Cutting where the meaning changes, between two neighbouring sentences that are not similar. | Semantic chunking
+Parent-child chunks | Search in small chunks, and send the model the bigger chunk around them. | Parent-child chunks
+Metadata | Facts about a chunk, stored beside its text: id, title, source, date. | Metadata
+Retrieval and top-k | Retrieval finds the chunks that fit a question best. Top-k keeps the k best ones. | Retrieval and top-k
+Inverted index | A table that gives, for each word, the list of documents that contain it. | Inverted index
+TF-IDF | A score for a word: how often it stands in the chunk, times how rare it is in all chunks. | TF-IDF: rare words count more
+BM25 | The usual formula of keyword search. Rare words count more, repeated words help less and less, long texts get less for each word. | BM25
+Embedding | A list of numbers (a vector) that a model calculates for a text. Texts with a similar meaning get vectors that are near each other. | Embeddings
+Cosine similarity | A measure for the angle between two vectors: 1 for the same direction, 0 for a right angle. | Cosine similarity
+Hybrid search | The same question goes to a keyword search and to a semantic search, and the two lists are joined. | Hybrid search
+RRF (reciprocal rank fusion) | Joining lists by place: in every list a chunk gets 1 ÷ (60 + place) points. | Reciprocal rank fusion (RRF)
+Re-ranking | A second, slower step. A model reads the question together with each found chunk and puts the chunks in a better order. | Re-ranking
+Query rewriting | Changing the user's message into a complete question before the search. | Query rewriting
+HyDE | Searching with an invented answer, because a rule looks more like another rule than like a question. | Hypothetical document embeddings (HyDE)
+Vector database | A database that stores each chunk with its vector and its metadata, and finds the nearest vectors fast. | Vector database
+ANN (approximate nearest neighbour search) | Comparing the question with only a few vectors. Much faster, and it can sometimes miss one. | Approximate nearest neighbours: the idea of HNSW
+Golden question set | Realistic questions with the ids of the right chunks, checked by a person. | Golden question set
+hit@k | Is at least one right chunk among the first k? | Hit rate: hit@k
+Precision@k and recall@k | Precision: how much of what we send is right. Recall: how much of what we need was found. | Precision@k and recall@k
+MRR (mean reciprocal rank) | The average of 1 ÷ place of the first right chunk. | Mean reciprocal rank (MRR)
+Grounded answer | An answer in which everything comes from the text that was sent with the question. | Grounding
+Citation | The id of the chunk that supports a statement. The model writes it like any other text, so code has to check it. | Citations
+Refusal threshold | The lowest score at which the app still tries to answer. Under it, the app says "I cannot find this". | Refusal threshold
+Faithfulness | The share of the statements in an answer that the chunks support. | Evaluating the answer: faithfulness and relevance
 
 ## Day 3
 

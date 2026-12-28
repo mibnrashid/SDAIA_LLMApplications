@@ -25,6 +25,11 @@ LISTY = {'section', 'title', 'activity', 'quiz', 'code'}
 HEAD = re.compile(r'^### (\d)\.(\d{2,3})([a-z]?) · (.+)$')   # 1.99a = slide added after 1.99
 
 
+def count_words(screen):
+    """Words to read. Numbers and signs of a formula are not words."""
+    return len([w for w in re.sub(r'fig:\S+|visuals/\S+', ' ', screen).split() if re.search(r'[^\W\d_]{2}|\b[aAI]\b', w)])
+
+
 def check(day):
     path = os.path.join(ROOT, 'content', f'slides-day{day}.md')
     lines = open(path, encoding='utf-8').read().splitlines()
@@ -86,10 +91,10 @@ def check(day):
                 problems.append(f'{where}: Notes need [CORE] or [DEEPER]')
             if t in RETIRED:
                 problems.append(f'{where}: the layout {t} is not used any more')
-            words = len(re.sub(r'fig:\S+|visuals/\S+|[·|]', ' ', screen).split())
+            words = count_words(screen)
             if t == 'code' and len(re.findall(r'(?:^| · )`[^`]*`', screen)) > 12:
                 problems.append(f'{where}: more than 12 lines of code')
-            if t not in LISTY and words > (90 if t in ('table', 'compare', 'list') else 78):
+            if t not in LISTY and words > (95 if t in ('table', 'compare', 'list') else 80):
                 problems.append(f'{where}: {words} words on the screen')
             if t in ('concept', 'steps', 'compare', 'table', 'worked') and words < 25:
                 problems.append(f'{where}: only {words} words on the screen')

@@ -1,8 +1,7 @@
-1. Connect the laptop to your phone hotspot. In the course folder run `git push`. Nothing works for the students before this.
-2. Wait two minutes and open https://mibnrashid.github.io/SDAIA_LLMApplications/. If it says 404: GitHub → Settings → Pages → Deploy from a branch → `main`, `/ (root)` → Save.
-3. From the Labs page open **Lab 1A unsolved** in Colab, with your key in Secrets, and run the first three cells. You should see a reply.
-4. Open the pre-test, type the class code, add a test name, answer and submit. Then open `results/`, press Load, find that row, and remove the name in the Names tab.
-5. Write the site address and the class code on the board. The code is never in the repo.
-6. Check once on the wifi of the academy: site, Colab, aistudio.google.com, pre-test. If something is blocked, students use their phones as hotspots.
-7. Read `teacher_notes/day1.md`. Your free Google key is used up until 11:00, so your demos use the paid key by themselves until then.
-8. If the site is down: `slides/day1.html` opens from the folder without internet, and the PDFs are in `slides_pdf/`.
+# Monday 28 December, before 9:00
+
+1. **New today:** Review lab 1 (9:00 to 10:00, `teacher_notes/review1.md`) and a new Day 2 deck in a new order. Memory comes first, then RAG.
+2. **Look at first:** `teacher_notes/day2.md`, "Your hour before class". If you have only 30 minutes, use the line below the table.
+3. **Not tested:** Review 1 and Lab 2A inside Colab with a real key. Open both once in Colab and run the first cells. The times of the new deck are an estimate.
+4. The free Google key starts again at 11:00. Until then your demos move to the paid key by themselves.
+5. If the site is down, `slides/day2.html` opens from the folder without internet, and the PDFs are in `slides_pdf/`.

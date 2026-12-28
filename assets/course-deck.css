@@ -43,6 +43,7 @@
   color: var(--text-muted);
   pointer-events: none;
 }
+.slide__footer .demo-line { text-transform: none; letter-spacing: 0; font-size: 15px; font-weight: 600; color: var(--ink); }
 .slide--title .slide__footer,
 .slide--section .slide__footer { color: var(--text-muted-on-dark); }
 
@@ -514,9 +515,9 @@ mark.good { background: rgba(55, 204, 149, 0.32); }
 .slide .slide__body .cmprows { font-size: 0.88em; width: 100%; }
 .cmprows thead td { background: none; border: 0; }
 .slide .slide__body .cmprows thead th { color: #fff; background: var(--teal); font-size: 1em; letter-spacing: 0; text-transform: none; text-align: left; padding: 0.5em 0.7em; }
-.slide .slide__body .cmprows thead th:nth-child(3) { background: #b8431f; }
+.slide .slide__body .cmprows thead th:nth-child(3) { background: var(--ink); }
 .slide .slide__body .cmprows thead th:nth-child(4) { background: #8a5a00; }
-.slide .slide__body .cmprows thead th:nth-child(5) { background: var(--ink); }
+.slide .slide__body .cmprows thead th:nth-child(5) { background: #4b5a70; }
 .slide .slide__body .cmprows tbody th { text-align: left; background: #eef1f5; color: var(--text); font-size: 1em; letter-spacing: 0; text-transform: none; white-space: nowrap; }
 .slide .slide__body .cmprows tbody td:first-child { font-weight: 700; }
 .slide .slide__body .cmprows tbody th + td { font-weight: 400; }

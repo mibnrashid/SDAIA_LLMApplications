@@ -1,5 +1,7 @@
 # Open points
 
+- [ ] **Review lab 1 inside Colab with a real key: NOT RUN.** On the laptop the solved version ran three times with the real model. Musa opens it once in Colab before class.
+- [ ] **Day 2 with a class: NOT TESTED.** The times in `teacher_notes/day2.md` are an estimate, the morning is full.
 - [x] Models tested with real keys on 26 Dec 2026, 23:09 (`content/model-check.md`). `google`, `claude` and embeddings pass every check.
 - [ ] **Gemma is overloaded at Google tonight.** `gemma-4-31b-it` and `gemma-4-26b-a4b-it` answered 503 or took 24 to 60 seconds. Lab 1A uses Gemma for the temperature demo, so that step uses a saved run (made at 00:26, `labs/saved/temperature_gemma.json`) when Gemma does not answer. Try `python tools/check_models.py gemma` in the morning.
 - [ ] **The free Google key is used up until 11:00 on Sunday** (500 requests a day, our tests used them). Until then `llm.py` moves to the paid key by itself, so your demos work and cost a fraction of a cent. Students have their own keys and are not affected.

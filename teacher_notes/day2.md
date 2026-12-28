@@ -1,6 +1,8 @@
 # Day 2 · Give it knowledge · notes for Musa
 
-Slides: `slides/day2.html` (press **P** for the notes of each slide). Labs: 2A and 2B. **New** marks what your August course did not have.
+Slides: `slides/day2.html`, 125 slides. Press **P** for the notes of each slide. The notes of the 96 slides you teach begin with `[CORE]`, the notes of the 29 you may skip begin with `[DEEPER]`. Labs: Review 1, 2A, 2B.
+
+The order is new: memory first, because the class has just built a chat that remembers in the review lab.
 
 ---
 
@@ -8,167 +10,189 @@ Slides: `slides/day2.html` (press **P** for the notes of each slide). Labs: 2A a
 
 | Time | Do this |
 |---|---|
-| 8:00 – 8:05 | Open the site and Lab 2A from its Colab link. Check on the results page who submitted a team and an idea last night. |
-| 8:05 – 8:20 | Read **Ten things to be sure of**, twice. Do the sums of 2.34, 2.64 and 2.73 once on paper. |
-| 8:20 – 8:35 | Click through these slides only: 2.07, 2.18, 2.24, 2.35, 2.51, 2.58, 2.67, 2.73, 2.75, 2.92, 2.97, 2.101 to 2.103. Read their notes. |
-| 8:35 – 8:47 | Lab 2B on your own key, only Parts 2 to 4. See the 12 with its perfect source yourself, then the 13. |
-| 8:47 – 8:55 | The moving pictures: 2.21 (add nine turns, then *summarise*), 2.50 (size down until the exception falls out), 2.63 (words, then meaning), 2.74, 2.98. |
-| 8:55 – 9:00 | Open slide 2.01. Write yesterday's class code on the board again for those who missed it. |
+| 8:00 – 8:10 | Open the site, then Review 1 and Lab 2A from their Colab links. Run the first cells with your key. |
+| 8:10 – 8:25 | Read **Ten things to be sure of**, twice. Do the sums of 2.08, 2.72 and 2.79 once on paper. |
+| 8:25 – 8:42 | Click through these slides and read their notes: 2.06, 2.12, 2.21, 2.40, 2.41, 2.53, 2.67, 2.69, 2.79, 2.98, 2.110, 2.113, 2.114. |
+| 8:42 – 8:52 | Lab 2B on your own key, only Parts 2 to 4. See the 12 with its real source yourself, then the 13. |
+| 8:52 – 9:00 | Try the moving pictures: 2.24 (add turns until the course name falls out, then *summarise*), 2.52 (size 283), 2.71 (by meaning, then by words), 2.80, 2.111. Open slide 2.02. |
 
-**Only 30 minutes?** Ten things (12), the sums of 2.64 and 2.73 (5), slides 2.18, 2.51, 2.67, 2.101 to 2.103 (6), Lab 2B Part 4 (7).
+**Only 30 minutes?** Ten things (12), the sums of 2.72 and 2.79 (5), slides 2.41, 2.53, 2.69, 2.113, 2.114 (6), Lab 2B Part 4 (7).
+
+## The day
+
+| Time | What |
+|---|---|
+| 9:00 – 10:00 | Review 1, in pairs (slide 2.02 on the screen). Your page: `teacher_notes/review1.md` |
+| 10:15 – 10:35 | Opening and Act 1, conversation memory |
+| 10:35 – 10:50 | Act 2, context engineering |
+| 10:50 – 11:20 | Act 3, RAG |
+| 11:20 – 11:40 | Act 4, documents and chunking |
+| 11:40 – 12:00 | Act 5, from keyword search to 2.76 |
+| 1:00 – 1:20 | 2.77 to 2.79 (codes, hybrid search, RRF), 2.82 re-ranking, 2.85 query rewriting, 2.88 vector database |
+| 1:20 – 1:55 | Lab 2A (slide 2.90) |
+| 1:55 – 2:13 | 2.91 to 2.105: summary of Act 5, then Act 6, evaluating retrieval |
+| 2:13 – 2:35 | Act 7, grounded answers, to the summary 2.120 |
+| 2:35 – 2:55 | Lab 2B (slide 2.121): run Part 1, then write Parts 2 to 4 |
+| 2:55 – 3:00 | Close, 2.123 to 2.125 |
+
+The morning is full. If you are at 2.40 later than 11:10, teach only the core slides of Act 4 and take questions after lunch.
+
+**Slides you may skip** (`[DEEPER]`): 2.10, 2.16, 2.22, 2.26, 2.28 to 2.30, 2.36, 2.38, 2.47, 2.51, 2.55 to 2.57, 2.65, 2.66, 2.70, 2.73, 2.80, 2.81, 2.83, 2.84, 2.86, 2.87, 2.89, 2.102, 2.112, 2.116, 2.122.
 
 ---
 
 ## Ten things to be sure of
 
-1. **12 was true once.** The public Bulletin page still shows 12, the registrar's page says 13. The model did not invent it, it read the old page.
-2. **Paste, search, train.** Pasting works for a few pages: all 41 rules pasted answered 26 of 26. Searching is for piles that do not fit, cost too much, change often or are not for everyone. Training changes how a model behaves. It is the wrong tool for a fact that changes.
-3. **More text can make the answer worse.** In a published test GPT-3.5 did worse with the answer in the middle of 20 documents than with no documents.
-4. **A chat of ten turns with 200 new tokens each sends 11,000 tokens.** 200 × 55. Twenty turns send 42,000.
-5. **A piece must make sense alone.** Cut the rule from its exception and the model says "yes, 13" to a graduating student with 6 credits left. Three times out of three, with a correct source.
-6. **An embedding is a position.** Near means "used in a similar way". "You may" and "you may not" are at 0.88. So near does not mean true.
+1. **A model is stateless.** It keeps nothing after a call. Your code sends the old messages again. Ten turns with 200 new tokens each send 11,000 tokens: 200 × 55. Twenty turns send 42,000.
+2. **Prompt engineering and context engineering.** The first is about the wording of the instructions. The second is about everything that goes into the window: rules, old messages, facts about the user.
+3. **Long context, RAG, fine-tuning.** Pasting works for a few pages: all 41 valid rules pasted answered 26 of 26. RAG searches first, for collections that are big or change often. Fine-tuning changes how a model behaves, and it is a poor place for a fact that changes.
+4. **12 was true once.** The old Bulletin page says 12, the registrar's page says 13. The model learned the old page.
+5. **A chunk must make sense alone.** Cut the rule from its exception, and the model says "Yes, 13" to a graduating student with 6 credits left, with a correct source.
+6. **An embedding is a list of numbers for a text.** Texts with a similar meaning get vectors that are near each other. "You may" and "you may not" are at 0.88, so near does not mean true.
 7. **Cosine of [3, 4] and [4, 3]:** 24 ÷ (5 × 5) = 0.96.
-8. **RRF:** 1 ÷ (60 + place), added over the lists. First and fourth: 0.0320. Second and second: 0.0323.
-9. **hit@3 and MRR.** Places 1, 3, missing, 2 give 75% and 0.46.
-10. **A perfect citation can support an old rule.** The repair is in the data: mark the section as outdated and filter it before the model sees it.
+8. **RRF:** 1 ÷ (60 + place), added over the lists. Places 1 and 4 give 0.0320. Places 2 and 2 give 0.0323.
+9. **hit@3, precision@3, recall@3, MRR.** Two chunks are needed and one is in the first three: hit 1, precision 1/3, recall 1/2. MRR is the average of 1 ÷ the place of the first right chunk.
+10. **A correct citation can support an old rule.** The repair is in the data: a person marks the old rule, and the code removes it before the prompt is written.
 
 ---
 
-## Warm-up (10 minutes)
+## Act 1 · Conversation memory
 
-Slide 2.02, in pairs. The fourth question is the important one, because people still think a valid form is a correct one. Then 2.03 to say where we are.
+**The idea.** The model keeps nothing. There are four ways to give it a memory: send everything, send the last turns, send a summary, keep facts in fields.
 
-## Act 1 · It does not know your rules
+**Connect it.** They wrote `history.append(...)` an hour ago. Ask: "What would your café bot forget first if we sent only the last two turns?"
 
-**The idea.** The model knows what was on the public web some time ago. It does not know your documents, and it does not tell you so.
+**Draw this.** The staircase of 2.07 for four messages. Then 1 + 2 + ... + 10 = 55.
 
-**Why it matters.** This is the reason that most company projects with LLMs are search projects.
+**The usual mistake.** They use only a summary. Show 2.12: "I do not want ICS 353" became "must avoid". A wish turned into a rule.
 
-**Draw this.** A front desk with a new employee. Three ways to help: the whole rule book on the desk, the right page on the desk, six months of training and no book. Ask which one still works on the day a rule changes.
+**Likely questions**
+- *How does ChatGPT remember me?* The product stores notes about you and puts them into the context window. The model itself does not change.
+- *Where do I store it in my project?* A dictionary is enough for a demo. Use a table with a user id for real users.
 
-**What they get wrong.** They think training means "uploading documents". Tell them what you must do on the day a number changes.
+## Act 2 · Context engineering
 
-**Two likely questions**
-- *Can I not just upload my PDF to a chat site?* For yourself, yes. In a product you need the source of each answer, permissions, and a test. Those are today.
-- *Is fine-tuning dead?* No. For one narrow job with thousands of solved examples it makes a small cheap model good enough. Try a schema and three examples first.
+**The idea.** The same model and the same question give a different answer when something else is in the window.
 
-## Act 2 · Context engineering · **New as a topic of its own**
+**Draw this.** A tall box. Fill it from the top: instructions, rules, old messages, question, room for the answer. Ask which part grows by itself.
 
-**The idea.** Same model, same prompt, different answer, because something else was in the window. You choose what goes in, what stays out, and the order.
+**The usual mistake.** "The window has a million tokens, so I send everything." Show 2.25: with 20 documents and the answer in the middle, GPT-3.5 did a little worse than with no documents.
 
-**Why it matters.** When a reply is strange, print the whole request. In most cases the reason is there.
+**Likely questions**
+- *How do I see what the model used?* You cannot see it directly. Take one chunk out, ask again and compare.
+- *Does prompt caching work with our key?* We sent 48 requests with equal beginnings of up to 13,000 tokens and saw no cached tokens. So the numbers on 2.30 are an example, not our measurement.
 
-**Draw this.** A tall box, the window. Fill it from the top: instructions, tools, rules, old messages, question. Ask which part grows by itself.
+## Act 3 · RAG
 
-**What they get wrong.** "The window has a million tokens, so I send everything." Two answers: the bill of slide 2.25 and the picture of slide 2.22.
+**The idea.** Look it up first, then write. The model does not change, only the prompt does.
 
-**Two likely questions**
-- *How do I know what the model paid attention to?* You do not see it directly. Take a piece out, ask again, compare.
-- *Is this only a new name for prompt engineering?* The prompt is one of the pieces. Today we keep it the same and change the others.
+**Draw this.** The two lines of 2.41 from memory: documents, clean text, chunks, embeddings, index. Under it: question, embedding, search, prompt, model, answer. Leave it on the board all day and point at the box where you are.
 
-**Sources, if somebody asks.** "Lost in the Middle", Liu and others, 2024. "Context Rot", Chroma, July 2025. The claim about caching is from the price list of 26 December 2026, and our own four repeats did not show a saving.
+**The usual mistake.** They think that fine-tuning means uploading documents. Ask what they must do on the day a number changes.
 
-## Act 3 · Memory
+**Likely questions**
+- *Pasting got 26 of 26. Why do we need RAG here?* For our small rule book we do not. We learn it on a small example, because you can check each step by eye.
+- *Can I just upload my PDF to a chat site?* For yourself, yes. A product needs the source of each answer, permissions and a test.
+- *Does RAG stop hallucination?* It reduces it. If the search finds the wrong rule, the answer is wrong too.
 
-**The idea.** The model has none. Four ways to give it one: send everything, send the end, send a summary, send facts as data.
+## Act 4 · Documents and chunking
 
-**Draw this.** The staircase for 1 to 10, and the sum 55. Then ask for 20 turns before showing the answer.
+**The idea.** A chunk is small enough to find and complete enough to understand alone.
 
-**What they get wrong.** They use only a summary. Read slide 2.38 aloud: "I do not want ICS 353" became "must avoid". A wish turned into a rule.
+**Draw this.** One rule and its exception as two lines of text, then a line between them. "Which of the two chunks will the search find?"
 
-**Two likely questions**
-- *How does ChatGPT remember me?* The product stores notes about you and puts them into the window. The model itself is not changed by your chat.
-- *Where do I store it in my project?* A dictionary is enough for a demo. A table with a user id for anything real.
+**The usual mistake.** They look for the one best number of tokens. Start with 200 to 500, then print five chunks and read them.
 
-## Act 4 · Preparing the documents
+**Likely questions**
+- *What about PDFs with tables?* Repeat the header row in every chunk, or write each row as a sentence. Then check ten pages by hand.
+- *Which strategy for my project?* By structure if the text has headings, recursive if it has none.
 
-**The idea.** Cut where the author cut. A piece must be small enough to find and complete enough to understand alone.
+## Act 5 · Retrieval
 
-**Draw this.** One rule and its exception as two lines of text, then a scissor line between them. "Which of the two pieces will the search find?"
+**The idea.** Keyword search compares words. Semantic search compares meaning. Each one fails where the other works.
 
-**What they get wrong.** They look for the best number of tokens. There is none. Print five pieces and read them.
+**Draw this.** The arrows [3, 4] and [4, 3] on the board, then [−4, 3]. The sum is zero, so the arrows stand at a right angle.
 
-**Two likely questions**
-- *What about PDFs with tables?* Repeat the column names in every piece, or write each row as a sentence. Then check ten pages by hand.
-- *Should an LLM do the cutting?* It can, for messy text. It costs a call for each page, and somebody still has to read samples.
+**The usual mistakes**
+- They read 0.6 as "60% right". Unrelated sentences get about 0.5 with this model.
+- They add the two scores. 8.18 and 0.81 are on different scales.
+- They believe that hybrid search always helps. On our 20 questions it found 19, and semantic search alone found 20.
 
-## Act 5 · Finding the right piece
+**Likely questions**
+- *Which vector database should I use?* For 43 rules, a Python list. For the project, a list too.
+- *Is a score of 0.75 good?* Compare it only with other scores of the same model. Sentences with nothing in common get about 0.5 here.
+- *Why 60 in RRF?* The authors tried several values in 2009, and the exact value was not critical.
+- *Why is BM25 wrong for the minimum credits?* The waitlist rule shares "register" and "number", which are rare in our rules. 8.18 against 8.08 is almost equal.
+- *Does it work for Arabic?* Both Arabic questions of our test were found. Two questions are few, so put Arabic questions into your own test.
+- *Why did semantic search lose the order number?* Two order numbers look almost the same to an embedding model. With 1,000 invented orders it put the right one first 69 times in 100, and keyword search did it 100 times.
 
-**The idea.** Word search finds the same letters. Meaning search finds text that is used in a similar way. Each fails where the other works.
-
-**Draw this.** The two arrows [3, 4] and [4, 3] on squared paper. They almost lie on each other. Then [−4, 3].
-
-**What they get wrong**
-- They read 0.6 as "60% right". Even unrelated sentences get 0.5 with this model.
-- They add the two scores. 8.18 and 0.81 are different scales.
-- They believe that merging always helps. On our questions it lost one. Say that this surprised us.
-
-**Two likely questions**
-- *Which vector database should I use?* For 43 rules, a list. For the project, a list.
-- *Does it work for Arabic?* Both Arabic questions of our test were found. Two questions are not much, so put your own Arabic questions into your test.
-
-## Act 6 · Is the search any good?
+## Act 6 · Evaluating retrieval
 
 **The idea.** Measure the search alone, before the model writes. Then read every miss.
 
-**Draw this.** The four boxes of slide 2.82: found or not, written well or not.
+**Draw this.** The table of 2.97 with four questions. Fill in hit@3 together, then precision and recall, then MRR.
 
-**What they get wrong.** They write the test questions with the words of the documents. Then every search looks perfect.
+**The usual mistake.** They write the test questions with the words of the documents. Then every search looks perfect.
 
-**Two likely questions**
-- *How many questions are enough?* Twenty for a class project. With twenty, one question is 5 points, so a small difference can be luck.
-- *Our search has 100%. Are we done?* Read slide 2.88 with them. Ours had 100% with a rule cut in the middle of a word.
+**Likely questions**
+- *We measure the first three and send four. Is this a mistake?* No, it is a bit stricter. In your project, measure at the number that you send.
+- *How many questions are enough?* Twenty for a class project. One question is then 5 points, so a small difference can be luck.
+- *Our search has 100%. Are we done?* Show 2.102: a rule was cut in the middle of a word, and the metric still said 20 of 20.
 
-## Act 7 · Answers you can trust
+## Act 7 · Grounded answers
 
-**The idea.** Write only from the pieces, name them, let code check the names, and say "I cannot find this" when nothing fits. And keep the old rules out.
+**The idea.** Answer only from the chunks, name them, let code check the ids, and say "I cannot find this" when nothing fits. Remove old rules first.
 
-**Draw this.** The chain of checks on slide 2.101 with a tick at each, and at the end the wrong number 12.
+**Draw this.** The five checks of 2.113 with four times "yes" and one "no".
 
-**What they get wrong.** They try to repair the old rule with a better prompt. Nothing in the text says which rule is old.
+**The usual mistake.** They try to repair the old rule with a better prompt. With three chunks the new rule was not in the prompt at all.
 
-**Two likely questions**
-- *Why not tell the model to prefer the newest date?* It works only when both rules are in the window and both have a date. With three sections, only the old one was there.
-- *What if two valid rules disagree?* Show both and send the student to the office. That is real, slide 2.105.
+**Likely questions**
+- *Why not tell the model to prefer the newest date?* It can work only when both rules are in the window and both dates are right. Our two pages were read on the same day.
+- *How does the program know that a rule is old?* It does not. A person marks it. A program can only report that a page changed.
+- *Where does 0.63 come from?* From the gap between 0.61 and 0.65 on our 26 questions. It fits only this model and these rules.
+- *What if two valid rules disagree?* Show both and send the student to the office. Slide 2.116 has a real case.
 
 ---
 
-## Lab 2A · Build the search
+## Lab 2A · Build the search (Parts 1 to 5, 35 minutes)
 
 | Part | What happens | Where people get stuck |
 |---|---|---|
-| 1 Cut | 17 files become 43 rules (TODO: the split) | They forget `[1:]`, so the title of the file becomes a piece |
+| 1 Cut | 17 files become 43 rules (TODO: the split) | They forget `[1:]`, so the title of the file becomes a chunk |
 | 2 By words | Count shared words (TODO), then BM25, ready made | `set(...) & set(...)`. Show it once on the board with two short lists |
 | 3 By meaning | Three sentences, then cosine (TODO: the last line) | They divide by one length only |
 | 4 Measure | hit@3 for 20 questions (TODO) | `p` is `None` when the rule is missing |
-| 5 Merge | RRF (TODO), and it gets worse | They think they made a mistake. They did not |
+| 5 Merge | RRF (TODO), and the result gets a little worse | They think they made a mistake. They did not |
 
-Only about five requests, so nobody will hit the limit. If somebody's numbers are not 16, 20 and 19, the cut in Part 1 is the first place to look.
+The lab uses about five requests, so nobody reaches the limit. If somebody does not get 16, 20 and 19, look at the cut in Part 1 first.
 
-**Stop everybody after Part 4** and ask for the four missed questions. Let them say why, before you show 2.87.
+**Stop everybody after Part 4** and ask for the four missed questions. Let them say why.
 
-## Lab 2B · Answers with sources
+## Lab 2B · Answers with sources (run Part 1, write Parts 2 to 4 in class)
 
 | Part | What happens | Where people get stuck |
 |---|---|---|
 | 1 Without rules | 12 again | Nothing to write |
 | 2 With rules | Ids and titles in front of each rule (TODO) | Quotes inside an f-string: the outer ones are single, the inner ones double |
 | 3 Check the source | Catch `load-bulletin.9` (TODO) | A list with a condition is new for some. Write it as a loop first |
-| 4 The old rule | 12 with a real source, then 12 and 13, then the filter (TODO) and 13 | They think their code is broken. That is the lesson, so let them say what happened |
-| 5 The line | Choose a number (TODO) | They take 0.7, and good questions are refused |
+| 4 The old rule | 12 with a real source, then 12 and 13, then the filter (TODO) and 13 | They think their code is broken. Let them say what happened |
+| 5 The threshold | Choose a number (TODO) | They take 0.7, and a good question is refused |
 | 6 A chat | Rewrite the follow-up question (TODO), keep the GPA as data | They forget to send the conversation |
 | 7 Count | Six questions | 5 or 6 of 6. Not everybody gets the same |
 
-21 requests for one run. Part 7 can say *429, waiting* on the free key. It goes on by itself.
-
-**If you are late:** stop after Part 5. Parts 6 and 7 can be done at home, and the function for Day 3 is ready in `rules.py`.
+One run needs 21 requests. Part 7 can say *429, waiting* on the free key, and it goes on by itself. Parts 5 to 7 can be done at home, and the function for Day 3 is ready in `rules.py`.
 
 ---
 
-## Cut first
+## If you run late, cut in this order
 
-2.12, 2.23, 2.25, 2.46, 2.48, 2.79, 2.87, 2.99, 2.100, 2.104. That is about 20 minutes.
+2.93, 2.104, 2.91, 2.103, 2.119, 2.101, 2.24, 2.54, 2.39. Say the name of the topic and go on, the slides are on the site. Never cut 2.07, 2.21, 2.41, 2.53, 2.69, 2.72, 2.79, 2.97, 2.98, 2.110, 2.113 to 2.115, and never cut the labs.
+
+The tightest part is after Lab 2A. If the lab ends later than 2:00, show only the averages of 2.98 and 2.99 and do the sums of Q2.
 
 ## Before you close
 
-Homework for teams: ten short documents, twenty questions, five of them without an answer. End on 2.112, the reply that says "I have successfully registered you". Do not explain it. It is the first slide of tomorrow.
+- Parts 5 to 7 of Lab 2B are for home. Nobody needs a finished Lab 2A for Lab 2B or for tomorrow.
+- Slide 2.124: the project repo with its README is due tonight. Teams also collect ten short documents and write twenty questions, five of them without an answer.
+- End on 2.125, the reply that says "I have successfully registered you". Nothing was registered. Tomorrow starts there.

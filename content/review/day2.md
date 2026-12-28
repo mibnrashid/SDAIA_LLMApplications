@@ -56,3 +56,34 @@ Repaired in the pass:
 | 2.21, 2.50 | The moving picture was too tall in a slide, so its text was small | Drawn again in slide shape |
 
 `(cut first)` is in the Notes of 10 slides: 2.12, 2.23, 2.25, 2.46, 2.48, 2.79, 2.87, 2.99, 2.100, 2.104.
+
+---
+
+# Day 2 · rework of 28 December 2026
+
+A new deck in a new order: 125 slides, 96 core. The numbers above belong to the old deck. Each round had three fresh readers who looked at every slide as an image: the weakest student (screen only), the teacher at the front, and an engineer who calculated the numbers again. Their full notes are in `day2-student-1.md`, `day2-teacher-1.md`, `day2-engineer-1.md` and the three files with `-2`.
+
+## Round 1
+
+| Slide (number of that version) | What was wrong | What changed |
+|---|---|---|
+| 2.42 | "All chunks", but with the two old rules the answer is 12 | "Valid", and the notes say that Act 7 shows the other case |
+| 2.112 | The title said the source does not support the answer. It does, the exception is missing | Now "A chunk without its exception" in Act 4 |
+| 2.69 | A repeated word counts "1.9 times" | 1.7 times, calculated again |
+| 2.91 | "A list is enough up to 100,000" | A Python list for 43 chunks, a NumPy array up to about 100,000 |
+| Core path | 14 core slides needed a deeper slide | Marks changed, three slides removed, 128 to 125 |
+
+## Round 2
+
+| Slide | What was wrong | What changed |
+|---|---|---|
+| 2.116 | The two real replies stood under another question | The question of the run: GPA 3.1, last 28 credits 2.7 |
+| 2.23 notes | The price counted answer tokens as input | $315 in and up to $375 out |
+| 2.14 | Structured memory "very small cost" | "A small call per message" |
+| 2.86 | The question on the slide was not the tested one | The tested question |
+| 2.75 | 0.94 for the pair 12 and 13 | 0.95, run again |
+| 2.29, 2.30 | A cache never expired | "Deleted after minutes or hours" |
+| Nine slides | An answer of the adviser without the course line | `Demo: yes`, in the footer |
+| Place of Lab 2A | 20 empty minutes after lunch, 40 full ones after the lab | Lab 2A moved to 2.90 |
+
+Not tested: the timing with a real class.

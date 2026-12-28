@@ -15,9 +15,9 @@ def parse():
 @fig('d2a4-table', wide=True)
 def table_header():
     return cols(stack(panel('a chunk without the header row', 'SWE 363 | 12 | 40\nICS 202 | 30 | 30\nMATH 208 | 25 | 35', 'warn', True),
-                      panel('three answers of the model', 'There are [[40]] seats left in SWE 363.\nThere are 28 seats left in SWE 363.\nThere are [[40]] seats left in SWE 363.', 'bad')),
+                      panel('asked five times: seats left in SWE 363', '[[40]]   [[40]]   28   [[40]]   [[40]]', 'bad')),
                 stack(panel('the same chunk with the header row', '{{course | registered | capacity}}\nSWE 363 | 12 | 40\nICS 202 | 30 | 30 ...', 'warn', True),
-                      panel('three answers of the model', 'There are {{28}} seats left in SWE 363.\nThere are {{28}} seats left in SWE 363.\nThere are {{28}} seats left in SWE 363.', 'good')))
+                      panel('asked five times: seats left in SWE 363', '{{28}}   {{28}}   {{28}}   {{28}}   {{28}}', 'good')))
 
 
 @fig('d2a4-chunk')
@@ -96,7 +96,7 @@ def recursive():
 def semantic():
     rows = ['Absence without an excuse', 'Absence with an excuse', 'DN in the GPA', 'Dropping a course', 'Withdrawing from one', 'Withdrawing from all',
             'Late for the final exam', 'Two exams on one day', 'Appealing a grade']
-    sim = [.84, .77, .66, .75, .85, .65, .76, .57]
+    sim = [.84, .77, .65, .75, .85, .65, .76, .57]
     s = Svg(560, 424, 'Nine rules in a row, with the similarity of each pair of neighbours. Below 0.70 there is a cut')
     g = 0
     for i, t in enumerate(rows):

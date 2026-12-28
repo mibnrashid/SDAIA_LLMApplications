@@ -58,7 +58,7 @@ def parse(day, path=None):
             cur = {'id': m.group(1), 'title': m.group(2).strip(), 'section': section}
             slides.append(cur)
         elif cur is not None:
-            for k in ('Type', 'Screen', 'Notes'):
+            for k in ('Type', 'Screen', 'Demo', 'Notes'):       # "Demo: yes" puts the disclaimer in the footer
                 if line.startswith(k + ':'):
                     cur[k.lower()] = line[len(k) + 1:].strip()
     return slides
@@ -93,7 +93,7 @@ def num(m):
     return f'<b class="num">{n}</b>'
 
 
-NUM_RE = re.compile(r'(?<![\w.₀-₉/])([−-]?\d+(?:,\d{3})*(?:\.\d+)?%?)(?![\w])')
+NUM_RE = re.compile(r'(?<![\w.₀-₉/@])(\d+/\d+|[−-]?\d+(?:,\d{3})*(?:\.\d+)?%?)(?![\w])')
 
 
 def emph_numbers(s):
@@ -173,6 +173,7 @@ def head_block(s, eyebrow=None):
 
 
 AUTHOR = 'Musa Ibn Rashid'
+DEMO = 'Course demo. Not an official KFUPM service. Check every rule with the registrar.'
 
 
 def presenter(label='Designed and presented by'):
@@ -286,7 +287,8 @@ def lay_steps(s, day):
 
 def lay_compare_rows(s, parts):
     """Option A · Option B | Row · a · b | ... | Choose: last line"""
-    choose = parts.pop()[7:].strip() if parts[-1].startswith('Choose:') else ''
+    last = parts.pop() if parts[-1].startswith(('Choose:', 'Note:')) else ''
+    choose = ('<b>When to choose which:</b> ' if last.startswith('Choose:') else '') + fmt(last.split(':', 1)[1].strip()) if last else ''
     names = dots(parts[0])
     out = head_block(s) + f'<table class="cmprows cmprows--{len(names)}"><thead><tr><td></td>' + ''.join(f'<th>{fmt(n)}</th>' for n in names) + '</tr></thead><tbody>'
     for p in parts[1:]:
@@ -294,7 +296,7 @@ def lay_compare_rows(s, parts):
         assert len(cells) == len(names) + 1, f"{s['id']}: row '{cells[0]}' has {len(cells) - 1} cells for {len(names)} options"
         out += f'<tr><th>{fmt(cells[0])}</th>' + ''.join(f'<td>{fmt(c)}</td>' for c in cells[1:]) + '</tr>'
     out += '</tbody></table>'
-    return out + (f'<p class="callout"><b>When to choose which:</b> {fmt(choose)}</p>' if choose else '')
+    return out + (f'<p class="callout">{choose}</p>' if choose else '')
 
 
 def lay_definition(s, day):
@@ -312,7 +314,7 @@ def lay_definition(s, day):
 
 def lay_compare(s, day):
     cols = bars(s['screen'])
-    if cols[-1].startswith('Choose:') or (len(cols) > 2 and len(dots(cols[1])) == len(dots(cols[0])) + 1):
+    if cols[-1].startswith(('Choose:', 'Note:')) or (len(cols) > 2 and len(dots(cols[1])) == len(dots(cols[0])) + 1):
         return lay_compare_rows(s, cols)
     callout = []
     if len(cols) == 1:
@@ -637,7 +639,8 @@ def build(day, draft=None):
             body += presenter()
         if '(Read at home)' in s['section'] and s['type'] != 'section':
             body = '<span class="badge-home">Read at home</span>' + body
-        footer = (f'<div class="slide__footer"><span>Building Applications on Large Language Models · {AUTHOR}</span>'
+        left = f'<span class="demo-line">{DEMO}</span>' if s.get('demo') else f'<span>Building Applications on Large Language Models · {AUTHOR}</span>'
+        footer = (f'<div class="slide__footer">{left}'
                   f'<span>{esc(s["section_label"])} · Day {day} · {n:02d} / {total}</span></div>')
         cls = ' '.join(filter(None, ['slide', 'slide--title slide--about' if about else CLASS.get(s['type']),
                                      f'slide--t-{s["type"]}']))

@@ -2,8 +2,8 @@
 
     python tools/build_resources.py
 
-The glossary comes from content/glossary.md, one line per term. Every slide
-number in it is checked against the slide files.
+The glossary comes from content/glossary.md, one line per term. The slide is
+given by its title or by its number, and it is checked against the slide files.
 """
 import html
 import os
@@ -40,16 +40,19 @@ DEEPER = [
 
 
 def glossary():
-    known, entries, day = set(), [], 0
+    known, titles, entries, day = set(), {}, [], 0
     for d in DAYS:
         path = os.path.join(ROOT, 'content', f'slides-day{d}.md')
         if os.path.exists(path):
-            known |= set(re.findall(r'^### (\d+\.\d+) ', open(path, encoding='utf-8').read(), re.M))
+            for num, title in re.findall(r'^### (\d+\.\d+) · (.+)$', open(path, encoding='utf-8').read(), re.M):
+                known.add(num)
+                titles.setdefault((d, title.strip()), []).append(num)
     for line in open(os.path.join(ROOT, 'content', 'glossary.md'), encoding='utf-8'):
         if line.startswith('## Day '):
             day = int(line.split()[-1])
         elif day and line.count(' | ') == 2:
             term, meaning, slide = [x.strip() for x in line.split(' | ')]
+            slide = titles.get((day, slide), [slide])[-1]        # a title also works, and survives a new order
             if slide not in known:
                 sys.exit(f'glossary: "{term}" points to slide {slide}, which does not exist')
             entries.append({'term': term, 'def': meaning, 'slide': slide, 'day': day})

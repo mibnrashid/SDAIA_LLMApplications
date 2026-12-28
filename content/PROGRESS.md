@@ -17,8 +17,8 @@
 The order and the rules are in `content/rework.md` (only on this laptop). Work happens on the branch `rework` and is merged into `main` when a stage is finished and checked. No push to that day's deck, labs, `assets/` or the home page from 9:00 to 15:00 on teaching days.
 
 - [x] Stage 0 · New rules, clean start
-- [ ] Stage 1 · Review lab 1
-- [ ] Stage 2 · Day 2 slides
+- [x] Stage 1 · Review lab 1
+- [x] Stage 2 · Day 2 slides (125 slides, 96 core, two review rounds)
 - [ ] Stage 3 · Day 1 slides
 - [ ] Stage 4 · Project page and starter notebook
 - [ ] Stage 5 · Day 3 slides, review lab 2
@@ -27,4 +27,10 @@ The order and the rules are in `content/rework.md` (only on this laptop). Work h
 - [ ] Stage 8 · Read everything once more
 
 ### Decisions
+
+- **Day 2 begins with memory, then context, then RAG.** The class has just built a chat that remembers in Review 1. RAG begins at about 10:50.
+- **Lab 2A stands after the vector database (2.90),** so that the 20 minutes after lunch are full and the time after the lab is lighter.
+- **The disclaimer of the adviser stands in the footer** (`Demo: yes`). It is on every slide with an answer of the adviser and takes no room.
+- **The glossary names slides by their title.** `tools/build_resources.py` looks up the number, so a moved slide cannot break it.
+- **Small claims on Day 2 slides were run again** on 28 December 2026. What did not repeat is said in the notes (2.12, 2.36). The numbers are in `content/lab-results.md`.
 

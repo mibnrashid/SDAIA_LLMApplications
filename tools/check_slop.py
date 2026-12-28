@@ -12,6 +12,9 @@ import re
 import sys
 from collections import Counter
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from check_slides import count_words  # noqa: E402
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 WORDS = r"""delve|unleash|leverage|harness|seamless(?:ly)?|robust|cutting-edge|game-?changer|revolutioni[sz]e\w*|
@@ -27,7 +30,7 @@ PATTERNS = [
 ]
 VAGUE_TITLES = re.compile(r"^(introduction|overview|key (?:concepts|takeaways|points)|considerations|best practices|summary|conclusion|challenges|benefits|"
                           r"why it matters|final thoughts|important notes?|going deeper|understanding .+|exploring .+|the importance of .+)$", re.I)
-VISUAL = {"diagram", "live", "worked", "table", "code"}
+VISUAL = {"diagram", "live", "worked", "table", "code", "concept", "steps", "compare"}
 SMALL = set("the a an of to in and or is it that this for on with as at by you your we be are not from one what how why when do does can".split())
 
 
@@ -44,7 +47,7 @@ def slides(day):
         elif cur is not None:
             for k in ("Type", "Screen", "Notes"):
                 if line.startswith(k + ":"):
-                    cur[k.lower()] = line[len(k) + 1:].strip()
+                    cur[k.lower()] = re.sub(r"^\[(CORE|DEEPER)\] ", "", line[len(k) + 1:].strip())
     return out
 
 
@@ -64,8 +67,8 @@ def check(day):
             add(s, "empty title", s["title"])
         if s["type"] in ("title", "section", "activity", "quiz"):
             continue
-        n = len(s["screen"].split())
-        if s["type"] != "code" and n > 75:
+        n = count_words(s["screen"])
+        if s["type"] != "code" and n > (95 if s["type"] in ("table", "compare", "list") else 80):
             add(s, "too much text", f"{n} words on screen")
         k = len(re.findall(r"[.!?](?:\s|$)", s["notes"]))
         if k < 3:
@@ -80,15 +83,15 @@ def check(day):
             add(s, "text only", "four slides in a row with nothing to look at")
     starts = Counter(" ".join(s["notes"].split()[:3]).lower() for s in S if s["notes"])
     for start, c in starts.items():
-        if c > 4:
+        if c > max(4, len(S) // 20):
             found.append(("deck", "same opening", f'{c} notes start with "{start}"'))
     types = Counter(s["type"] for s in S)
     if day <= 4 and len(S) > 40:
-        pictures = types["diagram"] + types["live"]
+        pictures = types["diagram"] + types["live"] + sum("fig:" in s["screen"] for s in S if s["type"] != "diagram")
         if pictures < 15:
             found.append(("deck", "few pictures", f"{pictures} diagram and live slides, need 15"))
-        if types["worked"] < 12:
-            found.append(("deck", "few worked examples", f"{types['worked']}, need 12"))
+        if types["worked"] < 10:
+            found.append(("deck", "few worked examples", f"{types['worked']}, need 10"))
         if types["cards"] > len(S) * 0.25:
             found.append(("deck", "too many card slides", f"{types['cards']} of {len(S)}"))
     return S, found

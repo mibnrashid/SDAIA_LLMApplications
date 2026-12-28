@@ -68,8 +68,8 @@ def old():
 def three_six():
     s = Svg(940, 290, 'Three requests with the same question')
     data = [('3 chunks', [('old rule: 12', 'warm'), ('another rule', 'grey'), ('another rule', 'grey')], 'Answer: 12', 'coral'),
-            ('6 chunks', [('old rule: 12', 'warm'), ('new rule: 13', 'alt'), ('4 other rules', 'grey')], 'Answer: 12, and also 13', 'coral'),
-            ('Old rules removed first', [('new rule: 13', 'alt'), ('another rule', 'grey'), ('another rule', 'grey')], 'Answer: 13', 'teal')]
+            ('6 chunks', [('old rule: 12', 'warm'), ('2 rules, then new: 13', 'alt'), ('2 other rules', 'grey')], 'Answer: 12, and also 13', 'coral'),
+            ('Old rules removed first', [('another rule', 'grey'), ('another rule', 'grey'), ('new rule: 13', 'alt')], 'Answer: 13', 'teal')]
     for i, (head, chunks, ans, tone) in enumerate(data):
         x = 6 + i * 314
         s.text(x + 150, 24, head, 20, True)
@@ -83,7 +83,7 @@ def three_six():
 
 @fig('d2a7-conflict', wide=True)
 def conflict():
-    return stack(chat([('user', 'My GPA is 3.4. Can I register 21 credits?')]),
+    return stack(chat([('user', 'My cumulative GPA is 3.1, but over the last 28 credits it is 2.7. Can I take 21 credits?')]),
                  cols(panel('load-bulletin.2, valid today', 'Up to 21 credits if the GPA {{over the last 28 credit hours}} is 3.00 or higher, and the chair approves.', 'warn'),
                       panel('overload-registrar.2, valid today', 'Up to 21 credits if the {{cumulative}} GPA is above 3.00, with an e-petition approved by the chair.', 'warn')),
                  cols(panel('our first prompt: only one rule', 'Yes, you can take up to 21 credit hours because your [[cumulative GPA is above 3.00]], provided you submit an e-petition ...', 'bad'),

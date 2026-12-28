@@ -24,7 +24,7 @@ def d2a5_index():
 
 @fig('d2a5-bm25', wide=True)
 def d2a5_bm25():
-    return table([['Question: late fee', 'Words', 'Hits, just counted', 'BM25'],
+    return table([['Question: late fee', 'Words', 'Hits, with repetitions', 'BM25'],
                   ['D1: {{late}} {{fee}} is 20 riyals daily', '6', '2', '**0.71** first'],
                   ['D2: [[late late late late]] arrivals must wait', '7', '4, first', '**0.25** last'],
                   ['D3: the clinic opens at nine and a {{late}} {{fee}} applies after two missed visits', '14', '2', '**0.48** second']])
@@ -103,14 +103,14 @@ def d2a5_cosine():
     a1, a2 = math.atan2(4, 3), math.atan2(3, 4)
     R = 150
     s.path(f'M{ox + R * math.cos(a1):.1f},{oy - R * math.sin(a1):.1f} A{R},{R} 0 0 1 {ox + R * math.cos(a2):.1f},{oy - R * math.sin(a2):.1f}', head=False, width=3)
-    s.text(ox + 196, oy - 100, 'small angle: 0.96', 20, True, 'start')
+    s.text(ox + 196, oy - 100, 'angle 16°, cosine 0.96', 20, True, 'start')
     s.line(ox + 190, oy - 107, ox + 118, oy - 110, head=False, dash=True)
     return s.out()
 
 
 @fig('d2a5-scores', wide=True)
 def d2a5_scores():
-    return hbars([('minimum load is {{12}} hours  /  minimum load is {{13}} hours', .94, '0.94  another number', 'coral'),
+    return hbars([('minimum load is {{12}} hours  /  minimum load is {{13}} hours', .95, '0.95  another number', 'coral'),
                   ('You may enter the exam  /  You may {{not}} enter the exam', .88, '0.88  the opposite', 'coral'),
                   ('I want to drop a course  /  Withdrawing from a course', .82, '0.82  the same wish'),
                   ('I want to drop a course  /  I want to add a course', .76, '0.76  the opposite', 'coral'),

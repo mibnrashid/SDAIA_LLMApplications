@@ -40,7 +40,7 @@
     V.glide(at, [X(L)], function (v) {
       at = v.slice();
       var s = '<rect class="side" x="14" y="34" width="' + (v[0] - 14) + '" height="190" rx="10"/><text class="mut" x="28" y="22" font-size="19" font-weight="700">refuses here</text><text class="mut" x="1086" y="22" text-anchor="end" font-size="19" font-weight="700">answers here</text>';
-      s += '<text class="teal" x="1086" y="50" text-anchor="end" font-size="18" font-weight="700">20 questions that have a rule</text><text class="cor" x="1086" y="176" text-anchor="end" font-size="18" font-weight="700">6 questions without one</text>';
+      s += '<text class="teal" x="1086" y="50" text-anchor="end" font-size="18" font-weight="700">20 questions with a rule</text><text class="cor" x="28" y="60" font-size="18" font-weight="700">6 questions without a rule</text>';
       s += '<line class="axis" x1="20" x2="1080" y1="226" y2="226"/>';
       for (var t = 55; t <= 90; t += 5) s += '<text class="mut" x="' + X(t / 100) + '" y="248" text-anchor="middle" font-size="17">0.' + t + '</text>';
       Q.forEach(function (q) {
@@ -55,7 +55,7 @@
     var show = seen || (miss.length ? miss[0] : bad[bad.length - 1]);
     say.textContent = seen ? '"' + seen.q + '" has ' + seen.best.toFixed(2) + (seen.right.length ? ', and a rule answers it.' : ', and no rule answers it.')
       : !show ? 'No mistakes on these 26. The gap is only 0.61 to 0.65, so the next question can land in it.'
-      : miss.length ? 'It now refuses, for example: "' + show.q + '"' : 'It now tries to answer: "' + show.q + '"';
+      : miss.length ? 'It now refuses the question with the black ring: "' + show.q + '"' + (/كوب/.test(show.q) ? ' (What is the minimum number of hours for coop?)' : '') : 'It now tries to answer: "' + show.q + '"';
   }
   $('line').addEventListener('input', function () { seen = null; draw(); });
   $('pic').addEventListener('click', function (e) { var id = e.target.getAttribute('data-q'); seen = id ? Q.filter(function (q) { return q.id === id; })[0] : null; draw(); });

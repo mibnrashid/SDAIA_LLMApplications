@@ -39,6 +39,7 @@ Notes: [CORE] What Musa says out loud, in full sentences.
 - One `###` = one slide. Numbering runs without gaps. Last line of the file: `Total slides: N`.
 - ` · ` separates points and ` | ` separates parts. Never use ` · ` or ` | ` inside a sentence, a formula or a line of code (write × for multiply).
 - `**word**` is bold, and `` `word` `` is code.
+- A line `Demo: yes` between `Screen:` and `Notes:` puts the sentence "Course demo. Not an official KFUPM service. Check every rule with the registrar." into the footer. Use it on every slide where the KFUPM adviser answers.
 - Figures are functions in `tools/figs/day*.py`, registered with `@fig('name')` (beside the text) or `@fig('name', wide=True)` (full width). Draw with the small kit in `tools/figs/kit.py`.
 
 ## Six layouts, used again and again
@@ -47,7 +48,7 @@ Notes: [CORE] What Musa says out loud, in full sentences.
 |---|---|---|
 | `concept` | A new term | `Definition. \| fig:name \| Point · Point · Point`. The definition is in a box at the top, the picture on the left, two or three points on the right. Without a picture: `Definition. \| Point · Point · Point` |
 | `steps` | A process | `Head · one short explanation \| Head · explanation \| ... \| Note: a last line`. Up to four steps run from left to right, five or more run down. Start with `fig:name \|` to put a wide picture above the steps |
-| `compare` | Two or three options | `Option A · Option B \| What it is · for A · for B \| Costs · for A · for B \| Choose: when to choose which`. The same rows for each option |
+| `compare` | Two or three options | `Option A · Option B \| What it is · for A · for B \| Costs · for A · for B \| Choose: when to choose which`. The same rows for each option. When there is nothing to choose, write `Note: a last line` in place of `Choose:` |
 | `worked` | A calculation | `Given: ... · step · step · Answer: ...` |
 | `code` | Code, at most 12 lines | `` `line of code` short explanation · `next line` · A sentence under the code ``. The explanation of a line stands beside the code with its number |
 | `diagram`, `live` | A picture that needs the full width | `fig:name · one or two sentences`, `visuals/name.html · one sentence` |
