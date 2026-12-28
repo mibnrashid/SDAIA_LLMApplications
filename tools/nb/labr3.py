@@ -2,7 +2,6 @@
 from .common import Cell, code, md
 from .labr1 import GIVEN as GIVEN1
 from .labr1 import catch_up, hidden, hints, yours
-from .labr2 import RUN_IT
 
 META = dict(id='R3', file='Lab_R3', day=4, title='Build the skeleton of your project', review=True)
 
@@ -134,6 +133,8 @@ ROOMS = {"Palm":   {"sleeps": 2, "price": 300, "free": 1},
          "Family": {"sleeps": 4, "price": 600, "free": 2}}
 
 # You built this search yesterday, so it is ready: vectors, cosine, the best two
+VECTORS = []
+
 def embed(texts):
     reply = client.embeddings.create(model="gemini-embedding-001", input=texts)
     return [d.embedding for d in reply.data]
@@ -141,9 +142,9 @@ def embed(texts):
 def cosine(a, b):
     return sum(x * y for x, y in zip(a, b)) / (sum(x * x for x in a) ** 0.5 * sum(y * y for y in b) ** 0.5)
 
-VECTORS = embed(RULES)
-
 def search_rules(question: str):
+    if not VECTORS:
+        VECTORS.extend(embed(RULES))          # the vectors of the rules, only the first time
     q = embed([question])[0]
     best = sorted(zip([cosine(q, v) for v in VECTORS], RULES), reverse=True)[:2]
     return [rule for score, rule in best]
@@ -152,25 +153,108 @@ print(search_rules("Can I bring my cat?"))'''
 
 _first = GIVEN1.split('# ---- the order screen of the café')[0]
 _a, _b = _first.index('def run_it('), _first.index('# ---- a friendly sentence')
-_run = RUN_IT[RUN_IT.index('def not_ready('):]
-TIPS = r'''TIPS = [
+OWN = r'''TIPS = [
+    ("ellipsis", "There are still three dots ... in your code. Write the whole line there, as in Part 4."),
+    ("name 'message' is not defined", "Save the reply of the model: message = ask_model(messages, TOOLS)"),
+    ("name 'call' is not defined", "call comes from a loop: for call in message.tool_calls:"),
+    ("name 'trace' is not defined", "Make an empty list above the loop: trace = []"),
+    ("name 'FUNCTIONS' is not defined", "Run the cell with FUNCTIONS = ... in Part 2 first."),
+    ("name 'TOOLS' is not defined", "Run the cell with TOOLS = [...] in Part 2 first."),
+    ("is not defined", "Is this name from the toolbox, or is it written differently in your code?"),
+    ("cannot access local variable", "This name gets its value further down. Move this line below the line that fills it."),
+    ("append() takes exactly one", "append takes one thing. One line of the trace needs a second pair of brackets: trace.append((step, name, arguments, result))"),
+    ("too many values to unpack", "Is it .items(), with the brackets? for name, room in ROOMS.items():"),
     ("got an unexpected keyword argument", "The inputs of the function and the names in describe() must be the same."),
+    ("argument: 'tools'", "ask_model needs two things: ask_model(messages, TOOLS)"),
+    ("agent() takes", "Keep the first line as it was: def agent(question, limit=6):"),
+    ("run_tool() takes", "run_tool takes one thing, the whole call: run_tool(call)"),
+    ("argument: 'text'", "The sentence is missing: describe(free_rooms, \"what comes back\", guests=\"...\")"),
+    ("required positional argument", "Are the two stars there? FUNCTIONS[name](**arguments)"),
     ("must be a mapping", "** needs a dictionary. Turn the text into one first: json.loads(call.function.arguments)"),
-    ("indices must be integers", "This is still a text. Turn it into a dictionary with json.loads(...)"),
+    ("indices must be integers", "You use [\"...\"] on a text. In price(), room is only the name, and its data is ROOMS[room]. In run_tool(), json.loads(...) makes a dictionary out of the text."),
     ("JSON object must be str", "json.loads takes the text of the arguments: call.function.arguments"),
     ("has no attribute 'name'", "The name and the arguments are one level deeper: call.function.name"),
-    ("'NoneType' object is not iterable", "The model asked for no tool here. Test this first: if not message.tool_calls:"),
-    ("is not JSON serializable", "A tool result must be a text, a number, a list or a dictionary."),
-    ("is not defined", "Is this name from the toolbox, or is it written differently in your code?"),
+    ("has no attribute 'arguments'", "The name and the arguments are one level deeper: call.function.arguments"),
+    ("has no attribute 'function'", "run_tool needs one call, not the whole message: for call in message.tool_calls:"),
+    ("ToolCall' object is not subscriptable", "call is not a dictionary. Write points: call.function.name"),
+    ("unhashable", "Between the square brackets belongs the name: FUNCTIONS[name]"),
+    ("'NoneType' object is not iterable", "The model asked for no tool here. Above this line you need: if not message.tool_calls: and in it return message.content (return, not print)"),
+    ("is not JSON serializable", "A tool result must be a text, a number, a list or a dictionary. For an error, write a text: f\"... {problem}\", not problem alone."),
+    ("is not a callable object", "describe needs the function itself: no quotes, no brackets behind it. describe(free_rooms, \"...\", ...)"),
+    ("describe() takes 2 positional", "Write the name of the input in front of its text: question=\"...\""),
+    ("cannot contain assignment", "The name of an input has no quotes: guests=\"...\""),
+    ("forgot a comma", "A comma is missing between two things: after the last bracket of a describe(...), or after a text."),
 ]
+
+def tip(text, other="Read it slowly."):
+    return next((t for part, t in TIPS if part in text), other)
+
+def last_cell(start):
+    """The last cell of the student in which a line begins like this. A Catch up box counts only if it is ticked."""
+    import re
+    mine = [c for c in In if re.search(r"(?m)^\s*" + start, c) and "@title Given" not in c and "@title Check" not in c
+            and not ("LOAD_PART_" in c and "= False" in c)]
+    return mine[-1] if mine else None
+
+def cannot_read(name, code):
+    try:
+        compile(code, "cell", "exec")
+    except SyntaxError as problem:
+        return f"Python could not read your cell with {name}: {problem.msg}, line {problem.lineno}. Repair this first. " + tip(problem.msg, "Look at the brackets, the colon, and the spaces at the start of the lines.")
+
+def not_ready(name):
+    """A sentence if Python could not read the student's last version, or never saw it."""
+    code = last_cell(rf"def {name}\s*\(")
+    if code and cannot_read(name + "()", code):
+        return cannot_read(name + "()", code)
+    if name not in globals():
+        return f"Python does not know {name}() yet. Run your cell first. If it is red, repair that. Is the name written like this: {name}?"
+
+def run_it(name, *values):
+    """What the function gives back, and the error if it stopped."""
+    problem = not_ready(name)
+    if problem:
+        return None, problem
+    try:
+        return globals()[name](*values), None
+    except openai.APIError:
+        raise                       # too many requests, no connection: the friendly sentence below speaks
+    except Exception as problem:
+        text = f"{type(problem).__name__}: {str(problem)[:160]}"
+        return None, f"{name}() stopped with an error: {text}\n   {tip(text)}"
+
+def explain(name, value, error, want):
+    if error:
+        return error
+    if value is None:
+        return f"{name} gives nothing back. Does it end with return? (print only shows a value, return gives it back.)"
+    return f"{name} gives back something, but it has the type {type(value).__name__}. We need {want}."
+
+def hotel_tools():
+    return "price" in globals().get("FUNCTIONS", {}) and FUNCTIONS["price"](**{"room": "Palm", "nights": 2, "breakfasts": 0}) == 600
+NO_HOTEL = "The dictionary FUNCTIONS does not have the price of the hotel. Run your cell in Part 1 again, and both cells in Part 2."
 
 '''
 
-GIVEN = _first[:_a] + TIPS + _run + _first[_b:] + r'''# ---- the description of a tool, from a Python function
+FRIENDLY = r'''    elif "function_response.name" in text:
+        say = "A result of a tool came without its request. Two things to look at: messages.append(message) stands above the loop over the calls, and the result has \"tool_call_id\": call.id"
+    elif "Expected string or list of content" in text:
+        say = "The content of a message must be a text. For the result of a tool, write json.dumps(result)."
+    elif "ending with a model turn" in text:
+        say = "The result of the tool is missing in the list. Inside the loop over the calls, append a message with the role tool."
+    elif "not a struct: null" in text:
+        say = "The model wants its own message back unchanged: messages.append(message)"
+'''
+
+_ELSE = '    else:\n        say = "The model did not accept'
+assert _first.count(_ELSE) == 1
+GIVEN = _first[:_a] + OWN + _first[_b:].replace(_ELSE, FRIENDLY + _ELSE) + r'''# ---- the description of a tool, from a Python function
 import inspect as _inspect
-from types import SimpleNamespace as _NS
 def describe(function, text, **inputs):
     """What the model gets to read: the name, one or two sentences, and the inputs with their types."""
+    wrong = [n for n, t in inputs.items() if not isinstance(t, str)]
+    if wrong:
+        raise ValueError(f"The explanation of {wrong[0]} must be a text in quotes.")
     kinds = {int: "integer", float: "number", bool: "boolean"}
     wanted = _inspect.signature(function).parameters
     if set(inputs) != set(wanted):
@@ -212,19 +296,24 @@ def show_app(answers=False):
 {arrow("M475,248 L711,184")}{arrow("M475,258 L711,248")}{arrow("M475,268 L711,312")}{word(20, 318, "The loop goes round at most 6 times.", "start")}{note}</svg>"""))
 
 # ---- a pretend model for the checks, so they need no request
+from openai.types.chat import ChatCompletionMessage as _Message
+def _reply(content=None, calls=None):
+    return _Message.model_validate({"role": "assistant", "content": content, "tool_calls": calls})
 def _call(name, id="call_1", **arguments):
-    return _NS(id=id, type="function", function=_NS(name=name, arguments=json.dumps(arguments)))
+    return _reply(calls=[{"id": id, "type": "function", "function": {"name": name, "arguments": json.dumps(arguments)}}]).tool_calls[0]
 def _pretend(replies, question="PRETEND", **more):
     """Runs agent() with a pretend model that gives these replies, one after the other. The last one comes again and again."""
     global ask_model
-    real, seen = ask_model, []
-    def ask_model(messages, tools=None):
+    real, seen, _pretend.tools = ask_model, [], []
+    def ask_model(messages, tools):
+        if messages is ... or (isinstance(messages, list) and any(m is ... for m in messages)):
+            raise TypeError("ellipsis: the messages have three dots in them")
         seen.append(list(messages))
+        _pretend.tools.append(tools)
         if len(seen) > 25:
             raise RuntimeError("25 requests, and the loop did not stop")
         r = replies[min(len(seen), len(replies)) - 1]
-        return _NS(role="assistant", content=r, tool_calls=None) if isinstance(r, str) else _NS(role="assistant", content=None, tool_calls=r)
-    ask_model.pretend = True
+        return _reply(r) if isinstance(r, str) else _reply(calls=[c.model_dump() for c in r])
     try:
         value, error = run_it("agent", question, *more.values())
     finally:
@@ -240,14 +329,9 @@ def show_goal():
 
 print("Ready.")'''
 
-QUESTIONS = '''QUESTIONS = ["Is there a room for two people tonight?",
-             "What do two nights in the Palm room cost, with breakfast for two?",
-             "We are four people with a cat. Do you have a room, what do two nights cost without breakfast, and may the cat come?",
-             "Can you book a flight for me?"]'''
-
 SYSTEM = '''SYSTEM = """You are the assistant at the front desk of a small hotel.
 Rules come from search_rules, free rooms from free_rooms, and every price from price. Never answer these from memory.
-You cannot book anything. If a tool reports a problem, say what the problem is.
+All prices are in SAR. You cannot book anything. If a tool reports a problem, say what the problem is.
 Answer in at most three short sentences."""'''
 
 GOAL = '''("We are four people with a cat. Do you have a room, what do two nights cost without breakfast, and may the cat come?", "Yes, we have a Family room available for tonight, and cats are welcome to stay for free. Two nights without breakfast will cost 1,200 SAR in total.",
@@ -262,7 +346,7 @@ CELLS = [
 
 Yesterday you wrote single lines of an agent. Today you build a whole one, from an almost empty notebook: it searches in documents, looks something up, calculates, and shows you every step it took. The example is a small hotel. **At the end you exchange the hotel for your own project.** The loop stays the same.
 
-**Work in twos.** One person types. The other reads the toolbox aloud and looks for mistakes. **Swap at every part.** At minute 32 everybody starts Part 4. If you are not there, tick Catch up 3: it loads Parts 1 to 3.
+**Work in twos.** One person types. The other reads the toolbox aloud and looks for mistakes. **Swap at every part.** At minute 32 everybody starts Part 4. If you are not there, tick Catch up 3: it loads Parts 1 to 3. At minute 44 everybody starts Part 5. If your loop does not work, tick Catch up 4.
 
 **Each part has the same six pieces**
 
@@ -307,7 +391,7 @@ Run the cell. It shows a saved run: the question, the **trace** (every step of t
 | 8 | Put the request of the model into the messages |
 
 **Your turn.** Write the numbers of the steps in the order in which they happen: first the number of the step that comes first. Then sort them: which steps does the **model** do, and which does your **program** do? (Step 2 belongs to the guest.)'''),
-    yours(P0, '''my_order = [1, 2, 3, 4, 5, 6, 7, 8]     # change the order of the numbers
+    yours(P0, '''my_order = [1, 2, 3, 4, 5, 6, 7, 8]     # which step comes first? Write its number first
 
 model = []         # the numbers of the steps that the model does
 program = []       # the numbers of the steps that your program does'''),
@@ -345,7 +429,7 @@ for name, hall in HALLS.items():                    # name is "Blue", hall is {"
 {"error": "There is no hall Green. We have: Blue, Red"}      # an answer that the model can use
 ```
 
-A room is **free** when its number `free` is larger than 0. One breakfast costs 40 SAR for each person and night. If somebody asks for a room that does not exist, do not let the program stop with an error. Return a sentence that says which rooms there are.
+A room is **free** when its number `free` is larger than 0. One breakfast costs 40 SAR for each person and night. If somebody asks for a room that does not exist, do not let the program stop with an error. Return a dictionary with the key `"error"`, as in the last line of the toolbox. Its sentence says which rooms there are.
 
 **Your turn:**'''),
     yours(P1, '''def free_rooms(guests: int):
@@ -373,15 +457,22 @@ _sum, _error2 = run_it("price", "Palm", 2, 2)
 _none, _error3 = run_it("price", "Garden", 1, 0)
 check("Two functions that are always right. The model will never have to guess a price.",
       (lambda: isinstance(_two, dict), lambda: explain("free_rooms()", _two, _error, "a dictionary like {'Palm': 300, 'Family': 600}")),
+      (lambda: not any(isinstance(v, dict) for v in _two.values()), "You save the whole room. Save only its price: room[\"price\"]"),
       (lambda: "Sea" not in _two, "The Sea room is not free tonight: its number free is 0. Test room[\"free\"] > 0"),
+      (lambda: _two and _four != {} or "Palm" not in _two, "free_rooms() stops too early, after the first room. return belongs after the loop: put it exactly under the word for."),
+      (lambda: _four != {}, "For 4 guests the Family room is large enough: it sleeps 4. Use >= and not >"),
       (lambda: _four == {"Family": 600}, lambda: f"For 4 guests only the Family room is large enough, and free_rooms(4) gives {_four}. Compare room[\"sleeps\"] with guests."),
-      (lambda: _two == {"Palm": 300, "Family": 600}, lambda: f"For 2 guests, Palm (300) and Family (600) are free, and free_rooms(2) gives {_two}. Is return inside the loop? Do you save room[\"price\"]?"),
+      (lambda: _two == {"Palm": 300, "Family": 600}, lambda: f"For 2 guests, Palm (300) and Family (600) are free, and free_rooms(2) gives {_two}. Is return inside the loop? Is it >= and not == ?"),
+      (lambda: not (isinstance(_sum, dict) and "error" in _sum), "price(\"Palm\", 2, 2) gives your error, but there is a Palm room. Write: if room not in ROOMS:"),
       (lambda: isinstance(_sum, (int, float)), lambda: explain("price()", _sum, _error2, "a number")),
       (lambda: _sum != 680, "The breakfast is there for one night only. Multiply it by the nights too."),
       (lambda: _sum == 760, lambda: f"2 nights × 300 = 600, and 2 people × 2 nights × 40 = 160. Together 760, and price() gives {_sum}."),
-      (lambda: not _error3, "price(\"Garden\", 1, 0) stops with an error. Test first: if room not in ROOMS:"),
-      (lambda: isinstance(_none, dict) and "error" in _none, "For a room that does not exist, return {\"error\": \"...\"}."),
-      (lambda: "Palm" in str(_none) and "Family" in str(_none), "The error should say which rooms exist. Then the model can repair its request."))''', tag='check'),
+      (lambda: not _error3, "price(\"Garden\", 1, 0) stops with an error. Test this first, at the top of price(): if room not in ROOMS:"),
+      (lambda: not isinstance(_none, str), "A good sentence. Now put it into a dictionary, so that everybody sees that it is an error: return {\"error\": \"...\"}"),
+      (lambda: isinstance(_none, dict) and "error" in _none, "For a room that does not exist, return a dictionary with a colon: {\"error\": \"...\"}"),
+      (lambda: "{" not in str(_none["error"]).split("We have")[0], "The guest would read {room} in the error. Is there an f in front of the text? f\"There is no room {room}. ...\""),
+      (lambda: "Green" not in str(_none), "Your error speaks about the hall Green from the toolbox. Use the name that came in: f\"There is no room {room}. ...\""),
+      (lambda: "Palm" in str(_none) and "Family" in str(_none), "The error should say which rooms exist: \", \".join(ROOMS). Then the model can repair its request."))''', tag='check'),
     catch_up(1, P1),
 
     # ------------------------------------------------------------ 2
@@ -413,19 +504,30 @@ A good text says **what comes back**, and if two tools are near each other, **wh
 print(json.dumps(TOOLS[-1], indent=1))                                      # this is what the model reads'''),
     hints('Imagine a new colleague at the front desk on the first day. What does each function give back? For an input that has only a few right values, name them: Palm, Sea or Family. And say that breakfasts can be 0.',
           'TOOLS = [\n    describe(search_rules, "Finds the ____ of the hotel that fit a question: times, pets, ____.",\n             question="one complete question"),\n    describe(free_rooms, "The rooms that are ____ tonight, each with its ____.",\n             guests="how many ____"),\n    describe(price, "The exact ____ of a stay, with breakfast.",\n             room="____", nights="____", breakfasts="for how many people, ____ for no breakfast"),\n]'),
-    hidden('Check Part 2 (asks the model three times)', r'''_names = [t["function"]["name"] for t in TOOLS if isinstance(t, dict)]
-_texts = [t["function"]["description"] for t in TOOLS if isinstance(t, dict)]
-_ready = _names == ["search_rules", "free_rooms", "price"] and min(map(len, _texts)) >= 20
+    hidden('Check Part 2 (asks the model three times)', r'''_code = last_cell(r"TOOLS\s*=")
+_problem = _code and cannot_read("TOOLS", _code)
+if _code and not _problem:
+    try:                                   # reads your last cell once more, so that the check never speaks about an old version
+        with capture_output():
+            exec(_code, globals())
+    except Exception as _e:
+        _problem = f"Your cell with TOOLS stopped with an error: {type(_e).__name__}: {_e}\n   {tip(str(_e), 'Compare it with describe(...) in the toolbox.')}"
+_list = [t for t in globals().get("TOOLS", []) if isinstance(t, dict)]
+_names = [t["function"]["name"] for t in _list]
+_texts = [t["function"]["description"] for t in _list]
+_ready = not _problem and _names == ["search_rules", "free_rooms", "price"] and min(map(len, _texts)) >= 20 and len(set(_texts)) == 3
 def _asks(question):
     calls = ask_model([{"role": "user", "content": question}], TOOLS).tool_calls
     return calls[0].function.name if calls else "no tool"
 _tests = [("May I bring my dog?", "search_rules"), ("Is anything free for three of us tonight?", "free_rooms"), ("How much are 3 nights in the Sea room, no breakfast?", "price")]
 _got = [_asks(q) for q, _ in _tests] if _ready else []
 _wrong = lambda: next(f"For \"{q}\" the model asked for {g}, and it should ask for {want}. Say more clearly what {want} gives back." for (q, want), g in zip(_tests, _got) if g != want)
-check("Three questions, three right tools. The model decided by reading your sentences.",
-      (lambda: len(_names) == 3, lambda: f"TOOLS needs three descriptions, and it has {len(_names)}. Is there a comma between them?"),
+check("Three questions, three right tools. The names, your sentences and the inputs: this is all that the model saw.",
+      (lambda: not _problem, lambda: _problem),
+      (lambda: len(_names) == 3, lambda: f"TOOLS needs three descriptions, and it has {len(_names)}. All three stand between [ and ], with a comma after each."),
       (lambda: sorted(_names) == ["free_rooms", "price", "search_rules"], lambda: f"Describe each function once. You have: {', '.join(_names)}"),
       (lambda: min(map(len, _texts)) >= 20, "One text is still very short. Write one full sentence: what comes back?"),
+      (lambda: len(set(_texts)) == 3, "Two tools have the same text. How should the model know which one to take? Say what each one gives back."),
       (lambda: _ready, "Please keep the order search_rules, free_rooms, price."),
       (lambda: list(FUNCTIONS) == _names, "Run the cell above this one, so that FUNCTIONS is new."),
       (lambda: _got == [want for _, want in _tests], lambda: _wrong()))''', tag='check'),
@@ -454,7 +556,7 @@ WORK["tickets_left"](**inputs)               # the same as tickets_left(hall="Bl
 try:
     WORK["tickets_left"](**{"room": "Blue"})     # a wrong name stops the program ...
 except Exception as problem:                     # ... if we do not catch it
-    print("Wrong arguments:", problem)
+    print("Wrong arguments:", problem)          # in your function: return a dictionary, not print
 ```
 
 Your dictionary is called `FUNCTIONS`.
@@ -467,27 +569,39 @@ Your dictionary is called `FUNCTIONS`.
 
     # end: if that fails, return an error with the problem
     ...'''),
-    code('''message = ask_model([{"role": "user", "content": "What do two nights in the Palm room cost, with breakfast for two?"}], TOOLS)
-if message.tool_calls:
-    call = message.tool_calls[0]
-    print("The model asks for:", call.function.name, call.function.arguments)
-    print("Your code answers: ", run_tool(call))'''),
+    code('''first_reply = ask_model([{"role": "user", "content": "What do two nights in the Palm room cost, with breakfast for two?"}], TOOLS)
+if first_reply.tool_calls:
+    first_call = first_reply.tool_calls[0]
+    print("The model asks for:", first_call.function.name, first_call.function.arguments)
+    print("Your code answers: ", run_tool(first_call))'''),
     hints('Three ways out, so three times `return`. First `if name not in FUNCTIONS:`. Then `try:` with two lines, `json.loads(...)` and the call with `**`. Then `except Exception as problem:` with a dictionary that has the key `"error"`.',
           'def run_tool(call):\n    name = call.function.____\n    if name not in ____:\n        return {"error": f"There is no tool {name}. We have: " + ", ".join(____)}\n    try:\n        arguments = json.loads(call.function.____)\n        return FUNCTIONS[____](**____)\n    except Exception as problem:\n        return {"error": f"Wrong arguments: {____}"}'),
     hidden('Check Part 3 (no model)', r'''_good, _error = run_it("run_tool", _call("price", room="Palm", nights=3, breakfasts=0))
+_other, _ = run_it("run_tool", _call("free_rooms", guests=4))
 _name, _error2 = run_it("run_tool", _call("book_room", room="Palm"))
 _args, _error3 = run_it("run_tool", _call("price", rooms="Palm"))
 _cut = _call("price"); _cut.function.arguments = '{"room": "Pal'
 _text, _error4 = run_it("run_tool", _cut)
 _is_error = lambda x: isinstance(x, dict) and "error" in x
+def _is_text(x):
+    try:
+        return bool(json.dumps(x))
+    except TypeError:
+        return False
 check("Right calls run, and wrong calls become a sentence that the model can read.",
+      (lambda: not not_ready("run_tool"), lambda: not_ready("run_tool")),
+      (lambda: hotel_tools(), NO_HOTEL),
       (lambda: not _error, lambda: _error),
       (lambda: _good is not None, "run_tool() gives nothing back. Do you return the result of the function?"),
-      (lambda: not _is_error(_good), lambda: f"A right call gives an error: {_good['error']}. Is it json.loads(call.function.arguments), and ** in front of the dictionary?"),
+      (lambda: not _is_error(_good), lambda: f"A right call gives an error: {_good['error']}\n   " + tip(str(_good["error"]), "Is it json.loads(call.function.arguments), and FUNCTIONS[name](**arguments), without quotes around name?")),
       (lambda: _good == 900, lambda: f"price for the Palm room, 3 nights, no breakfast, is 900, and run_tool() gives {_good}."),
+      (lambda: _other == free_rooms(4), "price works, but free_rooms does not. Take the function by the name in the call: FUNCTIONS[name]"),
+      (lambda: not (isinstance(_name, str) or isinstance(_args, str)), "A good sentence. Now put it into a dictionary, so that everybody sees that it is an error: {\"error\": \"...\"}"),
       (lambda: not _error2 and _is_error(_name), "The model asked for book_room, and there is no such tool. Test first: if name not in FUNCTIONS: and return {\"error\": \"...\"}"),
       (lambda: "price" in str(_name), "Say in this error which tools exist: \", \".join(FUNCTIONS)"),
-      (lambda: not _error3 and _is_error(_args), "The model wrote rooms in place of room, and your function stopped or gave no error. Put the call into try, and return the error in except."),
+      (lambda: not _error3 and _is_error(_args), "The model wrote rooms in place of room, and your function stopped or gave no error. Put the call into try, and return the error in except (return, not print)."),
+      (lambda: _is_text(_args), "Your error holds the problem itself, and that is not a text. In Part 4 it would stop the agent. Write f\"Wrong arguments: {problem}\""),
+      (lambda: "{name}" not in str(_name) and "{problem}" not in str(_args), "The model would read {name} or {problem} in your error. Is there an f in front of both texts?"),
       (lambda: not _error4 and _is_error(_text), "The arguments were cut off in the middle, so json.loads stops. Put this line into try too."))''', tag='check'),
     catch_up(3, BASE + P3),
 
@@ -520,7 +634,7 @@ message                                                                        #
 
 `ask_model(messages, TOOLS)` gives back `message`. If `message.tool_calls` is empty, the answer is in `message.content`. If not, it is a **list** of calls, because the model can ask for two tools at once.
 
-**Your turn.** `SYSTEM` is ready.'''),
+**Your turn.** `SYSTEM` is ready. Run the cell with the first question until it works. Then run the one with the other three.'''),
     yours(SYSTEM + '\n\n' + P4, SYSTEM + '''
 
 def agent(question, limit=6):
@@ -534,36 +648,53 @@ def agent(question, limit=6):
 
     # end, after the loop: return a sentence that says you could not finish
     ...'''),
-    code(QUESTIONS + '''
-for question in QUESTIONS:
+    code('''question = "Is there a room for two people tonight?"
+print("GUEST:", question)
+print("HOTEL:", agent(question))'''),
+    code('''for question in ["What do two nights in the Palm room cost, with breakfast for two?",
+                 "We are four people with a cat. Do you have a room, what do two nights cost without breakfast, and may the cat come?",
+                 "Can you book a flight for me?"]:
     print("GUEST:", question)
     print("HOTEL:", agent(question), "\\n")'''),
     hints('Count the levels. Inside the function: `messages`, the `for step` loop, and the last `return`. Inside the loop: `message = ...`, the `if`, `messages.append(message)`, and a second loop `for call in message.tool_calls:`. Inside the second loop: `run_tool(call)` and one more `append`.',
           'def agent(question, limit=6):\n    messages = [{"role": "system", "content": ____}, {"role": "user", "content": ____}]\n    for step in range(1, limit + 1):\n        message = ask_model(____, ____)\n        if not message.____:\n            return message.____\n        messages.append(____)\n        for call in message.tool_calls:\n            result = run_tool(____)\n            messages.append({"role": "tool", "tool_call_id": ____, "content": json.dumps(____)})\n    return "I could not finish this. Please ask the front desk."'),
     hidden('Check Part 4 (a pretend model, no request)', r'''_palm = _call("price", "call_7", room="Palm", nights=2, breakfasts=0)
 _a, _error, _seen = _pretend([[_palm], "DONE"])
+_right_tools = all(t is TOOLS for t in _pretend.tools) if "TOOLS" in globals() else True
 _b, _error2, _seen2 = _pretend([[_call("free_rooms", "call_1", guests=2), _call("price", "call_2", room="Palm", nights=1, breakfasts=0)], "DONE"])
 _c, _error3, _seen3 = _pretend([[_palm]], limit=3)
 _last = _seen[1] if len(_seen) > 1 else []
-_roles = [_part(m, "role") for m in _last]
+_last2 = _seen2[1] if len(_seen2) > 1 else []
+_roles, _roles2 = ([_part(m, "role") for m in x] for x in (_last, _last2))
 _tools = [m for m in _last if _part(m, "role") == "tool"]
-_tools2 = [m for m in (_seen2[1] if len(_seen2) > 1 else []) if _part(m, "role") == "tool"]
+_request = lambda: next(m for m in _last if _part(m, "role") == "assistant")
 _answer = lambda x: x[0] if isinstance(x, tuple) else x
 check("This is an agent. The model chooses the steps, and your loop keeps the control.",
+      (lambda: not not_ready("agent"), lambda: not_ready("agent")),
+      (lambda: hotel_tools(), NO_HOTEL),
       (lambda: not (_error and "25 requests" in _error), "The loop never stops. Use for step in range(1, limit + 1): and return when there are no tool calls."),
       (lambda: not _error, lambda: _error),
       (lambda: bool(_seen), "agent() never asks the model. Call ask_model(messages, TOOLS) inside the loop."),
       (lambda: [_part(m, "role") for m in _seen[0]][:2] == ["system", "user"], "The first request needs two messages: system, then user."),
-      (lambda: _part(_seen[0][1], "content") == "PRETEND", "The user message should be the question that came in."),
-      (lambda: len(_seen) > 1, "The model asked for a tool, and your function ended after one round. Is a return inside the inner loop, or is the last return inside the big loop?"),
-      (lambda: "assistant" in _roles, "The request of the model is missing in the list. After the if: messages.append(message)"),
+      (lambda: _part(_seen[0][1], "content") == "PRETEND", "The user message should be the question that came in: \"content\": question, without quotes around question."),
+      (lambda: _right_tools, "The model needs the descriptions, not the functions: ask_model(messages, TOOLS)"),
+      (lambda: len(_seen) > 1 or _a is not None, "The model asked for a tool, and your function ended and gave nothing back. Read your if again: if not message.tool_calls: (with not)"),
+      (lambda: len(_seen) > 1, "Your function asked the model only once. Is message = ask_model(...) inside the loop? And is the last return after the loop, exactly under the word for?"),
+      (lambda: _roles != ["system", "user"], "The second request has only system and user again. Is messages.append(message) there, after the if? And does messages = [...] stand above the loop? Inside the loop it empties the list in each round."),
+      (lambda: "assistant" in _roles, "The request of the model is missing in the list. After the if, append the whole message: messages.append(message)"),
+      (lambda: bool(_part(_request(), "tool_calls")), "You put only the text of the model into the list, and its request for the tool is lost. Append the whole message: messages.append(message)"),
+      (lambda: not (isinstance(_request(), dict) and None in [v for k, v in _request().items() if k != "content"]), "The model wants its own message back unchanged: messages.append(message)"),
       (lambda: bool(_tools), "The result of the tool never reaches the model. Append a message with the role tool."),
       (lambda: _roles == ["system", "user", "assistant", "tool"], lambda: f"The second request should have system, user, assistant, tool, and yours has {', '.join(map(str, _roles))}."),
-      (lambda: _part(_tools[0], "tool_call_id") == "call_7", "The result needs the id of its call: \"tool_call_id\": call.id"),
+      (lambda: _part(_tools[0], "tool_call_id") == "call_7", "The result needs the id of its call: \"tool_call_id\": call.id, without quotes around call.id"),
       (lambda: isinstance(_part(_tools[0], "content"), str), "The content must be a text. Use json.dumps(result)."),
       (lambda: "600" in _part(_tools[0], "content"), "The content should be the result of run_tool(call)."),
-      (lambda: len(_tools2) == 2, "The model asked for two tools at once, and only one result came back. Use for call in message.tool_calls: and append inside this loop."),
+      (lambda: not _error2, lambda: _error2),
+      (lambda: _roles2.count("tool") == 2, "The model asked for two tools at once, and only one result came back. Use for call in message.tool_calls: and append inside this loop."),
+      (lambda: _roles2.count("assistant") == 1, "When the model asks for two tools at once, its request is in your list twice. messages.append(message) belongs above the line for call in message.tool_calls:"),
       (lambda: _answer(_a) == "DONE", "When there are no tool calls, return message.content."),
+      (lambda: not (_error3 and "25 requests" in _error3), "The loop does not stop at the limit. Use for step in range(1, limit + 1):"),
+      (lambda: not _error3, lambda: _error3),
       (lambda: len(_seen3) == 3, lambda: f"With limit=3 your agent asked the model {len(_seen3)} times. Use range(1, limit + 1)."),
       (lambda: isinstance(_answer(_c), str), "The limit was reached, and agent() gives nothing back. After the loop, return a sentence for the guest."))''', tag='check'),
     catch_up(4, BASE + P3 + '\n\n' + SYSTEM + '\n\n' + P4),
@@ -588,27 +719,35 @@ def find_key(limit=6):
 answer, trace = find_key()                               # and two names take them
 ```
 
-**Your turn:** copy your `agent` from Part 4 into the cell and add the trace. One line has four things, in this order: the step, the name of the tool, the arguments, the result. Every `return` gives back the trace too.'''),
+**Your turn:** copy your `agent` from Part 4 into the cell and add the trace. One line has four things, in this order: the step, the name of the tool, the arguments, the result. Every `return` gives back the trace too. The cell of Part 4 with the questions then prints answer and trace together. This is correct.'''),
     yours(P5, '''# copy your agent from Part 4 here, and add the trace
 
 
 '''),
-    code('''question = QUESTIONS[2]
+    code('''question = "We are four people with a cat. Do you have a room, what do two nights cost without breakfast, and may the cat come?"
 answer, trace = agent(question)
 show(question, answer, trace)'''),
     hints('Three changes. An empty list before the loop. One `trace.append((..., ..., ..., ...))` after `result = run_tool(call)`. And `, trace` behind both `return` lines.',
-          'def agent(question, limit=6):\n    messages = ...                    # as before\n    trace = ____\n    for step in range(1, limit + 1):\n        message = ask_model(messages, TOOLS)\n        if not message.tool_calls:\n            return message.content, ____\n        messages.append(message)\n        for call in message.tool_calls:\n            result = run_tool(call)\n            trace.append((step, call.function.____, call.function.____, ____))\n            messages.append(...)      # as before\n    return "I could not finish this. Please ask the front desk.", ____'),
+          'def agent(question, limit=6):\n    messages = [{"role": "system", "content": SYSTEM}, {"role": "user", "content": question}]\n    trace = ____\n    for step in range(1, limit + 1):\n        message = ask_model(messages, TOOLS)\n        if not message.tool_calls:\n            return message.content, ____\n        messages.append(message)\n        for call in message.tool_calls:\n            result = run_tool(call)\n            trace.append((step, call.function.____, call.function.____, ____))\n            messages.append({"role": "tool", "tool_call_id": call.id, "content": json.dumps(result)})\n    return "I could not finish this. Please ask the front desk.", ____'),
     hidden('Check Part 5 (a pretend model, no request)', r'''_palm = _call("price", "call_7", room="Palm", nights=2, breakfasts=0)
-_a, _error, _ = _pretend([[_palm], "DONE"])
+_a, _error, _seen = _pretend([[_palm], "DONE"])
+_b, _error2, _ = _pretend([[_call("free_rooms", "call_1", guests=2), _palm], "DONE"])
 _c, _error3, _ = _pretend([[_palm]], limit=2)
+_roles = [_part(m, "role") for m in _seen[1]] if len(_seen) > 1 else []
 _line = lambda: _a[1][0]
 check("Now you can see what your agent did. Keep this in your project, it is the first place to look when an answer is wrong.",
-      (lambda: not (_error or _error3), lambda: _error or _error3),
-      (lambda: isinstance(_a, tuple) and len(_a) == 2, "agent() should give back two things: return message.content, trace"),
+      (lambda: not not_ready("agent"), lambda: not_ready("agent")),
+      (lambda: hotel_tools(), NO_HOTEL),
+      (lambda: not (_error or _error2 or _error3), lambda: _error or _error2 or _error3),
+      (lambda: isinstance(_a, tuple) and len(_a) == 2, "agent() should give back two things: return message.content, trace. Did you run the cell with your new agent?"),
       (lambda: _a[0] == "DONE", "The answer comes first, then the trace."),
       (lambda: isinstance(_a[1], list) and len(_a[1]) == 1, "One tool call should give one line in the trace. Is trace = [] before the loop, and the append inside the loop over the calls?"),
-      (lambda: isinstance(_line(), tuple) and len(_line()) == 4, "One line needs four things in one pair of brackets: trace.append((step, name, arguments, result))"),
+      (lambda: not isinstance(_line(), dict), "Your line is a dictionary. Write only the four values, in round brackets: trace.append((step, name, arguments, result))"),
+      (lambda: isinstance(_line(), (tuple, list)) and len(_line()) == 4, "One line needs four things in one pair of brackets: trace.append((step, name, arguments, result))"),
+      (lambda: _line()[3] != "600", "The last thing in the line should be result itself, not json.dumps(result)."),
       (lambda: _line()[0] == 1 and _line()[1] == "price" and "Palm" in str(_line()[2]) and _line()[3] == 600, lambda: f"The order is step, name, arguments, result. Your line is {_line()}"),
+      (lambda: len(_b[1]) == 2, lambda: f"The model asked for two tools at once, and your trace has {len(_b[1])} line. Put trace.append directly under result = run_tool(call), with the same spaces in front."),
+      (lambda: _roles == ["system", "user", "assistant", "tool"], "The trace is right, but one line got lost when you copied the agent. Compare with Part 4: messages.append(message) after the if, and messages.append({\"role\": \"tool\", ...}) in the loop over the calls."),
       (lambda: isinstance(_c, tuple) and len(_c[1]) == 2, "When the limit is reached, the trace is the most interesting thing. Give it back there too."))''', tag='check'),
     catch_up(5, BASE + P3 + '\n\n' + SYSTEM + '\n\n' + P5),
     md('''### Find the fault
@@ -616,19 +755,26 @@ check("Now you can see what your agent did. Keep this in your project, it is the
 A guest complains: *"Your assistant sold me the Sea room, and it was full."* Run the cell. It runs your agent, and somebody has changed one thing. Read the trace from the top and compare it with `ROOMS`.
 
 Who made the mistake: the `"model"`, a `"tool"` or the `"loop"`?'''),
-    code('''def broken_free_rooms(guests: int):
+    hidden('Your agent, and somebody has changed one thing. Press play', '''def broken_free_rooms(guests: int):
     return {name: room["price"] for name, room in ROOMS.items() if room["sleeps"] >= guests}
 
 FUNCTIONS["free_rooms"] = broken_free_rooms
-question = "Is the Sea room free tonight? We are two."
-show(question, *agent(question))
-FUNCTIONS["free_rooms"] = free_rooms          # repaired again
-print("ROOMS:", ROOMS)'''),
+try:
+    question = "Is the Sea room free tonight? We are two."
+    _out = agent(question)
+    if isinstance(_out, tuple):
+        show(question, *_out)
+    else:
+        print("Your agent gives back no trace yet. Finish Part 5, or tick Catch up 5. Then run this cell again.")
+finally:
+    FUNCTIONS["free_rooms"] = free_rooms          # repaired again, also after an error
+print("ROOMS:", ROOMS)''', tag='given'),
     yours(P5B, '''fault = "..."          # "model", "tool" or "loop"'''),
-    hidden('Check: find the fault', r'''check("The tool gave a wrong list, and the model repeated it correctly. A better prompt would not have helped.",
-      (lambda: fault in ("model", "tool", "loop"), "Write model, tool or loop, in quotes."),
-      (lambda: fault != "loop", "The loop stopped after an answer, as it should. Look at the column Result."),
-      (lambda: fault == "tool", "Look at the column Result. Is the Sea room in it? Then the model only repeated what it was told."))''', tag='check'),
+    hidden('Check: find the fault', r'''_fault = str(globals().get("fault", "")).lower().replace("the ", "").strip()
+check("The tool gave a wrong list, and the model repeated it correctly. A better prompt would not have helped.",
+      (lambda: _fault in ("model", "tool", "loop"), "Write model, tool or loop, in quotes."),
+      (lambda: _fault != "loop", "The loop stopped after an answer, as it should. Look at the column Result."),
+      (lambda: _fault == "tool", "Look at the column Result. Is the Sea room in it? Then the model only repeated what it was told."))''', tag='check'),
     md('''**Slower pairs: this is a good place to stop.** You have an agent with a trace. Musa shows Part 6 on the projector.'''),
 
     # ------------------------------------------------------------ 6
@@ -657,18 +803,26 @@ Answer in at most three short sentences."""
 
 
 my_question = "..."'''),
-    code('''answer, trace = agent(my_question)
+    code('''answer, trace = "", []          # empty, so that nothing stays from Part 5
+answer, trace = agent(my_question)
 show(my_question, answer, trace)'''),
     hints('Copy the two lines from Part 2 and change the names: `FUNCTIONS = {f.__name__: f for f in [...]}` and `TOOLS = [describe(...), ...]`. Write the type behind every input, `hall: str` or `nights: int`.',
           'def search_____(question: str):\n    return "one or two sentences from your documents"\n\ndef ____(____: str):\n    return {"____": ____}\n\nFUNCTIONS = {f.__name__: f for f in [____, ____]}\nTOOLS = [\n    describe(____, "What comes back, in one sentence.", question="one complete question"),\n    describe(____, "What comes back, in one sentence.", ____="____"),\n]\nmy_question = "a question that needs both"'),
-    hidden('Check Part 6', r'''_names = [t["function"]["name"] for t in TOOLS]
-_used = {line[1] for line in trace}
+    hidden('Check Part 6', r'''_functions, _lines = globals().get("FUNCTIONS", {}), globals().get("trace", [])
+_names = [t["function"]["name"] for t in globals().get("TOOLS", [])]
+_used = {line[1] for line in _lines}
+_silent = [line[1] for line in _lines if line[3] is None]
+_failed = [line[3]["error"] for line in _lines if isinstance(line[3], dict) and str(line[3].get("error", "")).startswith("Wrong arguments")]
 check("This is the skeleton of your project. Tonight you replace one fixed answer after the other.",
-      (lambda: "price" not in FUNCTIONS and "free_rooms" not in FUNCTIONS, "These are still the tools of the hotel. Write FUNCTIONS and TOOLS new, with your own functions."),
-      (lambda: len(FUNCTIONS) >= 2, "Two tools are the least: one that searches, and one that looks something up or calculates."),
-      (lambda: sorted(_names) == sorted(FUNCTIONS), lambda: f"FUNCTIONS has {', '.join(FUNCTIONS)}, and TOOLS describes {', '.join(_names)}. They must be the same."),
-      (lambda: "..." not in SYSTEM and "hotel" not in SYSTEM.lower(), "SYSTEM still has three dots, or it still speaks about the hotel."),
-      (lambda: bool(_used & set(FUNCTIONS)), "Your agent used none of your tools. Run the cell above again. Does your question need them, and do your sentences say what comes back?"),
+      (lambda: "free_rooms" not in _functions, "These are still the tools of the hotel. Write FUNCTIONS and TOOLS new, with your own functions."),
+      (lambda: len(_functions) >= 2, "Two tools are the least: one that searches, and one that looks something up or calculates."),
+      (lambda: sorted(_names) == sorted(_functions), lambda: f"FUNCTIONS has {', '.join(_functions)}, and TOOLS describes {', '.join(_names)}. They must be the same."),
+      (lambda: "front desk of a small hotel" not in SYSTEM, "SYSTEM is still the text of the hotel. Write who your assistant is."),
+      (lambda: "..." not in SYSTEM, "SYSTEM still has three dots. Finish both sentences: \"You are the assistant of ...\" and \"You cannot ...\""),
+      (lambda: bool(_lines), "The trace is empty. Run the cell above again. If it is red, repair that first. If the agent used no tool: does your question need one, and do your sentences say what comes back?"),
+      (lambda: _used <= set(_functions), "This trace is from an older run. Run the cell above again."),
+      (lambda: not _silent, lambda: f"{_silent[0]}() gives nothing back. Does it end with return, not with print?"),
+      (lambda: not _failed, lambda: f"One call did not work. {_failed[0]}"),
       (lambda: len(_used) >= 2, lambda: f"Your agent used only {', '.join(_used)}. Ask a question that needs two tools."))''', tag='check'),
     catch_up(6, BASE + P3 + '\n\n' + P5 + '\n\n' + P6),
 
@@ -688,6 +842,8 @@ print("2. Your code. There is no tool that books, so nothing can be booked. The 
 print("3. The trace first. It shows if the right tool ran, with the right arguments, and if its result was right. Only if all of that is fine, look at the prompt.")''', tag='given'),
     md('''---
 ## Extra tasks
+
+Tasks 1 and 3 use the hotel. Tick Catch up 5 first.
 
 1. **Going in circles.** Let `free_rooms` always answer `"loading, try again"` and ask for a room. How many rounds does your agent need until it stops? Add a rule to the loop: the same call twice, then stop.
 2. **Who changes something?** Add a tool `prepare_booking(room, nights)` that only writes a draft into a list. How does the guest say yes, and which part of the program reads it?

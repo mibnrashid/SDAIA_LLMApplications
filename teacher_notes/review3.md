@@ -6,7 +6,7 @@ Wednesday, 9:00 to about 10:00. In pairs, best with the partner from the project
 
 Say it like this:
 
-> "Yesterday you wrote single lines of an agent. This morning you build a whole one: it searches in the rules of a small hotel, looks up free rooms, calculates a price, and shows you every step it took. The hotel is invented. At the end you take the hotel out and put your own project in, and the loop stays the same. So sit with somebody from your project team if you can. One of you types, the other reads the toolbox and looks for mistakes. Swap at every part. Part 4 is the heart of this hour. At 9:38 everybody starts it, and whoever is not there ticks Catch up 3. No ChatGPT and no Gemini today, and please hide the AI of Colab: Edit, Notebook settings, AI assistance, Hide generative AI features."
+> "Yesterday you wrote single lines of an agent. This morning you build a whole one: it searches in the rules of a small hotel, looks up free rooms, calculates a price, and shows you every step it took. The hotel is invented. At the end you take the hotel out and put your own project in, and the loop stays the same. So sit with somebody from your project team if you can. One of you types, the other reads the toolbox and looks for mistakes. Swap at every part. Part 4 is the heart of this hour. At 9:38 everybody starts it, and whoever is not there ticks Catch up 3. At 9:50 everybody starts Part 5. No ChatGPT and no Gemini today, and please hide the AI of Colab: Edit, Notebook settings, AI assistance, Hide generative AI features."
 
 Then let them run the setup cells. Colab asks for the key: **Grant access**. If someone sees "No key found", they run the cell again. No key at all: they work on the partner's laptop.
 
@@ -14,15 +14,18 @@ Then let them run the setup cells. Colab asks for the key: **Grant access**. If 
 
 | Time | Where everyone should be |
 |---|---|
-| 9:06 | Part 0, the eight steps in order, and who does each one |
-| 9:10 | Part 1, two normal functions |
-| 9:19 | Part 2, describe the tools |
-| 9:27 | Part 3, run one call |
+| 9:06 | The setup cells |
+| 9:12 | See the goal, Part 0: the eight steps in order |
+| 9:17 | Part 1, two normal functions |
+| 9:25 | Part 2, describe the tools |
+| 9:31 | Part 3, run one call |
 | **9:38** | **Part 4, the loop. Say it aloud. A pair that is not there ticks "Catch up 3": it loads Parts 1 to 3 together** |
-| 9:50 | Quick pairs: Part 5 and "Find the fault". The others are still in Part 4, and that is fine |
-| 9:55 | Part 6 on the projector, then look back together |
+| **9:50** | **Part 5, the trace, then "Find the fault". Whose loop does not work ticks "Catch up 4"** |
+| 9:56 | Quick pairs begin Part 6. Everybody else reaches the stopping place at about 9:58. Show Part 6 on the projector, then the three questions |
 
-The minutes are an estimate for a slow pair. Nobody was timed. If the room is late, give up Part 2 and not Part 4: they wrote descriptions in Lab 3A.
+The minutes are an estimate for a slow pair, from a tester who tried about 160 right and wrong answers. Nobody was timed. A slow pair needs about 68 minutes for everything, so it stops before Part 6, and the notebook says so.
+
+**If you are 4 minutes late,** give them `free_rooms` ready from the solved notebook, and they write only `price`.
 
 ## Where pairs get stuck, and what to answer
 
@@ -38,11 +41,12 @@ The minutes are an estimate for a slow pair. Nobody was timed. If the room is la
 | Part 3: `has no attribute 'name'` | "One level deeper: `call.function.name`." |
 | Part 4: it ends after one round | "Read your last `return`. Is it inside the loop?" |
 | Part 4: only one of two results comes back | "The model asked for two tools at once. Which loop goes through them?" |
-| Part 4: Google answers with an error about the messages | "Print the roles in `messages`. The result needs the request of the model in front of it." |
+| Part 4: "A result of a tool came without its request" | "Print the roles in `messages`. The result needs the request of the model in front of it." |
 | Part 5: `too many values` or `cannot unpack` | "Every `return` gives back two things. How many `return` lines do you have?" |
 | Part 6: the agent uses no tool | "Does your question need a tool? Do your sentences say what comes back?" |
 | Red text, `SyntaxError` or `IndentationError` | "Read the line number. Look at the colon, the brackets, and the spaces at the start." |
-| "Too many requests in one minute" | Wait one minute, run the cell again. |
+| "Too many requests in one minute" | Wait one minute, run the cell again. The checks of Parts 3, 4 and 5 need no request, so they can go on there. |
+| The hotel is gone after Part 6 | "Tick Catch up 5." The extra tasks 1 and 3 need it. |
 
 Do not give the line. Point at the toolbox line that has the same shape. After three minutes they may open hint 1.
 
