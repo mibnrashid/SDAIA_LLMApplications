@@ -5,7 +5,7 @@ META = dict(id='3A', file='Lab_3A', day=3, title='Tools and an agent by hand')
 
 CELLS = [
     how_to_use('3A', 'Tools and an agent by hand',
-               'You give the model four tools, run one call by hand so you see every step, and then write the loop that turns it into an agent.', 3, 60),
+               'You give the model four tools, run one call by hand so you see every step, and then write the loop that turns it into an agent.', 3, 'In class: Parts 1 to 4 before lunch and Parts 5 and 6 after it, about 50 minutes.'),
     switch(),
     files(*RULES, 'data/kfupm/courses.json', 'data/kfupm/students.json', 'data/kfupm/golden_questions.jsonl', 'labs/saved/rule_vectors.json',
           'labs/saved/question_vectors.json', 'labs/rules.py', more='''

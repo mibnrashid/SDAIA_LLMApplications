@@ -10,7 +10,7 @@ Approved by Musa on 26 Dec 2026. Slides expand these bullets; they do not replac
 |---|---|---|---|
 | 1 | Talk to the model | Fluent, but unpredictable | The right model, a prompt that holds, output with a fixed shape |
 | 2 | Give it knowledge | It does not know your documents and forgets the last message | Context, memory, search, citations |
-| 3 | Give it hands | It can only write text | Tools, workflows, agents, MCP |
+| 3 | Give it tools | It can only write text | Tools, workflows, agents, MCP |
 | 4 | Prove it, protect it, ship it | It worked once on your laptop | Tests, attacks and defences, cost, a running app |
 | 5 | Show it | | Exam, project time, presentations |
 
@@ -146,11 +146,11 @@ Close (~4).
 
 ---
 
-## Day 3 · Give it hands (about 100 slides)
+## Day 3 · Give it tools (about 100 slides)
 
 Opening (~5).
 
-### Act 1 · Text is not action [F] (~7)
+### Act 1 · Text and action [F] (~7)
 - "Your petition was submitted." Nothing was submitted.
 - Four things a tool adds: fresh data, exact calculation, private data, actions.
 
@@ -162,7 +162,7 @@ Opening (~5).
 - Doing it by hand once in code, line by line.
 - Keep the model's whole turn when you answer it (some models attach a signature and return an error without it).
 
-### Act 3 · Tools the model can use well [C→T] (~15)
+### Act 3 · Designing good tools [C→T] (~15)
 - The description is a prompt. Bad name, wrong tool.
 - Narrow inputs, clear units, allowed values.
 - Check the arguments: right type, and allowed for this student.
@@ -171,13 +171,13 @@ Opening (~5).
 - Never trust an id the model wrote. The logged-in student comes from your app.
 - Too many tools confuse the choice.
 
-### Act 4 · Workflows: you choose the steps [C] (~12)
+### Act 4 · Workflows [C] (~12)
 - Chain, route, run in parallel, write then check. One picture and one real product each.
 - Routing the five student messages.
 - Why most products need a workflow, not an agent.
 
-### Act 5 · Agents: the model chooses the steps [T] (~18)
-- The loop: think, act, look, repeat. **[LIVE] agent-loop** on a question that needs three tools.
+### Act 5 · Agents [T] (~18)
+- The loop: reason, act, observe, repeat (ReAct). **[LIVE] agent-loop** on a question that needs three tools.
 - Stopping: finished, step limit, money limit, repeated action.
 - Small errors grow: 95% per step is 60% after ten steps.
 - Reading a trace: find the step where it went wrong.
@@ -192,7 +192,7 @@ Opening (~5).
 - Local and remote servers. When plain functions are enough.
 - The risk: someone else's server writes text your model will read.
 
-### Act 7 · Bigger systems, briefly [C] (~8)
+### Act 7 · Larger systems [C] (~8)
 - Several agents: splitting context, and what it costs. When one agent is better.
 - Skills: instructions loaded only when needed.
 - Frameworks: what they save you, what they hide. One comparison slide.

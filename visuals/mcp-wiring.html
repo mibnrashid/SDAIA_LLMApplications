@@ -3,27 +3,33 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Many apps, many tools · Building Applications on Large Language Models</title>
+  <title>The N × M problem · Building Applications on Large Language Models</title>
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../assets/theme.css">
   <link rel="stylesheet" href="../assets/visual.css">
   <style>
     .app { fill: #cfeee1; stroke: var(--teal); stroke-width: 2; } .tool { fill: #fdeecb; stroke: var(--amber); stroke-width: 2; }
-    .wire { stroke: var(--coral); stroke-width: 2.5; } .wire--mcp { stroke: var(--teal); stroke-width: 4; } .hub { fill: #10112e; }
+    .wire { stroke: var(--coral); stroke-width: 1.8; } .wire--run { stroke: var(--teal); stroke-width: 1.8; stroke-dasharray: 7 6; }
+    .piece { fill: var(--coral); } .badge { fill: var(--teal-dark); }
+    .key { display: inline-flex; align-items: center; gap: 8px; margin-left: auto; font-size: 1.05rem; }
+    .key i { flex: none; width: 16px; height: 16px; border-radius: 50%; background: var(--coral); }
+    .key b { background: var(--teal-dark); color: #fff; border-radius: 6px; padding: 1px 8px; }
+    .key u { flex: none; width: 34px; border-top: 3px dashed var(--teal); }
   </style>
 </head>
 <body>
 <main class="v">
   <header class="v__head">
-    <h1>Many apps, many tools</h1>
-    <p>Every line is a piece that somebody writes and repairs. <a href="../index.html">Course home</a></p>
+    <h1>The N × M problem</h1>
+    <p>How many pieces of code does somebody have to write and repair? <a href="../index.html">Course home</a></p>
   </header>
   <div class="v__controls">
     <button class="v__btn v__btn--ghost" id="a0" type="button">− app</button><button class="v__btn" id="a1" type="button">+ app</button>
-    <button class="v__btn v__btn--ghost" id="t0" type="button">− tool</button><button class="v__btn" id="t1" type="button">+ tool</button>
+    <button class="v__btn v__btn--ghost" id="t0" type="button">− system</button><button class="v__btn" id="t1" type="button">+ system</button>
     <label class="v__check"><input type="checkbox" id="mcp"> MCP</label>
+    <span class="key" id="key"></span>
   </div>
-  <div class="v__scroll"><svg id="pic" viewBox="0 0 1100 304" role="img" aria-label="Apps on the left, tools on the right, and the wires between them"></svg></div>
+  <div class="v__scroll"><svg id="pic" viewBox="0 0 1100 304" role="img" aria-label="Apps on the left, systems on the right, a line for each pair, and a mark for each piece of code that somebody writes"></svg></div>
   <p class="v__say" id="say" aria-live="polite"></p>
 </main>
 <script src="../assets/visual.js"></script>
@@ -31,32 +37,41 @@
 (function () {
   'use strict';
   var $ = function (i) { return document.getElementById(i); }, apps = 3, tools = 5, was = null;
-  var A = ['College website', 'Phone app', 'Your notebook', 'Screen in the hall', 'Email desk', 'Chat group bot'], T = ['rules', 'seats', 'GPA', 'petitions', 'exam dates', 'library', 'parking', 'dorms'];
-  function ys(n) { var h = Math.min(54, 300 / n), o = []; for (var i = 0; i < n; i++) o.push(152 + (i - (n - 1) / 2) * h); return o; }
+  var A = ['College website', 'Phone app', 'Your notebook', 'Screen in the hall', 'Email desk', 'Chat group bot'], T = ['rules', 'seats', 'grades', 'petitions', 'exam dates', 'library', 'parking', 'dorms'];
+  function ys(n) { var h = Math.min(58, 302 / n), o = []; for (var i = 0; i < n; i++) o.push(152 + (i - (n - 1) / 2) * h); return o; }
+  function badge(x, y, m) {                // one piece that an app or a system needs to follow the rules of MCP
+    return '<g opacity="' + m.toFixed(2) + '"><rect class="badge" x="' + x + '" y="' + (y - 14) + '" width="60" height="28" rx="6"/><text class="lite" x="' + (x + 30) + '" y="' + (y + 6) + '" text-anchor="middle" font-size="18" font-weight="700">MCP</text></g>';
+  }
   function draw(ms) {
     var on = $('mcp').checked, a = ys(apps), t = ys(tools), to = [on ? 1 : 0];
-    var ha = Math.min(44, 300 / apps - 6), ht = Math.min(44, 300 / tools - 6);
+    var ha = Math.min(46, 302 / apps - 6), ht = Math.min(46, 302 / tools - 6);
     V.glide(was, to, function (v) {
       was = v.slice();
-      var m = v[0], g = '', hx = 550;
+      var m = v[0], g = '', dots = '';
       a.forEach(function (y, i) {
-        t.forEach(function (z, k) {        // each wire bends towards the hub when MCP is on; there they share one plug
-          var mid = (y + z) / 2, x1 = 250, x2 = 850, cy = mid + (152 - mid) * m;
-          if (m < 1) g += '<path d="M' + x1 + ',' + y + ' Q' + hx + ',' + cy + ' ' + x2 + ',' + z + '" fill="none" class="wire" opacity="' + (.75 * (1 - m)).toFixed(2) + '"/>';
+        // the dots of one app stand in one column, so that no two dots cover each other
+        var f = apps === 1 ? .5 : .45 + .4 * i / (apps - 1), x1 = 250 + 60 * m, x2 = 850 - 60 * m;
+        t.forEach(function (z) {
+          var line = 'x1="' + x1 + '" y1="' + y + '" x2="' + x2 + '" y2="' + z + '"';
+          if (m < 1) g += '<line class="wire" ' + line + ' opacity="' + (.6 * (1 - m)).toFixed(2) + '"/>';
+          if (m > 0) g += '<line class="wire--run" ' + line + ' opacity="' + (.75 * m).toFixed(2) + '"/>';
+          if (m < 1) dots += '<circle class="piece" cx="' + (250 + 600 * f) + '" cy="' + (y + (z - y) * f) + '" r="' + (8 * (1 - m)).toFixed(1) + '"/>';
         });
       });
+      g += dots;
       if (m > 0) {
-        a.forEach(function (y) { g += '<line class="wire--mcp" x1="250" y1="' + y + '" x2="' + (hx - 62) + '" y2="152" opacity="' + m.toFixed(2) + '"/>'; });
-        t.forEach(function (z) { g += '<line class="wire--mcp" x1="850" y1="' + z + '" x2="' + (hx + 62) + '" y2="152" opacity="' + m.toFixed(2) + '"/>'; });
-        g += '<g opacity="' + m.toFixed(2) + '"><rect class="hub" x="' + (hx - 62) + '" y="112" width="124" height="80" rx="16"/><text class="lite" x="' + hx + '" y="149" text-anchor="middle" font-size="24" font-weight="700">MCP</text><text class="lite" x="' + hx + '" y="174" text-anchor="middle" font-size="17">one language</text></g>';
+        a.forEach(function (y) { g += badge(250, y, m); });
+        t.forEach(function (z) { g += badge(790, z, m); });
       }
-      a.forEach(function (y, i) { g += '<rect class="app" x="20" y="' + (y - ha / 2) + '" width="230" height="' + ha + '" rx="10"/><text x="135" y="' + (y + 6) + '" text-anchor="middle" font-size="18" font-weight="700">' + A[i] + '</text>'; });
-      t.forEach(function (y, i) { g += '<rect class="tool" x="850" y="' + (y - ht / 2) + '" width="230" height="' + ht + '" rx="10"/><text x="965" y="' + (y + 6) + '" text-anchor="middle" font-size="18" font-weight="700">' + T[i] + '</text>'; });
+      a.forEach(function (y, i) { g += '<rect class="app" x="20" y="' + (y - ha / 2) + '" width="230" height="' + ha + '" rx="10"/><text x="135" y="' + (y + 6) + '" text-anchor="middle" font-size="19" font-weight="700">' + A[i] + '</text>'; });
+      t.forEach(function (y, i) { g += '<rect class="tool" x="850" y="' + (y - ht / 2) + '" width="230" height="' + ht + '" rx="10"/><text x="965" y="' + (y + 6) + '" text-anchor="middle" font-size="19" font-weight="700">' + T[i] + '</text>'; });
       $('pic').innerHTML = g;
     }, ms || 600);
     var x = apps * tools, p = apps + tools;
-    $('say').textContent = on ? apps + ' + ' + tools + ' = ' + p + ' pieces with MCP, one plug for each app and each tool. ' + (p < x ? 'Without it there are ' + x + '.' : 'Without it there are only ' + x + ', so here it does not pay.')
-      : apps + ' × ' + tools + ' = ' + x + ' connections. One more app adds ' + tools + ', one more tool adds ' + apps + '.';
+    $('key').innerHTML = on ? '<b>MCP</b> a piece that somebody writes <u></u> a direct connection' : '<i></i> a piece of code that somebody writes';
+    $('say').textContent = on ? apps + ' + ' + tools + ' = ' + p + ' pieces with MCP, one for each app and each system. '
+      + (p < x ? 'Without it: ' + x + '.' : p === x ? 'Without it: also ' + x + ', no difference.' : 'Without it: only ' + x + ', so here it does not pay.')
+      : apps + ' × ' + tools + ' = ' + x + (x === 1 ? ' piece of code.' : ' pieces of code, one for each pair.') + ' One more app adds ' + tools + ', one more system adds ' + apps + '.';
     $('a0').disabled = apps === 1; $('a1').disabled = apps === A.length; $('t0').disabled = tools === 1; $('t1').disabled = tools === T.length;
   }
   $('a0').onclick = function () { apps--; draw(1); }; $('a1').onclick = function () { apps++; draw(1); };

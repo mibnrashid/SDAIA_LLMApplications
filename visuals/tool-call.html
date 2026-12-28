@@ -39,10 +39,10 @@
     return [
       [0, 1, 'question', 'Is there a free seat in SWE 363?', 'The student writes to your app, not to the model.', 'q'],
       [1, 2, 'question + tools', 'user: Is there a free seat in SWE 363?\ntools: [{"name": "check_seats", "description": "The sections of one course with their times and the number of free seats right now.", "parameters": {"course": "string"}}]', 'Request 1. Your code adds the description of the tool. The model does not get the function.', 'q'],
-      [2, 1, 'slip', 'content: None\ntool_calls: [{"id": "call_7480398067816657297", "name": "check_seats", "arguments": "{\\"course\\":\\"SWE 363\\"}"}]', 'The model has no answer. It asks your code to run something.', 'q'],
+      [2, 1, 'tool call', 'content: None\ntool_calls: [{"id": "call_7480398067816657297", "name": "check_seats", "arguments": "{\\"course\\":\\"SWE 363\\"}"}]', 'The model has no answer. It asks your code to run something.', 'q'],
       [1, 3, 'check_seats("SWE 363")', 'result = check_seats(**arguments)', 'Only now something runs, on your computer. The model is not part of this step.', 'q'],
       [3, 1, bad ? 'error' : 'result', res, bad ? 'The function failed. It gives back a sentence and does not crash.' : 'The function gives back data. Nobody has explained it to the student yet.', bad ? 'bad' : 'res'],
-      [1, 2, bad ? 'all, with the error' : 'all, with the result', 'user: Is there a free seat in SWE 363?\nassistant: the slip, whole and unchanged\ntool: ' + res, 'Request 2. The model remembers nothing, so your code sends all three messages.', bad ? 'bad' : 'res'],
+      [1, 2, bad ? 'all, with the error' : 'all, with the result', 'user: Is there a free seat in SWE 363?\nassistant: the tool call, whole and unchanged\ntool: ' + res, 'Request 2. The model remembers nothing, so your code sends all three messages.', bad ? 'bad' : 'res'],
       [2, 1, 'answer', ans, bad ? 'The model read the error like any other text, and explains it.' : 'Now it writes text, because it has what it needs.', 'ok'],
       [1, 0, 'answer', ans, 'Two requests to the model and one function call. The student saw one answer.', 'ok']];
   }

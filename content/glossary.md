@@ -93,26 +93,42 @@ Faithfulness | The share of the statements in an answer that the chunks support.
 
 ## Day 3
 
-Tool | A function of your program that the model may ask for. | 3.15
-Tool call (the slip) | The model's reply when it wants a function to run: a name and the inputs, as text. Nothing has happened yet. | 3.20
-Tool description | The name, one sentence and the form of a tool. It is all the model knows about it. | 3.19
-Tool result | What the function gave back, sent to the model as one more message. | 3.21
-Schema (of a tool) | The form that says which inputs a tool takes and which values are allowed. | 3.35
-Read and write tools | A read tool only looks. A write tool changes something, so a person says yes first. | 3.43
-Human approval | The app shows exactly what will be done, and it is done only after a clear yes. | 3.44
-Workflow | A task with steps that you wrote down in code. The model does the language inside a step. | 3.51
-Chain | Steps one after the other, each with one job. | 3.52
-Route | A first small step decides which path a message takes. | 3.53
-Parallel | Steps that do not need each other run at the same time. | 3.55
-Agent | A model that uses tools in a loop and chooses the next step itself. | 3.63
-Step limit | The largest number of rounds an agent may take. | 3.67
-Trace | The list of all steps of one run: tool, input, result, tokens, time. | 3.73
-MCP (Model Context Protocol) | An agreement about how an app asks for tools and how a server offers them. | 3.84
-Host, client, server | The app the user sees, the part in it that talks MCP, and the program that offers the tools. | 3.84
-Resource | A piece of text or data that an MCP server offers under an address. | 3.85
-Several agents (multi-agent) | One agent gives parts of a task to others with their own window. Only short answers come back. | 3.97
-Skill | A folder with instructions that is opened only when a request needs it. | 3.100
-Framework | A ready-made library with the loop, the connections and a log. | 3.102
+False claim of action | The model says that it did something, and no system was changed. | False claims of action
+Tool | A function of your program that the model may ask for. | Tool calling (function calling)
+Tool calling (function calling) | The model replies with the name of a tool and its inputs, your code runs the function, and the result goes back to the model. | The four steps of a tool call
+Tool schema | What the model knows about a tool: name, description and the form of the inputs. | The tool schema
+Tool call | The reply in which the model asks for a tool: a name and the arguments, as text. Nothing has happened yet. | The tool call in the reply
+Tool result | What the function gave back, sent to the model as one more message. | Running the tool and sending the result
+Parallel tool calls | Several tool calls in one reply. | Parallel tool calls
+Tool choice | A setting: the model may call a tool, must call one, or must not. | Tool choice: auto, required, none
+Strict mode | The provider enforces the tool schema. Not every service does it. | The tool schema
+Error message for a model | A tool result that says what was wrong and what is possible now. | Error messages for a model
+Read tool and write tool | A read tool only looks. A write tool changes something outside, so a person says yes first. | Read tools and write tools
+Human approval (human in the loop) | The app shows exactly what will be done, and it is done only after a clear yes. | Human approval
+Idempotency | Doing it twice has the same effect as doing it once. | Idempotency: the same action twice
+Workflow | Your code decides the order of the steps. The model does the language inside a step. | Workflow and agent
+Prompt chaining | Fixed steps, one after the other. A gate is a check in code between two steps. | Prompt chaining
+Routing | A first small step sorts the message, and each kind has its own path. | Routing
+Parallelization | Several calls at the same time: different parts (sectioning) or the same question several times (voting). | Parallelization
+Orchestrator-workers | One call writes the list of parts, and other calls do one part each. | Orchestrator-workers
+Evaluator-optimizer | One call writes, another one checks, and the text goes back until it passes or the limit is reached. | Evaluator-optimizer
+Agent | A model that uses tools in a loop and chooses the next step itself. | Agent
+ReAct | The loop of an agent: reason, act, observe, and again. | The agent loop: ReAct
+Stopping rule | A rule that ends the loop: finished, step limit, token limit, or a repeated call. | Stopping rules
+Compounding error | A small chance of a mistake in each step becomes a large one for the whole run. | Compounding error
+Trace | The record of one run: for each step the tool, the input, the result, the tokens and the time. | Traces
+Planning | The model writes a list of steps first and then does them. | Planning
+Reflection (self-correction) | The model checks its own result and tries again. It needs information from outside to help. | Reflection (self-correction)
+Agentic RAG | Search is one of the tools, and the model decides when to use it. | Agentic RAG
+MCP (Model Context Protocol) | An open standard for how AI apps ask for tools and data. | The N × M problem
+Host, client, server | The app with the model, the part in it that talks to one server, and the program that offers the tools. | Host, client and server
+Resource | A text or data that an MCP server offers under an address. | Tools, resources and prompts
+Transport | The way the MCP messages travel: stdio on one computer, Streamable HTTP on the web. | Local and remote servers
+Tool poisoning | Instructions hidden in the description of a tool. | Tool poisoning
+Multi-agent system | Several agents share one task, usually each with its own window. | Multi-agent systems
+Supervisor and handoff | A supervisor calls other agents like tools. In a handoff, another agent takes over the conversation. | Supervisor and handoff
+Skill | A folder with instructions that is opened only when a request needs it. | Agent skills
+Framework | A ready-made package for the loop, the connections and the log. | Agent frameworks
 
 ## Day 4
 

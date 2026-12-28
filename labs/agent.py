@@ -124,7 +124,7 @@ def use_tool(tools, name, arguments):
 
 
 def run_agent(llm, question, tools, system=SYSTEM, max_steps=6, history=(), show=False, effort="medium"):
-    """Think, act, look, repeat. Stops when the model answers, repeats itself, or reaches the limit."""
+    """Reason, act, observe, repeat. Stops when the model answers, repeats itself, or reaches the limit."""
     menu = [llm.tool(t["run"], t["arguments"], name=name, description=t["description"]) for name, t in tools.items()]
     messages = [{"role": "system", "content": system}, *history, {"role": "user", "content": question}]
     steps, first, done = [], len(llm.usage.log), set()
@@ -143,7 +143,11 @@ def run_agent(llm, question, tools, system=SYSTEM, max_steps=6, history=(), show
             name, arguments = call.function.name, call.function.arguments
             result = use_tool(tools, name, arguments)
             messages.append(llm.tool_result(call, result))
-            steps.append(dict(tool=name, arguments=json.loads(arguments or "{}"), result=result))
+            try:
+                asked_for = json.loads(arguments or "{}")
+            except json.JSONDecodeError:                      # a tool call that was cut off is no valid JSON
+                asked_for = dict(text=arguments)
+            steps.append(dict(tool=name, arguments=asked_for, result=result))
             if show:
                 print(f"  {len(steps)}. {name}({arguments}) -> {json.dumps(result, ensure_ascii=False)[:160]}")
         asked = json.dumps([[c.function.name, c.function.arguments] for c in reply.tool_calls])

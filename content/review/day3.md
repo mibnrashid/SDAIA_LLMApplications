@@ -59,3 +59,19 @@ Repaired in the pass:
 | 3.77 | Two sentences cut at the edge | Two lines each |
 | 3.102 | A table "They save you / They hide from you" with general words | Our own one-line call beside the four requests that went out for it |
 | All worked slides | The digits of course codes (SWE 363, D-001) were coloured like results | Repaired in the builder for all days |
+
+---
+
+# Day 3 · rework of 28 December 2026
+
+A new deck: 117 slides, 70 core. The numbers above belong to the old deck. One round with three fresh readers who looked at every slide as an image. Their full notes are in `day3-student-1.md`, `day3-teacher-1.md` and `day3-engineer-1.md`.
+
+| Reader | Found | Done |
+|---|---|---|
+| Student, screen only | 98 clear, 12 hard, 7 where the words are known and the idea is not. Most of them in the code of tool calling and MCP | Step numbers and three "doors" beside the code, `await` and `async with` explained, a picture for supervisor and handoff, petition, log, session and open standard explained |
+| Teacher | The afternoon needed 1.5 times its minutes | 20 slides moved to `[DEEPER]`, Lab 3B is Parts 1 to 4 in class, a new clock in `teacher_notes/day3.md` |
+| Teacher | 3.79 said the opposite of our own test | New text: new information can help and is no guarantee |
+| Engineer | 8 errors, the worst in the MCP server: a returned error is not marked as an error | `raise ToolError`, the search words of the right run on 3.81, a new calculation on 3.53, the limits on 3.70 and 3.78, "the address that we use" for strict mode |
+| Engineer | Results of 3.36 and 3.37 had no record | Run again, 12 runs: 0 of 4, 0 of 4 and 4 of 4. In `content/lab-results.md` |
+
+**Not done:** no class has seen this deck, so the minutes are an estimate. The lab server of 3B still returns a dictionary with the word error, and the notes of 3.93 say so.

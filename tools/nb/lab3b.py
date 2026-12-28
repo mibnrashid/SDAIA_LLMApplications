@@ -52,7 +52,7 @@ def get_exam_rules() -> dict:
 
 CELLS = [
     how_to_use('3B', 'The same tools with MCP',
-               'You move the tools out of the notebook into a small server, call them without any model, give them to the agent, and compare the agent with a fixed workflow.', 3, 45),
+               'You move the tools out of the notebook into a small server, call them without any model, give them to the agent, and compare the agent with a fixed workflow.', 3, 'In class: Parts 1 to 4, about 30 minutes. Part 5 is for tonight.'),
     switch(' "mcp>=2"'),
     files(*RULES, 'data/kfupm/courses.json', 'data/kfupm/students.json', 'data/kfupm/golden_questions.jsonl', 'labs/saved/rule_vectors.json',
           'labs/saved/question_vectors.json', 'labs/rules.py', 'labs/agent.py', more='''

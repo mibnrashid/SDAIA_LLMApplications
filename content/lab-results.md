@@ -204,6 +204,9 @@ With few orders the semantic search makes no mistake. With many similar numbers 
 | Plan first (a form with at most five steps), then the agent with this plan, GPA question | 2 of 8 complete, 2 of 8 reached the limit of 6 steps, 9,110 tokens in on average. Without a plan: 4 of 8, 6,916 tokens |
 | One more line, "Try every possible combination of grades before you answer." | 2 of 4 complete, 8,709 tokens in on average |
 | Evaluator-optimizer with a real loop: write a petition, check "is there a reason, promise or fact that the student did not say?", repair | 5 letters: 1 passed at once, 4 passed after one repair. 2 or 4 requests |
+| "Any seats in Intro to AI?", the seat tool answers a wrong code with only `KeyError`, limit 6, 4 tries | found the course in 0 of 4. It guessed ICS 384, 381, 485, 383 ... until the limit |
+| The same, the tool answers "did you mean ..." with the most similar code, 4 tries | 0 of 4. It kept guessing ICS codes |
+| The same, the tool lists all courses with their titles, 4 tries | 4 of 4, in 3 or 4 requests. (The left side of 3.36 and the picture of 3.37 are runs of 27 December, and only the slide keeps them) |
 | Three checks of one letter, 7 runs with a warm connection | one after the other 1.22 s, together 0.49 s on average |
 
 **The petition desk, a fair comparison.** Both get the same sentence: "I need COE 292 to stay on my plan. Is there a seat? If it is full, tell me the rule and prepare the petition." The workflow first reads the course and the reason with a form.

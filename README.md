@@ -6,7 +6,7 @@ A five-day course designed and taught by **Musa Ibn Rashid** at SDAIA Academy, 2
 |---|---|
 | 1 | Talk to the model: choosing a model, prompts, typed output |
 | 2 | Give it knowledge: context, memory, search, answers with sources |
-| 3 | Give it hands: tools, workflows, agents, MCP |
+| 3 | Give it tools: tools, workflows, agents, MCP |
 | 4 | Prove it, protect it, ship it: tests, attacks and defences, cost, a running app |
 | 5 | Show it: exam, project presentations |
 

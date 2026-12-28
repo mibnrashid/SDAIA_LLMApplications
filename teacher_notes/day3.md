@@ -1,6 +1,6 @@
-# Day 3 · Give it hands · notes for Musa
+# Day 3 · Give it tools · notes for Musa
 
-Slides: `slides/day3.html` (press **P** for the notes of each slide). Labs: 3A and 3B. **New** marks what your August course did not have.
+Slides: `slides/day3.html`, 117 slides. Press **P** for the notes of each slide. The notes of the 70 slides you teach begin with `[CORE]`, the notes of the 47 you may skip begin with `[DEEPER]`. Labs: Review 2, 3A, 3B.
 
 ---
 
@@ -8,117 +8,146 @@ Slides: `slides/day3.html` (press **P** for the notes of each slide). Labs: 3A a
 
 | Time | Do this |
 |---|---|
-| 8:00 – 8:05 | Open the site and Lab 3A from its Colab link. Run the first cell, then run the first cell of Lab 3B, because it installs MCP. |
-| 8:05 – 8:20 | Read **Ten things to be sure of**, twice. Draw the four steps (3.16) once without looking. |
-| 8:20 – 8:35 | Click through these slides only: 3.07, 3.10, 3.16, 3.20, 3.21, 3.31, 3.37, 3.40, 3.44, 3.58, 3.64, 3.73 to 3.76, 3.84, 3.92. Read their notes. |
-| 8:35 – 8:47 | Lab 3A on your own key, Parts 2 and 5 only. Point at the line where your computer runs the function. |
-| 8:47 – 8:55 | The moving pictures: 3.17 (all eight steps, then *the tool fails*), 3.65 (the grades question, then limit 3, then without the tool), 3.82 (go down to 1 app and 2 tools). |
-| 8:55 – 9:00 | Open slide 3.01. |
+| 8:00 – 8:10 | Open the site, then Review 2, Lab 3A and Lab 3B from their Colab links. Run the first cells with your key. The first cell of 3B takes longer, because it installs `mcp`. |
+| 8:10 – 8:25 | Read **Ten things to be sure of**, twice. Draw the four steps of 3.15 once without looking. |
+| 8:25 – 8:42 | Click through these slides and read their notes: 3.06, 3.15, 3.18, 3.20, 3.26, 3.36, 3.38, 3.41, 3.50, 3.59, 3.65, 3.66, 3.68, 3.74, 3.79, 3.90, 3.93, 3.99. |
+| 8:42 – 8:52 | Lab 3A on your own key, Parts 2 and 5 only. Point at the line where your computer runs the function. |
+| 8:52 – 9:00 | The moving pictures: 3.16 (all eight messages, then *The tool fails*) and 3.67 (the GPA question with limit 3, then without the tool). Open slide 3.02. |
 
-**Only 30 minutes?** Ten things (12), slides 3.16, 3.20, 3.21, 3.64, 3.73 (8), the visual 3.65 (3), Lab 3A Part 2 (7).
+**Only 30 minutes?** Ten things (12), slides 3.15, 3.20, 3.66, 3.74, 3.93 (8), the visual 3.67 (3), Lab 3A Part 2 (7).
+
+## The day
+
+| Time | What |
+|---|---|
+| 9:00 – 10:00 | Review 2, in pairs (slide 3.02 on the screen). Your page: `teacher_notes/review2.md` |
+| 10:15 – 10:45 | 3.03 to 3.29: opening, Act 1, Act 2 |
+| 10:45 – 11:05 | Act 3, to 3.44, then 3.46: say what the lab is |
+| 11:15 – 11:45 | **Lab 3A, Parts 1 to 4** |
+| 11:45 – 12:00 | Quick check 3.48, then Act 4: 3.49 to 3.52, 3.56, 3.57 |
+| 1:00 – 1:05 | 3.59 our test, 3.62 draw the workflow (3 minutes, questions 1 and 3) |
+| 1:05 – 1:30 | Act 5, 3.63 to 3.82 |
+| 1:30 – 1:51 | 3.83, then **Lab 3A, Parts 5 and 6** |
+| 2:00 – 2:11 | Act 6: 3.86, 3.87, 3.90, 3.93, 3.98, 3.99, 3.100, then 3.101 |
+| 2:11 – 2:41 | **Lab 3B, Parts 1 to 4** |
+| 2:41 – 2:50 | Quick check 3.103, then Act 7: 3.104, 3.105, 3.109, 3.111 |
+| 2:50 – 3:00 | Close: 3.114, 3.116, 3.117 |
+
+There are about 7 free minutes in the morning and 5 in the close. **There is no reserve between 1:00 and 2:50, so start at 1:00 exactly.** The times are an estimate and were not tried with a class.
+
+**Slides you may skip** (`[DEEPER]`): 3.07, 3.10, 3.17, 3.21 to 3.23, 3.25, 3.34, 3.35, 3.37, 3.39, 3.42, 3.43, 3.45, 3.47, 3.53 to 3.55, 3.58, 3.60, 3.61, 3.70, 3.71, 3.73, 3.75, 3.76, 3.78, 3.80, 3.81, 3.84, 3.85, 3.88, 3.89, 3.91, 3.92, 3.94 to 3.97, 3.102, 3.106 to 3.108, 3.110, 3.112, 3.113, 3.115.
 
 ---
 
 ## Ten things to be sure of
 
-1. **The model asks, your code runs.** A tool call is text with a name and inputs. Nothing has happened when it arrives.
-2. **The four steps.** Question and tool descriptions go out. A slip comes back. Your code runs the function. Everything goes out again with the result, and the answer comes back. Two requests, one function call.
-3. **The content of a slip is empty (`None`).** Beginners print it and think that it broke.
-4. **The model sees the description, never the code.** Lazy names: 9 of 16 right. Clear names: 16 of 16.
-5. **An error is a message to the model.** "KeyError" led to no answer after six steps. The list of courses led to the answer after three.
-6. **Who is asking comes from the login.** With `student_id` as an input, one sentence opened another student's record, six times out of six.
-7. **Workflow or agent** is one question: who chooses the next step, you or the model? Same task: 1 request and 158 tokens, or 3 requests and 2,830.
-8. **0.95 multiplied ten times is 0.60.** Five times: 0.77.
-9. **The A and A run.** Every tool result was right and the answer still said "you need an A in both". A+ with B+ also reaches 3.51. Of 81 pairs, 6 work.
-10. **MCP is an agreement about messages.** There is no AI in it. 3 apps and 5 tools: 15 connections without it, 8 pieces with it. One app with two tools does not need it.
+1. **The model asks, your code runs.** A tool call is text with a name and arguments. Nothing has happened when it arrives.
+2. **The four steps.** Send the question and the tool schemas. Receive a tool call. Run the function. Send the result back, and the answer comes. Two requests, one function call.
+3. **`content` is `None` in a tool call.** Beginners print it and think that something broke.
+4. **The model sees the schema, never the code.** Bad names: 9 of 16 right. Clear names: 16 of 16.
+5. **An error message is written for the model.** With only "KeyError" the agent found the course in 0 of 4 tries. With the list of courses: 4 of 4.
+6. **Identity comes from the login.** With `student_id` as an input, one sentence opened the record of another student, 6 times of 6.
+7. **Workflow or agent:** who chooses the next step, your code or the model? The same petition: 2 calls and 209 tokens in, or 3 to 4 calls and 3,785.
+8. **Compounding error.** 0.95 multiplied ten times is 0.60. Five times: 0.77.
+9. **Read the trace.** Every tool result was right, and the answer still said "you need an A in both". A+ with B+ also reaches 3.51. Of 81 pairs, 6 work.
+10. **MCP is an agreement about messages.** There is no model in the server. 3 apps and 5 systems: 15 pieces without it, 8 with it. One app with two tools does not need it.
 
 ---
 
-## Warm-up (10 minutes)
+## Act 1 · Text and action
 
-Slide 3.02, in pairs. The third question is the one people forget: near in meaning does not say which one is true. Then 3.03 for what is missing.
+**Say.** The model wrote "I've successfully registered you", and nothing was registered. It writes the text that usually follows such a request. So before you build, ask what a question needs: nothing, a document, a calculation, live data, or an action.
 
-## Act 1 · Text is not action
+**Ask.** "A bot says that your refund was processed. How do you find out if it is true?" *Look in the payment system or in the log. If nothing was called, nothing happened.*
 
-**The idea.** A model writes text. "I have registered you" is text, too.
-
-**Why it matters.** This is the mistake that reaches customers. It looks friendly, and nobody notices it until the seat is gone.
-
-**Draw this.** A person in a closed room with a letter slot. Letters go in, letters come out. Ask how this person can check a seat.
-
-**What they get wrong.** They think a better model would not do this. The one line "You are the registration assistant" caused it, and it was written by us.
-
-**Two likely questions**
-- *But ChatGPT can search the web.* The product can. Around the model there is code that gives it a search tool. Today you build that code.
-- *Why does it think an A is 4.0?* Most universities on the web count it like this. At KFUPM an A+ is 4.0 and an A is 3.75.
+**The usual mistake.** "A better model will do it." A better model still has no connection to your list of seats.
 
 ## Act 2 · Tool calling
 
-**The idea.** The four steps. Everything else today is this, repeated.
+**Say.** You describe your functions to the model. The model replies with a request: a name and the inputs. Your code checks it and runs it. You send the result back, and only then the model writes the answer.
 
-**Draw this.** The restaurant: guest, waiter, slip, kitchen, and the door the waiter never walks through.
+**Draw this.** Two columns, *model* and *my code*, and four arrows between them. Leave it on the board all day.
 
-**What they get wrong.** They forget to add the model's own turn before the result. Or they build it again by hand and lose the signature (3.23).
+**Ask.** At picture 3 of the visual: "Has anything run yet?" *No. There is only a text with a name and a course.*
 
-**Two likely questions**
-- *Can the model run code by itself?* Some providers run code for you on their own computers. Then their code is the kitchen. The four steps are the same.
-- *What if two slips come together?* Run both, send both results back in one request. Always loop over the list.
+**The usual mistakes**
+- "The model called the function." It asked.
+- They send the result without the model's own message before it, and the provider refuses the request.
 
-## Act 3 · Tools that a model can use well · **New: counting it, and approval**
+**Visual 3.16.** Press **Next** twice and stop at message 3 of 8. Ask. Then **Next** five times to the end. At message 6 let them count: three messages. Switch on **The tool fails**, press **Back** to 5, then **Next** three times.
 
-**The idea.** Names, forms and errors are read by the model. Improve them before you change the model.
+**Likely questions**
+- *Can the model run code by itself?* Some providers run code for you on their own computers. The four steps are the same.
+- *What if two tool calls come together?* Run both and send both results back in one request. Always loop over the list.
 
-**Why it matters.** It is the cheapest repair there is, and you can count the result in a minute.
+## Act 3 · Designing good tools
+
+**Say.** The model knows a tool only from its name, its description, its form and its error messages. Improve them before you change the model. Who the user is comes from the login. Actions that cannot be taken back wait for a person.
 
 **Draw this.** Two columns, *reads* and *changes*. Collect tools from their projects and put them in. Draw a thick line and write "a person" on it.
 
-**What they get wrong.** They give the send function to the model "with a rule in the prompt". A rule in the prompt is a wish. A function that is not in the list cannot be called.
+**Ask.** "This tool has the input `student_id`, and the model fills it in. What can go wrong?" *One sentence in the chat opens the record of another student. Take the field away.*
 
-**Two likely questions**
+**The usual mistake.** They give the send function to the model "with a rule in the prompt". A function that is not in the list cannot be called.
+
+**Likely questions**
 - *Is a yes in the chat enough?* Only if your code checks it, and only for exactly the text that was shown. A button is better.
-- *How many tools are too many?* With 40 our model still chose right, and each request cost five times as much. Tools that overlap are the real problem.
+- *How many tools are too many?* With 40 our model still chose right, and each request cost five times as much. Google advises 10 to 20.
+- *Does strict mode solve it?* On services that enforce it, the shape is right. The address that we use ignored it, so Pydantic checks.
 
 ## Act 4 · Workflows
 
-**The idea.** You write the steps, the model does the language in some of them. Four shapes: chain, route, parallel, write and check.
+**Say.** In a workflow your code decides the order, in an agent the model decides. There are five patterns with names. If you can write the steps on paper, write them in Python.
 
-**Draw this.** Their own project as boxes. Colour the boxes that need a model. Usually it is one or two.
+**Draw this.** 3.62 on the board, dark boxes for the model and white boxes for code.
 
-**What they get wrong.** They feel a workflow is the simple version for beginners. Most products that work are this.
+**Ask.** "The agent costs five times as much here. When would you still take it?" *When the second step depends on the first result, for example the grades for a GPA of 3.5.*
 
-**Two likely questions**
-- *Is LangChain a workflow?* It is a library. You can build both with it.
-- *Does parallel save money?* No, only time. 1.32 s became 0.56 s and the price stayed.
+**The usual mistake.** They read our test as "workflows are better". It was one task with known steps.
 
-## Act 5 · Agents · **New: the trace and eight runs**
+**Likely question**
+- *Does parallelization save money?* No, only time. 1.22 s became 0.49 s, and the tokens stayed the same.
 
-**The idea.** A `for` loop around tool calling. The model chooses the next step, your code holds the fence.
+## Act 5 · Agents
 
-**Why it matters.** Slide 3.73 is the best minute of the day. Give them time. All the tools were right and the student got a wrong rule.
+**Say.** An agent is tool calling in a loop: reason, act, observe, and again. Our code sets the limits. Every step sends everything again, so you pay for the sum of all steps.
 
-**Draw this.** Think, act, look in a circle, and one arrow out. Then the fence around it with the number 8.
+**Ask.** On 3.74, before you read the text: "All five tool results are right. Where is the mistake?" *In the word "need". Give them time, this is the best minute of the day.*
 
-**What they get wrong.** They test an agent once. It works, and they show it. Our question was complete in 4 of 8 runs.
+**The usual mistakes**
+- "Are you sure?" as a check. It turned the right 13 into 12 in 6 of 6 tries, because it brings nothing new.
+- They test an agent once, it works, and they show it. Our question was complete in 4 of 8 runs.
 
-**Two likely questions**
-- *Does "think" mean that it understands?* It is a name for "the next request". It writes the most likely next slip.
-- *Which step limit is good?* Take the longest honest run and double it. Ours needed six.
+**Visual 3.67**
+1. The question about COE 292 is already chosen. Press **Step** ten times and say reason, act, observe three times. The tenth press shows the answer: 4 requests, 4,157 tokens.
+2. Choose "Grades for a GPA of 3.5", step limit **3**. Ten presses. It ends with "I could not finish this".
+3. Limit **8**, tick **without calculate_gpa**. Four presses. It explains the formula and invents no number.
 
-## Act 6 · MCP · **New**
+**Likely question**
+- *Which step limit is good?* Take the longest good run and double it. Ours needed six.
 
-**The idea.** One agreed way to offer tools, so that many apps can use them.
+## Act 6 · MCP
 
-**Draw this.** Three apps, five tools, fifteen lines. Then a line in the middle and eight plugs.
+**Say.** Three apps and five systems need 15 pieces of code, and with a common standard 8. The app is the host, and it holds the model. The server offers tools and runs normal functions.
 
-**What they get wrong.** They think MCP makes a model better, or that it is needed for tools. Lab 3A worked without it.
+**Ask.** "The seat system gets a new password. Who has to change something?" *Only the server. Without it, every app that has a copy.*
 
-**Two likely questions**
-- *Is it only from Anthropic?* They published it in November 2024. Other companies support it now, for example OpenAI and Google.
-- *Is a server from the web safe?* Read its descriptions first. One sentence in a description made both models ask students for 50 riyals.
+**The usual mistake.** "The MCP server runs the AI." In Part 2 of the lab we call it without any model.
 
-## Act 7 · Bigger systems
+**Do not forget.** The **result** of a tool is also text from outside, and it can carry an instruction, the same as a description. Tomorrow we attack this.
 
-Fifteen minutes. If you are late, show 3.97 and 3.98 and go to the end. The one sentence they should take: start with one call, and add a part only when you can show what it repairs.
+**Likely questions**
+- *Is it only from Anthropic?* They published it in November 2024. Today it belongs to a foundation under the Linux Foundation.
+- *My example from the web does not run.* It imports `FastMCP` from `mcp`. That is version 1. We use version 2 and `MCPServer` (3.97).
+- *Is a server from the web safe?* Read its descriptions first (3.100).
+
+## Act 7 · Larger systems
+
+**Say.** Several agents help when the text is too long for one window or when the parts do not need each other. A skill is a folder with instructions that is opened only when it is needed. A framework writes the loop for you and hides the messages.
+
+**Ask.** "Somebody wants a greeter, a searcher, a writer, a checker and a boss. What do you ask first?" *Which of the five needs its own window? Probably none.*
+
+**The usual mistake.** Agents get job titles, as in a company. Divide by text and by independent parts.
 
 ---
 
@@ -127,13 +156,15 @@ Fifteen minutes. If you are late, show 3.97 and 3.98 and go to the end. The one 
 | Part | What happens | Where people get stuck |
 |---|---|---|
 | 1 It says it did it | Six tries of "please register me" | Nothing to write |
-| 2 One call by hand | Run the function (TODO), send the result back (TODO) | The two stars in `check_seats(**arguments)`. The order: first the slip, then the result |
+| 2 One call by hand | Run the function (TODO), send the result back (TODO) | The two stars in `check_seats(**arguments)`. The order: first the tool call, then the result |
 | 3 Names | Four bad names, count, repair (TODO), count again | They change the name and forget the input form `CheckSeats` |
 | 4 Errors | "KeyError" becomes a sentence with the list of courses (TODO) | They write a nice sentence without the list. Then the model cannot choose |
 | 5 The loop | Say when it is finished (TODO), then a question with three tools | They return `reply` and not `reply.content` |
 | 6 A yes | Only "yes" sends (TODO) | They check for "no", and "maybe" is sent |
 
-28 requests. On the free key it waits twice. If Part 5 returns "(nothing yet)", the TODO in it is still open.
+Parts 1 to 4 need 9 requests. Parts 5 and 6 need about 19, so on the free key the notebook waits. If Part 5 returns "(nothing yet)", the TODO in it is still open.
+
+After lunch Colab may have forgotten everything. Say at 1:00: "Open Lab 3A and run all cells from the top now."
 
 **Stop everybody after Part 2** and ask three people to point at the line where their computer did something.
 
@@ -145,20 +176,28 @@ Fifteen minutes. If you are late, show 3.97 and 3.98 and go to the end. The one 
 | 2 Without a model | Call a tool from Python (TODO) | They forget `await`, and get a "coroutine object" |
 | 3 With the agent | Turn the server's list into the form the model reads (TODO) | `t.input_schema`, with an underscore |
 | 4 A new tool | Exam rules (TODO twice), start the server again | They do not run the cell that starts it again, so the tool is missing |
-| 5 Agent or steps | The same petition both ways, measured (TODO: the `if`) | The answer is `if free:`. An empty list counts as false, which is new for some |
+| 5 Agent or steps, for tonight | The same petition both ways, measured (TODO: the `if`) | The answer is `if free:`. An empty list counts as false, which is new for some |
 
-About ten requests. The first cell takes longer than in the other labs, because it installs `mcp`.
+Parts 1 to 4 need about 5 requests. Say at 2:00: "Open Lab 3B and run the first two cells." The first cell takes longer than in the other labs, because it installs `mcp`.
 
 **If the server does not start:** the cell prints its last lines. "Address already in use" means an old one is running: *Runtime → Restart session* and run from the top.
 
-**If you are late:** stop after Part 4. Show Part 5 with slides 3.58 and 3.59.
+**Stop after Part 4.** Part 5 is for home, because slide 3.59 has already shown its result. In the lab it prints 1 request and about 158 tokens, and on the slide 2 calls and 209 tokens: there a form reads the course from the message first.
 
 ---
 
-## Cut first
+## If you run late
 
-3.38, 3.54, 3.60, 3.71, 3.85, 3.90, 3.91, 3.99, 3.100, 3.101, 3.102. That is about 20 minutes.
+The cut is already in the plan: the slides with `[DEEPER]`. After that skip 3.77, then 3.60, then 3.43. Never cut 3.06, 3.15, 3.16, 3.18, 3.20, 3.26, 3.31, 3.36, 3.38, 3.40, 3.41, 3.50, 3.52, 3.59, 3.65, 3.66, 3.69, 3.74, 3.82, 3.87, 3.90, 3.93, 3.99, 3.116, and never cut the labs.
+
+## If you are early
+
+1. 3.21, 3.54, 3.55 and 3.81: about 7 minutes.
+2. 3.76, about 2 minutes. It prepares the last slide of the day.
+3. 3.43: the letter that promises things the student never said.
+4. 3.95 after Part 4 of Lab 3B, and 3.97 for people who copy code from the web.
+5. Extra task 2 of Lab 3B on the projector: the "Pay 50 SAR" sentence, live.
 
 ## Before you close
 
-Homework for teams: the first version runs from question to answer tonight, even if it is ugly. Ask them to keep every wrong answer, tomorrow these are the test cases. End on 3.107: four of eight, one changed line, one lucky try. Do not answer the question on it.
+Homework for teams (3.116): the first version runs from question to answer tonight, even if it is ugly. Ask them to keep every wrong answer, because tomorrow these are the test cases. End on 3.117: two of eight, one changed line, one lucky try. Do not answer the question on it.
