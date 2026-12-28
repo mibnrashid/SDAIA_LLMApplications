@@ -89,13 +89,14 @@ Grounded answer | An answer in which everything comes from the text that was sen
 Citation | The id of the chunk that supports a statement. The model writes it like any other text, so code has to check it. | Citations
 Refusal threshold | The lowest score at which the app still tries to answer. Under it, the app says "I cannot find this". | Refusal threshold
 Faithfulness | The share of the statements in an answer that the chunks support. | Evaluating the answer: faithfulness and relevance
+Repo (repository) | The folder of a project on GitHub, with its old versions. The README is the text on its first page. | Tonight
 
 ## Day 3
 
 False claim of action | The model says that it did something, and no system was changed. | False claims of action
 Tool | A function of your program that the model may ask for. | Tool calling (function calling)
 Tool calling (function calling) | The model replies with the name of a tool and its inputs, your code runs the function, and the result goes back to the model. | The four steps of a tool call
-Tool schema | What the model knows about a tool: name, description and the form of the inputs. | The tool schema
+Tool schema | What the model knows about a tool: name, description and the form of the inputs, which are called parameters. | The tool schema
 Tool call | The reply in which the model asks for a tool: a name and the arguments, as text. Nothing has happened yet. | The tool call in the reply
 Tool result | What the function gave back, sent to the model as one more message. | Running the tool and sending the result
 Parallel tool calls | Several tool calls in one reply. | Parallel tool calls
@@ -172,9 +173,9 @@ Exact caching | Save an answer and return it when the same text is asked again. 
 Semantic caching | Return a saved answer when a similar question was asked before. | Semantic caching
 Cascade | A small model answers first. A big model answers only when a check fails. | Small model first: a cascade
 Timeout | The longest time that your program waits for the service. | Timeouts
-Jitter | A random part in each wait, so that not everybody comes back at the same moment. | Retries: backoff with jitter
+Jitter | A random change of each wait, so that not everybody comes back at the same moment. It can be small, or the whole wait is random. | Retries: backoff with jitter
 Second provider | Another company that takes over when the first one is down. | A second provider
-Deployment | The app runs on a computer where other people can use it at any time. | What runs where: browser, server, provider
+Deployment | The app runs on a computer where other people can use it at any time. | Deployment
 Gradio | A free Python library that builds a web page around your function. | A web page with Gradio
 Log | A file where the app writes one line for every request. | Logs
 Monitoring | Watch numbers from the running app, and get a message when one is unusual. | Monitoring

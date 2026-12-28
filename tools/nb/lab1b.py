@@ -166,7 +166,7 @@ for id, got in saved["runs"]["better description"].items():
     wrong = [f"{f}: {got[f]} (right: {messages[id][f]})" for f in FIELDS if got and got[f] != messages[id][f]]
     if wrong:
         print("-", messages[id]["text"], "->", ", ".join(wrong))'''),
-    md('''Keep `StudentRequest` in mind. On Tuesday the same form decides which tool the assistant uses.
+    md('''Keep `StudentRequest` in mind. On Tuesday the same form decides which path a message takes.
 
 ## What did this lab use?'''),
     code('''print(llm.usage)'''),

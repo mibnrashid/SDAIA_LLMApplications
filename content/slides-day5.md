@@ -35,7 +35,7 @@ Notes: From now until lunch the teams work and you walk. Plan about ten minutes 
 ### 5.06 · Project grading: 60 points
 Type: diagram
 Screen: fig:sixty · Say yes to a line only if you can open the file and point at it
-Notes: Leave this slide on the screen while the teams work. Each team goes through the five lines and marks what is missing. Point at the two green numbers: knowledge or tools, and evaluation, together are half of the project. When you visit a team, ask them to open the file for one line of your choice. If they start to explain and nothing opens, that line is not done yet.
+Notes: Leave this slide on the screen while the teams work. Typed output is the structured output of Sunday, the form that your code reads. Each team goes through the five lines and marks what is missing. Point at the two green numbers: knowledge or tools, and evaluation, together are half of the project. When you visit a team, ask them to open the file for one line of your choice. If they start to explain and nothing opens, that line is not done yet.
 
 ### 5.07 · What to finish first
 Type: table
@@ -46,7 +46,7 @@ Notes: The order is on purpose. A notebook that stops in the middle costs points
 Type: diagram
 Screen: fig:readme · Our adviser, as if it were a project · Every number can be found in a saved run
 Demo: yes
-Notes: This is what a full mark for repository and honesty looks like, written for our own adviser. Read the line with the third version: it made the answers friendlier, five answers of 30 had no clear no, and it is still in the table. Then the attack: it says what worked against us. A reader trusts the good numbers because the bad ones are there too. Yours can be shorter.
+Notes: This is what a full mark for repository and honesty looks like, written for our own adviser. In version 2 we changed the prompt and the search together, so we do not know which one helped. Say that in a README too. Read the line with the third version: it made the answers friendlier, five answers of 30 had no clear no, and it is still in the table. Then the attack: it says what worked against us. A reader trusts the good numbers because the bad ones are there too. Yours can be shorter.
 
 ### 5.09 · What breaks a live demo
 Type: table
@@ -111,7 +111,7 @@ Notes: Six real answers of the same small model. The first pair is from Sunday e
 ### 5.20 · Summary of the week
 Type: table
 Screen: Day · What went wrong · What we added · What we counted | Sunday · every reply had another shape · a clear prompt and a form · 26, then 30 of 30 messages sorted right | Monday · 12 credits, an old rule · search, and a source · 16, then 20 of 20 rules found | Tuesday · "successfully registered" · tools that your code runs · 9, then 16 of 16 right tools | Wednesday · it worked once · 56 test cases · 160, then 164 of 168 answers right | Today · nobody else has tried your app · your demo and your test · your own number
-Notes: Cover the last column and let the room say what each number was. On Sunday 30 were the messages that we sorted, before and after we wrote the prompt again. 20 were the questions for the search in Lab 2A. 16 were the tool choices, before and after we changed the names. 168 were the 56 test cases, three runs each, with the first prompt and with the clear prompt. For the last line let each team shout its own number from its own test. Those are the ones that count today.
+Notes: Cover the last column and let the room say what each number was. On Sunday 30 were the messages that we sorted, before and after we wrote the prompt again. 20 were the questions for the search in Lab 2A. 16 were the tool choices, before and after we changed the names. 168 were the 56 test cases, three runs each, with the first version and with the clear version of the app. The clear version had a longer prompt and three rules from the search in place of one. For the last line let each team shout its own number from its own test. Those are the ones that count today.
 
 ### 5.21 · What stays true, and what to look up again
 Type: compare

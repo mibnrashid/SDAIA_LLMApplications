@@ -24,7 +24,7 @@ The order and the rules are in `content/rework.md` (only on this laptop). Work h
 - [x] Stage 5 · Day 3 slides (117 slides, 70 core, one review round), review lab 2
 - [x] Stage 6 · Day 4 slides (125 slides, 64 core, one review round), review lab 3
 - [x] Stage 7 · Exam, post-test, glossary, resources, Day 5
-- [ ] Stage 8 · Read everything once more
+- [x] Stage 8 · Read everything once more. The reading across the days is in `content/review/whole-course-2.md`: 32 points, all repaired
 
 ### Decisions
 
