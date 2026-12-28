@@ -143,7 +143,7 @@ The morning is full. If you are at 2.40 later than 11:10, teach only the core sl
 
 **The idea.** Answer only from the chunks, name them, let code check the ids, and say "I cannot find this" when nothing fits. Remove old rules first.
 
-**Draw this.** The five checks of 2.113 with four times "yes" and one "no".
+**Draw this.** The four checks of 2.113 with four times "yes", and below them the question that nobody asked: is the rule still valid?
 
 **The usual mistake.** They try to repair the old rule with a better prompt. With three chunks the new rule was not in the prompt at all.
 

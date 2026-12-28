@@ -61,7 +61,7 @@ def old():
     return cols(stack(chat([('user', 'What is the minimum load?'), ('model', 'A student in good standing registers for at least [[12]] credit hours in a regular semester.')]),
                       panel('citation: load-bulletin.1, the old page', '... registers for at least {{12}} credit hours in a regular semester.', 'warn'),
                       panel('load-registrar.1, the rule today', 'Every undergraduate must register for at least {{13}} credit hours each term.', 'good')),
-                table([['Our checks', ''], ['The search found a rule', '{{yes}}'], ['The score is over the threshold', '{{yes}}'], ['We sent the cited chunk', '{{yes}}'], ['The chunk says 12', '{{yes}}'], ['The rule is still valid', '[[no]]']]), widths='1.25fr 1fr')
+                table([['Our checks', ''], ['The search found a rule', '{{yes}}'], ['The score is over the threshold', '{{yes}}'], ['We sent the cited chunk', '{{yes}}'], ['The chunk says 12', '{{yes}}'], ['Not checked: is it still valid?', '[[no]]']]), widths='1.25fr 1fr')
 
 
 @fig('d2a7-three-six', wide=True)

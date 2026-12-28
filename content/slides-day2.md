@@ -12,7 +12,7 @@ Notes: [CORE] Good morning. Yesterday the model learned to answer in a shape our
 
 ### 2.02 · Review 1: build a small app
 Type: activity
-Screen: Review 1 · In pairs, until about 10:00 · You build the assistant of a small café: a chat that remembers, an order as data, a bill in Python, an order screen · One types, the other reads the toolbox. Swap at every part · Try it without ChatGPT, Claude or Gemini
+Screen: Review 1 · In pairs, until about 10:00 · You build the assistant of a small café: a chat that remembers, an order as data, a bill in Python, an order screen · One types, the other reads the toolbox. Swap at every part · Write the code yourselves, without help from ChatGPT, Claude or Gemini
 Notes: [CORE] Say it in one minute and then let them work. Yesterday you saw the pieces one at a time, and today you put them together. The toolbox in each part shows the command with another example, so read it first and then change it. The page with the times and the usual problems is `teacher_notes/review1.md`. At 9:30 everyone should be in Part 3. For the last five minutes, show Part 5 from the solved notebook.
 
 ### 2.03 · Today: knowledge for the app
@@ -64,7 +64,7 @@ Notes: [CORE] The second idea: do not throw the old turns away, make them short.
 
 ### 2.12 · Summary memory: changes of meaning
 Type: diagram
-Screen: fig:summaries · Five summaries of the same short chat, by the same model. All five kept the GPA and the course. But in numbers 3 and 5, "I do not want ICS 353" became "must avoid": a wish turned into a rule.
+Screen: fig:summaries · We asked the same model for five summaries of one short chat. The picture shows parts of three. All five kept the GPA and the course. But in numbers 3 and 5, "I do not want ICS 353" became "must avoid": a wish turned into a rule.
 Notes: [CORE] We asked the same model five times for a summary of the same short chat. The slide shows three of the five, and only the part about the courses. All five also kept the GPA, which is not in the picture. Now read the marked parts. The student does not want ICS 353 this term. This was our first run. In a second run, with a slightly different chat, none of the five summaries changed the wish, so it does not happen every time. Here, in two summaries it became something the student must avoid, as if a rule forbids it. Later, somebody makes a summary of this summary, and nobody can tell a wish from a rule any more. So a summary is fine for the story of a conversation. It is a bad place for a fact on which a decision depends.
 
 ### 2.13 · Structured memory
@@ -94,7 +94,7 @@ Notes: [CORE] Read the terms and let them give the explanation. Then ask one que
 
 ### 2.18 · Quick check: conversation memory
 Type: quiz
-Screen: Your bot sends the last 3 turns. In turn 1 the user said "I am allergic to nuts". In turn 9 they ask for a recipe. What happens? · 30 turns, 100 new tokens each, and everything is sent again. How many tokens are sent in total? · The bot saved "GPA 3.4" one year ago. What should it do with it today? · Name one fact in your project that must survive the whole conversation. Where do you keep it?
+Screen: Your bot sends the last 3 turns. In turn 1 the user said "I am allergic to nuts". In turn 9 they ask for a recipe. What happens? · 30 turns, 100 new tokens each, and everything is sent again. How many tokens are used in total? · The bot saved "GPA 3.4" one year ago. What should it do with it today? · Name one fact in your project that must survive the whole conversation. Where do you keep it?
 Answers: It can suggest nuts: turn 1 was not sent. · 100 × (1 + 2 + ... + 30) = 46,500 tokens. · Show it with its date and ask if it is still right. · In structured memory, as a field outside the chat.
 Notes: [CORE] One: it can suggest nuts, because turn 1 is outside the window. Allergies belong in structured memory. Two: 100 × (1 + 2 + ... + 30) = 100 × 465 = 46,500. Three: show it with its date and ask if it is still right. Four is for the teams. Give them one minute, and listen for the word "field". If somebody says "in the system message", ask who writes it there.
 
@@ -176,7 +176,7 @@ Notes: [CORE] Skip question 5 if you skipped prompt caching. One is write: the c
 
 ### 2.33 · RAG: why and what
 Type: section
-Screen: 3 · RAG: why and what · A model does not know your documents, and it may know an old version of them. This act shows how we give it the right text before it answers.
+Screen: 3 · RAG: why and what · A model does not know your private documents, and it may know an old version of the public ones. This act shows how we give it the right text before it answers.
 Notes: [CORE] In the last act we decided what goes into the context window. Now we ask where the text comes from when there is too much of it. We first look at what the model knows by itself, and where that fails. Then we compare three ways to give it knowledge, and we draw the one that we build for the rest of the day.
 
 ### 2.34 · Knowledge inside the weights
@@ -245,7 +245,7 @@ Notes: [CORE] You have seen the whole RAG pipeline. Now we build its first half,
 
 ### 2.46 · Parsing and cleaning documents
 Type: concept
-Screen: **Parsing** turns a file into plain text and keeps its structure, such as headings and tables. **Cleaning** removes what is not content. | fig:d2a4-parse | A web page has menus and cookie text. Without cleaning, a search for "exam" finds the menu of every page. · A PDF stores where each letter stands. It often does not say what is a heading or a table. · A scan is a picture. **OCR** (optical character recognition) must first read its letters.
+Screen: **Parsing** turns a file into plain text and keeps its structure, such as headings and tables. **Cleaning** removes what is not content. | fig:d2a4-parse | A web page has menus and cookie text. Without cleaning, a search for "exams" finds the menu of every page. · A PDF stores where each letter stands. It often does not say what is a heading or a table. · A scan is a picture. **OCR** (optical character recognition) must first read its letters.
 Notes: [CORE] The page on the slide is made up, but every university page looks like this. The word "Exams" stands in the menu of each page, so each page looks as if it were about exams. For a PDF there are libraries: pypdf for simple digital text, and Docling when there are columns, tables or scans. To test for a scan, try to select the text with the mouse. If you cannot, it is a picture. OCR makes small mistakes that nobody notices, for example 3.75 becomes 375. If 99 percent of the characters are right, a page with 2,000 characters still has about 20 wrong ones. The usual mistake is to load a thousand files and never read what came out. Open ten of them first and compare by hand. Ask who has a folder of scanned letters at work. Source: pypdf documentation, "Why text extraction is hard"; Docling documentation. The 99 percent is an example number.
 
 ### 2.47 · Parsing tables
@@ -322,7 +322,7 @@ Notes: [CORE] Let them explain the terms in pairs, one minute each side. Then as
 ### 2.61 · Quick check: what is wrong with this chunk?
 Type: quiz
 Screen: "In this case the fee is not returned." What is missing, and how do you repair it? · "15 | 7 | yes" comes from a table. What did the program forget? · One chunk holds 12 pages about parking, housing and sports. Name two problems. · A text of 2,000 characters, chunk size 500, overlap 100. How many chunks? · Who wrote the documents of your project, and where would you cut them?
-Answers: Which case and which fee. Cut at the heading, or send the parent. · The header row with the names of the columns. · The search finds it badly, and each question pays for 12 pages. · (2,000 - 100) ÷ 400 = 4.75, so 5 chunks. · Your own answer. No documents? Write ten short rules.
+Answers: Which case and which fee. Cut at the heading, or send the parent. · The header row with the names of the columns. · The search finds it badly, and each question pays for 12 pages. · (2,000 − 100) ÷ 400 = 4.75, so 5 chunks. · Your own answer. No documents? Write ten short rules.
 Notes: [CORE] Skip questions 2 and 4 if you skipped the slides about tables and the number of chunks. One: which case, and which fee? The chunk starts too late, so cut at the heading, take a bigger size, or send the parent. Two: the header row with the names of the columns. Three: the topics are mixed, so the search finds it badly, and every question pays for 12 pages. Four: 1,900 divided by 400 is 4.75, so 5 chunks. For the last one let each team answer in one sentence. If a team says that it has no documents, it can write ten short rules tonight, and that is enough for a project.
 
 ## Act 5 · Retrieval
@@ -374,7 +374,7 @@ Notes: [DEEPER] Who wrote the 3,072 numbers? Nobody. The model started with bad 
 
 ### 2.71 · Embeddings: the map of our rules
 Type: live
-Screen: visuals/meaning-map.html · Each dot is one of our 43 rules. The question lands among them, and the lines go to the three nearest rules. Switch to "By words" to compare it with keyword search. · The map squeezes 3,072 dimensions into two, so a line can go to a dot that looks far away.
+Screen: visuals/meaning-map.html · Each dot is one of our 43 rules. The question lands among them, and the lines go to the three nearest rules. Switch to "By words" to compare it with keyword search. The map squeezes 3,072 dimensions into two, so a line can go to a dot that looks far away.
 Notes: [CORE] Start with "Can I change my major twice?". The two rules about changing the major are close to the question, and the one with the black ring is the right one. Look at the numbers on the right side: 0.75, 0.72, 0.65. The next slide explains how we get them. The third line goes to a rule about repeating a course, which stands far away on the flat map. The scores are right, and the flat map can show only a part. Now press "By words": the right rule is gone from the three. Then take the first Arabic question and switch between the two buttons. By words, every rule gets zero points. At the end choose the parking fine. We have no rule about parking, and the search still shows three nearest rules. Ask them why. Something is always nearest, and near does not mean that the answer is there.
 
 ### 2.72 · Cosine similarity
@@ -409,7 +409,7 @@ Notes: [CORE] With our 20 questions semantic search looked perfect: the right ru
 
 ### 2.78 · Hybrid search
 Type: concept
-Screen: **Hybrid search** sends the same question to a keyword search and to a semantic search, and joins the two lists into one. | fig:d2a5b-hybrid | Keyword search misses synonyms. Semantic search is weak with codes. Here BM25 puts a wrong rule first. · Other names: **sparse retrieval** (keyword) and **dense retrieval** (semantic). · The scores cannot be added. 8.08 comes from counting words, and 0.81 is a cosine.
+Screen: **Hybrid search** sends the same question to a keyword search and to a semantic search, and joins the two lists into one. | fig:d2a5b-hybrid | Keyword search misses synonyms. Semantic search is weak with codes. Here BM25 puts a wrong rule first. · Other names: **sparse retrieval** (keyword) and **dense retrieval** (semantic). · Do not add the two scores. 8.08 comes from BM25, and 0.81 is a cosine.
 Notes: [CORE] We have two searches now, and we saw where each one fails. So the obvious idea is to ask both. The question goes to the left search and to the right search, and each one gives a list. In the picture the two lists are real, for the question about the minimum number of credits. Ask the room: how would you join them? Somebody will say: add the scores. Look at the numbers. BM25 goes up to 8.18 for this question, and a cosine never goes above 1, so the keyword list would decide almost alone. We tried it: adding the raw scores gives 18 of 20. It is not always better. In Lab 2A you measure it, and you will see one question where it hurts. The words sparse and dense describe the vectors. A keyword vector has one place for each word of the language, and nearly all are zero. An embedding has a number in every place. Source: Jurafsky and Martin, Speech and Language Processing, chapter 11.
 
 ### 2.79 · Reciprocal rank fusion (RRF)
@@ -592,20 +592,20 @@ Notes: [DEEPER] You cannot push both mistakes to zero, so decide which one you p
 
 ### 2.113 · Outdated documents
 Type: diagram
-Screen: fig:d2a7-old · Two pages about the minimum load are on the web, and both are in our folder. The old one won the search. All our checks compare the answer with the chunk. No check asks if the chunk is still valid.
+Screen: fig:d2a7-old · Two pages about the minimum load are in our folder. The search puts the old one first, and here we send only three chunks. All four checks say yes, and none of them asks if the rule is still valid.
 Demo: yes
 Notes: [CORE] Now the story from Act 3 comes back. Without documents, the model said 12, ten times out of ten, and we blamed its training. Now it has documents, a grounded prompt and a citation. It says 12 again. Our search looks through all 43 rules, also the two old ones. Go down the table on the right with the room. A rule was found, the score is high, we sent the chunk, the chunk really says 12. All true, and the student who follows it registers too few credits. The model did its job, and so did our code. An outdated page is worse than a missing page, because a missing page at least gives you "I cannot find this". Ask them: which step of our system could have known it? None of them. Nothing in the text of the page says that it is old.
 
 ### 2.114 · Outdated documents: why a better prompt does not help
 Type: diagram
-Screen: fig:d2a7-three-six · With 3 chunks, the new rule is not in the prompt, so no instruction can find it. With 6 chunks, both rules are there, and nothing says which one is old. Of these three, only the last gives 13: remove the old rule before the prompt is written.
+Screen: fig:d2a7-three-six · With 3 chunks, the new rule is not in the prompt, so no instruction can find it. With 6 chunks, both rules are there, and nothing says which one is old. Only the last one answers 13 without the 12: remove the old rule before the prompt is written.
 Demo: yes
-Notes: [CORE] The question is always "What is the minimum load?", and these are real runs. Somebody in the room will say: write "use the newest rule" into the prompt. Let them defend it, then look at the first two columns together. In the first one, the new rule was not even sent. In the second one, the model sees two sentences with two numbers and no dates, so it reports both. We asked five times with both rules, and got both numbers five times. Now see how strange this is for the student. They get 12, or 12 and 13, depending on whether we send three chunks or six, and nobody chose three or six for that reason. The search cannot help either. For a similar question the new rule scores 0.808 and the old one 0.799, because they are almost the same sentence. A mark such as "old" inside the chunk could also help. We did not test that, and the filter is safer. Source: Xu et al. 2024, Knowledge Conflicts for LLMs, a survey.
+Notes: [CORE] The question is always "What is the minimum load?", and these are real runs. Somebody in the room will say: write "use the newest rule" into the prompt. Let them defend it, then look at the first two columns together. In the first one, the new rule was not even sent. In the second one, the model sees two sentences with two numbers and no dates, so it reports both. We asked five times with both rules, and got both numbers five times. Now see how strange this is for the student. They get 12, or 12 and 13, depending on whether we send three chunks or six, and nobody chose three or six for that reason. With our usual four chunks, the new rule is in fourth place, so both rules are in the prompt there too. The search cannot help either. For a similar question the new rule scores 0.808 and the old one 0.799, because they are almost the same sentence. A mark such as "old" inside the chunk could also help. We did not test that, and the filter is safer. Source: Xu et al. 2024, Knowledge Conflicts for LLMs, a survey.
 
 ### 2.115 · Outdated documents: mark and filter them
 Type: code
 Screen: `retrieved: 2026-12-26` the day we read the page. The old rule has the same date, so it does not help · `outdated_sections: [load-bulletin.1,` · `                    load-bulletin.5]` a person marked two old rules · `replaced_by: [load-registrar.1,` · `              overload-registrar.1]` the rules that are valid today · `current = [s for s in everything` · `           if not s["outdated"]]` one line of Python removes them · The answer is now 13, without the 12. **To keep it right:** each source has an owner with a name, and a program compares the page every week and tells the owner about a change.
-Notes: [CORE] The first three lines are metadata at the top of our file load-bulletin.md, and the last one is Python. The repair was one minute of work in the data. Look at the first line, because it is a trap. Many people think "take the newest date". But retrieved only says when we read the page, and we read both on the same day. You would need the day on which the rule became valid, and the page does not give it. So a person decided. We keep the old rules in the file, marked, so that we can explain to a student why a friend was told 12 last year. The weekly program only reports a change. It must not replace a rule alone. Ask each team: who is the owner of your documents after this course? If nobody is, the assistant will be wrong by summer. You write the filter in Part 4 of the lab.
+Notes: [CORE] The first three entries are metadata at the top of our file load-bulletin.md, and the last one is Python. The repair was one minute of work in the data. Look at the first line, because it is a trap. Many people think "take the newest date". But retrieved only says when we read the page, and we read both on the same day. You would need the day on which the rule became valid, and the page does not give it. So a person decided. We keep the old rules in the file, marked, so that we can explain to a student why a friend was told 12 last year. The weekly program only reports a change. It must not replace a rule alone. Ask each team: who is the owner of your documents after this course? If nobody is, the assistant will be wrong by summer. You write the filter in Part 4 of the lab.
 
 ### 2.116 · Conflicting documents
 Type: diagram
@@ -631,7 +631,7 @@ Notes: [CORE] Walk through it one last time with this follow-up question. The re
 
 ### 2.120 · Summary: grounded answers
 Type: list
-Screen: Grounding · the answer uses only the text that we sent · Citation · the id of the chunk behind a statement, checked by code · Refusal · "I cannot find this", in place of a guess · Threshold · the lowest score at which we still try to answer · Outdated document · marked by a person and removed before the prompt · Conflicting documents · both valid, so show both and send the user to a person · Faithfulness · the share of the claims that the chunks support
+Screen: Grounding · the answer uses only the text that we sent · Citation · the id of the chunk behind a statement, checked by code · Refusal · "I cannot find this", in place of a guess · Threshold · the lowest score at which we still try to answer · Outdated document · marked by a person and removed before the prompt · Conflicting documents · both valid, so show both and send the user to a person · Faithfulness · the share of the statements that the chunks support
 Notes: [CORE] Ask these before the lab. Say a term and let them explain it. If you skipped the slide about conflicting documents, say it now: two pages are both valid and say different things. Then ask for the difference between an outdated and a conflicting document. The outdated one has a right version somewhere, so we can filter. With conflicting ones both are valid, and we show both. The second question is harder: can an answer be faithful and wrong? Yes, 12 credit hours was completely faithful to the old page. If they can explain this one without help, they have understood the act.
 
 ### 2.121 · Lab 2B: answers with sources
@@ -642,7 +642,7 @@ Notes: [CORE] The whole lab takes about 50 minutes, and we do not have that toda
 ### 2.122 · Quick check: which stage broke?
 Type: quiz
 Screen: The right chunk is at place 6, and you send 4. · The right chunk was sent, and the answer adds "usually within 3 days", which is in no chunk. · The citation is real, and the page is from 2019. The rule changed in 2024. · Every second question in Arabic is refused, although the rules exist.
-Answers: Ranking: re-rank, or send more chunks. · Generation: a stricter prompt, and check the numbers. · Data: the old page was not marked. · The threshold is too high for Arabic.
+Answers: Ranking: re-rank, or send more chunks. · Generation: a stricter prompt, and check the numbers. · Data: the old page was not marked. · Refusal: the threshold is too high for Arabic.
 Notes: [DEEPER] For each one, let them name the stage and one repair. One: the ranking. Re-rank, or send more chunks. Two: the generation. Make the prompt stricter and check the numbers of the answer against the chunk. Three: the data. Nobody marked the old page, and it has no owner. Four: the refusal threshold is too high for Arabic. Look at the scores of the Arabic questions alone before you change it. If a group says "write a better prompt" for all four, send them back to the table of failures.
 
 ## Close
