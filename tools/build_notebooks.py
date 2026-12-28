@@ -15,7 +15,7 @@ from nbformat.v4 import new_code_cell, new_markdown_cell, new_notebook
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-IDS = ['1A', '1B', '2A', '2B', '3A', '3B', '4A', '4B']
+IDS = ['1A', '1B', 'R1', '2A', '2B', '3A', '3B', '4A', '4B']
 
 
 def labs(ids=None):
@@ -28,9 +28,12 @@ def build(lab, solved):
     nb.metadata = {'kernelspec': {'name': 'python3', 'display_name': 'Python 3', 'language': 'python'},
                    'language_info': {'name': 'python'}, 'colab': {'provenance': []}}
     for i, c in enumerate(lab.CELLS):
+        if c.only and c.only != ('solved' if solved else 'unsolved'):
+            continue
         src = c.source(solved)
         cell = new_markdown_cell(src) if c.kind == 'md' else new_code_cell(src)
         cell.id = f'lab{lab.META["id"].lower()}-{i:02d}'            # fixed ids, so a rebuild changes nothing by itself
+        cell.metadata.update(c.meta)
         nb.cells.append(cell)
     return nb
 

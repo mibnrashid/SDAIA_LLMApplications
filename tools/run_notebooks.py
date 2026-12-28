@@ -4,6 +4,7 @@
     python tools/run_notebooks.py 1A --free            only the free key, as a student has it
     python tools/run_notebooks.py 1A --save            keep the outputs in the solved notebook
     python tools/run_notebooks.py 1B --provider claude
+    python tools/run_notebooks.py R1 --paid            only the paid key, to keep the free one for class
     python tools/run_notebooks.py 1A --unsolved        what a student sees before doing anything
 
 Several labs run at the same time, each in its own empty folder. Course files are
@@ -53,6 +54,8 @@ def run(lab):
     env = {k: v for k, v in os.environ.items()} | secrets() | {'MPLBACKEND': 'module://matplotlib_inline.backend_inline', 'PYTHONUTF8': '1'}
     if '--free' in FLAGS:
         env.pop('GEMINI_API_KEY_PAID', None)
+    if '--paid' in FLAGS:                       # the review labs call openai directly, so the first key must be the paid one
+        env['GEMINI_API_KEY'] = env['GEMINI_API_KEY_PAID']
     client = NotebookClient(nb, timeout=900, kernel_name='python3', allow_errors=True, resources={'metadata': {'path': work}})
     t0 = time.time()
     client.execute(env=env)
@@ -95,7 +98,7 @@ def run(lab):
         w = csv.writer(fh, lineterminator='\n')
         if new:
             w.writerow(['when', 'lab', 'kind', 'provider', 'key', 'seconds', 'errors', 'open checks', 'usage'])
-        w.writerow([time.strftime('%Y-%m-%d %H:%M'), lab, kind, PROVIDER, 'free only' if '--free' in FLAGS else ('paid used' if paid else 'free'),
+        w.writerow([time.strftime('%Y-%m-%d %H:%M'), lab, kind, PROVIDER, 'free only' if '--free' in FLAGS else 'paid only' if '--paid' in FLAGS else ('paid used' if paid else 'free'),
                     round(took), len(errors), len(fails), usage])
     return not errors and (not fails or kind == 'unsolved')
 

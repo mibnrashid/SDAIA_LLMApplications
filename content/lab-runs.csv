@@ -60,3 +60,7 @@ when,lab,kind,provider,key,seconds,errors,open checks,usage
 2026-12-27 01:49,4B,solved,google,paid used,68,0,0,"49 calls · 39,599 tokens in · 1,873 tokens out · 37.8 s"
 2026-12-27 02:14,4A,solved,google,paid used,67,0,0,"60 calls · 37,341 tokens in · 2,322 tokens out · 42.8 s"
 2026-12-27 02:15,4A,solved,google,paid used,64,0,0,"58 calls · 35,006 tokens in · 2,161 tokens out · 42.5 s"
+2026-12-28 03:36,R1,unsolved,google,paid only,4,0,8,
+2026-12-28 03:37,R1,solved,google,paid only,20,0,0,
+2026-12-28 03:37,R1,solved,google,paid only,19,0,0,
+2026-12-28 03:37,R1,solved,google,paid only,18,0,0,

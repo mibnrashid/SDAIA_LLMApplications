@@ -15,8 +15,9 @@ RAW = f'https://raw.githubusercontent.com/{REPO}/main'
 
 
 class Cell:
-    def __init__(self, kind, src, unsolved=None, tag=''):
+    def __init__(self, kind, src, unsolved=None, tag='', meta=None, only=''):
         self.kind, self.src, self.tag = kind, src.strip('\n'), tag
+        self.meta, self.only = meta or {}, only          # only='unsolved': a cell that the solved notebook does not need
         self.unsolved = unsolved.strip('\n') if unsolved is not None else None
 
     @property
