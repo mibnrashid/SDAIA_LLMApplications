@@ -22,5 +22,8 @@ def load():
     here = os.path.dirname(os.path.abspath(__file__))
     for f in sorted(os.listdir(here)):
         if f.startswith('day') and f.endswith('.py'):
-            importlib.import_module('figs.' + f[:-3])
+            try:
+                importlib.import_module('figs.' + f[:-3])
+            except Exception as problem:          # one broken file must not stop the other decks; its figures are simply missing
+                print(f'!! tools/figs/{f} was not loaded: {type(problem).__name__}: {problem}')
     return FIGS

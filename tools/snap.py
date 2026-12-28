@@ -3,6 +3,7 @@
     python tools/snap.py 1                         # every slide of day 1, as contact sheets
     python tools/snap.py 1 12 13 40-46 --big       # only these positions, one full-size file each
     python tools/snap.py 1 1.21 1.40               # slide ids work too
+    python tools/snap.py day2-act3                 # a draft built with build_decks.py day2-act3
     python tools/snap.py visuals/tokens.html       # any page, desktop + projector + phone
     options: --out FOLDER (default: a temp folder), --size 1280x800
 
@@ -24,8 +25,8 @@ def url(path):
     return 'file:///' + os.path.join(ROOT, path).replace(os.sep, '/')
 
 
-def positions(day, args):
-    ids = re.findall(r'data-id="([^"]+)"', open(os.path.join(ROOT, 'slides', f'day{day}.html'), encoding='utf-8').read())
+def positions(name, args):
+    ids = re.findall(r'data-id="([^"]+)"', open(os.path.join(ROOT, 'slides', f'{name}.html'), encoding='utf-8').read())
     out = []
     for a in args:
         if '.' in a:
@@ -39,10 +40,11 @@ def positions(day, args):
 
 
 def deck(page, day, args, out, big):
-    ids, wanted = positions(day, args)
-    page.goto(url(f'slides/day{day}.html') + f'#{wanted[0]}')
+    name = f'day{day}' if day.isdigit() else '_' + day
+    ids, wanted = positions(name, args)
+    page.goto(url(f'slides/{name}.html') + f'#{wanted[0]}')
     page.wait_for_timeout(500)
-    files = []
+    files, small = [], []
     for n in wanted:
         page.evaluate('n => { location.hash = "#" + n; }', n)
         live = page.evaluate('() => !!document.querySelector(".slide.is-active iframe")')
@@ -50,6 +52,10 @@ def deck(page, day, args, out, big):
         f = os.path.join(out, f'd{day}-{n:03d}.png')
         page.locator('.slide.is-active').screenshot(path=f)
         files.append((n, ids[n - 1], f))
+        size = page.evaluate('() => parseFloat(getComputedStyle(document.querySelector(".slide.is-active .slide__body")).fontSize)')
+        if size < 21:
+            small.append(f'{ids[n - 1]} ({size:g}px)')
+    print('text shrunk under 21px (normal is 26):', ', '.join(small) or 'none')
     if big:
         return [f for _, _, f in files]
     sheets, per, cols, w, h = [], 9, 3, 660, 371
@@ -88,7 +94,7 @@ def main(argv):
                 page.screenshot(path=f, full_page=name != 'projector')
                 files.append(f)
         else:
-            files = deck(page, int(args[0]), args[1:], out, big)
+            files = deck(page, args[0], args[1:], out, big)
         browser.close()
     print('\n'.join(files))
 

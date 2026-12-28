@@ -2,6 +2,7 @@
 
     python tools/build_decks.py          # all three days
     python tools/build_decks.py 2        # one day
+    python tools/build_decks.py day2-act3    # a draft, content/draft/day2-act3.md, into slides/_day2-act3.html
 
 One `###` heading = one <section class="slide">. The Type line picks the
 layout; Screen is the visible text (split on " · " and " | "); Notes go to
@@ -36,6 +37,7 @@ ACTIVITY_LINKS = {
     'Theory exam': ('../assessment/exam.html', 'Theory exam'),
     **{f'Lab {d}{x}': (f'../notebooks/index.html#day{d}', 'Lab') for d in (1, 2, 3, 4) for x in 'AB'},
     'project': ('../project/index.html', 'Project'),
+    **{f'Review {n}': (f'../notebooks/index.html#day{n + 1}', 'Review lab') for n in (1, 2, 3)},
 }
 
 LABEL_RE = re.compile(r'^(Act|Day|Stage|Step|Lab|Layer|Position|Route) \d+$')
@@ -43,8 +45,8 @@ LABEL_RE = re.compile(r'^(Act|Day|Stage|Step|Lab|Layer|Position|Route) \d+$')
 
 # ---------------------------------------------------------------- parsing
 
-def parse(day):
-    text = open(os.path.join(ROOT, 'content', f'slides-day{day}.md'), encoding='utf-8').read()
+def parse(day, path=None):
+    text = open(path or os.path.join(ROOT, 'content', f'slides-day{day}.md'), encoding='utf-8').read()
     slides, section = [], ''
     cur = None
     for line in text.splitlines():
@@ -77,9 +79,10 @@ def esc(s):
 
 
 def fmt(s):
-    """Escape, then turn `code` into <code>."""
-    s = esc(visible(s))
-    return re.sub(r'`([^`]+)`', r'<code>\1</code>', s)
+    """Escape, then turn `code` into <code> and **word** into bold (never inside code)."""
+    s = re.split(r'(`[^`]+`)', esc(visible(s)))
+    return ''.join(f'<code>{x[1:-1]}</code>' if x.startswith('`') and x.endswith('`') and len(x) > 1
+                   else re.sub(r'\*\*(.+?)\*\*', r'<b>\1</b>', x) for x in s)
 
 
 def num(m):
@@ -211,6 +214,18 @@ def _title_core(segs, s):
     return out
 
 
+def act_strip(s):
+    """The acts of the day in one row, with this one marked."""
+    acts = s.get('acts') or []
+    if len(acts) < 2:
+        return ''
+    out = ''
+    for n, name in acts:
+        now = f'Act {n} ' in s['section'] + ' '
+        out += f'<li{" class=now aria-current=step" if now else ""}><b>{n}</b><span>{fmt(name)}</span></li>'
+    return f'<ol class="actmap">{out}</ol>'
+
+
 def lay_section(s, day):
     segs = dots(s['screen'])
     badge = ''
@@ -227,7 +242,59 @@ def lay_section(s, day):
     out += f'<h2>{fmt(segs2[0])}</h2>'
     if segs2[1:]:
         out += f'<p class="slide__kicker">{" · ".join(fmt(k) for k in segs2[1:])}</p>'
-    return out + badge
+    return out + badge + act_strip(s)
+
+
+def figure(name):
+    """(html, is it a wide one)"""
+    fn = FIGS[name]
+    return fn(), fn.wide
+
+
+def lay_concept(s, day):
+    """Definition. | fig:name | point · point · point"""
+    parts = bars(s['screen'])
+    out = head_block(s) + f'<div class="defbox defbox--c">{fmt(parts[0])}</div>'
+    fig = next((p for p in parts[1:] if p.startswith('fig:')), None)
+    points = [x for p in parts[1:] if not p.startswith('fig:') for x in dots(p)]
+    lst = f'<ul class="blist points">{"".join(f"<li>{fmt(x)}</li>" for x in points)}</ul>' if points else ''
+    if fig:
+        svg, wide = figure(fig[4:].strip())
+        out += f'<div class="cpt cpt--{"wide" if wide else "side"}"><div class="cpt__fig">{svg}</div>{lst}</div>'
+    else:
+        out += lst
+    return out
+
+
+def lay_steps(s, day):
+    """[fig:name |] Head · explanation | Head · explanation | [Note: last line]"""
+    parts = bars(s['screen'])
+    out, fig, note = head_block(s), '', ''
+    if parts[0].startswith('fig:'):
+        fig = f'<div class="steps__fig">{figure(parts.pop(0)[4:].strip())[0]}</div>'
+    if parts[-1].startswith('Note:'):
+        note = f'<p class="callout">{fmt(parts.pop()[5:].strip())}</p>'
+    across = len(parts) <= 4
+    items = ''
+    for i, p in enumerate(parts, 1):
+        head, *rest = dots(p)
+        items += (f'<li><span class="stp__n">{i}</span><div><b>{fmt(head)}</b>'
+                  + (f'<span>{" ".join(fmt(x) for x in rest)}</span>' if rest else '') + '</div></li>')
+    cls = f'stp stp--across stp--{len(parts)}' if across else 'stp stp--down'
+    return out + fig + f'<ol class="{cls}">{items}</ol>' + note
+
+
+def lay_compare_rows(s, parts):
+    """Option A · Option B | Row · a · b | ... | Choose: last line"""
+    choose = parts.pop()[7:].strip() if parts[-1].startswith('Choose:') else ''
+    names = dots(parts[0])
+    out = head_block(s) + f'<table class="cmprows cmprows--{len(names)}"><thead><tr><td></td>' + ''.join(f'<th>{fmt(n)}</th>' for n in names) + '</tr></thead><tbody>'
+    for p in parts[1:]:
+        cells = dots(p)
+        assert len(cells) == len(names) + 1, f"{s['id']}: row '{cells[0]}' has {len(cells) - 1} cells for {len(names)} options"
+        out += f'<tr><th>{fmt(cells[0])}</th>' + ''.join(f'<td>{fmt(c)}</td>' for c in cells[1:]) + '</tr>'
+    out += '</tbody></table>'
+    return out + (f'<p class="callout"><b>When to choose which:</b> {fmt(choose)}</p>' if choose else '')
 
 
 def lay_definition(s, day):
@@ -245,6 +312,8 @@ def lay_definition(s, day):
 
 def lay_compare(s, day):
     cols = bars(s['screen'])
+    if cols[-1].startswith('Choose:') or (len(cols) > 2 and len(dots(cols[1])) == len(dots(cols[0])) + 1):
+        return lay_compare_rows(s, cols)
     callout = []
     if len(cols) == 1:
         segs = dots(cols[0])
@@ -310,6 +379,21 @@ def lay_rule(s, day):
 
 def lay_worked(s, day):
     segs = []
+    given = answer = fig = ''
+    if re.search(r'(^| · |\| )(Given|Answer):', s['screen']):          # the new form: Given, steps, Answer
+        items = [x for b in bars(s['screen']) for x in dots(b)]
+        steps = []
+        for x in items:
+            if x.startswith('Given:'):
+                given = f'<div class="wk wk--given"><b>Given</b><span>{emph_numbers(fmt(x[6:].strip()))}</span></div>'
+            elif x.startswith('Answer:'):
+                answer = f'<div class="wk wk--answer"><b>Answer</b><span>{emph_numbers(fmt(x[7:].strip()))}</span></div>'
+            elif x.startswith('fig:'):
+                fig = f'<div class="cpt__fig">{figure(x[4:].strip())[0]}</div>'
+            else:
+                steps.append(f'<li><span>{emph_numbers(fmt(x))}</span></li>')
+        body = given + f'<ol class="steps-w steps-w--plain">{"".join(steps)}</ol>' + answer
+        return head_block(s) + (f'<div class="cpt cpt--side"><div class="wkcol">{body}</div>{fig}</div>' if fig else body)
     for x in dots(s['screen']):
         # very short pieces ("B 0.90", "dog 1.0") belong on the line before them
         # but a short fact of its own ("0 = black") keeps its own line
@@ -382,7 +466,11 @@ def lay_table(s, day):
                 out += f'<div class="vs-row"><span>{fmt(" · ".join(r))}</span></div>'
         return out + '</div>'
     width = max(len(r) for r in rows)
-    out += '<table><tbody>'
+    if re.match(r'\[(CORE|DEEPER)\]', s.get('notes', '')):          # the first row names the columns
+        out += '<table class="tbl"><thead><tr>' + ''.join(f'<th>{fmt(c)}</th>' for c in rows[0]) + '</tr></thead><tbody>'
+        rows = rows[1:]
+    else:
+        out += '<table><tbody>'
     for r in rows:
         cells = r + [''] * (width - len(r))
         out += '<tr>' + ''.join(f'<td>{fmt(c)}</td>' for c in cells) + '</tr>'
@@ -429,9 +517,18 @@ def lay_code(s, day):
             inside = not inside
         else:
             done.append(f'<span class="s">{esc(c)}</span>' if inside else highlight(c))
-    code = '\n'.join(h + (' ' * (width - len(c) + 2) + f'<span class="c"># {esc(t)}</span>' if t else '')
-                     for (c, t), h in zip(lines, done))
-    out = head_block(s) + f'<pre><code>{code}</code></pre>'
+    if any(t for _, t in lines):                 # the explanations stand beside the code, with a number
+        k, rows, why = 0, [], ''
+        for (c, t), h in zip(lines, done):
+            if t:
+                k += 1
+                why += f'<li><b>{k}</b><span>{fmt(t[0].upper() + t[1:])}</span></li>'
+                h += f'  <i class="cn">{k}</i>'
+            rows.append(h)
+        out = head_block(s) + f'<div class="codex"><pre><code>{chr(10).join(rows)}</code></pre><ol class="codex__why">{why}</ol></div>'
+    else:
+        code = '\n'.join(done)
+        out = head_block(s) + f'<pre><code>{code}</code></pre>'
     if caption:
         out += f'<p class="callout">{" · ".join(fmt(c) for c in caption)}</p>'
     return out
@@ -504,7 +601,7 @@ LAYOUTS = {
     'title': lay_title, 'section': lay_section, 'definition': lay_definition,
     'compare': lay_compare, 'cards': lay_cards, 'rule': lay_rule, 'worked': lay_worked,
     'diagram': lay_diagram, 'table': lay_table, 'code': lay_code, 'list': lay_list,
-    'activity': lay_activity, 'quiz': lay_quiz, 'live': lay_live,
+    'activity': lay_activity, 'quiz': lay_quiz, 'live': lay_live, 'concept': lay_concept, 'steps': lay_steps,
 }
 CLASS = {'title': 'slide--title', 'section': 'slide--section', 'rule': 'slide--rule'}
 
@@ -521,12 +618,19 @@ def notes_html(s):
     return meta + f'<p>{esc(s.get("notes", ""))}</p>'
 
 
-def build(day):
-    slides = parse(day)
+def build(day, draft=None):
+    """draft: 'day2-act3' builds content/draft/day2-act3.md into slides/_day2-act3.html (git ignores it)."""
+    slides = parse(day, draft and os.path.join(ROOT, 'content', 'draft', draft + '.md'))
     total = len(slides)
     parts = []
+    acts = []
+    for s in slides:
+        m = re.match(r'Act (\d+) · (.+)', visible(s['section']))
+        if m and (m.group(1), m.group(2)) not in acts:
+            acts.append((m.group(1), m.group(2)))
     for n, s in enumerate(slides, 1):
         s['section_label'] = section_label(s['section'])
+        s['acts'] = acts
         about = s['title'] == 'About me'
         body = lay_about(s, day) if about else LAYOUTS[s['type']](s, day)
         if n == 1 and 'class="presenter"' not in body:
@@ -567,13 +671,15 @@ def build(day):
 </html>
 '''
     os.makedirs(os.path.join(ROOT, 'slides'), exist_ok=True)
-    out = os.path.join(ROOT, 'slides', f'day{day}.html')
+    out = os.path.join(ROOT, 'slides', f'_{draft}.html' if draft else f'day{day}.html')
     open(out, 'w', encoding='utf-8', newline='\n').write(page)
-    print(f'slides/day{day}.html: {total} slides')
+    print(f'{os.path.relpath(out, ROOT)}: {total} slides')
     return total
 
 
 if __name__ == '__main__':
-    days = [int(a) for a in sys.argv[1:]] or [d for d in range(1, 6) if os.path.exists(os.path.join(ROOT, 'content', f'slides-day{d}.md'))]
+    for a in [a for a in sys.argv[1:] if not a.isdigit()]:
+        build(int(re.match(r'day(\d)', a).group(1)), a)
+    days = [int(a) for a in sys.argv[1:] if a.isdigit()] or [] if len(sys.argv) > 1 else [d for d in range(1, 6) if os.path.exists(os.path.join(ROOT, 'content', f'slides-day{d}.md'))]
     for d in days:
         build(d)

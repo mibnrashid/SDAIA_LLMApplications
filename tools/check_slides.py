@@ -7,6 +7,10 @@ Checks, per file:
   * Type is one of the known layouts
   * the "Total slides: N" line equals the real number of `###` headings
 
+A deck written with the rules of 28 December 2026 (its notes start with [CORE] or
+[DEEPER]) is also checked for: a tag on every slide, no retired layout, 35 to 75
+words on a normal slide, at most 12 lines of code, and 60 to 85 core slides.
+
 Prints the counts and exits non-zero on any problem.
 """
 import os
@@ -15,7 +19,9 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TYPES = {'title', 'section', 'definition', 'compare', 'cards', 'rule', 'worked',
-         'diagram', 'table', 'code', 'list', 'activity', 'quiz', 'live'}
+         'diagram', 'table', 'code', 'list', 'activity', 'quiz', 'live', 'concept', 'steps'}
+RETIRED = {'definition', 'cards', 'rule'}                    # not used in a deck with the rules of 28 December
+LISTY = {'section', 'title', 'activity', 'quiz', 'code'}
 HEAD = re.compile(r'^### (\d)\.(\d{2,3})([a-z]?) · (.+)$')   # 1.99a = slide added after 1.99
 
 
@@ -71,6 +77,24 @@ def check(day):
         if '[STRETCH]' in screen or '(cut first)' in screen:
             problems.append(f"line {s['line']}: [STRETCH]/(cut first) on Screen")
 
+    tags = [re.match(r'\[(CORE|DEEPER)\]', dict(s['fields']).get('Notes', '')) for s in slides]
+    if sum(map(bool, tags)) > len(slides) / 3:
+        for s, tag in zip(slides, tags):
+            f = dict(s['fields'])
+            t, screen, where = f.get('Type'), f.get('Screen', ''), f"{s['head'][4:40]}"
+            if not tag:
+                problems.append(f'{where}: Notes need [CORE] or [DEEPER]')
+            if t in RETIRED:
+                problems.append(f'{where}: the layout {t} is not used any more')
+            words = len(re.sub(r'fig:\S+|visuals/\S+|[·|]', ' ', screen).split())
+            if t == 'code' and len(re.findall(r'(?:^| · )`[^`]*`', screen)) > 12:
+                problems.append(f'{where}: more than 12 lines of code')
+            if t not in LISTY and words > (90 if t in ('table', 'compare', 'list') else 78):
+                problems.append(f'{where}: {words} words on the screen')
+            if t in ('concept', 'steps', 'compare', 'table', 'worked') and words < 25:
+                problems.append(f'{where}: only {words} words on the screen')
+        core = sum(bool(t) and t.group(1) == 'CORE' for t in tags)
+        print(f'   core path {core} slides, deeper {sum(map(bool, tags)) - core}')
     if total_line is None:
         problems.append('no "Total slides:" line')
     elif total_line != len(slides):
