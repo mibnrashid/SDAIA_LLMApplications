@@ -39,6 +39,8 @@ LABS = [
      'Cut the rule files into sections, search them by word and by meaning, work out cosine by hand, merge two ranked lists, and measure how often the right section comes back.'),
     ('2B', 2, 'Afternoon', 'Answers with sources',
      'Answer only from the rules and show the section, check every citation in code, decide when to refuse, meet the outdated rule, and build a chat that remembers.'),
+    ('R2', 3, 'First hour, in pairs', 'Build a small RAG app',
+     'Reviews Day 2. From an almost empty notebook you build an assistant that answers from the rules of a gym: cut the page, search by meaning, answer with the source, and say no when nothing fits.'),
     ('3A', 3, 'Morning and after lunch', 'Tools and an agent by hand',
      'Give the model four tools, run one call yourself step by step, break a tool description on purpose, then write the loop with a step limit and read its trace.'),
     ('3B', 3, 'Afternoon', 'The same tools with MCP',

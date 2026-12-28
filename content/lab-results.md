@@ -216,6 +216,12 @@ With few orders the semantic search makes no mistake. With many similar numbers 
 | Agent | 3 to 4 | 3,785 / 151 | $1.51 |
 | Workflow with the form | 2 | 209 / 90 | $0.29 |
 
+## Review 2, Build a small RAG app
+
+Solved notebook, paid key, 28 December: **0 errors, 8 of 8 checks, 25 seconds.** The notebook of a student who wrote nothing: every check says what is missing, 0 false ✅. Each of the boxes Catch up 4, 5 and 6, ticked alone in an empty notebook, loads a working app up to its part.
+
+A tester in the role of a weak pair tried about 115 answers, right and wrong ones. Before the repairs, three wrong solutions of Part 5 got a ✅ and one wrong solution of Part 2 was told that it works. The new checks find them. Estimated time for a slow pair: 50 minutes to the end of Part 5, 70 minutes for everything. Nobody was timed.
+
 ## Not run
 
 - `groq`: **NOT RUN**, no key.
@@ -227,5 +233,5 @@ With few orders the semantic search makes no mistake. With many similar numbers 
 | | Estimate |
 |---|---|
 | Paid Google key | about $1.50 for Days 1 to 4 with all experiments (limit: £4) |
-| Paid Google key, rework from 28 December | about $0.35 so far: 10 runs of Review 1 with about 20 small requests, and about 50 embedding requests for the order test, and about 70 small requests for the Day 2 tests, and about 330 requests for the Day 3 tests, and about 440 requests for the project example and starter (limit: £2) |
+| Paid Google key, rework from 28 December | about $0.45 so far: 10 runs of Review 1 with about 20 small requests, and about 50 embedding requests for the order test, and about 70 small requests for the Day 2 tests, and about 330 requests for the Day 3 tests, and about 440 requests for the project example and starter, and about 20 runs of Review 2 with about 25 small requests, and about 130 requests for the Day 1 tests (limit: £2) |
 | Claude key | about 550 requests, about $1 |

@@ -1,3 +1,9 @@
+# Tuesday 29 December, before 9:00
+
+1. **New:** Review lab 2 (9:00 to 10:00, `teacher_notes/review2.md`): pairs build a small RAG app about the rules of a gym. And a new Day 3 deck, now called "Give it tools": 117 slides, 70 of them core.
+2. **Look at first:** `teacher_notes/day3.md`, then the clock in `review2.md`. At 9:38 everybody starts Part 5.
+3. **Not tested:** Review 2 and Labs 3A and 3B inside Colab with a real key, and the times with a real class. Open Review 2 once in Colab and run the first cells.
+
 # Monday 28 December, before 9:00
 
 1. **New today:** Review lab 1 (9:00 to 10:00, `teacher_notes/review1.md`) and a new Day 2 deck in a new order. Memory comes first, then RAG.

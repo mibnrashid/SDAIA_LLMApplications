@@ -21,7 +21,7 @@ The order and the rules are in `content/rework.md` (only on this laptop). Work h
 - [x] Stage 2 · Day 2 slides (125 slides, 96 core, two review rounds)
 - [x] Stage 3 · Day 1 slides (125 slides, 88 core, two review rounds)
 - [x] Stage 4 · Project page, finished example, starter notebook
-- [ ] Stage 5 · Day 3 slides, review lab 2
+- [x] Stage 5 · Day 3 slides (117 slides, 70 core, one review round), review lab 2
 - [ ] Stage 6 · Day 4 slides, review lab 3
 - [ ] Stage 7 · Exam, post-test, glossary, resources, Day 5
 - [ ] Stage 8 · Read everything once more
