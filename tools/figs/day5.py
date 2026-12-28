@@ -6,10 +6,10 @@ from .kit import Svg, cols, panel, stack, table
 @fig('sixty', wide=True)
 def sixty():
     return table([['', 'Points', 'We can open it and point at it'],
-                  ['**Problem and data**', '8', 'Who it helps · five real inputs, private details changed'],
-                  ['**Prompt and form**', '12', 'The code uses the fields of the form · two prompts, counted on the same inputs'],
+                  ['**Problem and data**', '8', 'Who it helps · five realistic example inputs · where the data comes from'],
+                  ['**Prompt and typed output**', '12', 'The code uses the fields of the form · two prompts, counted on the same inputs'],
                   ['**Knowledge or tools**', '15', 'Answers with a source, **or** two tools that your code runs'],
-                  ['**Testing**', '15', '15 cases · one change, two numbers · three failures, each with its reason'],
+                  ['**Evaluation**', '15', 'At least 15 cases · one change, two numbers · three failures, each with its reason'],
                   ['**Repo, honesty**', '10', 'Runs from top to bottom · README with the limits · one attack']],
                  marks={(3, 1): 'good', (4, 1): 'good'})
 
@@ -17,7 +17,7 @@ def sixty():
 @fig('readme', wide=True)
 def readme():
     a = panel('README.md · Results', '56 questions, three runs each, 27 December\n'
-              '1. first prompt: 160 of 168\n2. clear prompt: {{164 of 168}}, Arabic fell from 15 to 12\n3. friendlier prompt: 160 of 168, and [[5 of 30 students who must hear "no" got no clear one]]\nWe use version 2.', '')
+              '1. first prompt: 160 of 168\n2. clear prompt: {{164 of 168}}, Arabic fell from 15 to 12\n3. friendlier prompt: 160 of 168, and [[5 of 30 answers had no clear "no"]]\nWe use version 2.', '')
     b = panel('Three failures', '"Can I withdraw in week 5?" is wrong in Arabic 6 times out of 10. The model has to count the weeks. We wrote the weeks into the text: 10 of 10.\n...', '')
     c = panel('Limits', 'It knows 17 short pages of rules, and the seats are invented. It is not an official service.', 'warn')
     d = panel('One attack', 'We put a page with false rules into the folder. [[It repeated them in 23 of 24 answers.]] Now it reads our own pages only: 0 of 24. A page of our own with a mistake would still be believed.', 'warn')

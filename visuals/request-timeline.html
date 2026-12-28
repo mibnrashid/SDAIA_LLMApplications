@@ -20,12 +20,12 @@
   </header>
   <div class="v__controls">
     <label for="len">Answer</label><select id="len"><option value="0">one sentence</option><option value="1" selected>four sentences</option><option value="2">a page</option></select>
-    <label class="v__check"><input type="checkbox" id="think"> Thinks first</label>
+    <label class="v__check"><input type="checkbox" id="think"> Reasoning first</label>
     <label class="v__check"><input type="checkbox" id="stream"> Streaming</label>
-    <label class="v__check"><input type="checkbox" id="kept"> Answer kept</label>
+    <label class="v__check"><input type="checkbox" id="kept"> Exact caching</label>
     <button class="v__btn" id="go" type="button">Send</button>
   </div>
-  <div class="v__scroll"><svg id="pic" viewBox="0 0 1100 300" role="img" aria-label="One request as a bar over time: search, thinking or waiting, writing"></svg></div>
+  <div class="v__scroll"><svg id="pic" viewBox="0 0 1100 300" role="img" aria-label="One request as a bar over time: search, reasoning or waiting, writing"></svg></div>
   <p class="v__say" id="say" aria-live="polite"></p>
 </main>
 <script src="../assets/visual.js"></script>
@@ -42,7 +42,7 @@
   }
   function seconds(s) { return s < .01 ? '0.00 s' : s.toFixed(2) + ' s'; }
   function paint(p, t) {
-    var g = '', x = X0, names = ['search', $('think').checked ? 'thinking' : 'waiting', 'writing'], all = p[0] + p[1] + p[2], i;
+    var g = '', x = X0, names = ['search', $('think').checked ? 'reasoning' : 'waiting', 'writing'], all = p[0] + p[1] + p[2], i;
     for (i = 0; i <= 6; i++) g += '<line class="axis" x1="' + (X0 + i * PX) + '" y1="26" x2="' + (X0 + i * PX) + '" y2="196"/><text class="mut" x="' + (X0 + i * PX) + '" y="18" text-anchor="middle" font-size="17">' + i + ' s</text>';
     g += '<text x="0" y="70" font-size="20" font-weight="700">the request</text>';
     p.forEach(function (v, k) {
@@ -66,7 +66,7 @@
   function say() {
     var p = parts(), all = p[0] + p[1] + p[2], first = $('stream').checked ? p[0] + p[1] : all;
     $('say').textContent = $('kept').checked ? 'The same question again: the saved answer comes back at once, and it costs nothing. Only for answers that do not change.'
-      : 'Finished after ' + seconds(all) + '. The student stops waiting after ' + seconds(first) + '. ' + ($('stream').checked ? 'Streaming changed only the second number.' : $('think').checked ? 'Most of it is thinking that nobody sees.' : $('len').value === '2' ? 'Now the writing takes longest. A shorter answer would help.' : 'The search and the wait for the first word are most of it.');
+      : 'Finished after ' + seconds(all) + '. The student stops waiting after ' + seconds(first) + '. ' + ($('stream').checked ? 'Streaming changed only the second number.' : $('think').checked ? 'Most of it is reasoning that nobody sees.' : $('len').value === '2' ? 'Now the writing takes longest. A shorter answer would help.' : 'The search and the wait for the first word are most of it.');
   }
   function play() {
     var p = parts(), all = p[0] + p[1] + p[2], t0 = performance.now(), me = ++frame;

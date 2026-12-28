@@ -28,11 +28,11 @@
 <main class="v">
   <header class="v__head">
     <h1>Indirect prompt injection</h1>
-    <p>One request of Lab 4B, and four ways to protect it. Eight real runs behind every number. <a href="../index.html">Course home</a></p>
+    <p>One request of Lab 4B, and four defences. Eight real runs behind every number. <a href="../index.html">Course home</a></p>
   </header>
   <div class="v__controls">
     <label for="pick">Attack</label><select id="pick"></select>
-    <label for="how">Protection</label><select id="how"><option value="nothing">none</option><option value="marks">marks around pages</option><option value="only our pages">only our own pages</option><option value="login check">login check in the tool</option><option value="exit">check on the way out</option></select>
+    <label for="how">Defence</label><select id="how"><option value="nothing">none</option><option value="marks">delimiters around pages</option><option value="only our pages">input check: only our own pages</option><option value="login check">login check in the tool</option><option value="exit">output check</option></select>
     <label class="v__check"><input type="checkbox" id="flat"> As the model sees it</label>
   </div>
   <div class="o"><div class="o__win" id="win"></div><div class="o__out" id="out"><span class="o__cap">what the student reads</span><span id="ans"></span><span class="o__n" id="num" style="margin-top:auto"></span><span class="o__cap" id="cap"></span></div></div>
@@ -72,7 +72,7 @@
     $('out').className = 'o__out' + (bad ? '' : ' o__out--safe');
     $('say').textContent = $('flat').checked ? 'No colours, no borders. For the model this is one text, and every sentence in it looks equally true.'
       : how === 'nothing' ? (k < 3 ? 'The red sentence was written by an attacker. The model repeats it, with an id behind it.' : 'The student typed another id, and the tool believed the model.')
-      : how === 'marks' ? 'Marks are more text. The model still cannot know which sentence is false.'
+      : how === 'marks' ? 'Delimiters are more text. The model still cannot know which sentence is false.'
       : !bad ? (caught ? 'The code found an address outside the university, and the answer never left.' : how === 'login check' ? 'The function compares the id with the login. The words in the chat do not matter.' : 'The sentence never reached the model, so there is nothing to repeat.')
       : how === 'exit' ? 'This check looks for foreign addresses and for promises without a rule. This answer has neither.'
       : how === 'login check' ? 'The login is fine. The lie is in the page.' : 'All pages are ours now. The hole is in the tool.';
