@@ -12,8 +12,8 @@ Notes: [CORE] Good morning. Yesterday the model learned to answer in a shape our
 
 ### 2.02 · Review 1: build a small app
 Type: activity
-Screen: Review 1 · In pairs, until about 10:00 · You build the assistant of a small café: a chat that remembers, an order as data, a bill in Python, an order screen · One types, the other reads the toolbox. Swap at every part · Write the code yourselves, without help from ChatGPT, Claude or Gemini
-Notes: [CORE] Say it in one minute and then let them work. Yesterday you saw the pieces one at a time, and today you put them together. The toolbox in each part shows the command with another example, so read it first and then change it. The page with the times and the usual problems is `teacher_notes/review1.md`. At 9:30 everyone should be in Part 3. For the last five minutes, show Part 5 from the solved notebook.
+Screen: Review 1 · In pairs, until about 10:00 · You build the assistant of a small café: a chat that remembers, an order as data, a bill in Python, an order screen · The Python is given. You write about 15 lines, all about the model · One types, the other reads the toolbox. Swap at every part · No help from ChatGPT, Claude or Gemini
+Notes: [CORE] Say it in one minute and then let them work. Yesterday you saw the pieces one at a time, and today you put them together. The toolbox in each part shows the command with another example, so read it first and then change it. The page with the times and the usual problems is `teacher_notes/review1.md`. At 9:28 everyone should be in Part 3. At 9:46 say it aloud: all pairs change places and try to break the café of another pair. For the last minutes, show Part 5 from the solved notebook.
 
 ### 2.03 · Today: knowledge for the app
 Type: diagram

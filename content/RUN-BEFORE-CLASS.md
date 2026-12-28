@@ -13,7 +13,7 @@
 
 # Monday 28 December, before 9:00
 
-1. **New today:** Review lab 1 (9:00 to 10:00, `teacher_notes/review1.md`) and a new Day 2 deck in a new order. Memory comes first, then RAG.
+1. **New today:** Review lab 1, now lighter: the Python is given, pairs write about 15 lines about the model, and at 9:46 they try to break the café of another pair (`teacher_notes/review1.md`) and a new Day 2 deck in a new order. Memory comes first, then RAG.
 2. **Look at first:** `teacher_notes/day2.md`, "Your hour before class". If you have only 30 minutes, use the line below the table.
 3. **Also new:** the project page, with a finished example and a starter notebook. Show it at 2:55: it has the steps for tonight.
 4. **Not tested:** the starter notebook, Review 1 and Lab 2A inside Colab with a real key. Open both once in Colab and run the first cells. The times of the new deck are an estimate.

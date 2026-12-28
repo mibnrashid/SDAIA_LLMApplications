@@ -33,7 +33,8 @@ def review(lab, nbs, bad):
     for i in mine:
         if not any(x.tag == 'check' for x in cells[i + 1:i + 5]):
             bad.append(f'cell {i + 1}: a part without a check after it')
-    lines = sum(bool(l.strip()) and not l.strip().startswith('#') for i in mine for l in cells[i].src.split('\n'))
+    given = {i: set((cells[i].unsolved or '').split('\n')) for i in mine}        # lines that stand in the unsolved cell already
+    lines = sum(bool(l.strip()) and not l.strip().startswith('#') and l not in given[i] for i in mine for l in cells[i].src.split('\n'))
     for c in nbs['unsolved'].cells:
         if c.cell_type == 'code':
             try:

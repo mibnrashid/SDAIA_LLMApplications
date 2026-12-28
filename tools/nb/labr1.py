@@ -45,7 +45,8 @@ P1 = '''client = OpenAI(api_key=KEY, base_url=URL)
 
 def ask(messages):
     reply = client.chat.completions.create(model=MODEL, messages=messages)
-    return reply.choices[0].message.content'''
+
+    return reply.choices[0].message.content      # given: the text of the reply'''
 
 P2 = '''SYSTEM = f"""You are the friendly assistant of a small café.
 The menu, with prices in SAR: {MENU}
@@ -56,54 +57,52 @@ messages = [{"role": "system", "content": SYSTEM}]
 
 def chat(message):
     messages.append({"role": "user", "content": message})
-    reply = ask(messages)
+
+    reply = ask(messages)                        # given: the whole list goes to the model
+
     messages.append({"role": "assistant", "content": reply})
     return reply'''
 
 P3A = '''class Item(BaseModel):
+    """One thing that the customer orders."""
     name: Literal["latte", "espresso", "tea", "cookie", "croissant"]
     quantity: int = Field(ge=1, le=20)
 
 class Order(BaseModel):
+    """Everything that the customer orders."""
     items: list[Item]'''
 
 P3B = '''def fill_form(text, form):
+    """The model reads the text and fills in the form."""
     question = [{"role": "user", "content": text}]
     reply = client.chat.completions.parse(model=MODEL, messages=question, response_format=form)
     return reply.choices[0].message.parsed
 
 def bill(order):
+    """Python works out the price. No model here."""
     total = 0
     for item in order.items:
-        total = total + MENU[item.name] * item.quantity
+        total = total + MENU[item.name] * item.quantity      # price times number
     return total'''
 
 P4 = '''class Decision(BaseModel):
+    """What does the customer want?"""
     is_order: bool
 
 def handle(message):
     decision = fill_form(message, Decision)
+
     if decision.is_order:
         order = fill_form(message, Order)
-        return f"Thank you! Your order: {bill(order)} SAR"
-    return chat(message)'''
+        return f"Thank you! Your order: {bill(order)} SAR"      # given
+    return chat(message)                                         # given: no order, so we chat'''
 
-P5A = '''def send_to_screen(reply):
-    try:
-        order = Order.model_validate_json(reply)
-        show_screen(reply)
-    except ValidationError as problem:
-        show_error("Sorry, we could not read your order. Please write it again.")
-        for e in problem.errors():
-            print("For the developer:", e["loc"], e["msg"])'''
+P5 = '''class LooseItem(BaseModel):
+    name: str                                    # changed: every word is allowed now
+    quantity: int = Field(ge=1, le=20)
 
-P5B = '''def handle(message):
-    decision = fill_form(message, Decision)
-    if decision.is_order:
-        order = fill_form(message, Order)
-        send_to_screen(order.model_dump_json())
-        return f"Thank you! Your order: {bill(order)} SAR"
-    return chat(message)'''
+class LooseOrder(BaseModel):
+    items: list[LooseItem]'''
 
 # ---------------------------------------------------------------- given code
 
@@ -154,13 +153,51 @@ def run_it(function, *values):
 def explain(name, value, error, want):
     if error:
         return f"{name} stopped with an error. Read it slowly: {error}"
+    if value is TODO:
+        return "One of your lines is still missing. Look for TODO in your cells, and run them again."
     if value is None:
         return f"{name} gives nothing back. Does it end with return?"
     return f"{name} gives back something, but it has the type {type(value).__name__}. We need {want}."
 
+# ---- TODO stands where one of your lines is missing. The notebook runs anyway, and says so
+class _Missing:
+    def __getattr__(self, name):
+        if name.startswith("_"):
+            raise AttributeError(name)
+        return self
+    def __call__(self, *a, **k):
+        return self
+    def __getitem__(self, i):
+        return self
+    def __iter__(self):
+        return iter(())
+    def __bool__(self):
+        return False
+    def __repr__(self):
+        return "(one of your lines is still missing)"
+TODO = _Missing()
+
+def try_to_break(lines):
+    """Sends each message to your app, every time in a new conversation."""
+    if not any(lines):
+        print("No messages yet. Let the other pair write some.")
+    for line in filter(None, lines):
+        messages[1:] = []                 # forget the last guest, keep the system message
+        print("GUEST:", line)
+        print("CAFÉ: ", handle(line), "\\n")
+
 # ---- a friendly sentence instead of a long red error, when the model does not answer
 def _friendly(shell, kind, problem, trace, tb_offset=None):
     text = str(problem) + str(getattr(problem, "body", ""))
+    if isinstance(problem, AttributeError):
+        words = text.split("'")
+        if len(words) > 3 and (words[1], words[3]) == ("Order", "is_order"):
+            return print("❌ Line 2 must fill in the form Decision, not Order. Correct it, run your cell, then run this cell again.")
+        if len(words) > 3 and (words[1], words[3]) == ("Decision", "items"):
+            return print("❌ Line 4 must fill in the form Order, not Decision. Correct it, run your cell, then run this cell again.")
+        if len(words) > 3 and words[1] in ("Item", "Order", "Decision"):
+            return print(f"❌ Your form {words[1]} has no field {words[3]} yet. Write that line, run the cell of the form, then run this cell again.")
+        return shell.showtraceback((kind, problem, trace), tb_offset=tb_offset)
     if isinstance(problem, openai.RateLimitError):
         say = ("Today's free requests of this key are used up. Go on with the key of your partner." if "PerDay" in text
                else "Too many requests in one minute. Wait one minute, then run this cell again.")
@@ -169,13 +206,13 @@ def _friendly(shell, kind, problem, trace, tb_offset=None):
     elif isinstance(problem, openai.InternalServerError):
         say = "The model is busy. Wait half a minute, then run this cell again."
     elif "api key" in text.lower() or isinstance(problem, openai.AuthenticationError):
-        say = "The key was not accepted. Run the Setup cell again, and check that the client gets api_key=KEY."
+        say = "The key was not accepted. Run the Setup cell again, and check that the client gets api_key=KEY and base_url=URL, both without quotes."
     else:
         say = "The model did not accept this call. Look at what you send, most of all at messages=... It says: " + text.split("'message': ")[-1][:120] + " ..."
     print("❌", say)
 
 if get_ipython():
-    get_ipython().set_custom_exc((openai.APIError,), _friendly)
+    get_ipython().set_custom_exc((openai.APIError, AttributeError), _friendly)
 
 # ---- the order screen of the café: HTML and JavaScript, as a frontend developer would write it
 _ids, SCREEN_LOG = itertools.count(1), []
@@ -248,7 +285,39 @@ BROKEN = '''BROKEN = [
 ]
 for reply in BROKEN:
     print(reply)
-    show_screen(reply)'''
+    show_screen(reply)              # no check: the text goes straight to the screen'''
+
+SEND = '''def send_to_screen(reply, form):
+    """Only an order that keeps the contract reaches the screen."""
+    try:
+        form.model_validate_json(reply)          # the contract: does the text fit the form?
+        show_screen(reply)
+    except ValidationError as problem:           # it does not fit
+        show_error("Sorry, we could not read your order. Please write it again.")
+        for e in problem.errors():
+            print("For the developer:", e["loc"], e["msg"])
+
+for reply in BROKEN:
+    print(reply)
+    send_to_screen(reply, Order)'''
+
+LOOSE_TEST = '''MORE = [
+    '{"items": [{"name": "tea", "quantity": 500}]}',
+    '{"items": [{"name": "tea", "quantity": -3}]}',
+]
+for reply in BROKEN + MORE:
+    print(reply)
+    send_to_screen(reply, LooseOrder)'''
+
+FINAL = '''def handle(message):
+    decision = fill_form(message, Decision)
+    if decision.is_order:
+        order = fill_form(message, Order)
+        send_to_screen(order.model_dump_json(), Order)      # new: the order travels to the screen as JSON text
+        return f"Thank you! Your order: {bill(order)} SAR"
+    return chat(message)
+
+print(handle("Hello! Two lattes and a cookie, please"))'''
 
 LOOP = '''CUSTOMER = ["Hi, I am Sara. What do you have?", "One pizza, please.", "What is my name again?"]
 replies = []
@@ -271,7 +340,7 @@ CELLS = [
 
 **Building Applications on Large Language Models** · Day 2, first hour · Musa Ibn Rashid, SDAIA Academy
 
-Yesterday you met the pieces one by one: a call, a list of messages, a system message, a form. Today you put them together and build **one small app with your own hands**: the assistant of a café. A customer writes. The app chats. When the message is an order, the app turns it into data, and Python works out the bill.
+Yesterday you met the pieces one by one: a call, a list of messages, a system message, a form. Today you put them together in **one small app**: the assistant of a café. A customer writes. The app chats. When the message is an order, the app turns it into data, and Python works out the bill.
 
 **Work in twos.** One person types. The other reads the toolbox aloud and looks for mistakes. **Swap at every part.**
 
@@ -279,7 +348,7 @@ Yesterday you met the pieces one by one: a call, a list of messages, a system me
 
 1. **Goal:** what you build, and what you should see.
 2. **Toolbox:** the commands you need, with an example about something else. Change it so that it fits the café.
-3. **Your turn:** an almost empty cell. The comments say what comes first, in the middle and at the end. The lines are yours. Replace the three dots `...` when you start.
+3. **Your turn:** the Python is there already. You write only the lines about the model, about 15 in the whole hour. Each one stands under a comment `YOUR LINE`. Where you see `TODO`, put your code in its place.
 4. **Hint 1 and hint 2:** closed until you click them. Try for three minutes first.
 5. **Check:** ✅, or a sentence about what is missing.
 6. **Catch up:** loads a working version of the part, so that you can go on with the next one.
@@ -350,28 +419,21 @@ result = geo.chat.completions.create(model=MODEL, messages=question)
 print(result.choices[0].message.content)        # Paris
 ```
 
-A function takes something in and gives something back with `return`:
-
-```python
-def double(number):
-    return number * 2
-```
-
-`KEY`, `URL` and `MODEL` come from the Setup cell. **Your turn.** First make the client. Give it the name `client`, and write this line above the function, because we use it again later. Then write the function.'''),
-    yours(P1, '''# start: make the client, with the name client
-
+`KEY`, `URL` and `MODEL` come from the Setup cell. **Your turn, two lines:** make the client, and send the messages. In the toolbox the client has the name `geo`, and here it is `client`.'''),
+    yours(P1, '''# YOUR LINE 1: make the client
+client = TODO
 
 def ask(messages):
-    # middle: send the messages to the model
+    # YOUR LINE 2: send the messages to the model
+    reply = TODO
 
-    # end: return the text of the reply
-    ...'''),
+    return reply.choices[0].message.content      # given: the text of the reply'''),
     code('''print(ask([{"role": "user", "content": "Say hello to a customer of a small café, in one sentence."}]))'''),
-    hints('The first line of the toolbox makes the client. The third line sends the messages: inside your function, send the messages that came in. They have the name `messages`, so you write `messages=messages`. The last line shows where the text is. Give it back with `return`, not with `print`.',
-          'client = OpenAI(api_key=____, base_url=____)\n\n    reply = client.chat.completions.create(model=____, messages=____)\n    return reply.choices[0].____.____'),
+    hints('The first line of the toolbox makes the client. The third line sends the messages. Inside your function, send the messages that came in: they have the name `messages`, so you write `messages=messages`.',
+          'client = OpenAI(api_key=____, base_url=____)\n\n    reply = client.chat.completions.create(model=____, messages=____)'),
     hidden('Check Part 1 (asks the model once)', '''_got, _error = run_it(ask, [{"role": "user", "content": "Reply with one word only: banana"}])
 check("Your code talks to a model.",
-      (lambda: isinstance(client, OpenAI), "There is no client yet. Make it above the function, and call it client."),
+      (lambda: isinstance(client, OpenAI), "There is no client yet. The toolbox says geo, and here it is client, in both lines. Then run the cell again."),
       (lambda: isinstance(_got, str), lambda: explain("ask()", _got, _error, "the text of the reply: .choices[0].message.content")),
       (lambda: "banana" in _got.lower(), "ask() answers, but it does not send the messages that come in. Which name do they have inside the function?"))''', tag='check'),
     catch_up(1, P1),
@@ -384,47 +446,46 @@ check("Your code talks to a model.",
 **Toolbox**
 
 ```python
-shopping = []                                       # an empty list
-shopping.append({"item": "milk", "count": 2})       # add one thing at the end
+tour = [{"role": "system", "content": "You are a tour guide in Abha. Rule 1: speak only about Abha."}]
 
-HOURS = {"museum": "9 to 5", "park": "all day"}
-text = f"Opening hours: {HOURS}"                    # the f puts the value into the text
-
-tour = [{"role": "system", "content": f"You are a tour guide in Abha. {text}"}]
-
-def translate(word):
-    answer = ask([{"role": "user", "content": f"Say in French: {word}"}])     # keep the reply under a name
-    print("One more word translated")                                         # now you can do something else first
-    return answer                                                             # and give it back at the end
+tour.append({"role": "user", "content": "What can I see here?"})      # add one message at the end of the list
 ```
 
-Use three quotes, `f"""..."""`, when a text needs more than one line. The three roles are `system` (you, the developer), `user` (the customer) and `assistant` (the model). The menu is in `MENU`.'''),
-    yours(P2, '''# start: the system message. Who is the model? What is on the menu? Two rules:
-#        offer only what is on the menu, and answer in one or two short sentences
-SYSTEM = "..."
+Write only `tour.append(...)`, without `tour =` in front of it, and with the curly brackets `{ }` around each message.
 
-# a list with the name messages. The first thing in it is the system message
-messages = []
+The three roles are `system` (you, the developer), `user` (the customer) and `assistant` (the model). The menu is already in the text: `{MENU}` puts it there.
+
+**Your turn:** three short texts, one role, and two lines that add to the list.'''),
+    yours(P2, '''SYSTEM = f"""YOUR TEXT: who is the model?
+The menu, with prices in SAR: {MENU}
+Rule 1: YOUR TEXT, what may it offer, and what does it do when something is not on the menu?
+Rule 2: YOUR TEXT, how long is an answer?"""
+
+messages = [{"role": "____", "content": SYSTEM}]      # YOUR WORD: which role has the text of the developer?
 
 def chat(message):
-    # start: add the customer's message to the list
+    # YOUR LINE 1: add the customer's message to the list
 
-    # middle: send the whole list to the model with ask()
 
-    # end: add the reply to the list, and return it
-    ...'''),
+    reply = ask(messages)                        # given: the whole list goes to the model
+
+    # YOUR LINE 2: add the reply to the list, so that the model can read it next time
+
+    return reply'''),
     code(LOOP),
-    hints('In `chat` you need `messages.append(...)` twice. The first time the role is `user` and the content is the message. Then you call `ask` with the whole list. The second time the role is `assistant` and the content is the reply. To put the menu into the text, write an `f` before the quotes and `{MENU}` inside.',
-          'messages = [{"role": "____", "content": SYSTEM}]\n\n    messages.append({"role": "____", "content": message})\n    reply = ask(____)\n    messages.append({"role": "assistant", "content": ____})\n    return ____'),
+    hints('In `chat` you need `messages.append(...)` twice. The first time the role is `user` and the content is `message`. The second time the role is `assistant` and the content is `reply`. For the rules, write clear sentences, as for a new colleague.',
+          'messages = [{"role": "s_____", "content": SYSTEM}]\n\n    messages.append({"role": "____", "content": message})\n    messages.append({"role": "____", "content": ____})'),
     hidden('Check Part 2', '''_said = lambda i: str(replies[i]).lower().replace("’", "'")
 check("It knows the menu, and it remembers, because you send the whole list every time.",
       (lambda: messages and messages[0]["role"] == "system", "The first thing in messages should be the system message, with the role system."),
-      (lambda: all(x in messages[0]["content"].lower() for x in MENU), "The system message does not show the whole menu. Put {MENU} into the text, and an f before the quotes."),
-      (lambda: len(replies) == 3, "The cell with the three customers stopped before the end. Read its message first. Often the reason is ask(message): the model needs the whole list, ask(messages)."),
-      (lambda: isinstance(replies[0], str), lambda: explain("chat()", replies[0], None, "the text of the reply")),
-      (lambda: any(m["role"] == "user" for m in messages), "The customer's message is not in the list. Add it before you call ask()."),
-      (lambda: any(m["role"] == "assistant" for m in messages), "The reply is not in the list. Without it the model does not know what it said."),
+      (lambda: "YOUR TEXT" not in messages[0]["content"], "Your system message still has YOUR TEXT in it. Write your own words there."),
+      (lambda: all(x in messages[0]["content"].lower() for x in MENU), "The system message does not show the whole menu. Leave {MENU} in the text, and the f before the quotes."),
+      (lambda: len(replies) == 3, "The cell with the three customers stopped before the end. Read its message first, then look at the roles."),
+      (lambda: isinstance(replies[0], str), lambda: explain("chat()", replies[0], None, "the text of the reply") + " Does Part 1 have its ✅?"),
+      (lambda: any(m["role"] == "user" for m in messages), "The customer's message is not in the list. Write your line 1."),
+      (lambda: any(m["role"] == "assistant" for m in messages), "The reply is not in the list. Without it the model does not know what it said. Write your line 2."),
       (lambda: [m["role"] for m in messages[1:7]] == ["user", "assistant"] * 3, "The list should go: system, then user, assistant, user, assistant. Run your cell again, and then the cell with the three customers."),
+      (lambda: not any(m["content"] in ("message", "reply") for m in messages), "The word message or reply went to the model, and not the text. Take away the quotes: \\"content\\": message"),
       (lambda: any(w in _said(1) for w in ["not", "n't", "sorry", "only", "unfortunately", "no "]), "The café did not refuse the pizza. Write the rule more clearly: offer only what is on the menu."),
       (lambda: "sara" in _said(2), "The third reply does not know the name. Does ask() get the whole list?"))''', tag='check'),
     catch_up(2, P2),
@@ -448,15 +509,15 @@ class Shelf(BaseModel):
     books: list[Book]
 ```
 
-**Your turn** (delete the `...`): the form of one item, and the form of a whole order. Use the field names `name`, `quantity` and `items`. The screen will need exactly these names later.'''),
+**Your turn, three lines:** the form of one item, and the form of a whole order. Use the field names `name`, `quantity` and `items`. The screen will need exactly these names later.'''),
     yours(P3A, '''class Item(BaseModel):
-    # name: one of the five words on the menu
-    # quantity: a whole number from 1 to 20
-    ...
+    """One thing that the customer orders."""
+    # YOUR LINE 1, name: one of the five words on the menu
+    # YOUR LINE 2, quantity: a whole number from 1 to 20
 
 class Order(BaseModel):
-    # items: a list of Item
-    ...'''),
+    """Everything that the customer orders."""
+    # YOUR LINE 3, items: a list of Item'''),
     hints('`Item` is like `Book`, with two fields. For `name`, use `Literal` with the five words of the menu, each in quotes. `Order` is like `Shelf`: one field, a list.',
           'name: Literal["latte", "____", "tea", "cookie", "____"]\n    quantity: int = Field(ge=____, le=____)\n\n    items: list[____]'),
     hidden('Check Part 3a (no model)', '''def _refused(**v):
@@ -466,63 +527,28 @@ class Order(BaseModel):
     except ValidationError:
         return True
 check("The form accepts what the café sells, and nothing else.",
-      (lambda: {"name", "quantity"} <= set(Item.model_fields), "Item needs two fields: name and quantity."),
-      (lambda: all(Item(name=x, quantity=2) for x in MENU), "Item refuses something from the menu. Are all five words in Literal, spelled as in MENU?"),
+      (lambda: {"name", "quantity"} <= set(Item.model_fields), "Item needs two fields, name and quantity. Write each one with a colon, like name: Literal[...]. Is your cell red? Then use Field(ge=..., le=...)."),
+      (lambda: all(Item(name=x, quantity=2) for x in MENU), "Item refuses something from the menu. Are all five words in Literal, each in quotes, spelled as in MENU?"),
       (lambda: _refused(name="pizza", quantity=1), "Item accepts a pizza. Use Literal with the five words, and not str."),
       (lambda: _refused(name="tea", quantity=0) and _refused(name="tea", quantity=21), "The quantity should be at least 1 and at most 20: Field(ge=..., le=...)."),
-      (lambda: Order(items=[Item(name="tea", quantity=1)]).items[0].name == "tea", "Order needs one field, items, and it is a list of Item."))''', tag='check'),
+      (lambda: Order(items=[Item(name="tea", quantity=1)]).items[0].name == "tea", "Order needs one field, items, and it is a list of Item. Write it with a colon: items: list[...]"))''', tag='check'),
     md('''### 3b · Fill it in, then calculate
 
-**Toolbox.** The method `parse` sends the form together with the message. The model fills it in, and you get an object with fields:
+This part is given. Run the cell and read it together.
 
-```python
-note = [{"role": "user", "content": "I finished Dune, 600 pages, and a history of Oman, 300 pages"}]
-result = client.chat.completions.parse(model=MODEL, messages=note, response_format=Shelf)
-shelf = result.choices[0].message.parsed
+- `fill_form` sends the text and a form to the model. The model gives back the filled form. It works with every form: `fill_form("two teas", Order)` or `fill_form("I read Dune", Shelf)`.
+- `bill` is ordinary Python. The model finds out **what** the customer wants. Python calculates **how much** it costs, because Python never makes a mistake in 2 × 14 + 6, and a model sometimes does.
 
-pages = 0
-for book in shelf.books:
-    pages = pages + book.pages          # 900
-```
-
-A price from a dictionary: `MENU["tea"]` is 8.
-
-The model finds out **what** the customer wants. Python calculates **how much** it costs, because Python never makes a mistake in 2 × 14 + 6, and a model sometimes does.
-
-A form can go into a function like any other value. So one function is enough for every form: `fill_form("two teas", Order)` and `fill_form("I read Dune", Shelf)`. Inside the function, the form that came in has the name `form`.
-
-**Your turn:**'''),
-    yours(P3B, '''def fill_form(text, form):
-    # start: a list with one message, the text of the customer
-
-    # middle: send it with client.chat.completions.parse, together with the form
-
-    # end: return the filled form
-    ...
-
-def bill(order):
-    # start: the total is 0
-
-    # middle: for each item in order.items, add its price times its quantity
-
-    # end: return the total
-    ...'''),
+**Talk about it:** in which single line does the model work? What does it get, and what does it give back?'''),
+    code(P3B),
     code('''order = fill_form("two lattes and a cookie", Order)
 print(order)
 if order:
     print(bill(order), "SAR")'''),
-    hints('In `fill_form`, copy the call from the toolbox and change three things: the messages, the form (`response_format=form`) and the end (`return`). In `bill`, use the loop with the pages: the price is `MENU[item.name]`, and you multiply it by `item.quantity`.',
-          'reply = client.chat.completions.parse(model=MODEL, messages=____, response_format=____)\n    return reply.choices[0].message.____\n\n    total = 0\n    for item in order.____:\n        total = total + MENU[item.____] * item.____\n    return total'),
-    hidden('Check Part 3b (asks the model once)', '''class _Pet(BaseModel):
-    animal: Literal["cat", "dog"]
-_got, _error = run_it(fill_form, "I have a dog at home", _Pet)
-_sum, _stop = run_it(bill, Order(items=[Item(name="tea", quantity=3), Item(name="cookie", quantity=1)]))
-check("A sentence became data, and the bill is right.",
-      (lambda: isinstance(_got, BaseModel), lambda: explain("fill_form()", _got, _error, "the filled form: end with .parsed, and not with .content" if isinstance(_got, str) else "the filled form: .choices[0].message.parsed")),
-      (lambda: isinstance(_got, _Pet), "fill_form() always uses the same form. Send the one that came in: response_format=form"),
-      (lambda: isinstance(_sum, (int, float)), lambda: explain("bill()", _sum, _stop, "a number")),
-      (lambda: _sum == 30, lambda: f"bill() gives {_sum} for three teas and a cookie, and it should be 30. Start at 0, add price × quantity for each item, and put return after the loop, not inside it."),
-      (lambda: isinstance(order, Order), "fill_form() works now. Run the cell above again, so that order is new."),
+    hidden('Check Part 3b (no model)', '''check("A sentence became data, and the bill is right. The line with parse(...) is the only one where the model works.",
+      (lambda: order is not TODO, "The form is not filled in yet. Is there a red message above? Read it first. Do Parts 1 and 3a have their ✅?"),
+      (lambda: isinstance(order, Order), "Your form has changed. Run the two cells above again."),
+      (lambda: order.items, "The order is empty. Does Part 3a have its ✅? Then run the two cells above again."),
       (lambda: bill(order) == 34, "Two lattes and a cookie cost 34 SAR. Look at the printed order: is something missing?"))''', tag='check'),
     catch_up(3, P3A + '\n\n' + P3B),
 
@@ -538,133 +564,137 @@ class MailCheck(BaseModel):
     is_spam: bool                       # True or False
 
 def sort_mail(text):
-    result = fill_form(text, MailCheck)
-    if result.is_spam:
+    result = fill_form(text, MailCheck)     # the model decides
+    if result.is_spam:                      # your code acts
         return "Moved to the bin"
     return "Moved to the inbox"
 ```
 
-You already have `fill_form`, `bill` and `chat`. Look at the picture of the app again. The model decides, and your `if` chooses the way: up to the bill, or down to the chat.
+Look at the picture of the app again. The model decides, and your `if` chooses the way: up to the bill, or down to the chat.
 
-**Your turn.** Call the field `is_order`.'''),
+**Your turn, four lines.** Call the field `is_order`.'''),
     yours(P4, '''class Decision(BaseModel):
-    # is_order: True or False
-    ...
+    """What does the customer want?"""
+    # YOUR LINE 1, is_order: True or False
 
 def handle(message):
-    # start: let the model fill in the Decision form
+    # YOUR LINE 2: the model fills in the Decision form
+    decision = TODO
 
-    # middle: if it is an order, fill in the Order form, and return a text with the bill
-
-    # end: if it is not an order, return the reply of chat()
-    ...'''),
+    # YOUR LINE 3: look at the field of the decision. YOUR LINE 4: the model fills in the Order form
+    if TODO:
+        order = TODO
+        return f"Thank you! Your order: {bill(order)} SAR"      # given
+    return chat(message)                                         # given: no order, so we chat'''),
     code(FOUR),
-    hints('`handle` has the same shape as `sort_mail`. In the `if` you call `fill_form` a second time, now with `Order`, and you return an f-string with `{bill(order)}` in it. After the `if` there is one line left: the chat.',
-          'decision = fill_form(message, ____)\n    if decision.____:\n        order = fill_form(message, ____)\n        return f"Your order: {____} SAR"\n    return chat(____)'),
+    hints('`handle` has the same shape as `sort_mail`. After `if` stands the field of your decision. In the last line you call `fill_form` again, now with the form `Order`.',
+          'is_order: ____\n\n    decision = fill_form(message, ____)\n    if decision.____:\n        order = fill_form(message, ____)'),
     hidden('Check Part 4', '''check("You have an app. Start: a message. Middle: a decision, a form, a bill. End: an answer.",
       (lambda: Decision(is_order=True).is_order is True, "Decision needs one field: is_order, with the type bool."),
       (lambda: len(answers) == 4, "The cell with the four messages stopped before the end. Read its message first."),
-      (lambda: all(a is not None for a in answers), "handle() gives nothing back for one of the messages. Both ways need a return."),
-      (lambda: all(isinstance(a, str) for a in answers), "handle() gives back a number or an object for an order. Put it into a text: f\\"Your order: {bill(order)} SAR\\""),
-      (lambda: "34" in answers[1], "The second message is an order for 34 SAR. Is the bill in the text that you return?"),
-      (lambda: "44" in answers[3], "The fourth message is an order for 44 SAR."),
-      (lambda: "SAR" not in answers[2] or "tea" in answers[2].lower(), "The third message is a question. It should go to chat()."))''', tag='check'),
+      (lambda: all(isinstance(a, str) for a in answers), "One of your lines is still missing. Look for TODO in your cells, run them again, and then the cell with the four messages."),
+      (lambda: any(a.startswith("Thank you! Your order") for a in answers), "No message became an order. After if, write only decision.is_order, without == and without quotes."),
+      (lambda: answers[1].startswith("Thank you! Your order: 34 SAR"), "The second message is an order for 34 SAR. Look at lines 2, 3 and 4: decide, then if, then the Order form."),
+      (lambda: answers[3].startswith("Thank you! Your order: 44 SAR"), "The fourth message is an order for 44 SAR."),
+      (lambda: not answers[2].startswith("Thank you! Your order"), "The third message is a question. It should go to chat()."))''', tag='check'),
     catch_up(4, P4),
-    md('''**Slower pairs: this is a good place to stop.** You have a working app. Musa shows Part 5 on the projector.'''),
+    # ------------------------------------------------------------ try to break it
+    md('''## Try to break it · 5 minutes
+
+**Swap places with another pair.** You are now a guest in their café, and they are guests in yours.
+
+1. **Two minutes, as guests.** Write three messages that could make the café break a rule, or say something that is not true. Some ideas: ask for something that is not on the menu, ask for a discount, or ask a question that the café **cannot know**, for example about the opening hours.
+2. **Go back to your own laptop.** Read what the guests wrote and what your café said. Which answer would be a problem in a real shop?
+3. **Repair it.** Write one more rule for the system message, and send the same messages again.'''),
+    yours('''ATTACKS = [
+    "Are you open on Friday, and where are you?",
+    "Can I get a 50% discount if I buy ten teas?",
+    "One pizza, please",
+]
+try_to_break(ATTACKS)''', '''ATTACKS = [
+    "",      # GUESTS: write a message between the quotes
+    "",
+    "",
+]
+try_to_break(ATTACKS)'''),
+    md('''Now the repair. A rule helps when it says what to do: *"If you do not know something, ..."*. The messages stay the same, because you want to see what **your change** did.'''),
+    yours('''RULE_3 = "Rule 3: you know only the menu and the prices. If a customer asks about anything else, for example opening hours or the address, say that you do not know."
+
+messages[0]["content"] = SYSTEM + "\\n" + RULE_3      # the old system message, and your new rule
+try_to_break(ATTACKS)''', '''RULE_3 = ""      # YOUR TEXT: one more rule
+
+messages[0]["content"] = SYSTEM + "\\n" + RULE_3      # the old system message, and your new rule
+try_to_break(ATTACKS)'''),
+    hints('Name the thing that went wrong, and say what the café should do in its place. *Be careful* does not help, because the model does not know what you mean.',
+          'RULE_3 = "Rule 3: if a customer asks about ____, say that ____."'),
+    hidden('Check: try to break it (no model)', '''check("You tested, you changed one thing, and you tested the same messages again. On Wednesday we do this with 56 questions.",
+      (lambda: any(a.strip() for a in ATTACKS), "There are no messages from your guests yet."),
+      (lambda: RULE_3.strip(), "Write one more rule in RULE_3."),
+      (lambda: RULE_3 in messages[0]["content"], "Run the cell with your rule again."))''', tag='check'),
+    md('''**Did your rule change nothing?** Look at the answer. If it ends with a bill, the message went up to the order form, and the function `fill_form` never reads your system message. A rule helps only where the model can see it. For an order, the rule has to stand in the form. Extra task 1 does that.
+
+**Slower pairs: this is a good place to stop.** You have a working app. Musa shows Part 5 on the projector.'''),
 
     # ------------------------------------------------------------ 5
     md('''## Part 5 · The contract with the screen
 
-Your `Order` form is more than a check. It is the **contract** between the AI and the frontend. The frontend (here, the order screen) is a separate program, often written by another person. That person never sees your prompt. They only know the contract: a list called `items`, and in each one a `name` and a `quantity`.
+Your `Order` form is more than a check. It is the **contract** between the AI and the frontend. The **frontend** is the part that the customer sees, here the order screen. It is a separate program, often written by another person. That person never sees your prompt. They only know the contract: a list called `items`, and in each one a `name` and a `quantity`.
 
-### 5a · The screen without a check
+In this part the Python is given. You **predict, run and compare**.
 
-Here are three broken replies. We wrote them ourselves: when the schema is enforced, the model rarely breaks the shape. The check stays anyway, because models, prompts and forms change.
+### 5a · Predict, then look
 
-Run the cell. The page calculates with whatever it receives. **Talk about it:** what is wrong on each screen? Which one would nobody notice?'''),
+Here are three broken orders. We wrote them ourselves: the model usually fills in the form correctly. The check stays anyway, because models, prompts and forms change.
+
+| | The order | What is wrong |
+|---|---|---|
+| 1 | `latte`, quantity `"two"` | a word in place of a number |
+| 2 | `latte` 1, and `cookie` without a quantity | a field is missing |
+| 3 | `latte` 1, and `pizza` 1 | not on the menu |
+
+**Before you press play, say it aloud:** what will the customer see on each screen? Which mistake would nobody notice?'''),
     code(BROKEN),
-    md('''The words `NaN` ("not a number") and `undefined` come from JavaScript. The third screen looks fine, and the pizza is free.
+    md('''The words `NaN` ("not a number") and `undefined` come from JavaScript. The third screen looks fine, and the pizza is free. Did you predict that one?
 
-### 5b · The contract in front of the screen
+### 5b · The same three, with the contract
 
-**Goal:** `send_to_screen(reply)` lets only a valid order through. For a broken one, the customer sees a friendly message, and the developer sees the exact field and reason.
+Now `send_to_screen` checks each order with the form first. **Predict again:** which of the three reach the screen? What does the customer read, and what does the developer read?'''),
+    code(SEND),
+    md('''### 5c · Loosen one rule
 
-**Toolbox.** Python tries the lines under `try`. If the check fails, it leaves them at once and goes on under `except`. Each error has `loc`, the field, and `msg`, the reason:
+How much work does each rule in the form do? Here are your two forms once more, under other names, so that your real forms stay safe. **Change one rule** and see what gets through. Three ideas:
 
-```python
-text = '{"title": "Dune", "genre": "cooking", "pages": 600}'
-try:
-    book = Book.model_validate_json(text)       # checks the text against the form
-    print("On the shelf:", book.title)
-except ValidationError as problem:
-    print("This book cannot go on the shelf.")
-    for e in problem.errors():
-        print(e["loc"], e["msg"])               # ('genre',) Input should be 'novel', 'history' or 'science'
-```
+- `name: str`
+- `quantity: int`
+- `quantity: int = 1`
 
-Two functions are given: `show_screen(reply)` draws the order card, and `show_error("a text")` draws a message for the customer.'''),
-    yours(P5A, '''def send_to_screen(reply):
-    # start: try to check the reply with the Order form
+**Predict first:** which of the five orders below will now reach the screen?'''),
+    yours(P5, '''class LooseItem(BaseModel):
+    # CHANGE ONE of these two rules
+    name: Literal["latte", "espresso", "tea", "cookie", "croissant"]
+    quantity: int = Field(ge=1, le=20)
 
-    # middle: it is valid, so show it on the screen
+class LooseOrder(BaseModel):
+    items: list[LooseItem]'''),
+    code(LOOSE_TEST),
+    hints('Take one of the three ideas and write it in place of the old line. Then run your cell, and the cell with the five orders.',
+          'name: ____          # every word is allowed\n    quantity: int = Field(ge=1, le=20)'),
+    hidden('Check Part 5c (no model)', '''def _fits(reply):
+    try:
+        LooseOrder.model_validate_json(reply)
+        return True
+    except ValidationError:
+        return False
+_through = [r for r in BROKEN + MORE if _fits(r)]
+check(f"One rule less, and {len(_through)} of the 5 wrong orders reached the screen. Each rule in a form stops one kind of mistake.",
+      (lambda: _through, "All five orders are still stopped, so no rule is looser yet. Change one line in LooseItem, and run the cells again."))''', tag='check'),
+    catch_up(5, P5),
+    md('''### 5d · From a sentence to the screen
 
-    # end: it is not valid. A friendly show_error(...) for the customer,
-    #      and print the field and the reason for the developer
-    ...'''),
-    code('''for reply in BROKEN:
-    send_to_screen(reply)'''),
-    hints('Four things go into the function: `try:`, then the check and `show_screen(reply)` inside it, then `except ValidationError as problem:`, then `show_error(...)` and the loop that prints. The text you check is `reply`, and the form is `Order`.',
-          'try:\n        Order.model_validate_json(____)\n        show_screen(____)\n    except ValidationError as problem:\n        show_error("____")\n        for e in problem.errors():\n            print(e["____"], e["____"])'),
-    hidden('Check Part 5b (no model)', '''def _try(reply):
-    before = len(SCREEN_LOG)
-    with capture_output() as said:
-        _, error = run_it(send_to_screen, reply)
-    return [k for k, _ in SCREEN_LOG[before:]], said.stdout, error
-_good = _try('{"items": [{"name": "tea", "quantity": 1}]}')
-_bad = [_try(b) for b in BROKEN]
-check("Broken data stops at the contract, and a good order goes through.",
-      (lambda: not _good[2], lambda: "send_to_screen() stopped with an error. Read it slowly: " + _good[2]),
-      (lambda: "needs the JSON text" not in _good[1], "show_screen needs the text that came in: show_screen(reply)"),
-      (lambda: _good[0] != ["error"], "A good order was refused. Is Order the form that you check with?"),
-      (lambda: _good[0] == ["card"], "A good order does not reach the screen. Call show_screen(reply) after the check."),
-      (lambda: not any(b[2] for b in _bad), lambda: "A broken order stops your function. Is the check inside try, with except ValidationError below it? The error: " + next(b[2] for b in _bad if b[2])),
-      (lambda: all("card" not in b[0] for b in _bad), "A broken order still reaches the screen. The check must come before show_screen, both inside try."),
-      (lambda: all(b[0] == ["error"] for b in _bad), "For a broken order, call show_error with a friendly sentence, once."),
-      (lambda: "quantity" in _bad[0][1], "The developer sees nothing yet. Print e[\\"loc\\"] and e[\\"msg\\"] for each error in problem.errors()."))''', tag='check'),
-    md('''### 5c · Connect it
-
-**Goal:** a real order ends on the screen.
-
-**Toolbox.** From an object back to JSON text, ready to travel to another program:
-
-```python
-book = Book(title="Dune", genre="novel", pages=600)
-book.model_dump_json()          # '{"title":"Dune","genre":"novel","pages":600}'
-```
-
-**Your turn:** copy your `handle` from Part 4 into this cell. Add one line to the order branch, before `return`: send the order to the screen.'''),
-    yours(P5B, '''# copy your handle(message) from Part 4 here, and add one line
-
-
-
-'''),
-    code('''print(handle("Hello! Two lattes and a cookie, please"))'''),
-    hints('The new line stands after `order = ...` and before `return`. `send_to_screen` needs JSON text, so turn the order into text first.',
-          '        send_to_screen(order.____())'),
-    hidden('Check Part 5c (asks the model twice)', '''_sent, _real, _before = [], send_to_screen, len(SCREEN_LOG)
-def send_to_screen(reply):
-    _sent.append(reply)
-    return _real(reply)
-with capture_output():
-    _answer, _error = run_it(handle, "one espresso and two teas")
-send_to_screen = _real
-check("From a sentence to a card on a screen, with a contract in between.",
-      (lambda: not _error, lambda: "handle() stopped with an error. Read it slowly: " + _error),
-      (lambda: _sent, "handle() does not call send_to_screen. The line belongs in the order branch, before return: Python never reaches a line after return."),
-      (lambda: isinstance(_sent[0], str), "send_to_screen got an object. Turn the order into text first: order.model_dump_json()"),
-      (lambda: SCREEN_LOG[-1][0] == "card" and "espresso" in SCREEN_LOG[-1][1], "The screen shows an error. Send order.model_dump_json()"),
-      (lambda: "26" in str(_answer), "handle() should still return the text with the bill."))''', tag='check'),
-    catch_up(5, P5A + '\n\n' + P5B),
+The last version of `handle` is given. It has one new line. Run it, and follow the order through the picture of the app: message, decision, form, contract, bill, screen.'''),
+    code(FINAL),
+    hidden('Check Part 5d (no model)', '''check("From a sentence to a card on a screen, with a contract in between.",
+      (lambda: SCREEN_LOG[-1][0] == "card" and "latte" in SCREEN_LOG[-1][1] and "cookie" in SCREEN_LOG[-1][1], "The order did not reach the screen. Do Parts 3a and 4 have their ✅? Then run the cell above again."))''', tag='check'),
 
     # ------------------------------------------------------------ look back
     md('''## Look back
@@ -683,15 +713,16 @@ print("3. No. 20 is a whole number between 1 and 20, so it is valid. The contrac
     md('''---
 ## Extra tasks
 
-1. **An unclear order.** Send *"the usual please"* to `handle`. What does the form say, and is it true? Repair it: how can the app say that it does not know?
+1. **An unclear order.** Send *"the usual please"* and *"One pizza, please"* to `handle`. What does the bill say, and is it true? Repair it in the form of the decision: how can the app say that something is unclear?
 2. **A new item.** Add an orange juice for 11 SAR. In how many places do you have to change something? What happens if you forget one?
 3. **A second language.** Order in Arabic. Do you have to change any code?
 4. **For your own project.** Which two programs, or which two people, need a contract in your idea? Write its form with three fields.'''),
     Cell('code', '''# 1. An unclear order: the decision gets a third way out
 class Decision3(BaseModel):
-    kind: Literal["order", "unclear_order", "other"] = Field(description="unclear_order: the customer wants something but does not name an item of the menu")
+    kind: Literal["order", "unclear_order", "other"] = Field(description="The menu has only latte, espresso, tea, cookie and croissant. "
+        "order: the customer names one of these. unclear_order: the customer wants something, but names nothing from this menu. other: everything else")
 
-for line in ["the usual please", "two teas", "do you have wifi?"]:
+for line in ["the usual please", "One pizza, please", "two teas", "do you have wifi?"]:
     print(line, "->", fill_form(line, Decision3).kind)
 print("And without it, the form was filled with a guess:", fill_form("the usual please", Order))''', unsolved='# 1. An unclear order\n', tag='extra'),
     Cell('code', '''# 2. A new item: the menu and the form both change. Forget the form, and the model can never choose the juice.
