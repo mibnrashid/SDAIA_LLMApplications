@@ -61,7 +61,7 @@ Google is the default for teaching. Musa switches to Claude when Google has a pr
 | 3A | Tools and an agent by hand | Four tools: `search_rules`, `calculate_gpa`, `check_seats`, `draft_petition` · one call by hand, all four steps visible · bad description, wrong tool · errors that help · the loop with a step limit · petition needs a yes from the student · read the trace | The tools and the loop |
 | 3B | The same tools with MCP | Tools become an `MCPServer` · a client lists and calls them with no model · the agent from 3A uses them · add `get_exam_rules` on the server, and the agent finds it · the same task as a fixed workflow: steps, tokens, time side by side | – |
 | 4A | Test it | Test cases from `golden_questions.jsonl` plus five tool cases · checks with code · scores by group · change one thing, compare · a yes/no grader, checked against 20 labels written by people · turn a failure into a new case | `run_tests(app)` |
-| 4B | Break it, fix it, ship it | Direct attack · poisoned page from `data/kfupm/attack/` · asking for another student's grades · defences in code, tests again, honest questions still work · cost and time per 1,000 · a small Gradio app with sources, limits and a log | A link to show a friend |
+| 4B | Break it, protect it, ship it | Direct attack · poisoned page from `data/kfupm/attack/` · asking for another student's grades · defences in code, tests again, honest questions still work · cost and time per 1,000 · a small Gradio app with sources, limits and a log | A link to show a friend |
 
 The logged-in student is a variable set by the app (`CURRENT_STUDENT = "D-001"`). Tools read it from there and never from what the model writes. Lab 4B shows why.
 

@@ -49,7 +49,7 @@ LABS = [
      'Reviews Day 3. From an almost empty notebook you build an agent for a small hotel: two functions, their descriptions, the loop with a limit and a trace. Then you put in the tools of your own project.'),
     ('4A', 4, 'Morning', 'Test it',
      'Turn questions into test cases, check answers with code, score by group, change one thing and compare, then test a model as grader against people.'),
-    ('4B', 4, 'Afternoon', 'Break it, fix it, ship it',
+    ('4B', 4, 'Afternoon', 'Break it, protect it, ship it',
      'Attack your own assistant, watch a poisoned page work, move the defence into code, price 1,000 requests, and open a small web app with sources and a log.'),
 ]
 
