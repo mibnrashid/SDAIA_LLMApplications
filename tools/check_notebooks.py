@@ -1,13 +1,15 @@
-"""check_notebooks.py: checks the sixteen lab notebooks without running them.
+"""check_notebooks.py: checks the lab notebooks without running them.
 
     python tools/check_notebooks.py            every lab that exists
-    python tools/check_notebooks.py --all      the same, and all eight labs must be there
+    python tools/check_notebooks.py --all      the same, and every lab must be there
 
   * the solved and the unsolved file have the same cells, and match tools/nb
   * the switch is the first code cell, word for word the same in every lab
   * 4 to 6 TODO cells, and after each one a check cell that does not crash
   * 3 or 4 extra tasks, one of them for the student's own project, answered only in the solved file
   * no provider or model name outside the switch, no graphics card, no key, no red error saved
+  * a review lab (META review=True) has its own shape: only the pair's cells and the extras differ, every one of them
+    is followed by a check, and no solved line stands open in the unsolved file
   * no line of code is wider than 170 characters
 """
 import ast
@@ -23,6 +25,25 @@ from nb.common import switch  # noqa: E402
 
 KEYS = re.compile(r'AIza[\w-]{20,}|AQ\.[\w-]{20,}|sk-ant-[\w-]{10,}|gsk_\w{20,}')
 MODELS = re.compile(r'gemini-\d|gpt-|claude-|llama-|qwen\d?/|reasoning_effort|base_url', re.I)
+
+
+def review(lab, nbs, bad):
+    n, cells = lab.META['id'], lab.CELLS
+    mine = [i for i, c in enumerate(cells) if c.tag == 'yours']
+    for i in mine:
+        if not any(x.tag == 'check' for x in cells[i + 1:i + 5]):
+            bad.append(f'cell {i + 1}: a part without a check after it')
+    lines = sum(bool(l.strip()) and not l.strip().startswith('#') for i in mine for l in cells[i].src.split('\n'))
+    for c in nbs['unsolved'].cells:
+        if c.cell_type == 'code':
+            try:
+                compile(re.sub(r'^(\s*)[!%].*$', r'\1pass', c.source, flags=re.M), n, 'exec', flags=ast.PyCF_ALLOW_TOP_LEVEL_AWAIT)
+            except SyntaxError as e:
+                bad.append(f'{c.id}: the unsolved code does not compile: {e}')
+    outputs = sum(bool(c.get('outputs')) for c in nbs['solved'].cells if c.cell_type == 'code')
+    print(f"Lab {n}: {len(nbs['solved'].cells)} cells · review · {len(mine)} parts · {lines} lines written by the pair · saved outputs in {outputs} cells"
+          + ('' if outputs else ' · NO OUTPUTS SAVED'))
+    return [f'Lab {n}: {b}' for b in bad] + ([] if outputs else [f'Lab {n}: the solved file has no saved outputs'])
 
 
 def main():
@@ -47,6 +68,9 @@ def main():
                 for o in c.get('outputs', []) if c.cell_type == 'code' else []:
                     if o.output_type == 'error':
                         bad.append(f'{kind} cell {i}: a saved error {o.ename}')
+        if lab.META.get('review'):
+            errors += review(lab, nbs, bad)
+            continue
         solved, unsolved = nbs['solved'].cells, nbs['unsolved'].cells
         if '# TODO' in '\n'.join(c.source for c in solved if c.cell_type == 'code'):
             bad.append('the solved file still has a TODO')

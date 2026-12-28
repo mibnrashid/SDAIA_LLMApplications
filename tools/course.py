@@ -33,6 +33,8 @@ LABS = [
      'Call a model from Python, count and price the same text in English and Arabic, see the odds change with temperature, prove that it forgets, then compare two prompts on ten messages.'),
     ('1B', 1, 'Afternoon', 'From message to data',
      'Ask for JSON and watch it break, write the form your program needs, catch a repair while it happens, and count valid and correct replies on real student messages.'),
+    ('R1', 2, 'First hour, in pairs', 'Build a small app',
+     'Reviews Day 1. From an almost empty notebook you build the assistant of a café: a chat that remembers, a form for the order, a bill in Python, and an order screen that trusts the form.'),
     ('2A', 2, 'Before lunch and after', 'Build the search',
      'Cut the rule files into sections, search them by word and by meaning, work out cosine by hand, merge two ranked lists, and measure how often the right section comes back.'),
     ('2B', 2, 'Afternoon', 'Answers with sources',

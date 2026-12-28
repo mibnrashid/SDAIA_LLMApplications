@@ -21,6 +21,9 @@ import sys
 from html.parser import HTMLParser
 from urllib.parse import urlparse, unquote
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from course import LABS  # noqa: E402
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, 'tools'))
 SKIP_DIRS = {'.git', '.claude', 'content', 'tools', 'node_modules', '__pycache__'}
@@ -235,7 +238,7 @@ def check_cards():
     import json
     errors = []
     text = open(os.path.join(ROOT, 'notebooks', 'index.html'), encoding='utf-8').read()
-    labs = [f'{d}{x}' for d in (1, 2, 3, 4) for x in 'AB']
+    labs = [l[0] for l in LABS if os.path.exists(os.path.join(ROOT, 'notebooks', f'Lab_{l[0]}_unsolved.ipynb'))]
     for lab in labs:
         for kind in ('unsolved', 'solved'):
             url = f'https://colab.research.google.com/github/mibnrashid/SDAIA_LLMApplications/blob/main/notebooks/Lab_{lab}_{kind}.ipynb'

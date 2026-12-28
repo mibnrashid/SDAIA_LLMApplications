@@ -64,3 +64,6 @@ when,lab,kind,provider,key,seconds,errors,open checks,usage
 2026-12-28 03:37,R1,solved,google,paid only,20,0,0,
 2026-12-28 03:37,R1,solved,google,paid only,19,0,0,
 2026-12-28 03:37,R1,solved,google,paid only,18,0,0,
+2026-12-28 03:45,R1,unsolved,google,paid only,6,0,8,
+2026-12-28 03:45,R1,solved,google,paid only,20,0,0,
+2026-12-28 03:47,R1,solved,google,paid only,24,0,0,

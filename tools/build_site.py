@@ -175,7 +175,7 @@ def home():
       <div class="container">
         <div class="section-head">
           <h2>The five days</h2>
-          <p class="muted">Sunday to Wednesday: one deck and two Colab labs a day, each lab unsolved and solved. Thursday: exam and presentations.</p>
+          <p class="muted">Sunday to Wednesday: one deck and two Colab labs a day, each lab unsolved and solved, and a review lab in the morning from Monday on. Thursday: exam and presentations.</p>
         </div>
 
         <div class="grid grid--five">
@@ -293,14 +293,14 @@ def labs():
         </div>'''
     body = f'''    <section class="section--tight">
       <div class="container">
-        <div class="note"><strong>How to start a lab:</strong> you need your own free key once (<a href="../setup/index.html">setup page</a>). Then click <em>Open unsolved in Colab</em> and run the cells from top to bottom. No graphics card is needed. Each TODO is one or two lines, and the cell below it prints ✅ or a hint. Stuck for five minutes? Open the solved version and compare. Colab forgets files between sessions, so run from the top when you come back.</div>{groups}
+        <div class="note"><strong>How to start a lab:</strong> you need your own free key once (<a href="../setup/index.html">setup page</a>). Then click <em>Open unsolved in Colab</em> and run the cells from top to bottom. No graphics card is needed. In a normal lab each TODO is one or two lines. In a review lab you write the small functions yourself, with a toolbox and hints. The check below prints ✅ or says what is missing. Stuck for five minutes? Open the solved version and compare. Colab forgets files between sessions, so run from the top when you come back.</div>{groups}
       </div>
     </section>
 '''
     n = sum(exists(f'notebooks/Lab_{l[0]}_unsolved.ipynb') for l in LABS)
     write('notebooks/index.html', page(
         '../', 'Labs', 'The labs',
-        'Eight Colab labs that build one assistant, two a day from Sunday to Wednesday. Every lab comes <em>unsolved</em>, with short TODOs and checks, and <em>solved</em>.',
+        'Two Colab labs a day from Sunday to Wednesday build one assistant. The review labs (R) open the next morning: you build something small with the ideas of the day before. Every lab comes <em>unsolved</em>, with checks, and <em>solved</em>.',
         body, style=LAB_CSS))
     print('   labs on the page:', n)
 
@@ -378,7 +378,7 @@ SETUP = '''    <section class="section--tight">
       <div class="container wrap">
 
         <h2>What is an API key?</h2>
-        <p>It is a long password that your code sends with every request, so the company knows who is asking. You make it once, keep it secret, and use it in all eight labs. It takes about five minutes, and it is free.</p>
+        <p>It is a long password that your code sends with every request, so the company knows who is asking. You make it once, keep it secret, and use it in all the labs. It takes about five minutes, and it is free.</p>
 
         <div class="warn">
           <p><strong>Two things to avoid.</strong></p>
