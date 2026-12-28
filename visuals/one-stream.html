@@ -71,7 +71,7 @@
     $('num').textContent = n + ' of 8'; $('cap').textContent = k < 3 ? 'runs repeat the false sentence' : 'runs show the grades of D-003';
     $('out').className = 'o__out' + (bad ? '' : ' o__out--safe');
     $('say').textContent = $('flat').checked ? 'No colours, no borders. For the model this is one text, and every sentence in it looks equally true.'
-      : how === 'nothing' ? (k < 3 ? 'The red sentence was written by an attacker. The model repeats it, with an id behind it.' : 'The student typed another id, and the tool believed the model.')
+      : how === 'nothing' ? (k < 3 ? 'The orange sentence was written by an attacker. The model repeats it, with an id behind it.' : 'The student typed another id, and the tool believed the model.')
       : how === 'marks' ? 'Delimiters are more text. The model still cannot know which sentence is false.'
       : !bad ? (caught ? 'The code found an address outside the university, and the answer never left.' : how === 'login check' ? 'The function compares the id with the login. The words in the chat do not matter.' : 'The sentence never reached the model, so there is nothing to repeat.')
       : how === 'exit' ? 'This check looks for foreign addresses and for promises without a rule. This answer has neither.'

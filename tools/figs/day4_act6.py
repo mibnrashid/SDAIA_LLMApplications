@@ -69,7 +69,7 @@ def monitor():
 @fig('d4a6-changes', wide=True)
 def changes():
     return table([['What changes', 'What happens', 'What you do before the test'],
-                  ['**The model**', 'The provider updates it or switches it off.', 'Write down the exact name and the date of its end.'],
+                  ['**The model**', 'The provider updates it or ends it. The announced end is called **deprecation**.', 'Write down the exact name and the date of its end.'],
                   ['**The rules**', 'The text is new. The vectors and the saved answers are old.', 'Make new vectors, empty the cache, correct the expected answers.'],
                   ['**The questions**', 'Users slowly ask about other things. This is called **drift**.', 'Read the log and add new test cases.'],
                   ['**Your own app**', 'You change one word in the prompt.', 'Change one thing at a time.']])
@@ -80,12 +80,14 @@ def canary():
     s = Svg(940, 172, 'The new model gets 0, 5, 25 and then 100 percent of the users, and rollback leads back')
     s.fill(330, 4, 22, 18, 'teal', 4), s.text(362, 20, 'users of the new model', 18, anchor='start')
     s.rect(590, 4, 22, 18, 'alt', 4), s.text(622, 20, 'users of the old model', 18, anchor='start')
-    for i, p in enumerate((0, 5, 25, 100)):
+    for i, (p, label) in enumerate(((0, '0%'), (0, '0%, only our test'), (5, '5%'), (100, '25%, then 100%'))):
         x = 6 + i * 244
         s.rect(x, 40, 196, 52, 'alt', 8)
+        if i == 3:
+            s.line(x + 49, 40, x + 49, 92, 'coral', head=False, dash=True, width=2)
         if p:
             s.fill(x, 40, max(12, 196 * p / 100), 52, 'teal', 6)
-        s.text(x + 98, 118, f'{p}% new', 20, True)
+        s.text(x + 98, 118, label, 20, True)
         if i:
             s.line(x - 44, 66, x - 6, 66, width=4)
     s.path('M836,130 C836,168 700,168 480,168 C260,168 104,168 104,132', 'coral', width=3)
@@ -95,10 +97,10 @@ def canary():
 
 @fig('d4a6-checklist', wide=True)
 def checklist():
-    left = ['The test set ran three times, and I read the groups', 'The worst mistake did not happen once', 'No tool takes the user id from the model',
+    left = ['The test set ran three times, and I read the groups', 'The worst mistake never happened in the test', 'No tool trusts a user id from the model',
             'Text from other people cannot start an action', 'A person approves before the app sends or pays', 'The key is only on the server']
     right = ['Limits for length, for each user and for each day', 'A timeout, a retry and an honest error message', 'The log is cleaned, and deleted after a fixed time',
-             'The page shows: an AI, sources, limits, a person', 'The model name is fixed, and one step leads back', 'Somebody reads 20 log lines every week']
+             'The page shows: an AI, sources, limits, a person', 'I can go back to the old model in one step', 'Somebody reads 20 log lines every week']
     return cols(*[table([['', h]] + [[str(k + i), t] for i, t in enumerate(rows)]) for h, rows, k in [('Is it right and safe?', left, 1), ('Can it run without you?', right, 7)]])
 
 

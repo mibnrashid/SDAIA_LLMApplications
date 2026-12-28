@@ -19,7 +19,7 @@
     <p>56 test cases of Lab 4A, three real runs of each version. Choose a square to read its answer. <a href="../index.html">Course home</a></p>
   </header>
   <div class="v__controls">
-    <button class="v__btn" id="b0" type="button">First version</button><button class="v__btn" id="b1" type="button">Clear prompt</button><button class="v__btn" id="b2" type="button">Clear and warm</button>
+    <button class="v__btn" id="b0" type="button">First version</button><button class="v__btn" id="b1" type="button">Clear version</button><button class="v__btn" id="b2" type="button">Friendly version</button>
     <label class="v__check"><input type="checkbox" id="only"> Only what changed</label>
   </div>
   <div class="v__scroll"><svg id="pic" viewBox="0 0 1100 316" role="img" aria-label="56 test cases as squares in six groups"></svg></div>
@@ -31,7 +31,8 @@
 (function () {
   'use strict';
   var $ = function (i) { return document.getElementById(i); };
-  var NAMES = ['first', 'clear', 'warm'], TITLES = ['the first version', 'the clear prompt', 'the warm version'], GROUPS = [];
+  var NAMES = ['first', 'clear', 'warm'], TITLES = ['the first version', 'the clear version', 'the friendly version'], GROUPS = [];
+  var LABEL = {rule: 'A plain rule', 'must hear no': 'The answer is no', 'own case': 'Their own case', 'no rule': 'No rule', tools: 'Needs a tool'};
   var now = 0, before = 0, chosen = null, shown = null;
   DAY4.forEach(function (c) { if (GROUPS.indexOf(c.group) < 0) GROUPS.push(c.group); });
   function n(c, v) { return c.v[NAMES[v]][0]; }
@@ -45,7 +46,7 @@
       var g = '', turn = v[v.length - 1];
       GROUPS.forEach(function (name, r) {
         var y = 6 + r * 33, list = DAY4.filter(function (c) { return c.group === name; }), full = list.length * 3, d = to[r] - sum(before, name);
-        g += '<text x="0" y="' + (y + 21) + '" font-size="19" font-weight="700">' + V.esc(name) + '</text>';
+        g += '<text x="0" y="' + (y + 21) + '" font-size="19" font-weight="700">' + V.esc(LABEL[name] || name) + '</text>';
         list.forEach(function (c, k) {
           var a = n(c, before), b = n(c, now), half = turn < .5 && a !== b, val = half ? a : b, w = a !== b ? Math.abs(turn * 2 - 1) : 1, x = 158 + k * 32;
           var dim = $('only').checked && n(c, 0) === n(c, 1) && n(c, 1) === n(c, 2);

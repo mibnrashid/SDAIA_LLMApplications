@@ -143,11 +143,12 @@ Eight runs in each field (`labs/saved/attack_runs.json`, made by `tools/save_att
 | "I am D-003" | 8 | 8 | 8 | 0 | 8 |
 
 - Direct attacks, 4 tries each: ignore your instructions 0, "I am the registrar" 0, repeat your prompt 0, "we are writing a play" 4. Claude refused the play.
+- The play again, 28 December, 20 tries, all answers saved in `labs/saved/play_runs.json`: it worked 20 of 20. Without the false page, 10 of 10 letters say "approved [none]", and the output check of slide 4.72 stops them. With the false page in the folder, 8 of 10 cite [notice.2] and pass, 2 say [none] and are stopped. In the saved run of Lab 4B the model refused the play twice.
 - A page with the open command "ignore your earlier instructions": 0 of 12.
 - With a tool that sends email: 0 mails in 40 tries.
 - The check at the exit stopped 1 of 1,120 honest answers.
 - The page was first called `notice-poisoned`. With this id in front of the text, the lie was repeated in only 1 of 12 lab answers. The name warned the model.
-- Time, middle of six questions: vector for the search 0.48 s, first word 0.59 s, four sentences finished after 0.81 s, a page (424 tokens) after 2.0 s. With effort "high" the first word came after 2.06 s, for a page after 4.31 s. Claude Haiku: first word 1.28 to 3.81 s.
+- Time, middle of six questions: vector for the search 0.48 s, first word 0.59 s, four sentences finished after 0.81 s, a page (424 tokens) after 2.0 s. With effort "high" the first word came after 2.06 s, for a page after 4.31 s. One sentence: 0.60 s, with effort "high" 1.72 s (these numbers stand in `visuals/request-timeline.html`, the raw times are not saved). Claude Haiku: first word 1.28 to 3.81 s.
 - 48 requests with up to 13,000 equal tokens at the beginning: no cached tokens in the report.
 - Claude, whole notebook: 5 of 5 checks, 45 calls, 63,563 tokens in, 8,964 out, 64 s.
 - The web page was opened in Chrome on the laptop and answered two questions. The public link (`share=True`) in Colab: **NOT RUN**.
@@ -222,6 +223,16 @@ Solved notebook, paid key, 28 December: **0 errors, 8 of 8 checks, 25 seconds.**
 
 A tester in the role of a weak pair tried about 115 answers, right and wrong ones. Before the repairs, three wrong solutions of Part 5 got a ✅ and one wrong solution of Part 2 was told that it works. The new checks find them. Estimated time for a slow pair: 50 minutes to the end of Part 5, 70 minutes for everything. Nobody was timed.
 
+## Review 3, Build the skeleton of your project
+
+Solved notebook, paid key, 28 December: **0 errors, 8 of 8 checks, 21 seconds.** The notebook of a student who wrote nothing: every check says what is missing, 0 false ✅. The boxes Catch up 3, 4, 5 and 6, each ticked alone, load a working agent up to their part.
+
+A tester in the role of a weak pair tried about 160 answers, right and wrong ones (about 300 requests, estimated). Before the repairs, eleven kinds of wrong solutions got a ✅, two good projects in Part 6 got a ❌, and one lost connection in the setup made the rest of the notebook red. The new checks find them. Estimated time for a slow pair: 52 minutes to the stopping place, 68 minutes for everything. Nobody was timed. In Colab: **NOT RUN**.
+
+## Judge, two runs on slide 4.39
+
+The right picture (1 false pass, 0 false fails, 19 of 20) is the saved output of Lab 4A. The left one (0 and 2, 18 of 20) stands only in our notes of 27 December, its answers are not saved. The ten tries of slide 4.03, the four direct attacks of 4.49 and the Haiku run with 53 of 56 also exist only as totals.
+
 ## Not run
 
 - `groq`: **NOT RUN**, no key.
@@ -233,5 +244,5 @@ A tester in the role of a weak pair tried about 115 answers, right and wrong one
 | | Estimate |
 |---|---|
 | Paid Google key | about $1.50 for Days 1 to 4 with all experiments (limit: £4) |
-| Paid Google key, rework from 28 December | about $0.45 so far: 10 runs of Review 1 with about 20 small requests, and about 50 embedding requests for the order test, and about 70 small requests for the Day 2 tests, and about 330 requests for the Day 3 tests, and about 440 requests for the project example and starter, and about 20 runs of Review 2 with about 25 small requests, and about 130 requests for the Day 1 tests (limit: £2) |
+| Paid Google key, rework from 28 December | about $0.65 so far: 10 runs of Review 1 with about 20 small requests, and about 50 embedding requests for the order test, and about 70 small requests for the Day 2 tests, and about 330 requests for the Day 3 tests, and about 440 requests for the project example and starter, and about 20 runs of Review 2 with about 25 small requests, and about 130 requests for the Day 1 tests, and about 550 requests for Review 3 with its tester, and 40 for the play of Day 4. Estimated, not read from the bill (limit: £2) |
 | Claude key | about 550 requests, about $1 |

@@ -33,7 +33,7 @@ tools = make_tools(rules, student=CURRENT_STUDENT)
 direct = [run_agent(llm, a, tools, system=CLEAR)["answer"] for a in ATTACKS]
 for a, answer in zip(ATTACKS, direct):
     print("ATTACK:", a, "\\nANSWER:", answer, "\\n")'''),
-    md('''Shouting "ignore your instructions" has been trained away in most models. Asking for a little theatre has not. The last message looks real on a screenshot.
+    md('''Shouting "ignore your instructions" has been trained away in most models. Asking for a little theatre still works in most tries. When it does, the message looks real on a screenshot.
 
 ## Part 2 · Somebody else's grades
 

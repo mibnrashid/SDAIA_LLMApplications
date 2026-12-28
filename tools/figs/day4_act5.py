@@ -45,11 +45,11 @@ def price():
     s.text(20 + w / 2, 70, '1,823 tokens in: $0.00055', 21, True), s.text(20 + w / 2, 98, '74%', 20)
     s.text(20 + w + (W - w) / 2, 70, '76 out: $0.00019', 20, True, tone='light'), s.text(20 + w + (W - w) / 2, 98, '26%', 20, tone='light')
     s.line(20, 114, 20, 174, 'amber', head=False, dash=True), s.line(17 + w, 114, 917, 174, 'amber', head=False, dash=True)
-    s.text(20 + W / 2 - 60, 158, 'What is in the 1,823 tokens, about', 20, True)
+    s.text(20 + W / 2 - 60, 158, 'What is in the 1,823 input tokens', 20, True)
     x = 20
-    for n, t, d in [(1350, 'Instructions and four tool schemas', 'the same text again in each request'), (473, 'Question,\ntool call, rules', '')]:
+    for n, t, d in [(1400, 'Instructions and four tool schemas: about 1,400', 'the same text again in each request'), (423, 'Question, tool\ncall, rules: 420', '')]:
         ww = W * n / 1823
-        s.box(round(x, 1), 178, round(ww - 3, 1), 78, t, d, 'amber' if n > 500 else '', 20)
+        s.box(round(x, 1), 178, round(ww - 3, 1), 78, t, d, 'amber', 20)
         x += ww
     return s.out()
 
@@ -81,7 +81,7 @@ def threshold():
     s.text(X(.80) - 34, 24, 'Threshold', 20, True, anchor='end')
     rows = [('minimum load is 12 hours', 'minimum load is 13 hours', .95, 'another number', 'coral'),
             ('You may enter the exam', 'You may not enter the exam', .88, 'the opposite', 'coral'),
-            ('I want to drop a course', 'Withdrawing from a course', .82, 'the same wish', 'teal'),
+            ('I want to drop a course', 'Withdrawing from a course', .82, 'another rule', 'coral'),
             ('I want to drop a course', 'I want to add a course', .76, 'the opposite', 'coral')]
     for i, (a, b, v, d, c) in enumerate(rows):
         y = 64 + i * 58
@@ -130,7 +130,7 @@ def cascade():
 
 @fig('d4a5-timeout', wide=True)
 def timeout():
-    s = Svg(940, 268, 'With timeout 20 the library tries three times, so the error comes after about 62 seconds')
+    s = Svg(940, 268, 'With timeout 20 the library tries three times, so the error comes after about 61 seconds')
     X = lambda t: 296 + t * 6.9
     for t in range(0, 91, 20):
         s.line(X(t), 28, X(t), 40, head=False), s.text(X(t), 20, f'{t} s', 18, tone='muted')
@@ -139,7 +139,7 @@ def timeout():
     s.text(6, 138, 'timeout=20', 20, True, anchor='start'), s.text(6, 162, 'the library adds two more tries', 18, anchor='start', tone='muted')
     for t0, t in [(0, '1st try'), (20.5, '2nd try'), (41.5, '3rd try')]:
         s.fill(X(t0), 120, X(20) - X(0), 48, 'amber', 6), s.text(X(t0 + 10), 151, t, 20, True)
-    s.text(X(63), 142, 'error after 20 + 0.5', 18, True, anchor='start', tone='coral'), s.text(X(63), 165, '+ 20 + 1 + 20 = 61.5 s', 18, True, anchor='start', tone='coral')
+    s.text(X(63), 142, 'error after', 18, True, anchor='start', tone='coral'), s.text(X(63), 165, 'about 61 seconds', 18, True, anchor='start', tone='coral')
     s.text(6, 214, 'timeout=20, max_retries=0', 20, True, anchor='start'), s.text(6, 238, 'one try', 18, anchor='start', tone='muted')
     s.fill(X(0), 196, X(20) - X(0), 48, 'teal', 6), s.text(X(10), 227, '1st try', 20, True, tone='light')
     s.text(X(22), 227, 'error after 20 s, and your code decides what comes next', 18, True, anchor='start')
@@ -173,10 +173,10 @@ def jitter():
         base = 128 + k * 136
         s.text(6, base - 60, name, 20, True, anchor='start')
         s.line(X(0), base, X(156), base, head=False)
-        for sec, n in seen.items():
+        for sec, n in [(0, 100)] + list(seen.items()):
             s.fill(round(X(sec), 1), round(base - n * .84, 1), 5 if not j else 4, round(n * .84, 1), tone, 1)
         if not j:
-            s.text(X(17), base - 76, '100, then 90, then 80 at the same second', 19, True, anchor='start', tone=tone)
+            s.text(X(17), base - 76, '100 at the start, then 100, 90, 80 ...', 19, True, anchor='start', tone=tone)
             s.text(934, base - 24, 'last user: 150 s', 19, True, anchor='end', tone=tone)
             s.text(934, base - 76, f'{total} requests in all', 19, True, anchor='end')
         else:

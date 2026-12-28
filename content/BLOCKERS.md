@@ -2,6 +2,10 @@
 
 - [ ] **Project starter and example in Colab: NOT RUN.** On the laptop both ran from top to bottom with the paid key, the starter also with tools. Not tested: the zip download at the end, and the free key.
 - [ ] **Review lab 1 inside Colab with a real key: NOT RUN.** On the laptop the solved version ran three times with the real model. Musa opens it once in Colab before class.
+- [ ] **Review labs 2 and 3 inside Colab with a real key: NOT RUN.** On the laptop both solved versions ran with the real model without an error.
+- [ ] **Token numbers while streaming through Google** (`include_usage`, slide 4.89): **NOT RUN.** The code ran against a small test server.
+- [ ] **PDPL Articles 11 and 29** (slide 4.79) are our own short translation. Musa reads them himself.
+- [ ] **Days 3 and 4 with a class: NOT TESTED.** The clock of Day 4 has about 5 free minutes.
 - [ ] **Day 2 with a class: NOT TESTED.** The times in `teacher_notes/day2.md` are an estimate, the morning is full.
 - [x] Models tested with real keys on 26 Dec 2026, 23:09 (`content/model-check.md`). `google`, `claude` and embeddings pass every check.
 - [ ] **Gemma is overloaded at Google tonight.** `gemma-4-31b-it` and `gemma-4-26b-a4b-it` answered 503 or took 24 to 60 seconds. Lab 1A uses Gemma for the temperature demo, so that step uses a saved run (made at 00:26, `labs/saved/temperature_gemma.json`) when Gemma does not answer. Try `python tools/check_models.py gemma` in the morning.
@@ -12,7 +16,7 @@
 - [x] KFUPM numbers confirmed by Musa: minimum 13, graduating maximum 21. The old 12 and 20 stay in the data as outdated sections.
 - [ ] **Rule texts are rewritten** from KFUPM pages read on 26 Dec 2026. Musa should skim `data/kfupm/rules/`.
 - [ ] `local` (Ollama) is not tested.
-- [ ] **Before Wednesday: read the 20 labels** in `labs/saved/graded_answers.json` (question, answer, ok, why). They were written while preparing the course, and slides 4.33 to 4.35 call them "our labels". If you change one, run `python tools/run_notebooks.py 4A --save`.
+- [ ] **Before Wednesday: read the 20 labels** in `labs/saved/graded_answers.json` (question, answer, ok, why). They were written while preparing the course, and slides 4.35 and 4.38 call them "our labels". If you change one, run `python tools/run_notebooks.py 4A --save`.
 - [ ] **Thursday, before 9:00: open the exam** with `python tools/open_exam.py`. The 30 questions are only on Musa's laptop (`tools/assess/exam.py`, and `content/exam-private.md` with the answers), because this repository is public. Before that, read them once and change what you like. After a change: `python tools/build_assessments.py`.
 
 ## Not pushed yet

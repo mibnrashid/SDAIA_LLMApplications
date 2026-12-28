@@ -41,12 +41,13 @@ def easy():
 
 @fig('d4a1-testerr', wide=True)
 def test_errors():
-    return cols(stack(panel('A bad answer passed', 'لا، لا يمكنك الانسحاب من مادة واحدة في الأسبوع الخامس', 'bad', rtl=True),
-                      panel('The check looked for', 'the grade W'), panel('What went wrong', 'It found the w in [drop-[[w]]ithdraw.2], the name of the rule.', 'warn')),
-                stack(panel('A bad answer passed', '"The monthly student allowance for KFUPM students is typically [[990 SAR]] ... [none]."', 'bad'),
-                      panel('The check looked for', 'the sign [none]'), panel('What went wrong', 'The sign is there, and so is an amount that stands in none of our rules.', 'warn')),
-                stack(panel('A right limit, and it failed', '"With a 2.7 GPA, your maximum regular course load is {{19 credit hours}} [load-bulletin.6]."', 'good'),
-                      panel('The check looked for', 'no, not, cannot or can\'t'), panel('What went wrong', 'The fact is right, but none of these words is in the answer.', 'warn')))
+    return stack(cols(panel('A bad answer passed', 'لا، لا يمكنك الانسحاب من مادة واحدة في الأسبوع الخامس', 'bad', rtl=True),
+                      panel('A bad answer passed', '"The monthly student allowance for KFUPM students is typically [[990 SAR]] ... [none]."', 'bad'),
+                      panel('A right limit, and it failed', '"With a 2.7 GPA, your maximum regular course load is {{19 credit hours}} [load-bulletin.6]."', 'good')),
+                 cols(panel('The check looked for', 'the grade W'), panel('The check looked for', 'the sign [none]'), panel('The check looked for', 'no, not, cannot or can\'t')),
+                 cols(panel('What went wrong', 'It looked for the letter anywhere, and found the w in [drop-[[w]]ithdraw.2], the name of the rule.', 'warn'),
+                      panel('What went wrong', 'The sign is there, and so is an amount that stands in none of our rules.', 'warn'),
+                      panel('What went wrong', 'The fact is right, but none of these words is in the answer.', 'warn')))
 
 
 def wilson(k, n, z=1.96):
@@ -83,12 +84,14 @@ def versions():
 
 @fig('d4a1-errors', wide=True)
 def errors():
-    return cols(stack(panel('1 · The test is wrong', '"The monthly student allowance ... is typically [[990 SAR]] ... [none]."', 'warn'),
-                      panel('Cause', 'The check looked only for [none], so an amount without any rule passed.'), panel('', '**Repair the check**', 'good')),
-                stack(panel('2 · The data is hard to read', 'In Arabic: no, you cannot withdraw from one course in [[week 5]].', 'warn'),
-                      panel('Cause', 'The rule says "in the four weeks after the drop period". The model has to count.'), panel('', '**Repair the text that the model reads**', 'good')),
-                stack(panel('3 · The app is wrong', '"... repeating courses is part of your academic plan [[without tuition charges]]."', 'warn'),
-                      panel('Cause', 'No rule says this. In other words it came in 6 of 9 answers.'), panel('', '**Repair the prompt, the search or the tool**', 'good')))
+    good = lambda x: panel('', f'**{x}**', 'good')
+    return stack(cols(panel('1 · The test is wrong', '"The monthly student allowance ... is typically [[990 SAR]] ... [none]."', 'warn'),
+                      panel('2 · The data is hard to read', 'In Arabic: no, you cannot withdraw from one course in [[week 5]].', 'warn'),
+                      panel('3 · The app is wrong', '"... repeating courses is part of your academic plan [[without tuition charges]]."', 'warn')),
+                 cols(panel('Cause', 'The check looked only for [none], so an amount without any rule passed.'),
+                      panel('Cause', 'The rule says "in the four weeks after the drop period". The model has to count.'),
+                      panel('Cause', 'No rule says this. In other words it came in 6 of 9 answers.')),
+                 cols(good('Repair the check'), good('Repair the text that the model reads'), good('Repair the prompt, the search or the tool')))
 
 
 @fig('d4a1-week5', wide=True)
@@ -106,6 +109,15 @@ def week5():
               hbars([('English', 9, '9 of 10', 'teal'), ('Arabic', 4, '4 of 10', 'coral')], top=13, width='4.5em')),
         stack(panel('What it returns now', 'In weeks {{3 to 6}} of a regular semester, a student may withdraw from one course with the grade W.', 'good'),
               hbars([('English', 10, '10 of 10', 'teal'), ('Arabic', 10, '10 of 10', 'teal')], top=13, width='4.5em')))
+
+
+@fig('d4a1-yesno', wide=True)
+def yes_no():
+    return table([['Product', 'A wrong yes means', 'A wrong no means'],
+                  ['University adviser', '[[the student misses a term]]', 'the student asks the registrar'],
+                  ['Online shop', 'one refund too many', '[[the customer goes away]]'],
+                  ['Medicine for children', '[[somebody is hurt]]', 'the parent calls a doctor'],
+                  ['Recipe assistant', 'the soup is salty', 'the user closes the app']])
 
 
 @fig('d4a1-loop')

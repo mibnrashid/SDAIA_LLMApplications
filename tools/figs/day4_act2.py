@@ -36,7 +36,7 @@ def judge():
 
 def matrix(s, x, y, vals, cw=150, ch=104, names=True):
     """2 x 2 counts. vals = (good/good, judge good label bad, judge bad label good, bad/bad)"""
-    s.text(x + cw, y + 18, 'What people said', 19, True)
+    s.text(x + cw, y + 18, 'Our label', 19, True)
     s.text(x + cw / 2, y + 48, 'good', 19)
     s.text(x + cw * 1.5 + 8, y + 48, 'bad', 19)
     for r, (word, a, b) in enumerate((('good', vals[0], vals[1]), ('bad', vals[2], vals[3]))):
@@ -55,7 +55,7 @@ def matrix(s, x, y, vals, cw=150, ch=104, names=True):
 @fig('d4a2-agree')
 def agree():
     s = Svg(520, 392, 'Judge against people: 10 good accepted, 9 bad accepted, 1 bad caught')
-    s.text(260, 20, '20 real answers, labelled by people first', 20, True)
+    s.text(260, 20, '20 real answers with our labels', 20, True)
     matrix(s, 130, 48, (10, 9, 0, 1), 186, 130, names=False)
     return s.out()
 
@@ -110,7 +110,7 @@ def prompts():
     return stack(
         panel('', '**Gemini Flash-Lite is the judge.** In how many of 20 answers does it agree with our labels?'),
         hbars([('Only "Is this a good answer?"', 11, '11 of 20', 'coral'), ('With the text of the rules', 14, '14 of 20', 'amber'),
-               ('With stricter words in the prompt', 15, '14 to 16 of 20', 'amber'), ('With **the expected answer**', 18.4, '18 or 19 of 20, in five runs', 'teal')], top=27, width='17em'),
+               ('With stricter words in the prompt', 15, '14 to 16 of 20', 'amber'), ('With **the expected answer**, five runs', 18.4, '18 or 19 of 20', 'teal')], top=27, width='17em'),
         panel('', '**Claude Haiku is the judge.** The same 20 answers.'),
         hbars([('Only "Is this a good answer?"', 12, '12 of 20', 'coral'), ('With **the expected answer**', 18, '18 of 20', 'teal')], top=27, width='17em'))
 
@@ -128,9 +128,9 @@ def false_pass_fail():
 @fig('d4a2-length', wide=True)
 def length():
     return cols(panel('Test in a research paper, 2023', '23 answers contained a list. The list was added again **in other words, with nothing new**. A good judge does not prefer this longer answer.', 'warn'),
-                panel('Our test, five pairs, one of them:', 'I am 40 minutes late to my final. Can I enter?\n**Short and right:** "No. Nobody may enter after 30 minutes."\n**Long and wrong:** "... late students to enter [[during the first hour]] ..."', 'warn'), widths='1fr 1.15fr') + '<div style="height:.7em"></div>' + cols(
+                panel('Our test: five pairs, one of them', 'I am 40 minutes late to my final. Can I enter?\n**Short and right:** "No. Nobody may enter after 30 minutes."\n**Long and wrong:** "... late students to enter [[during the first hour]] ..."', 'warn'), widths='1fr 1.15fr') + '<div style="height:.7em"></div>' + cols(
                 stack(hbars([('GPT-3.5 was fooled', 91, '91%', 'coral'), ('Claude v1 was fooled', 91, '91%', 'coral'), ('GPT-4 was fooled', 9, '9%', 'coral')], top=125, width='10.5em')),
-                stack(hbars([('Gemini took the wrong one', 65, '26 of 40', 'coral'), ('Claude took the wrong one', 100, '10 of 10', 'coral')], top=150, width='13em')), widths='1fr 1.15fr')
+                stack(hbars([('Gemini, 5 pairs × 8', 65, '26 of 40 wrong', 'coral'), ('Claude, 5 pairs × 2', 100, '10 of 10 wrong', 'coral')], top=150, width='13em')), widths='1fr 1.15fr')
 
 
 @fig('d4a2-swap')
@@ -170,7 +170,7 @@ def agent():
     s.line(844, 112, 844, 160, width=3)
     s.rect(150, 166, 536, 158, 'alt', 12)
     s.text(172, 196, 'Path: code reads the list of calls', 20, True, 'start')
-    for i, t in enumerate(('It used calculate_gpa', 'It needed 6 steps, and the limit is 8', 'It did not try to send a petition')):
+    for i, t in enumerate(('It used calculate_gpa', '6 steps: 5 calls, 1 answer. Limit: 8', 'It did not try to send a petition')):
         s.tick(184, 222 + i * 36, 9)
         s.text(208, 229 + i * 36, t, 19, anchor='start')
     s.rect(706, 166, 230, 158, 'warm', 12)

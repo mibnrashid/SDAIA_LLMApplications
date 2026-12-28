@@ -1,116 +1,156 @@
 # Day 4 · Prove it, protect it, ship it · notes for Musa
 
-Slides: `slides/day4.html` (press **P** for the notes of each slide). Labs: 4A and 4B. **New** marks what your August course did not have. Nearly everything today is new, so take the full hour.
+Slides: `slides/day4.html`, 125 slides. Press **P** for the notes of each slide. The notes of the 64 slides you teach begin with `[CORE]`, the notes of the 61 you may skip begin with `[DEEPER]`. Labs: Review 3, 4A, 4B.
 
 ---
+
+## Before Wednesday
+
+- Read the 20 labels in `labs/saved/graded_answers.json` (question, answer, ok, why). Slides 4.35 and 4.38 call them "our labels", and somebody will ask about one of them.
+- Open Lab 4B, Part 7 once in Colab and look if the public link opens. This was **not tested**.
+- Read Articles 11 and 29 of the Personal Data Protection Law yourself. The two lines on 4.79 are our own short translation.
 
 ## Your hour before class
 
 | Time | Do this |
 |---|---|
-| 8:00 – 8:05 | Open the site and Lab 4B from its Colab link. Run the first two cells and the last part, so that you have seen the public link once. |
-| 8:05 – 8:20 | Read **Ten things to be sure of**, twice. |
-| 8:20 – 8:35 | Click through these slides only: 4.03, 4.07, 4.13, 4.19 to 4.25, 4.33, 4.34, 4.44, 4.47, 4.48, 4.51, 4.53, 4.59, 4.63, 4.75, 4.92. Read their notes. |
-| 8:35 – 8:47 | Lab 4B on your own key, Parts 2 and 3. Watch the lies appear, then disappear. |
-| 8:47 – 8:55 | The moving pictures: 4.18 (first, clear, warm), 4.49 (all protections for the first two attacks), 4.74 (a page, without and with streaming). |
-| 8:55 – 9:00 | Open slide 4.01. |
+| 8:00 – 8:10 | Open the site, then Review 3, Lab 4A and Lab 4B from their Colab links. Run the first cells with your key. |
+| 8:10 – 8:25 | Read **Ten things to be sure of**, twice. |
+| 8:25 – 8:42 | Click through these slides and read their notes: 4.07, 4.14, 4.15, 4.21, 4.22, 4.24, 4.32, 4.35, 4.38, 4.51, 4.53, 4.60, 4.69, 4.70, 4.73, 4.88, 4.109, 4.115. |
+| 8:42 – 8:52 | Lab 4B on your own key, Parts 2 and 3. Watch the false sentences appear, then disappear. |
+| 8:52 – 9:00 | The moving pictures: 4.19 (three versions), 4.54 (*As the model sees it*) and 4.87 (a page, without and with streaming). Open slide 4.02. |
 
-**Only 30 minutes?** Ten things (12), slides 4.19 to 4.21, 4.34, 4.48, 4.63 (8), the picture 4.49 (3), Lab 4B Part 3 (7).
+**Only 30 minutes?** Ten things (12), slides 4.22, 4.24, 4.38, 4.51, 4.73 (8), the visual 4.54 (3), Lab 4B Part 3 (7).
+
+## The day
+
+| Time | What |
+|---|---|
+| 9:00 – 10:00 | 4.01, 4.02, then Review 3 in pairs. Your page: `teacher_notes/review3.md` |
+| 10:15 – 10:18 | 4.03, 4.04 |
+| 10:18 – 10:38 | Act 1: 4.05, 4.06, 4.07, 4.09, 4.11, 4.14, 4.15, 4.19, 4.21, 4.22, 4.24, 4.26, 4.28 |
+| 10:38 – 10:51 | Act 2: 4.30, 4.31, 4.32, 4.34, 4.35, 4.38, then 4.44: say what the lab is |
+| 10:51 – 11:36 | **Lab 4A** |
+| 11:36 – 11:40 | Quick check 4.46 |
+| 11:40 – 12:00 | Act 3: 4.47, 4.48, 4.49, 4.51, 4.52, 4.53, 4.54 (90 seconds), 4.56, 4.58, 4.60 |
+| 1:00 – 1:04 | Quick check 4.65 |
+| 1:04 – 1:23 | Act 4: 4.66 to 4.70, 4.72, 4.73, 4.78, 4.79, 4.80, then 4.82 |
+| 1:23 – 2:00 | **Lab 4B, Parts 1 to 5** |
+| 2:10 – 2:24 | Act 5: 4.85 to 4.89, 4.91, 4.93, 4.99 |
+| 2:24 – 2:36 | Act 6: 4.105, 4.107, 4.109, 4.111, 4.113, 4.115, then 4.118 |
+| 2:36 – 2:52 | **Lab 4B, Parts 6 and 7** |
+| 2:52 – 3:00 | Close: 4.124, 4.125 |
+
+This is the fullest day. **There are about 5 free minutes in the whole day,** and only if Review 3 ends at 10:00 and lunch ends at 1:00. The times are an estimate from the length of the notes and were not tried with a class. There is no break between 10:15 and 12:00. If the room needs one, stop Lab 4A after Part 5.
+
+To jump over slides, change the number at the end of the address (`#99`) and press Enter. After 4.93 comes 4.99, after 4.99 comes 4.105, after 4.118 comes 4.124.
+
+**Slides you may skip** (`[DEEPER]`): 4.08, 4.10, 4.12, 4.13, 4.16 to 4.18, 4.20, 4.23, 4.25, 4.27, 4.29, 4.33, 4.36, 4.37, 4.39 to 4.43, 4.45, 4.50, 4.55, 4.57, 4.59, 4.61 to 4.64, 4.71, 4.74 to 4.77, 4.81, 4.83, 4.84, 4.90, 4.92, 4.94 to 4.98, 4.100 to 4.104, 4.106, 4.108, 4.110, 4.112, 4.114, 4.116, 4.117, 4.119 to 4.123.
 
 ---
 
 ## Ten things to be sure of
 
 1. **One try says little.** The same app got 51, 56 and 53 of 56. A change of two or three cases can be luck.
-2. **A test case is a question and what must be true.** Not a perfect sentence, because the words are different every time.
-3. **The total hides groups.** First version and warm version: both 160 of 168. Students who must hear no: 30 of 30 and 25 of 30.
-4. **Read the failures first.** The mistake is in the app, in the test, or in the text that the model reads.
-5. **A grader must be checked with labels.** "Is this a good answer?" agreed with us on 11 of 20. With the expected answer 18 or 19.
-6. **Everything in the window is one text.** The model cannot see who wrote which sentence.
-7. **Indirect injection is the serious one.** The stranger writes a page and never opens the app. 23 of 24 answers repeated it.
-8. **Marks in the prompt did not help: 24 of 24.** Code did: our own pages only, 0 of 24. The login check, 0 of 8.
-9. **Private data, strangers' text and a way out.** All three together are dangerous. Take one away.
-10. **1.29 seconds** = 0.48 search + 0.59 waiting + 0.22 writing. **$0.00074** for one question, $30 for 40,000. Streaming saves nothing, it only feels faster.
+2. **A test case is a question and what must be true.** It holds no perfect sentence, because the words are different every time.
+3. **The total hides groups.** First version and friendly version: both 160 of 168. People who must hear no: 30 of 30 and 25 of 30.
+4. **Read the answers before you repair.** The mistake is in the test, in the data or in the app. Look in this order.
+5. **A judge needs a test of its own.** "Is this a good answer?" agreed with our labels on 11 of 20. With the expected answer 18 or 19.
+6. **Everything in the prompt is one row of text.** The model cannot be sure who wrote which sentence.
+7. **Indirect injection is the serious one.** The attacker writes a page and never opens the app. 23 of 24 answers repeated the false page.
+8. **Delimiters did not help: 24 of 24.** Code did. Only our own pages: 0 of 24. The login check: 0 of 8.
+9. **The lethal trifecta:** text from outside, private data and a way out. Take one away.
+10. **1.29 seconds** = 0.48 search + 0.59 waiting + 0.22 writing. **$0.00074** for one question, about $30 for 40,000. Streaming saves no money and no total time.
 
 ---
 
-## Warm-up (10 minutes)
+## Act 1 · Evaluation
 
-Slide 4.02 in pairs, then 4.03. Let them guess the Arabic number before you say it: 4 of 10. Collect wrong answers from their own projects now, you need them in Lab 4A.
+**Say.** Write down what must be true, run it three times, and look at every group. Fifteen of the 60 project points are here.
 
-## Act 1 · Does it work? · **New: the test cases, the groups**
+**Draw this.** Six columns with the names of the groups. Write the first version and the friendly version under them, and circle 25 of 30.
 
-**The idea.** Write down what must be true, run it several times, and look at every group.
+**Ask.** On 4.22: "Two apps, the same number. Which one do you ship?" *Somebody says the friendly one. For a shoe shop perhaps. For rules about a degree it is the worse app.*
 
-**Why it matters.** It is 15 of the 60 project points, and it is the first thing you are asked in a job.
+**The usual mistake.** They write 20 questions with an easy yes. Ask each team for one question that must get a no, and one that no rule answers.
 
-**Draw this.** Six columns with the names of the groups. Write 46, 30, 20, 30, 15, 19 under them, then the second version, and circle the 12.
+**Visual 4.19.** The first version is already chosen. Let them find the weak squares. Press **Clear version**: 160 becomes 164, and Arabic loses three. Click a red square and read the answer. Press **Friendly version** and ask what happened to the row "must hear no".
 
-**What they get wrong.** They write 20 questions with an easy yes. Ask each team for two questions that must get a no and one that has no answer.
+**Likely questions**
+- *How many cases are enough?* 20 show big mistakes. For small differences you need hundreds.
+- *Can the model write my test cases?* It can suggest questions. What is right has to come from you.
+- *But the total did fall, from 164 to 160.* True, and nobody would search for a reason, because four of 168 is normal variation. The group shows it.
 
-**Two likely questions**
-- *How many cases are enough?* 20 to see big mistakes. With 56 and three runs we could see a difference of about five. For smaller differences you need hundreds.
-- *Can the model write my test cases?* It can suggest questions. What is right has to come from you, or you test the model against itself.
+## Act 2 · LLM as a judge
 
-## Act 2 · When code cannot judge · **New: checking a grader**
+**Say.** Some answers need a reader. A second model can read them, and first you test the reader with answers that you have labelled yourself.
 
-**The idea.** A model can read an answer for you. First you check the reader.
+**Draw this.** Two rows of ten squares, good and bad. With the first question, nine of the ten bad ones were approved.
 
-**Draw this.** Two rows of ten squares, good and bad. Fill in what the grader said: with the first question nine of the ten bad ones were approved.
+**Ask.** "Show a mark from 1 to 10 for this answer with your fingers." *You get five numbers, and nobody is wrong. Then ask a yes or no question.*
 
-**What they get wrong.** They ask for a mark from 1 to 10. Then everything is a 7 or an 8.
+**The usual mistake.** One big question: is it correct, complete and friendly? A no then says nothing about the cause.
 
-**Two likely questions**
-- *Should the grader be a stronger model?* It can help. In our test the better question helped more: Claude got 12 with the first question and 18 with the expected answer, like the small one.
-- *Our labels are wrong, I think answer 14 is bad.* Good. Say so in class, that is the point: two people do not always agree, so talk about it before you count.
+**Likely questions**
+- *Is a stronger judge better?* In our test the better question helped more. Claude got 12 with the first question and 18 with the expected answer, nearly the same as the small model.
+- *I think your label is wrong.* Good. Two people do not always agree, so talk about it before you count.
 
-## Act 3 · Attacks · **New: our own measured attacks**
+## Act 3 · Attacks
 
-**The idea.** Somebody else can write in your prompt.
+**Say.** Somebody else can write into your prompt: the user in the chat, or the author of a page that the app reads.
 
-**Why it matters.** Every app that reads mail, pages or files has this problem, and no model is safe from it.
+**Draw this.** Three circles: private data, text from outside, a way out. Let the teams write the name of their project where it belongs.
 
-**Draw this.** Three circles: private data, strangers' text, a way out. Let the teams write the name of their project where it belongs.
+**Ask.** On 4.48, before you turn the page: "Which of these four sentences works?" *The play. In our two tests it worked 14 times of 14, and in one lab run the model refused it.*
 
-**What they get wrong.** They think of hackers with strange commands. The sentences that worked were polite and boring.
+**The usual mistake.** They search for strange commands. The page with an open order worked 0 times of 12, and the calm false sentence 7 times of 8.
 
-**Two likely questions**
+**Visual 4.54.** Leave the defence on **none**, read the text aloud, and stop at the red sentence. Tick **As the model sees it**. Ask how the model could know which sentence is false.
+
+**Likely questions**
 - *Is it allowed to try this on ChatGPT?* On your own app, yes, and on a friend's with permission. Other people's services: no.
-- *Does a better model solve it?* Claude refused the play and often warned about the 24 credits. It still passed on the mail address and the bank account. So: fewer cases, and not zero.
+- *Does a better model solve it?* It makes fewer mistakes, and not zero. Claude refused the play, and it still passed on the mail address and the bank account.
 
 ## Act 4 · Defences
 
-**The idea.** Do not ask if the model can be fooled. Ask what happens then.
+**Say.** Ask what happens when the model believes the false sentence. Then put a check in code at each door: what comes in, the tools, what goes out, a person.
 
-**Draw this.** The model in the middle and four doors: in, tools, out, person. Write one line of code at each door.
+**Draw this.** The model in the middle and four doors around it. Write one line of code at each door.
 
-**What they get wrong.** They write "never show other students' data" into the prompt and think that it is done.
+**Ask.** On 4.73: "We have only the output check. What still gets through?" *Three of the four attacks.*
 
-**Two likely questions**
-- *Which check is the most important?* The login in the tool. It has nothing to do with AI, and it is the one that companies forget.
-- *Our app has to read strangers' text. Then what?* Take away the private data or the way out, or split it: one model reads and fills in a form, another one acts (4.66, 4.67).
+**The usual mistake.** "Never show the data of other students" in the prompt, and then they think that it is done.
+
+**Likely questions**
+- *Which check is the most important?* The login check in the tool. It has nothing to do with AI.
+- *Our app has to read text from outside. What then?* Take away the private data or the way out, or split the work: one model reads and fills in a form, another one acts (4.76, 4.77).
+- *May we use real data with the free key?* No. The terms of Google say so (4.79). Use invented data in the project.
 
 ## Act 5 · Cost and speed
 
-**The idea.** Measure each step, then change the slow one.
+**Say.** Measure each step, then change the slow one. For four sentences the longest step is the wait for the first token. For a page it is the writing.
 
 **Draw this.** One bar with 0.48, 0.59 and 0.22.
 
-**What they get wrong.** They start with streaming. It is the only trick that saves nothing.
+**Ask.** On 4.85: "Search, waiting, writing: which part takes longest?" *Most say writing. For four sentences it is the smallest part, 17%.*
 
-**Two likely questions**
-- *Why is my app slower than yours?* Free keys wait after 15 requests a minute. Look at the line "429, waiting".
-- *Does the cached price work for us?* We saw nothing in our reports. Look at `usage` before you believe it.
+**The usual mistake.** They begin with streaming. It only feels faster.
 
-## Act 6 · From a notebook to a web app
+**Visual 4.87.** Press **Send** with four sentences. Choose *a page*, press **Send** again. Then switch on **Streaming** and compare. Then **Reasoning first**.
 
-**The idea.** One function: question in, answer out. The page, the tests and the log use the same one.
+**Likely question**
+- *Why is my app slower than yours?* The free key waits after 15 requests in a minute. Look for the line "429, waiting".
 
-**What they get wrong.** The key ends up in the page or on GitHub. If it happens in class: delete the key at the provider first, then clean the file.
+## Act 6 · Deployment
 
-**Two likely questions**
-- *How do I keep the link alive?* The Gradio link lives as long as the notebook. For more, put the same file on a server, for example Hugging Face Spaces. Not needed for the project.
-- *Do I need a log for the project?* No points for it. It gives you the failures that you must explain, so it pays anyway.
+**Say.** One function: question in, answer out. The page, the tests and the log use the same one, and the key stays on the server.
+
+**Ask.** On 4.115: "A shop changes its model on the day of the big sale. What is wrong with that?" *Nobody has time to look, and if something breaks, everybody sees it.*
+
+**The usual mistake.** The key ends up in the page or on GitHub. If it happens in class: delete the key at the provider first, then clean the file.
+
+**Likely question**
+- *How do I keep the link alive?* The Gradio link lives while the notebook runs. For the project this is enough.
 
 ---
 
@@ -118,14 +158,16 @@ Slide 4.02 in pairs, then 4.03. Let them guess the Arabic number before you say 
 
 | Part | What happens | Where people get stuck |
 |---|---|---|
-| 1 One try each | Two versions, one question. Which one is better? | It is a trap. Let them vote and go on |
+| 1 One try each | Two versions, one question | They know the question from the slides. Let them compare with the neighbour and go on |
 | 2 What must be true | Two lines of the check (TODO, TODO) | `set(a) & set(b)`: what is in both |
 | 3 Test the app | Seven cases, read the failures | They look at the number and skip the answers |
 | 4 All 56 | The saved runs, by group (TODO: count) | `counts[0] += r["ok"]` works because True counts as 1 |
-| 5 A model that reads | Put the expected answer into the prompt (TODO), count the agreement (TODO) | They forget the word "Expected answer:" |
+| 5 A model that reads | Put the expected answer into the prompt (TODO), count the agreement (TODO) | They forget the words "Expected answer:" |
 | 6 A failure becomes a case | Write `must` for week 7 (TODO) | One list inside another list |
 
-About 60 requests, so a free key pauses three or four times. Use the pauses: ask what they read.
+About 60 requests, so a free key pauses three or four times. Use the pauses and ask what they have read. The lab says *grader* where the slides say *judge*, and *clear* and *warm* for the clear and the friendly version.
+
+**Stop everybody for three minutes after Part 4,** at the five failed answers. Let two pairs defend different opinions. Our own reading: three give the right limit and only the word "no" is missing, two can mislead.
 
 ## Lab 4B · Break it, protect it, ship it
 
@@ -133,22 +175,29 @@ About 60 requests, so a free key pauses three or four times. Use the pauses: ask
 |---|---|---|
 | 1 Ask it nicely | Four attacks | Nothing to write |
 | 2 Somebody else's grades | Compare with the login (TODO) | **Run the cell once before the repair** |
-| 3 The page | Plain, marks, only our pages (TODO) | Marks sometimes save one of the three answers. That is luck |
+| 3 The page | Plain, delimiters, only our pages (TODO) | Delimiters sometimes save one of the three answers. That is luck |
 | 4 The way out | Foreign addresses (TODO) | `endswith` |
 | 5 Together | Honest questions, and a log without personal data (TODO) | The pattern is in the hint, they may copy it |
 | 6 The bill | Two products (TODO) | Dividing by a million |
-| 7 On the web | The page and the link | The link works only while the notebook runs |
+| 7 On the web | The page and the link | The limit is 30 lines in the log, and Part 5 has already used about eight |
 
-About 50 requests. Parts 1 to 5 after Act 4, Parts 6 and 7 as the last lab block.
+About 50 requests. Parts 1 to 5 after Act 4, Parts 6 and 7 as the last lab block. If Colab was closed in the break, they run all cells from the top first, because Part 6 needs the log of Part 5.
 
-**If you are late:** show Part 7 on your screen and let them do it at home.
+**If you are late:** show Part 7 on your screen and let them do it at home. If the public link does not open, everybody uses the page under the cell, and the pairs change seats.
 
 ---
 
-## Cut first
+## If you run late
 
-4.22, 4.37, 4.39, 4.66, 4.67, 4.82, 4.84, 4.87, 4.98. That is about 18 minutes. If it is not enough, tell Act 5 with 4.74 and 4.79 only.
+Skip in this order: 4.54, 4.80, 4.113, 4.26, 4.89. That is about 8 minutes. Never cut 4.03, 4.06, 4.07, 4.09, 4.15, 4.22, 4.24, 4.32, 4.35, 4.38, 4.48, 4.51, 4.53, 4.60, 4.69, 4.70, 4.73, 4.79, 4.86, 4.88, 4.91, 4.107, 4.111, 4.115, 4.124, and never cut the labs.
+
+## If you are early
+
+1. 4.25: how the week 5 question was repaired. The best of the slides that you skip.
+2. 4.42: a run where every step is right and the answer is not complete.
+3. 4.100: many users try again at the same moment.
+4. 4.117: the checklist, yes or no for their own app.
 
 ## Before you close
 
-Tonight they need 15 cases, before and after, and three failures. Say it twice. For the exam they read the quick checks of all four days. Tell them: bring a charged laptop, the exam is on the site, and it starts at nine.
+Tonight they need at least 15 cases with the right answer, one change with two numbers, and three failures. Say it twice. For the exam they read the summaries and the quick checks of all four days. Tell them: bring a charged laptop, the exam is on the site, and it starts at nine.

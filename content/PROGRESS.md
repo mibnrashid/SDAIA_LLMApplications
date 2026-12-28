@@ -22,8 +22,8 @@ The order and the rules are in `content/rework.md` (only on this laptop). Work h
 - [x] Stage 3 · Day 1 slides (125 slides, 88 core, two review rounds)
 - [x] Stage 4 · Project page, finished example, starter notebook
 - [x] Stage 5 · Day 3 slides (117 slides, 70 core, one review round), review lab 2
-- [ ] Stage 6 · Day 4 slides, review lab 3
-- [ ] Stage 7 · Exam, post-test, glossary, resources, Day 5
+- [x] Stage 6 · Day 4 slides (125 slides, 64 core, one review round), review lab 3
+- [x] Stage 7 · Exam, post-test, glossary, resources, Day 5
 - [ ] Stage 8 · Read everything once more
 
 ### Decisions
@@ -34,4 +34,7 @@ The order and the rules are in `content/rework.md` (only on this laptop). Work h
 - **The glossary names slides by their title.** `tools/build_resources.py` looks up the number, so a moved slide cannot break it.
 - **Small claims on Day 2 slides were run again** on 28 December 2026. What did not repeat is said in the notes (2.12, 2.36). The numbers are in `content/lab-results.md`.
 - **Project page:** the page knows the evening (a night ends at 5:00) and shows its three steps. A fresh reader who played an absent team could plan the evening from it. Its remarks about missing links, the hour of the deadline and the form are repaired. Fields and storage keys of the form are unchanged.
+- **Day 4 has 64 core slides.** The first cut had 72, and a counting of the notes showed that they do not fit beside three labs.
+- **No new visual for attention.** Day 1 was already taught, and slides 1.29 to 1.33 show it in pictures.
+- **What the exam asks is never written into a file of this repository,** because students can read it.
 - **The example and the starter are built from one list of cells** (`tools/build_project_nb.py`), so they cannot drift apart. The page checks its numbers against the README of the example.

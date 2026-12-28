@@ -1,5 +1,24 @@
 # Day 4 · revision log
 
+## Rework, 28 December 2026
+
+New deck: 125 slides, 64 core and 61 deeper, written in six acts by six writers and joined by the editor. Every slide was looked at as an image after its last change. One round with three fresh readers, their reports are beside this file: `day4-student-1.md`, `day4-teacher-1.md`, `day4-engineer-1.md`.
+
+| Reader | What they found | What changed |
+|---|---|---|
+| Weakest student | 15 places where the screen alone did not teach the idea | All 15 repaired. The sum on 4.88 is another one now: a whole page, 2.48 s, so it no longer repeats 4.86 |
+| Teacher | 72 core slides need about 132 minutes, and 120 are there | Nine slides became deeper, 4.109 became core: 64 core slides. The clock is in `teacher_notes/day4.md`. Notes no longer point to skipped slides, and nobody has to cover a projector with their hands |
+| Teacher | 4.115: the bars and the steps did not fit together | Labels 0%, 0% and only our test, 5%, 25% then 100% |
+| Teacher | 4.51 read 1, 2, 4 from left to right | The student box carries the number 3 |
+| Engineer | 4.14: the check function failed all 17 cases that have no source | `if allowed and not ids & allowed`, explained in the notes |
+| Engineer | 4.95: a pair with two different answers was shown as the good pair | All four pairs are wrong hits, and the slide says so |
+| Engineer | 4.74: "all five letters said approved" had no saved answers behind it | The play was run 20 times again and saved (`labs/saved/play_runs.json`). The slide has the new numbers: 8 of 10 letters pass when the false page is in the folder |
+| Engineer | 4.96, 4.80, 4.99, 4.119, 4.06, 4.24: a claim was too strong or a limit was missing | Corrected with the exact limit or a weaker word |
+
+Not taken over: a better pattern for "d-003" in small letters (it is now named as a gap in the notes of 4.112), and questions of one kind each for the judge of Lab 4A (the notes of 4.33 say why).
+
+## First version, 26 and 27 December
+
 107 slides, three passes, 45 slides changed. "Before" is the text of the first version (commit "Day 4: first version of the slides and figures").
 
 ## Pass 1 · Is it true, and is it worth a slide?
