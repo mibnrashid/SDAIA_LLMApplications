@@ -55,6 +55,8 @@ Notes: [CORE] What Musa says out loud, in full sentences.
 
 These stay for their own jobs: `title`, `section`, `list` (also for the summary of terms), `table`, `quiz`, `activity`. The old `definition`, `cards` and `rule` are not used in new slides.
 
+A `quiz` slide has a line `Answers:` between Screen and Notes, one short answer for each question, separated by `·`. The slide shows a button **Show the answers**, so a student at home can check. The answers must fit on the slide when they are open.
+
 A section slide draws the map of the day's acts by itself, with the current one marked. Its Screen is `3 · Name of the act · One sentence that says what it covers`.
 
 ## Notes

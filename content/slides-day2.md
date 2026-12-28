@@ -95,6 +95,7 @@ Notes: [CORE] Read the terms and let them give the explanation. Then ask one que
 ### 2.18 · Quick check: conversation memory
 Type: quiz
 Screen: Your bot sends the last 3 turns. In turn 1 the user said "I am allergic to nuts". In turn 9 they ask for a recipe. What happens? · 30 turns, 100 new tokens each, and everything is sent again. How many tokens are sent in total? · The bot saved "GPA 3.4" one year ago. What should it do with it today? · Name one fact in your project that must survive the whole conversation. Where do you keep it?
+Answers: It can suggest nuts: turn 1 was not sent. · 100 × (1 + 2 + ... + 30) = 46,500 tokens. · Show it with its date and ask if it is still right. · In structured memory, as a field outside the chat.
 Notes: [CORE] One: it can suggest nuts, because turn 1 is outside the window. Allergies belong in structured memory. Two: 100 × (1 + 2 + ... + 30) = 100 × 465 = 46,500. Three: show it with its date and ask if it is still right. Four is for the teams. Give them one minute, and listen for the word "field". If somebody says "in the system message", ask who writes it there.
 
 ## Act 2 · Context engineering
@@ -168,6 +169,7 @@ Notes: [CORE] Let them explain the terms, and you only correct. If you skipped p
 ### 2.32 · Quick check: which move?
 Type: quiz
 Screen: The user told you their city 40 messages ago, and you still need it. Which move? · A table has 200 rows, and the question is about one of them. Which move? · The chat is long, and most of it is small talk. Which move? · You need one number from a 90-page report, and the chat will go on for a long time. Which move? · Where does the date of today go if you want prompt caching: in the first line, or beside the question?
+Answers: Write: a field outside the chat. · Select: only that row. · Compress, or a sliding window. · Isolate, or select if you can search the report. · Beside the question. A new first line breaks the reuse.
 Notes: [CORE] Skip question 5 if you skipped prompt caching. One is write: the city is a fact in a field outside the chat. Two is select, only the one row goes in. Three is compress, and a sliding window is also a good answer. Four is isolate, and select is also a good answer if you can search in the report. What you want to hear is the reason. Five: beside the question, because a new first line breaks the reuse. If somebody says "take a model with a bigger window", ask what happens to the bill, and what happens to a fact in the middle.
 
 ## Act 3 · RAG: why and what
@@ -231,6 +233,7 @@ Notes: [CORE] Say the explanation and let them give the term, so it goes in the 
 ### 2.44 · Quick check: RAG, long context or fine-tuning?
 Type: quiz
 Screen: A dentist has the opening hours, prices and address on one page. · A company has 4,000 pages of contracts, and every answer needs its source. · A hospital wants to give each doctor's note one of 30 codes. It has 50,000 solved examples. · A restaurant has a menu that changes every morning. · The replies should sound like your brand. What do you try first?
+Answers: Long context: it is one page. · RAG: too much text, and the source is needed. · Fine-tuning a small model: a habit with many examples. · Long context, from the file of this morning. · A prompt with three good examples.
 Notes: [CORE] One: long context, because it is one page. Two: RAG, because the text does not fit well and the source is needed. Three: fine-tuning a small model is a good idea here. Giving a code is a habit to copy, and there are thousands of examples to copy from. Four: long context, from the file that the kitchen edits each morning. If somebody says fine-tuning, ask who trains the model at six in the morning. Five: a prompt with three good examples, which costs almost nothing to try. Then let each team say in one sentence which way their project needs, and why.
 
 ## Act 4 · Documents and chunking
@@ -319,6 +322,7 @@ Notes: [CORE] Let them explain the terms in pairs, one minute each side. Then as
 ### 2.61 · Quick check: what is wrong with this chunk?
 Type: quiz
 Screen: "In this case the fee is not returned." What is missing, and how do you repair it? · "15 | 7 | yes" comes from a table. What did the program forget? · One chunk holds 12 pages about parking, housing and sports. Name two problems. · A text of 2,000 characters, chunk size 500, overlap 100. How many chunks? · Who wrote the documents of your project, and where would you cut them?
+Answers: Which case and which fee. Cut at the heading, or send the parent. · The header row with the names of the columns. · The search finds it badly, and each question pays for 12 pages. · (2,000 - 100) ÷ 400 = 4.75, so 5 chunks. · Your own answer. No documents? Write ten short rules.
 Notes: [CORE] Skip questions 2 and 4 if you skipped the slides about tables and the number of chunks. One: which case, and which fee? The chunk starts too late, so cut at the heading, take a bigger size, or send the parent. Two: the header row with the names of the columns. Three: the topics are mixed, so the search finds it badly, and every question pays for 12 pages. Four: 1,900 divided by 400 is 4.75, so 5 chunks. For the last one let each team answer in one sentence. If a team says that it has no documents, it can write ten short rules tonight, and that is enough for a project.
 
 ## Act 5 · Retrieval
@@ -482,6 +486,7 @@ Notes: [CORE] This was the longest act of the day, so take two minutes here. Rea
 ### 2.93 · Quick check: words or meaning?
 Type: quiz
 Screen: A user types the error code 0x80070005. Which search do you trust more, keyword or semantic? · A user writes "my phone gets hot when it is charging", and the manual says "temperature rises". Which search now? · "Contracts that Al-Harbi signed in 2023": which feature of a vector database helps here? · One chunk is 3rd in both lists. Another is 1st in one list and missing in the other. Which one wins with RRF?
+Answers: Keyword search: the code must match exactly. · Semantic search: no important word is the same. · A metadata filter on name and year. · The first one: 1/63 + 1/63 = 0.032 against 1/61 = 0.016.
 Notes: [CORE] One: keyword search, because the code must match exactly. Two: semantic search, because no important word is the same. Three: a metadata filter. The name and the year are facts about the document, so store them as fields and filter before the search. Four: the chunk that is third in both lists. It gets 1/63 + 1/63 = 0.0317, and the other one gets 1/61 = 0.0164. If somebody wants to compare a keyword score of 8.2 with a cosine of 0.79, go back to the slide about hybrid search. They are different scales.
 
 ## Act 6 · Evaluating retrieval
@@ -544,6 +549,7 @@ Notes: [CORE] Say each term and let them explain it with the clinic example. The
 ### 2.105 · Quick check: read the numbers
 Type: quiz
 Screen: Five questions. The first right chunk is at place 1, 1, 5, 2 and missing. Calculate hit@3 and MRR. · A question needs two chunks, and one of them is in the first three. What are hit@3, precision@3 and recall@3? · Search A has hit@3 of 90% and MRR 0.5. Search B has 85% and 0.8. You send three chunks to a model. Which one do you take? · All questions of your set pass, and a user still gets a wrong answer. Where do you look?
+Answers: hit@3 = 3 ÷ 5 = 0.6. MRR = 2.7 ÷ 5 = 0.54. · hit@3 = 1, precision@3 = 0.33, recall@3 = 0.5. · A: the model reads all three. Test with more questions first. · At the chunks that were sent for this question.
 Notes: [CORE] One: three of five are in the first three, so hit@3 is 0.6. For MRR, 1 + 1 + 0.2 + 0.5 + 0 is 2.7, and divided by 5 that is 0.54. Two: the hit is 1, precision is 1 ÷ 3 = 0.33, and recall is 1 ÷ 2 = 0.5. Three: A, because the model reads all three chunks and the place matters less. But 5 points on a small set can be one question, so test with more questions before you change the system. Four: print the chunks for this question. If the right one is missing, add the question to the set and repair the search. If it is there, read it: it may be cut or outdated. If the chunk is good, the problem is in the generation.
 
 ## Act 7 · Grounded answers
@@ -636,6 +642,7 @@ Notes: [CORE] The whole lab takes about 50 minutes, and we do not have that toda
 ### 2.122 · Quick check: which stage broke?
 Type: quiz
 Screen: The right chunk is at place 6, and you send 4. · The right chunk was sent, and the answer adds "usually within 3 days", which is in no chunk. · The citation is real, and the page is from 2019. The rule changed in 2024. · Every second question in Arabic is refused, although the rules exist.
+Answers: Ranking: re-rank, or send more chunks. · Generation: a stricter prompt, and check the numbers. · Data: the old page was not marked. · The threshold is too high for Arabic.
 Notes: [DEEPER] For each one, let them name the stage and one repair. One: the ranking. Re-rank, or send more chunks. Two: the generation. Make the prompt stricter and check the numbers of the answer against the chunk. Three: the data. Nobody marked the old page, and it has no owner. Four: the refusal threshold is too high for Arabic. Look at the scores of the Arabic questions alone before you change it. If a group says "write a better prompt" for all four, send them back to the table of failures.
 
 ## Close

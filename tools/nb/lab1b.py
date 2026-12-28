@@ -4,7 +4,7 @@ META = dict(id='1B', file='Lab_1B', day=1, title='From message to data')
 
 CELLS = [
     how_to_use('1B', 'From message to data',
-               'A student writes a messy sentence, and your program gets clean fields it can use. You build the form, watch a repair, and count how often it is right.', 1, 45),
+               'A student writes a messy sentence, and your program gets clean fields it can use. You build the form, watch a repair, and count how often it is right.', 1, 'In class: Parts 1 to 4 and the first count of Part 6, about 20 minutes. The rest is for tonight.'),
     switch(),
     files('data/kfupm/messages.jsonl', 'labs/saved/typed_30.json', more='''
 messages = {m["id"]: m for m in map(json.loads, open("data/kfupm/messages.jsonl", encoding="utf-8"))}'''),

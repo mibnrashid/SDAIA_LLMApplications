@@ -9,9 +9,9 @@ META = dict(id='1A', file='Lab_1A', day=1, title='Your first calls')
 
 CELLS = [
     how_to_use('1A', 'Your first calls',
-               'You call a model from Python, find out what a call costs, see it forget you, and compare two prompts by counting.', 1, 45),
+               'You call a model from Python, find out what a call costs, see it forget you, and compare two prompts by counting.', 1, 'In class: Parts 1 to 5 before lunch and Part 6 after it, about 40 minutes. Part 7 is for tonight.'),
     switch(),
-    md('''Do you see **Ready**? Then your key works. If you see an error about a key, open the setup page on the course site: it lists every message and what to do.'''),
+    md('''Do you see **Ready**? Then the notebook found your key. The first reply in Part 1 shows that Google accepts it. If you see an error about a key, open the setup page on the course site: it lists every message and what to do.'''),
     files('data/kfupm/messages.jsonl', *HAVE),
 
     md('''## Part 1 · Say hello

@@ -8,8 +8,8 @@ MSG = 'hi, can i take 21 credits next term? my gpa is 3.2'
 @fig('week', wide=True)
 def week():
     s = Svg(940, 330, 'Five days, each adding what the model is missing')
-    days = [('Day 1', 'a fixed shape', 'fluent, but\nunpredictable'), ('Day 2', 'knowledge', 'does not know\nyour documents'),
-            ('Day 3', 'hands', 'can only\nwrite text'), ('Day 4', 'proof', 'worked once\non your laptop'), ('Day 5', 'an audience', 'nobody has\nseen it yet')]
+    days = [('Day 1', 'a fixed form', 'another answer\neach time'), ('Day 2', 'your documents', 'does not know\nyour documents'),
+            ('Day 3', 'tools', 'can only\nwrite text'), ('Day 4', 'tests', 'worked once\non your laptop'), ('Day 5', 'a presentation', 'only your team\nhas seen it')]
     for i, (d, add, prob) in enumerate(days):
         x, top = 8 + i * 186, 232 - i * 44
         s.fill(x, top, 176, 320 - top, 'teal' if i < 4 else 'ink', 8, (.22, .42, .66, .9, 1)[i])

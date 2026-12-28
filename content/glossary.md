@@ -4,31 +4,52 @@ One line per term: `Term | plain meaning | slide`. The slide is the title of the
 
 ## Day 1
 
-Generative AI | Software that makes new text, pictures or sound, instead of only choosing between fixed answers. | 1.12
-LLM (large language model) | A model trained on a very large amount of text to do one thing: say which piece of text is likely to come next. | 1.12
-LLM application | Normal software with an LLM inside one or two of its steps. The rest is code you already know. | 1.14
-Token | A piece of text the model reads and writes. Often a short word or a part of a longer one. Prices and limits are counted in tokens. | 1.24
-Temperature | A setting that sharpens or flattens the chances of the next token. Low: nearly the same answer each time. High: more variety. Some models ignore it. | 1.30
-Cutoff date | The day the training text ends. The model knows nothing later than this unless you send it. | 1.33
-Hallucination | An invented answer that sounds as sure as a right one. It is made in the same way, because nothing checks the truth. | 1.35
-Context window | Everything the model can see for one reply: instructions, messages, documents and its own answer. It has a maximum size in tokens. | 1.37
-Open model | A model you can download and run on your own computer or server. | 1.42
-API | The address and the rules your program uses to ask another program for something. Here: send messages, receive a reply. | 1.42
-Reasoning model | A model that writes hidden notes before its answer. Better on problems with several steps. The notes cost time and money. | 1.45
-System message | The part of a request where you, the developer, say what the application is and how it must behave. | 1.58
-Rate limit | How many requests or tokens you may use in a minute or a day. Over it, you get error 429. | 1.64
-API key | A password that tells the provider who is calling and who pays. It goes in Colab Secrets, never in a notebook. | 1.67
-Prompt | The text you send: the task, the rules, the examples and the data. Treat it like code, with versions and tests. | 1.78
-Few-shot | Putting a few solved examples in the prompt, so that the model copies the pattern. | 1.76
-JSON | A text format with names and values that programs can read. | 1.95
-Schema | A form with rules: which fields, which type, which values are allowed. | 1.98
-Pydantic | A Python library that describes a form as a class and checks data against it. | 1.100
-Repair | Sending the model its own wrong output with the error message, so that it can correct it. At most twice. | 1.105
-Valid rate, correct rate | Valid: the share of replies that fit the form. Correct: the share that say the right thing. You need both. | 1.109
+LLM application | Normal software in which one or a few steps are done by an LLM. The rest is code you already know. | LLM application
+Generative AI | AI that makes new text, pictures or sound. | AI, machine learning and generative AI
+LLM (large language model) | A model trained on a very large amount of text to predict the next token. | Large language model (LLM)
+Next-token prediction | The one thing an LLM does: it gives every possible next token a score, one is picked, and it starts again. | Next-token prediction
+Token | A piece of text that the model reads and writes: a word, a part of a word, or a sign. Prices and limits are counted in tokens. | Tokens
+Tokenizer | The program that cuts a text into tokens. | Tokens
+Byte pair encoding (BPE) | A way to build the list of tokens: join the pair that stands together most often, again and again. | Byte pair encoding (BPE)
+Transformer | The kind of network inside today's LLMs. | The transformer
+Attention | The step in which each token collects information from itself and the tokens before it. | Attention
+Parameters (weights) | The numbers inside the model that training sets. | Pre-training and parameters
+Pre-training | The first and longest part of training: predict the next token of real texts. | Pre-training and parameters
+Instruction tuning | Training on instructions with good answers, so that the model answers and does not only continue the text. | Instruction tuning and human preferences
+Softmax | The calculation that turns scores into probabilities. | Softmax: from scores to probabilities
+Temperature | A setting that divides the scores before softmax. Low: nearly the same answer each time. High: more variety. Some models ignore it. | Temperature
+Top-k and top-p | Settings that allow only the best tokens to be picked. | Top-k and top-p
+Knowledge cutoff | The date where the training data ends. The model has read nothing newer. | Knowledge cutoff
+Hallucination | A statement that sounds right and is false. It is made in the same way as a right one. | Hallucination
+Context window | All the text the model can see in one request, with its own answer. It has a maximum size in tokens. | Context window
+API | The address and the rules that your program uses to ask another program for something. | API: request and response
+API key | A password that tells the provider who is calling and who pays. It goes in Colab Secrets, never in a notebook. | API keys
+System message | The part of a request where you, the developer, say what the application is and how it must behave. | System, user and assistant messages
+Finish reason | The field that says why the model stopped: finished, cut by the limit, or asking for a tool. | Finish reason
+Stateless | The model keeps nothing between two calls. | Stateless calls
+Conversation history | The list of messages in your program. You send the whole list with each request. | Conversation history
+Rate limit | The most requests or tokens you may use in a period of time. Over it, you get error 429. | Rate limits
+Exponential backoff | Waiting longer after each failed try, for example 2, 4, 8 seconds. | Retries and exponential backoff
+Prompt engineering | Writing and testing the instructions of an application, so that they work for messages you have never seen. | Prompts and prompt engineering
+Zero-shot | A prompt with a task and no solved examples. | Zero-shot prompting
+Few-shot | A prompt with a few solved examples. | Few-shot prompting
+Role prompting | One line that says who the model is or where its answer is used. It changes the tone and adds no knowledge. | Role prompting
+Prompt injection | An instruction hidden in the data that the model follows. | Prompt injection: instructions in the data
+Delimiters | Marks around a part of the prompt, such as `<message>` tags, that show where the data begins and ends. | Delimiters
+Chain of thought | The model writes the steps first and the answer last. | Chain of thought
+JSON | A text format with names and values that programs can read. | JSON
+Schema | A form with rules: which fields, which type, which values are allowed. | Schema
+Pydantic | A Python library that describes a form as a class and checks data against it. | The form as a Pydantic class
+Constrained decoding | While the model writes, every token that would break the schema is crossed out. | Constrained decoding
+Repair loop | Sending the model its own wrong output with the error message, at most twice. | The repair loop
+Valid and correct | Valid: the reply fits the form. Correct: it says the right thing. You need to count both. | Valid and correct
+Exit value | A value that lets the model say that nothing fits: `other` for a label, `null` for a field. | Exit values: other and null
+Open-weight model | A model whose parameters you can download and run on your own machine. | Closed and open-weight models
+Reasoning model | A model that writes hidden steps before its answer. Better on problems with several steps. You pay for the steps. | Reasoning models
+Benchmark | A public test with known answers that is used to compare models. | Benchmarks and your own test
 
 ## Day 2
 
-Stateless | The model keeps nothing after a call. Your code sends the old messages again. | Stateless model
 Sliding window memory | Only the last few turns are sent. Older turns are lost for the model. | Sliding window memory
 Summary memory | A model turns the old turns into a short text, and the text is sent in their place. | Summary memory
 Structured memory | Chosen facts about the user, kept in named fields outside the conversation. | Structured memory

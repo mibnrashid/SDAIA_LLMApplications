@@ -52,3 +52,19 @@ Built 119 slides, then three passes. 118 left: 5 cut or merged, 3 new, 40 rewrit
 ## After Lab 1A was run (27 December)
 
 1.66 now says the limit is 15 a minute, because the error message prints that number. New slide 1.68 shows the real bill of Lab 1A. Slides from 1.68 on moved by one; the tables above use the older numbers.
+
+---
+
+# Day 1 · rework of 28 December 2026
+
+A new deck: 125 slides, 88 core. The numbers above belong to the old deck. There were two rounds, each with three fresh readers who looked at every slide as an image. Their full notes are in `day1-student-1.md`, `day1-teacher-1.md`, `day1-engineer-1.md` and the three files with `-2`. After round 2 the slide on API keys moved to 1.51, so 1.51 to 1.59 of the notes are now 1.52 to 1.60.
+
+| Round 2 | Found | Done |
+|---|---|---|
+| Student, screen only | 104 clear, 15 hard, 6 where the words are known and the idea is not | All 21 repaired or explained in one more sentence |
+| Teacher | 12 minutes too long, nearly all after 2:00 | Seven slides moved to `[DEEPER]`, the key is made before the break, Lab 1B has a part for class and a part for home |
+| Engineer | 6 errors (prices on 1.75, softmax words, retry file, pattern of the schema, limits) | All 6 repaired |
+| Visual 1.104 | It played before the room could guess | It waits for **Send** |
+| Small tests | No record of the raw results | Run again on 28 December, table in `content/lab-results.md`. The letters question (1.28) and the notes of 1.77 and 1.82 changed after it |
+
+**Not done:** no class has seen this deck. The minutes in `teacher_notes/day1.md` are an estimate.

@@ -67,7 +67,7 @@ def how_to_use(lab, title, goal, day, minutes, needs='your free key in Colab Sec
 4. If you see *429: waiting*, too many requests went out in one minute. The notebook waits and goes on by itself.
 5. Colab forgets everything when you close it. Come back later, run again from the top.
 
-About {minutes} minutes in class. The extra tasks at the end are for those who are ahead, or for tonight.''')
+{minutes if isinstance(minutes, str) else f'About {minutes} minutes in class.'} The extra tasks at the end are for those who are ahead, or for tonight.''')
 
 
 def switch(more=''):

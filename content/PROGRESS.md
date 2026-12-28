@@ -19,7 +19,7 @@ The order and the rules are in `content/rework.md` (only on this laptop). Work h
 - [x] Stage 0 · New rules, clean start
 - [x] Stage 1 · Review lab 1
 - [x] Stage 2 · Day 2 slides (125 slides, 96 core, two review rounds)
-- [ ] Stage 3 · Day 1 slides
+- [x] Stage 3 · Day 1 slides (125 slides, 88 core, two review rounds)
 - [x] Stage 4 · Project page, finished example, starter notebook
 - [ ] Stage 5 · Day 3 slides, review lab 2
 - [ ] Stage 6 · Day 4 slides, review lab 3

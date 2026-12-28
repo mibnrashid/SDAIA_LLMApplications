@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Temperature reshapes the odds · Building Applications on Large Language Models</title>
+  <title>Temperature changes the probabilities · Building Applications on Large Language Models</title>
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../assets/theme.css">
   <link rel="stylesheet" href="../assets/visual.css">
@@ -17,18 +17,18 @@
 <body>
 <main class="v">
   <header class="v__head">
-    <h1>Temperature reshapes the odds</h1>
-    <p>The model gives every possible next word a score. Temperature decides how much the best score wins by. <a href="../index.html">Course home</a></p>
+    <h1>Temperature changes the probabilities</h1>
+    <p>The model gives every possible next token a score. Temperature decides how much the best score wins by. <a href="../index.html">Course home</a></p>
   </header>
   <div class="v__controls">
     <label for="temp">Temperature</label>
     <input id="temp" type="range" min="0.1" max="2" step="0.05" value="1">
     <span class="v__val" id="val">1.00</span>
-    <button class="v__btn" id="one" type="button">Pick one word</button>
+    <button class="v__btn" id="one" type="button">Pick one token</button>
     <button class="v__btn v__btn--ghost" id="many" type="button">Pick 20</button>
     <button class="v__btn v__btn--ghost" id="clear" type="button">Clear</button>
   </div>
-  <svg id="pic" viewBox="0 0 1100 372" role="img" aria-label="Bars showing the chance of each next word"></svg>
+  <svg id="pic" viewBox="0 0 1100 372" role="img" aria-label="Bars showing the probability of each next token"></svg>
   <p class="v__say" id="say" aria-live="polite"></p>
 </main>
 <script src="../assets/visual.js"></script>
@@ -42,7 +42,7 @@
   var pic = document.getElementById('pic'), slider = document.getElementById('temp'), say = document.getElementById('say');
   var piles = WORDS.map(function () { return 0; }), shown = null, frame = null;
 
-  function odds(T) {
+  function probs(T) {
     var e = WORDS.map(function (w) { return Math.exp(w[1] / T); });
     var sum = e.reduce(function (a, b) { return a + b; }, 0);
     return e.map(function (x) { return x / sum; });
@@ -64,7 +64,7 @@
     pic.innerHTML = s;
   }
 
-  function glide(to) {                       // bars move to the new odds, so the eye sees the change
+  function glide(to) {                       // bars move to the new probabilities, so the eye sees the change
     var from = shown || to, t0 = null;
     var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     cancelAnimationFrame(frame);
@@ -79,27 +79,27 @@
   }
 
   function explain(T) {
-    say.textContent = T <= 0.3 ? 'Low temperature: the best word wins almost every time. Good for facts and JSON.'
-      : T < 0.85 ? 'The best word leads clearly, others still appear sometimes.'
-      : T <= 1.15 ? 'Temperature 1: the odds exactly as the model scored them.'
-      : 'High temperature: the bars level out, so weak words start to win. More variety, more mistakes.';
+    say.textContent = T <= 0.3 ? 'Low temperature: the best token wins almost every time. Good for labels and data fields. A wrong fact stays wrong.'
+      : T < 0.85 ? 'The best token leads clearly, others still appear sometimes.'
+      : T <= 1.15 ? 'Temperature 1: the probabilities exactly as the model scored them.'
+      : 'High temperature: the bars level out, so weak tokens start to win. More variety, more mistakes.';
   }
 
   function set() {
     var T = +slider.value;
     document.getElementById('val').textContent = T.toFixed(2);
     piles = piles.map(function () { return 0; });
-    glide(odds(T)); explain(T);
+    glide(probs(T)); explain(T);
   }
   function pick(n) {
-    var p = odds(+slider.value), last = 0;
+    var p = probs(+slider.value), last = 0;
     for (var j = 0; j < n; j++) {
       var r = Math.random(), i = 0;
       while (i < p.length - 1 && r > p[i]) { r -= p[i]; i++; }
       piles[i]++; last = i;
     }
     draw(shown);
-    if (n === 1) say.textContent = 'This time it wrote: The student registered for ' + WORDS[last][0] + '. Press again: same input, maybe another word.';
+    if (n === 1) say.textContent = 'This time it wrote: The student registered for ' + WORDS[last][0] + '. Press again: same input, maybe another token.';
     else say.textContent = 'Same sentence, ' + piles.reduce(function (a, b) { return a + b; }, 0) + ' tries. The dots follow the bars.';
   }
   slider.addEventListener('input', set);

@@ -24,8 +24,8 @@
     <label for="pick">Message</label>
     <select id="pick"></select>
     <label class="v__check"><input type="checkbox" id="pat" checked> Course like SWE 363</label>
-    <label class="v__check"><input type="checkbox" id="out" checked> Way out: other, empty</label>
-    <button class="v__btn" id="send" type="button">Send again</button>
+    <label class="v__check"><input type="checkbox" id="out" checked> Exit value: other, empty</label>
+    <button class="v__btn" id="send" type="button">Send</button>
   </div>
   <div class="v__scroll"><svg id="pic" viewBox="0 0 1100 322" role="img" aria-label="A message becomes a form, and a gate checks the form"></svg></div>
   <p class="v__say" id="say" aria-live="polite"></p>
@@ -34,7 +34,7 @@
 <script>
 (function () {
   'use strict';
-  // Real replies of gemini-3.5-flash-lite, 26 Dec 2026. Key = message, course rule on, way out on. Each try: intent, course, credits, fields that broke a rule.
+  // Real replies of gemini-3.5-flash-lite, 26 Dec 2026. Key = message, course rule on, exit value on. Each try: intent, course, credits, fields that broke a rule.
   var D = {"011": [["check_seats", "SWE 363", null, 0]], "010": [["check_seats", "SWE 363", 0, 0]], "001": [["check_seats", "SWE 363", null, 0]], "000": [["check_seats", "SWE 363", 0, 0]], "111": [["other", "math 101", null, ["course"]], ["other", "MATH 101", null, 0]], "110": [["write_petition", "math 101", 0, ["course"]], ["write_petition", "MATH 101", 0, 0]], "101": [["other", "math 101", null, 0]], "100": [["write_petition", "math 101", 0, 0]], "211": [["other", null, null, 0]], "210": [["ask_rule", "unknown", 0, ["course"]], ["ask_rule", "CSE 101", 0, 0]], "201": [["other", null, null, 0]], "200": [["ask_rule", "", 0, 0]], "311": [["ask_rule", null, 15, 0]], "310": [["ask_rule", "", 19, ["course"]], ["ask_rule", "", 19, ["course"]], ["ask_rule", "CS 101", 19, 0]], "301": [["ask_rule", null, 4, 0]], "300": [["ask_rule", "4 credit course", 15, 0]]};
   var M = [
     { t: 'any seat left in SWE 363?', full: ['Is there any seat', 'left in SWE 363?'], truth: ['check_seats', 'SWE 363', null] },
@@ -80,7 +80,7 @@
     var how = n === 0 ? 'It passed at once' : 'It passed after ' + (n === 1 ? 'one repair' : n + ' repairs');
     if (!bad.length) return how + ', and every field is right.';
     var list = bad.map(function (f) { return f + ' ' + show(last[N.indexOf(f)]); }).join(', ');
-    return how + ', and it is still wrong: ' + list + '. The gate checks the shape, not the truth.';
+    return how + ', and it is still wrong: ' + list + '. The gate checks only the form.';
   }
   function play() {
     var id = ++run, m = M[+pick.value], tries = D[pick.value + (pat.checked ? 1 : 0) + (out.checked ? 1 : 0)];
@@ -105,8 +105,15 @@
       }, 380);
     })(0);
   }
-  pick.onchange = pat.onchange = out.onchange = $('send').onclick = play;
-  play();
+  function ready() {      // a new choice waits, so that the room can guess first
+    run++; clearTimeout(timer);
+    scene(M[+pick.value], D[pick.value + (pat.checked ? 1 : 0) + (out.checked ? 1 : 0)], 0, START, 0, 'move');
+    $('say').textContent = 'What will happen: does it pass, is it repaired, or does it pass with a wrong value? Say it first, then press Send.';
+  }
+  pick.onchange = pat.onchange = out.onchange = ready;
+  $('send').onclick = play;
+  pick.value = 1;      // the case that is stopped and repaired
+  ready();
 })();
 </script>
 </body>

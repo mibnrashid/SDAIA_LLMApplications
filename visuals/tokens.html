@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>The same meaning, a different number of pieces · Building Applications on Large Language Models</title>
+  <title>The same meaning, a different number of tokens · Building Applications on Large Language Models</title>
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../assets/theme.css">
   <link rel="stylesheet" href="../assets/visual.css">
@@ -31,8 +31,8 @@
 <body>
 <main class="v">
   <header class="v__head">
-    <h1>The same meaning, a different number of pieces</h1>
-    <p>A model reads and bills text in pieces called tokens. Each coloured block is one token. <a href="../index.html">Course home</a></p>
+    <h1>The same meaning, a different number of tokens</h1>
+    <p>A model reads text in tokens, and you pay for each token. Each coloured block is one token. <a href="../index.html">Course home</a></p>
   </header>
   <div class="v__controls">
     <label for="pick">Sentence</label>
@@ -70,8 +70,8 @@
     btn.setAttribute('aria-pressed', cut);
     var d = Math.round(Math.abs(b - a) / Math.min(a, b) * 100);
     document.getElementById('say').textContent = !cut ? 'This is what you see. The model never sees it like this.'
-      : b > a ? 'Official Arabic: ' + b + ' pieces against ' + a + ', so ' + d + '% more to pay for the same meaning.'
-      : 'Short everyday Arabic: ' + b + ' pieces against ' + a + '. It uses fewer words, so it is not more expensive here.';
+      : b > a ? 'Official Arabic: ' + b + ' tokens against ' + a + ', so ' + d + '% more to pay for the same meaning.'
+      : 'Short everyday Arabic: ' + b + ' tokens against ' + a + '. It uses fewer words, so it is not more expensive here.';
     document.getElementById('note').textContent = 'Cuts: o200k tokenizer. Gemini cuts differently and counted ' + s.g[0] + ' for the English and ' + s.g[1] + ' for the Arabic.';
   }
   pick.onchange = draw;
