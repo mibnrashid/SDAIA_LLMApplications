@@ -101,7 +101,7 @@ def hnsw():
     q = X(11.4)
     s.path(f'M{q},22 L{q},262', 'coral', head=False, dash=True)
     s.text(q, 16, 'question: 11.4', 18, True, tone='coral')
-    s.text(936, 86, 'green: compared with the question', 18, True, 'end', 'teal')
+    s.text(936, 292, 'green: compared with the question', 18, True, 'end', 'teal')
     for y, name, sub, pts, seen in rows:
         s.text(4, y + 6, name, 19, True, 'start')
         if sub:
