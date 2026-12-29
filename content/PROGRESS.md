@@ -36,7 +36,7 @@ Musa closed Labs 2A and 2B in class: too many topics mixed, no clear goal, dense
 
 - [x] Review 2: the text no longer says that 2A and 2B were done
 - [x] 2A, 2B, 2C, 3A, 3B new, with a teacher page each
-- [ ] 4A and 4B
+- [x] 4A and 4B new, with a teacher page each. Every part number is the same
 - **Do not rebuild Review 2.** Musa changed three lines of `Lab_R2_unsolved.ipynb` in Colab on 29 December at 9:15 (`MARK`, `K` and `LINE` are now `TODO`). His version is right. `tools/nb/` still has the old lines, so a rebuild would undo his change.
 - [ ] After 15:00: Day 2 and Day 3 decks, project page, starter notebook, teacher notes of the days
 
@@ -49,6 +49,7 @@ Where each old part went:
 | 2A: cutting by size measured, reranking | 2C, extra tasks 2 and 3 (2A shows cutting by size on one text) |
 | 2B: the model without rules, the prompt, the form with sources, the check of the sources, old rule 12 and new rule 13, the line 0.63, the adviser | 2B, Steps 1 to 7 |
 | 2B: follow-up question, remembered facts, the count on six questions | 2C, Steps 7 to 9. The extra task "Forget on purpose" is extra task 4 of 2C |
+| 4A, 4B: all parts, results and four extra tasks each | the same part numbers. In the notebooks the second version is now called "friendly" (before: "warm") |
 | 3A, 3B: all parts and extra tasks | the same part numbers. The four steps of a tool call are four small cells, the start of the MCP server is in the setup cell |
 | Catch-up cells and check cells | gone, as asked. Each missing line has a hint that says what you see when it is right |
 

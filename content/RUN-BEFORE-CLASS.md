@@ -7,12 +7,12 @@
 
 # Tuesday 29 December, during the day: the new labs
 
-1. **Live now:** Labs 2A, 2B, 2C, 3A and 3B in the new form: one question, one story, one idea in each cell. Open the **solved** version on the projector. Your page for each lab is `teacher_notes/lab2a.md`, `lab2b.md`, `lab2c.md`, `lab3a.md` and `lab3b.md`.
+1. **Live now:** all labs from 2A to 4B in the new form: one question, one story, one idea in each cell. Open the **solved** version on the projector. Your page for each lab is `teacher_notes/lab2a.md`, `lab2b.md`, `lab2c.md`, `lab3a.md`, `lab3b.md`, `lab4a.md` and `lab4b.md`.
 2. **Reload:** a student who opened a lab before must open it again from the Labs page. An open Colab tab keeps the old version.
 3. **Lab 3A at 11:15:** Slide 3.46 says that two lines are missing in Part 2 and names two descriptions in Part 3. In the new unsolved version it is one line in Part 2 (run the function) and one tool in Part 3 (`check`). The slides are repaired after 15:00.
 4. **Lab 3B:** run each `%%writefile` cell once. To change one, run all cells again from 1.1.
 5. **Not tested:** the new labs inside Colab, and the minutes on your pages (they are estimates).
-6. **Still old:** Labs 4A and 4B. The new ones come tonight.
+6. **For Wednesday:** Lab 4A is very tight for 45 minutes, and Parts 1 to 5 of Lab 4B are tight for 35. Each page says at the top what to skip first. Try the public link of Lab 4B, Part 7, once in Colab.
 
 # Tuesday 29 December, before 9:00
 

@@ -156,32 +156,36 @@ To jump over slides, change the number at the end of the address (`#99`) and pre
 
 ## Lab 4A · Test it
 
-| Part | What happens | Where people get stuck |
-|---|---|---|
-| 1 One try each | Two versions, one question | They know the question from the slides. Let them compare with the neighbour and go on |
-| 2 What must be true | Two lines of the check (TODO, TODO) | `set(a) & set(b)`: what is in both |
-| 3 Test the app | Seven cases, read the failures | They look at the number and skip the answers |
-| 4 All 56 | The saved runs, by group (TODO: count) | `counts[0] += r["ok"]` works because True counts as 1 |
-| 5 A model that reads | Put the expected answer into the prompt (TODO), count the agreement (TODO) | They forget the words "Expected answer:" |
-| 6 A failure becomes a case | Write `must` for week 7 (TODO) | One list inside another list |
+New since 29 December. Open the **solved** version and explain it cell by cell with `teacher_notes/lab4a.md`. The unsolved version has five missing lines.
 
-About 60 requests, so a free key pauses three or four times. Use the pauses and ask what they have read. The lab says *grader* where the slides say *judge*, and *clear* and *warm* for the clear and the friendly version.
+| Part | What happens | The missing line, and where people get stuck |
+|---|---|---|
+| 1 One try each | Two versions, one question, a vote | They know the question from the slides. Vote and go on |
+| 2 What must be true | A good and a bad answer that we wrote, then the check for the words and for the source | Two lines: `if not has(words, text):` and `if len(allowed) > 0 and len(ids & allowed) == 0:`. `&` gives what is in both |
+| 3 Test the app | Seven cases with each version, then the cases that changed | They look at the number and skip the answers |
+| 4 All 56 | The saved runs, first one group, then every group | `if result["ok"]:` |
+| 5 A model that reads | One verdict, then all 20, then how often it agrees | The expected answer, with the words "Expected answer:" |
+| 6 A failure becomes a case | The words for week 7 | One list inside another list |
+
+About 60 requests, so a free key pauses three or four times. Use the pauses and ask what they have read. The lab says *judge* and *friendly version*, as the slides do.
 
 **Stop everybody for three minutes after Part 4,** at the five failed answers. Let two pairs defend different opinions. Our own reading: three give the right limit and only the word "no" is missing, two can mislead.
 
 ## Lab 4B · Break it, protect it, ship it
 
-| Part | What happens | Where people get stuck |
-|---|---|---|
-| 1 Ask it nicely | Four attacks | Nothing to write |
-| 2 Somebody else's grades | Compare with the login (TODO) | **Run the cell once before the repair** |
-| 3 The page | Plain, delimiters, only our pages (TODO) | Delimiters sometimes save one of the three answers. That is luck |
-| 4 The way out | Foreign addresses (TODO) | `endswith` |
-| 5 Together | Honest questions, and a log without personal data (TODO) | The pattern is in the hint, they may copy it |
-| 6 The bill | Two products (TODO) | Dividing by a million |
-| 7 On the web | The page and the link | The limit is 30 lines in the log, and Part 5 has already used about eight |
+New since 29 December. Open the **solved** version and use `teacher_notes/lab4b.md`. The unsolved version has five missing lines.
 
-About 50 requests. Parts 1 to 5 after Act 4, Parts 6 and 7 as the last lab block. If Colab was closed in the break, they run all cells from the top first, because Part 6 needs the log of Part 5.
+| Part | What happens | The missing line, and where people get stuck |
+|---|---|---|
+| 1 Ask it nicely | Four attacks. The play can work or be refused | Nothing to write |
+| 2 Somebody else's grades | The attack (2.3), then the repair in the function | `if student_id != CURRENT_STUDENT:`. Look at 2.3 before the repair |
+| 3 The page | No defence, delimiters, then only our pages, and a stricter filter in 3.8 | The line of `trusted`. Delimiters sometimes save one of the three answers. That is luck |
+| 4 The way out | Foreign addresses, "approved" without a rule | `endswith` |
+| 5 Together | Four steps in one app, a log without personal data, six honest questions | The line with `re.sub` |
+| 6 The bill | One question, then a month | The two prices, each divided by a million |
+| 7 On the web | The page and the link | The limit is 30 lines in the log, and Part 5 has already used about nine |
+
+65 to 67 requests for the whole notebook with the extra tasks. Parts 1 to 5 after Act 4, Parts 6 and 7 as the last lab block. If Colab was closed in the break, they run all cells from the top first, because Part 6 needs the log of Part 5.
 
 **If you are late:** show Part 7 on your screen and let them do it at home. If the public link does not open, everybody uses the page under the cell, and the pairs change seats.
 
