@@ -6,7 +6,7 @@ Tuesday, 9:00 to about 10:00. In pairs. You do not teach, you walk around. Noteb
 
 Say it like this:
 
-> "Yesterday you met every piece of RAG. This morning you put them together: from a page of rules to an answer with its source. The page is from a gym, and the gym is invented, so the model cannot know it. The Python is there already. You make the decisions that make a RAG app good or bad: where to cut, how many chunks, what the prompt says, and when the app says no. That is about 15 lines. You work in twos. One of you types, the other reads the toolbox and looks for mistakes. Swap at every part. At 9:33 everybody starts Part 5, and whoever is not there ticks Catch up 4. No ChatGPT and no Gemini today, and please hide the AI of Colab: Edit, Notebook settings, AI assistance, Hide generative AI features."
+> "Yesterday you saw the pieces of RAG in the slides. This morning you build with them for the first time: from a page of rules to an answer with its source. The page is from a gym, and the gym is invented, so the model cannot know it. The Python is there already. You make the decisions that make a RAG app good or bad: where to cut, how many chunks, what the prompt says, and when the app says no. That is about 15 lines. You work in twos. One of you types, the other reads the toolbox and looks for mistakes. Swap at every part. At 9:33 everybody starts Part 5, and whoever is not there ticks Catch up 4. No ChatGPT and no Gemini today, and please hide the AI of Colab: Edit, Notebook settings, AI assistance, Hide generative AI features."
 
 Then let them run the setup cells. Colab asks for the key: **Grant access**. If someone sees "No key found", they run the cell again. No key at all: they work on the partner's laptop.
 

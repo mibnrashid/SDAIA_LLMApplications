@@ -330,7 +330,7 @@ CELLS = [
 
 **Building Applications on Large Language Models** · Day 3, first hour · Musa Ibn Rashid, SDAIA Academy
 
-Yesterday you met the pieces of RAG one by one: chunks, vectors, cosine, a search, an answer with its source. Today you put them together in **one small app**: an assistant that answers from the rules of a gym. The gym is invented, so the model cannot know its rules. It must read them.
+In the slides you saw the pieces of RAG: chunks, vectors, a search, an answer with its source. Today you build with them for the first time, and you put them together in **one small app**: an assistant that answers from the rules of a gym. The gym is invented, so the model cannot know its rules. It must read them.
 
 **Work in twos.** One person types. The other reads the toolbox aloud and looks for mistakes. **Swap at every part.** At minute 33 everybody starts Part 5. If you are not there, tick Catch up 4: it loads Parts 1 to 4.
 
@@ -462,7 +462,7 @@ check("Every rule is a point in a large space now. Rules about similar things ar
     # ------------------------------------------------------------ 3
     md('''## Part 3 · Search with good chunks and bad chunks
 
-`cosine` and `search` are given. You worked out cosine by hand yesterday. Run the cell and read the comments: which steps of Part 0 do you see? The question is "Can I stop paying?", and the best rule should be the one about freezing, although it uses none of these words.'''),
+`cosine` and `search` are given. Cosine compares two vectors and gives one number: near 1 means that the two texts have a similar meaning, and a lower number means that they have less in common. Run the cell and read the comments: which steps of Part 0 do you see? The question is "Can I stop paying?", and the best rule should be the one about freezing, although it uses none of these words.'''),
     code(SEARCH),
     md('''**Goal:** see what a bad cut does to the search.
 
@@ -605,7 +605,7 @@ check("This is a RAG app: it finds the rules, answers from them, names one, and 
 
 **Goal:** choose the score below which the app says no at once, without asking the language model.
 
-Yesterday this line was called the **threshold**. It is cheap, because it is one comparison in Python. But a question can be near a rule and still have no answer there.
+This line is called the **threshold**. It is cheap, because it is one comparison in Python. But a question can be near a rule and still have no answer there.
 
 **Your turn, one number.** Run both cells with 0, and look at the scores. Then choose a `LINE` that refuses **no** question that has an answer.'''),
     yours(P6, '''LINE = 0.0           # YOUR NUMBER: a best score below it means "I cannot find this"'''),

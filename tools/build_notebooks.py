@@ -50,7 +50,13 @@ def main():
                 if [c.source for c in old.cells] == [c.source for c in nb.cells]:
                     nb, note = old, 'saved outputs kept'
                 elif any(c.get('outputs') for c in old.cells):
-                    note = 'CELLS CHANGED: outputs dropped, run tools/run_notebooks.py --save again'
+                    then, now = ([c for c in x.cells if c.cell_type == 'code'] for x in (old, nb))
+                    if [c.source for c in then] == [c.source for c in now]:        # only text cells changed
+                        for a, b in zip(then, now):
+                            b.outputs, b.execution_count = a.outputs, a.execution_count
+                        note = 'only text changed, saved outputs kept'
+                    else:
+                        note = 'CELLS CHANGED: outputs dropped, run tools/run_notebooks.py --save again'
             nbformat.validate(nb)
             with open(path, 'w', encoding='utf-8', newline='\n') as fh:
                 nbformat.write(nb, fh)
