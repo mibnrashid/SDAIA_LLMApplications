@@ -37,6 +37,7 @@ Musa closed Labs 2A and 2B in class: too many topics mixed, no clear goal, dense
 - [x] Review 2: the text no longer says that 2A and 2B were done
 - [x] 2A, 2B, 2C, 3A, 3B new, with a teacher page each
 - [ ] 4A and 4B
+- **Do not rebuild Review 2.** Musa changed three lines of `Lab_R2_unsolved.ipynb` in Colab on 29 December at 9:15 (`MARK`, `K` and `LINE` are now `TODO`). His version is right. `tools/nb/` still has the old lines, so a rebuild would undo his change.
 - [ ] After 15:00: Day 2 and Day 3 decks, project page, starter notebook, teacher notes of the days
 
 Where each old part went:
