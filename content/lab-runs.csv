@@ -194,3 +194,7 @@ when,lab,kind,provider,key,seconds,errors,open checks,usage
 2026-12-29 09:11,3B,solved,google,paid only,39,0,0,"15 calls · 12,371 tokens in · 524 tokens out · 13.6 s"
 2026-12-29 09:11,3B,solved,google,paid only,39,0,0,"14 calls · 11,272 tokens in · 536 tokens out · 13.4 s"
 2026-12-29 09:11,3B,unsolved,google,paid only,39,0,0,"20 calls · 14,304 tokens in · 740 tokens out · 27.1 s"
+2026-12-29 10:11,2C,unsolved,google,paid only,28,0,0,"15 calls · 2,543 tokens in · 730 tokens out · 11.1 s"
+2026-12-29 10:11,2C,solved,google,paid only,45,0,0,"19 calls · 2,990 tokens in · 729 tokens out · 12.9 s"
+2026-12-29 10:11,2C,solved,google,paid only,45,0,0,"19 calls · 3,123 tokens in · 816 tokens out · 13.0 s"
+2026-12-29 10:11,2C,solved,google,paid only,46,0,0,"19 calls · 3,009 tokens in · 765 tokens out · 13.7 s"

@@ -247,6 +247,8 @@ Every solved version ran three times in its final form and every unsolved versio
 
 | Lab | Requests to the model, solved, with extra tasks |
 |---|---|
+| 2A | see `content/lab-runs.csv` |
+| 2B | see `content/lab-runs.csv` |
 | 2C | 19 |
 | 3A | 30 to 34 |
 | 3B | 14 or 15 |

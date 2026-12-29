@@ -533,7 +533,8 @@ print(llm.usage)'''),
 1. **Your own questions.** Write five questions a student could ask, each with the id of the right rule. In which place does the search by meaning put it?
 2. **A second look.** Take eight rules for one question and let the model put them in a new order. This is called reranking. Does the order get better?
 3. **Cut by size.** Cut the rules every 300 characters and measure hit@3 again. Then read the pieces.
-4. **For your own project.** Write three pieces of text from your project and three questions with a known answer. How many does the search find?
+4. **Forget on purpose.** Ask a question with your GPA in it, throw the conversation away (`history = []`), and ask *"and in a regular semester?"*. Which part breaks, and which part survives because of `facts`?
+5. **For your own project.** Write three pieces of text from your project and three questions with a known answer. How many does the search find?
 
 These are for home. The solved notebook has an example for each one.'''),
     extra('''# 1. Your own questions: a list of pairs (question, right id)
@@ -604,7 +605,17 @@ print("The pieces are cut in the middle of a rule. Read two of them, as the mode
 print(pieces[0])
 print("--- cut ---")
 print(pieces[1])''', '# 3. Measure\n'),
-    extra('''# 4. For your own project (example: a shop)
+    extra('''# 4. Forget on purpose
+facts = {}
+history = []
+chat("My GPA is 3.4. How many credits can I take in summer?")
+
+# throw the conversation away, and keep the facts
+history = []
+chat("and in a regular semester?")
+print("Facts we still have:", facts)
+print("The GPA is still there. The conversation is gone, so the short question was not rewritten.")''', '# 4. Forget on purpose\n'),
+    extra('''# 5. For your own project (example: a shop)
 from rules import cosine
 
 my_pieces = ["Unused products can be returned within 14 days with the receipt.",
@@ -626,5 +637,5 @@ for (question, right_number), question_vector in zip(my_tests, question_vectors)
         scores[number] = cosine(question_vector, vector)
     # the number of the best piece
     best_number = max(scores, key=scores.get)
-    print(question, "-> piece", best_number, "· expected", right_number)''', '# 4. For your own project\n'),
+    print(question, "-> piece", best_number, "· expected", right_number)''', '# 5. For your own project\n'),
 )

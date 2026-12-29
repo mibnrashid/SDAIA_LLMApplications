@@ -13,10 +13,10 @@ The order is new: memory first, because the class has just built a chat that rem
 | 8:00 – 8:10 | Open the site, then Review 1 and Lab 2A from their Colab links. Run the first cells with your key. |
 | 8:10 – 8:25 | Read **Ten things to be sure of**, twice. Do the sums of 2.08, 2.72 and 2.79 once on paper. |
 | 8:25 – 8:42 | Click through these slides and read their notes: 2.06, 2.12, 2.21, 2.40, 2.41, 2.53, 2.67, 2.69, 2.79, 2.98, 2.110, 2.113, 2.114. |
-| 8:42 – 8:52 | Lab 2B on your own key, only Parts 2 to 4. See the 12 with its real source yourself, then the 13. |
+| 8:42 – 8:52 | Lab 2B on your own key, only Steps 2 to 5. See the 12 with its real source yourself, then the 13. |
 | 8:52 – 9:00 | Try the moving pictures: 2.24 (add turns until the course name falls out, then *summarise*), 2.52 (size 283), 2.71 (by meaning, then by words), 2.80, 2.111. Open slide 2.02. |
 
-**Only 30 minutes?** Ten things (12), the sums of 2.72 and 2.79 (5), slides 2.41, 2.53, 2.69, 2.113, 2.114 (6), Lab 2B Part 4 (7).
+**Only 30 minutes?** Ten things (12), the sums of 2.72 and 2.79 (5), slides 2.41, 2.53, 2.69, 2.113, 2.114 (6), Lab 2B Step 5 (7).
 
 ## The day
 
@@ -32,7 +32,7 @@ The order is new: memory first, because the class has just built a chat that rem
 | 1:20 – 1:55 | Lab 2A (slide 2.90) |
 | 1:55 – 2:13 | 2.91 to 2.105: summary of Act 5, then Act 6, evaluating retrieval |
 | 2:13 – 2:35 | Act 7, grounded answers, to the summary 2.120 |
-| 2:35 – 2:55 | Lab 2B (slide 2.121): run Part 1, then write Parts 2 to 4 |
+| 2:35 – 2:55 | Lab 2B (slide 2.121), Steps 1 to 5 |
 | 2:55 – 3:00 | Close, 2.123 to 2.125 |
 
 The morning is full. If you are at 2.40 later than 11:10, teach only the core slides of Act 4 and take questions after lunch.
@@ -155,33 +155,21 @@ The morning is full. If you are at 2.40 later than 11:10, teach only the core sl
 
 ---
 
-## Lab 2A · Build the search (Parts 1 to 5, 35 minutes)
+## Lab 2A · Find the right rule (about 40 minutes, estimate)
 
-| Part | What happens | Where people get stuck |
-|---|---|---|
-| 1 Cut | 17 files become 43 rules (TODO: the split) | They forget `[1:]`, so the title of the file becomes a chunk |
-| 2 By words | Count shared words (TODO), then BM25, ready made | `set(...) & set(...)`. Show it once on the board with two short lists |
-| 3 By meaning | Three sentences, then cosine (TODO: the last line) | They divide by one length only |
-| 4 Measure | hit@3 for 20 questions (TODO) | `p` is `None` when the rule is missing |
-| 5 Merge | RRF (TODO), and the result gets a little worse | They think they made a mistake. They did not |
+New since 29 December: open the **solved** version and explain it cell by cell with `teacher_notes/lab2a.md`. Eight steps: read a rule, cut the files, search by words, text into numbers, cosine, search by meaning, Arabic, one search function. The unsolved version has four missing lines: the cut, the shared words, the sorting, and the last line of cosine.
 
-The lab uses about five requests, so nobody reaches the limit. If somebody does not get 16, 20 and 19, look at the cut in Part 1 first.
+If a later cell does not find 43 rules, look at the cut in Step 2 first.
 
-**Stop everybody after Part 4** and ask for the four missed questions. Let them say why.
+## Lab 2B · An answer you can trust (about 50 minutes, estimate)
 
-## Lab 2B · Answers with sources (run Part 1, write Parts 2 to 4 in class)
+Use `teacher_notes/lab2b.md`. Seven steps: without rules, the rules in the prompt, the answer as a form with sources, code that checks the sources, the old rules out, when to say "I do not know", the complete adviser. The unsolved version has four missing lines: the id in front of each rule, the invented sources, the filter, and the limit.
 
-| Part | What happens | Where people get stuck |
-|---|---|---|
-| 1 Without rules | 12 again | Nothing to write |
-| 2 With rules | Ids and titles in front of each rule (TODO) | Quotes inside an f-string: the outer ones are single, the inner ones double |
-| 3 Check the source | Catch `load-bulletin.9` (TODO) | A list with a condition is new for some. Write it as a loop first |
-| 4 The old rule | 12 with a real source, then 12 and 13, then the filter (TODO) and 13 | They think their code is broken. Let them say what happened |
-| 5 The threshold | Choose a number (TODO) | They take 0.7, and a good question is refused |
-| 6 A chat | Rewrite the follow-up question (TODO), keep the GPA as data | They forget to send the conversation |
-| 7 Count | Six questions | 5 or 6 of 6. Not everybody gets the same |
+If you have only 20 minutes, show Steps 1 to 5. Step 5 is the one to watch: 12 with a real source, then 13. Let them say what happened.
 
-One run needs 21 requests. Part 7 can say *429, waiting* on the free key, and it goes on by itself. Parts 5 to 7 can be done at home, and the function for Day 3 is ready in `rules.py`.
+## Lab 2C · Make it better (about 42 minutes, estimate)
+
+Use `teacher_notes/lab2c.md`. It measures the search (hit@3 and MRR), tries BM25 and both searches together, rewrites a follow-up question, keeps facts, and counts at the end. The result to stop at is Step 6: by words 16 of 20, by meaning 20, both together 19. The unsolved version has four missing lines. It can also be done at home.
 
 ---
 
@@ -193,6 +181,6 @@ The tightest part is after Lab 2A. If the lab ends later than 2:00, show only th
 
 ## Before you close
 
-- Parts 5 to 7 of Lab 2B are for home. Nobody needs a finished Lab 2A for Lab 2B or for tomorrow.
+- Steps 6 and 7 of Lab 2B, and Lab 2C, are for home. Nobody needs a finished Lab 2A for Lab 2B or for tomorrow.
 - Slide 2.124: the project repo with its README is due tonight. Teams also collect ten short documents and write twenty questions, five of them without an answer.
 - End on 2.125, the reply that says "I have successfully registered you". Nothing was registered. Tomorrow starts there.

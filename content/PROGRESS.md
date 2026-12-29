@@ -48,7 +48,7 @@ Where each old part went:
 | 2A: golden questions, hit@3, MRR, BM25, RRF | 2C, Steps 1 to 6 |
 | 2A: cutting by size measured, reranking | 2C, extra tasks 2 and 3 (2A shows cutting by size on one text) |
 | 2B: the model without rules, the prompt, the form with sources, the check of the sources, old rule 12 and new rule 13, the line 0.63, the adviser | 2B, Steps 1 to 7 |
-| 2B: follow-up question, remembered facts, the count on six questions | 2C, Steps 7 to 9 |
+| 2B: follow-up question, remembered facts, the count on six questions | 2C, Steps 7 to 9. The extra task "Forget on purpose" is extra task 4 of 2C |
 | 3A, 3B: all parts and extra tasks | the same part numbers. The four steps of a tool call are four small cells, the start of the MCP server is in the setup cell |
 | Catch-up cells and check cells | gone, as asked. Each missing line has a hint that says what you see when it is right |
 

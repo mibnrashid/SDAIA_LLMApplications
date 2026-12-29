@@ -153,16 +153,18 @@ There are about 7 free minutes in the morning and 5 in the close. **There is no 
 
 ## Lab 3A · Tools and an agent by hand
 
-| Part | What happens | Where people get stuck |
-|---|---|---|
-| 1 It says it did it | Six tries of "please register me" | Nothing to write |
-| 2 One call by hand | Run the function (TODO), send the result back (TODO) | The two stars in `check_seats(**arguments)`. The order: first the tool call, then the result |
-| 3 Names | Four bad names, count, repair (TODO), count again | They change the name and forget the input form `CheckSeats` |
-| 4 Errors | "KeyError" becomes a sentence with the list of courses (TODO) | They write a nice sentence without the list. Then the model cannot choose |
-| 5 The loop | Say when it is finished (TODO), then a question with three tools | They return `reply` and not `reply.content` |
-| 6 A yes | Only "yes" sends (TODO) | They check for "no", and "maybe" is sent |
+New since 29 December. Open the **solved** version and explain it cell by cell with `teacher_notes/lab3a.md`: one sentence to say, the line to point at, and one likely question for each block. The unsolved version has five missing lines.
 
-Parts 1 to 4 need 9 requests. Parts 5 and 6 need about 19, so on the free key the notebook waits. If Part 5 returns "(nothing yet)", the TODO in it is still open.
+| Part | What happens | The missing line, and where people get stuck |
+|---|---|---|
+| 1 It says it did it | "Please register me", and the model often says that it did | Nothing to write |
+| 2 One call by hand | The four steps, one cell each | Run the function. The two stars in `check_seats(**arguments)` |
+| 3 Names | Four lazy names, count, four clear names, count again | One tool, `check_seats`. They change the name and forget the form `CheckSeats` |
+| 4 Errors | "KeyError" becomes a sentence with the list of courses | They write a nice sentence without the list. Then the model cannot choose |
+| 5 The loop | The agent in two pieces, then four questions | The text of the answer. They return `reply` and not `reply.content` |
+| 6 A yes | Only "yes" sends | They check for "no", and "maybe" is sent |
+
+Parts 1 to 4 need about 12 requests with the *Try it* cells. The whole notebook with the extra tasks needs 30 to 34, so on the free key it can wait in Part 5 and then go on.
 
 After lunch Colab may have forgotten everything. Say at 1:00: "Open Lab 3A and run all cells from the top now."
 
@@ -170,15 +172,17 @@ After lunch Colab may have forgotten everything. Say at 1:00: "Open Lab 3A and r
 
 ## Lab 3B · The same tools with MCP
 
-| Part | What happens | Where people get stuck |
-|---|---|---|
-| 1 The server | Add `@desk.tool()` (TODO), write the file, start it | The @ line must touch the function, without an empty line |
-| 2 Without a model | Call a tool from Python (TODO) | They forget `await`, and get a "coroutine object" |
-| 3 With the agent | Turn the server's list into the form the model reads (TODO) | `t.input_schema`, with an underscore |
-| 4 A new tool | Exam rules (TODO twice), start the server again | They do not run the cell that starts it again, so the tool is missing |
-| 5 Agent or steps, for tonight | The same petition both ways, measured (TODO: the `if`) | The answer is `if free:`. An empty list counts as false, which is new for some |
+New since 29 December. Open the **solved** version and use `teacher_notes/lab3b.md`. The unsolved version has five missing lines.
 
-Parts 1 to 4 need about 5 requests. Say at 2:00: "Open Lab 3B and run the first two cells." The first cell takes longer than in the other labs, because it installs `mcp`.
+| Part | What happens | The missing line, and where people get stuck |
+|---|---|---|
+| 1 The server | The file is written in small pieces, then the server starts | `@desk.tool()` above `search_rules`. Run each `%%writefile` cell once. To change one, run all of them again from 1.1 |
+| 2 Without a model | List the tools, call one, call it wrongly, read a resource | The name and the inputs in `call_tool` |
+| 3 With the agent | One description, the same three things for the model, then all tools | `tool.description` and `tool.input_schema`, with an underscore |
+| 4 A new tool | Exam rules, start the server again, ask | `@desk.tool()` and the sentence in quotes. They do not run 4.2, so the tool is missing |
+| 5 Agent or workflow, for tonight | The same petition both ways, measured | `len(free) == 0` |
+
+Parts 1 to 4 need about 5 requests without the *Try it* cells. Say at 2:00: "Open Lab 3B and run the first cell." It takes longer than in the other labs, because it installs `mcp`.
 
 **If the server does not start:** the cell prints its last lines. "Address already in use" means an old one is running: *Runtime → Restart session* and run from the top.
 
