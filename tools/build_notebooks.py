@@ -15,7 +15,7 @@ from nbformat.v4 import new_code_cell, new_markdown_cell, new_notebook
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-IDS = ['1A', '1B', 'R1', '2A', '2B', 'R2', '3A', '3B', 'R3', '4A', '4B']
+IDS = ['1A', '1B', 'R1', '2A', '2B', '2C', 'R2', '3A', '3B', 'R3', '4A', '4B']
 
 
 def labs(ids=None):

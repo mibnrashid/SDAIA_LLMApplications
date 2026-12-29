@@ -293,14 +293,14 @@ def labs():
         </div>'''
     body = f'''    <section class="section--tight">
       <div class="container">
-        <div class="note"><strong>How to start a lab:</strong> you need your own free key once (<a href="../setup/index.html">setup page</a>). Then click <em>Open unsolved in Colab</em> and run the cells from top to bottom. No graphics card is needed. In a normal lab each TODO is one or two lines. In a review lab you write the small functions yourself, with a toolbox and hints. The check below prints ✅ or says what is missing. Stuck for five minutes? Open the solved version and compare. Colab forgets files between sessions, so run from the top when you come back.</div>{groups}
+        <div class="note"><strong>How to start a lab:</strong> you need your own free key once (<a href="../setup/index.html">setup page</a>). Then click <em>Open unsolved in Colab</em> and run the cells from top to bottom. No graphics card is needed. The solved version is the one that Musa explains on the projector, with a comment above every new line. The unsolved version is the same notebook with a few important lines left out, and a hint or a check for each. In a review lab you work in pairs, and a check prints ✅ or says what is missing. Colab forgets files between sessions, so run from the top when you come back.</div>{groups}
       </div>
     </section>
 '''
     n = sum(exists(f'notebooks/Lab_{l[0]}_unsolved.ipynb') for l in LABS)
     write('notebooks/index.html', page(
         '../', 'Labs', 'The labs',
-        'Two Colab labs a day from Sunday to Wednesday build one assistant. The review labs (R) open the next morning: you build something small with the ideas of the day before. Every lab comes <em>unsolved</em>, with checks, and <em>solved</em>.',
+        'The Colab labs from Sunday to Wednesday build one assistant. The review labs (R) open the next morning: you build something small with the ideas of the day before. Every lab comes <em>solved</em> and <em>unsolved</em>.',
         body, style=LAB_CSS))
     print('   labs on the page:', n)
 

@@ -106,3 +106,91 @@ def check(test, good, hint):
 check(lambda: {test},
       {good!r},
       {hint!r})''', tag='check')
+
+
+# ================================================================ the story labs (2A to 4B since 29 December)
+# One question per lab, one idea per cell, and Musa explains the solved version on the projector.
+# The rules are in tools/nb/STORY.md, and tools/check_notebooks.py checks them.
+
+def setup(*paths, pip='', more=''):
+    """The one collapsed cell at the top: the model, the course files, and helpers that are not the topic."""
+    listed = ''.join(f'\n    "{p}",' for p in paths)
+    return Cell('code', f'''# @title Setup · press play once, and wait for "All set"
+PROVIDER = "google"  # @param ["google", "gemma", "groq", "claude", "local"]
+!pip -q install openai pydantic{pip}
+!wget -q -nc {RAW}/labs/llm.py
+from llm import LLM
+llm = LLM(PROVIDER)
+
+# The course files. Files that are already here are kept.
+import json, os, sys, urllib.request
+BASE = "{RAW}/"
+for path in [{listed}
+]:
+    if not os.path.exists(path):
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        urllib.request.urlretrieve(BASE + path, path)
+sys.path.insert(0, "labs")
+{more.strip()}
+print("All set")''', tag='setup', meta={'cellView': 'form'})
+
+
+def picture(lab):
+    """The steps of the lab as a small picture inside the text cell. Made by: python tools/lab_picture.py 2A"""
+    import base64
+    import os
+    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'img', f'lab{lab.lower()}.png')
+    if not os.path.exists(path):
+        return ''
+    return f'![The steps of Lab {lab}](data:image/png;base64,{base64.b64encode(open(path, "rb").read()).decode()})'
+
+
+def opening(meta, question, story, demo='*Course demo. Not an official KFUPM service. Check every rule with the registrar.*'):
+    """The first text cell: the question of the lab, what happens, the picture."""
+    lab = meta['id']
+    return md(f'''# Lab {lab} · {meta['title']}
+
+**Building Applications on Large Language Models** · Day {meta['day']} · Musa Ibn Rashid, SDAIA Academy
+
+## The question: {question}
+
+{story}
+
+{picture(lab)}
+
+**How it works.** Run the cells from top to bottom with *Shift + Enter*. The text above a cell says what we do now. The text below it says what just happened. At **Try it**, change something and run the cell again. If you see *429: waiting*, the notebook waits and goes on by itself.
+
+{demo}''')
+
+
+def blank(solved, unsolved, hint):
+    """One important line that the unsolved version leaves out, in its own small cell.
+
+    The unsolved side keeps the comment, and gives the name a harmless value, so every later cell still runs.
+    Returns two cells: a hint that only the unsolved notebook has, and the code cell."""
+    return [Cell('md', f'''**Your line.** In the next cell, replace what is marked with `YOUR LINE`. <details><summary>Hint</summary>
+
+{hint}
+
+</details>''', only='unsolved', tag='hint'), Cell('code', solved, unsolved=unsolved, tag='blank')]
+
+
+def happened(sentence):
+    """The text under a cell."""
+    return md(f'**What just happened:** {sentence}')
+
+
+def try_it(text, src):
+    """A small invitation to change something, and the cell where they do it."""
+    return [md(f'**Try it.** {text}'), Cell('code', src, tag='try')]
+
+
+def flat(*items):
+    """A list of cells from single cells and lists of cells."""
+    out = []
+    for item in items:
+        if isinstance(item, list):
+            out += item
+        else:
+            out.append(item)
+    return out

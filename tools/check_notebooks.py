@@ -47,9 +47,62 @@ def review(lab, nbs, bad):
     return [f'Lab {n}: {b}' for b in bad] + ([] if outputs else [f'Lab {n}: the solved file has no saved outputs'])
 
 
+def story(lab, nbs, bad):
+    """The labs that Musa explains line by line: 2A to 4B. The rules are in tools/nb/STORY.md."""
+    n, notes = lab.META['id'], []
+    clean = lambda src: re.sub(r'^(\s*)[!%].*$', r'\1pass', src, flags=re.M)
+    mine = [c for c in lab.CELLS if c.tag == 'blank']
+    if not 3 <= len(mine) <= 5:
+        bad.append(f'{len(mine)} lines left out, expected 3 to 5')
+    if lab.CELLS[1].tag != 'setup' or sum(c.tag == 'setup' for c in lab.CELLS) != 1:
+        bad.append('the second cell must be the one setup cell')
+    for i, c in enumerate(lab.CELLS):
+        where = f'cell {i} ({c.src.strip().splitlines()[0][:50]!r})'
+        if c.kind != 'code':
+            continue
+        for solved in (True, False):
+            try:
+                tree = compile(clean(c.source(solved)), n, 'exec', flags=ast.PyCF_ONLY_AST | ast.PyCF_ALLOW_TOP_LEVEL_AWAIT)
+            except SyntaxError as e:
+                bad.append(f'{where}: does not compile: {e}')
+                continue
+        if c.tag == 'setup':
+            continue
+        tree = compile(clean(c.source(True)), n, 'exec', flags=ast.PyCF_ONLY_AST | ast.PyCF_ALLOW_TOP_LEVEL_AWAIT)
+        comps = (ast.ListComp, ast.SetComp, ast.DictComp, ast.GeneratorExp)
+        for node in ast.walk(tree):
+            if isinstance(node, ast.Lambda):
+                bad.append(f'{where}: a lambda')
+            if isinstance(node, comps) and (len(node.generators) > 1 or any(isinstance(x, comps) for x in ast.walk(node) if x is not node)):
+                bad.append(f'{where}: a nested comprehension')
+        lines = [l for l in c.source(True).split('\n') if l.strip()]
+        code = [l for l in lines if not l.strip().startswith('#')]
+        comments = sum('#' in l for l in lines)
+        if any(MODELS.search(l) for l in code):
+            bad.append(f'{where}: names a model')
+        bad += [f'{where}: {len(l)} characters wide' for l in lines if len(l) > 115]
+        if any(re.search(r';\s*\S', re.sub(r'(".*?"|\'.*?\')', '', l)) for l in code):
+            bad.append(f'{where}: two actions in one line')
+        if len(code) > 16 and c.tag != 'extra':
+            notes.append(f'{where}: {len(code)} lines of code, better 5 to 12')
+        if len(code) > 2 and comments < len(code) / 3:
+            notes.append(f'{where}: {comments} comments for {len(code)} lines')
+    text = next((c.src for c in reversed(lab.CELLS) if c.kind == 'md' and re.search(r'^1\. ', c.src, re.M)), '')
+    extras = len(re.findall(r'^\d\. ', text, re.M))
+    if not 3 <= extras <= 5 or 'own project' not in text.lower():
+        bad.append(f'{extras} extra tasks, or none for the own project')
+    if 'data:image/png' not in lab.CELLS[0].src:
+        bad.append('no picture of the steps')
+    outputs = sum(bool(c.get('outputs')) for c in nbs['solved'].cells if c.cell_type == 'code')
+    print(f"Lab {n}: {len(nbs['solved'].cells)} cells · story · {len(mine)} lines left out · {extras} extra tasks · saved outputs in {outputs} cells")
+    for x in notes:
+        print('   look at', x)
+    return [f'Lab {n}: {b}' for b in bad] + ([] if outputs else [f'Lab {n}: the solved file has no saved outputs'])
+
+
 def main():
     sys.stdout.reconfigure(encoding='utf-8')
-    errors, found = [], labs()
+    errors, found = [], labs([a for a in sys.argv[1:] if not a.startswith('--')] or None)
     if '--all' in sys.argv and len(found) != len(IDS):
         errors.append(f'{len(found)} labs, expected {len(IDS)}')
     for lab in found:
@@ -71,6 +124,9 @@ def main():
                         bad.append(f'{kind} cell {i}: a saved error {o.ename}')
         if lab.META.get('review'):
             errors += review(lab, nbs, bad)
+            continue
+        if lab.META.get('story'):
+            errors += story(lab, nbs, bad)
             continue
         solved, unsolved = nbs['solved'].cells, nbs['unsolved'].cells
         if '# TODO' in '\n'.join(c.source for c in solved if c.cell_type == 'code'):
