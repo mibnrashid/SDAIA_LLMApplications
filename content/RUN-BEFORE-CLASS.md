@@ -5,6 +5,15 @@
 3. **Only you can do this:** read the 20 labels in `labs/saved/graded_answers.json`, and Articles 11 and 29 of the PDPL (slide 4.79).
 4. **Not tested:** Review 3 in Colab, and the public link in Lab 4B, Part 7. Open both once.
 
+# Tuesday 29 December, during the day: the new labs
+
+1. **Live now:** Labs 2A, 2B, 2C, 3A and 3B in the new form: one question, one story, one idea in each cell. Open the **solved** version on the projector. Your page for each lab is `teacher_notes/lab2a.md`, `lab2b.md`, `lab2c.md`, `lab3a.md` and `lab3b.md`.
+2. **Reload:** a student who opened a lab before must open it again from the Labs page. An open Colab tab keeps the old version.
+3. **Lab 3A at 11:15:** Slide 3.46 says that two lines are missing in Part 2 and names two descriptions in Part 3. In the new unsolved version it is one line in Part 2 (run the function) and one tool in Part 3 (`check`). The slides are repaired after 15:00.
+4. **Lab 3B:** run each `%%writefile` cell once. To change one, run all cells again from 1.1.
+5. **Not tested:** the new labs inside Colab, and the minutes on your pages (they are estimates).
+6. **Still old:** Labs 4A and 4B. The new ones come tonight.
+
 # Tuesday 29 December, before 9:00
 
 1. **New:** Review lab 2 (9:00 to 10:00, `teacher_notes/review2.md`): pairs put a small RAG app about the rules of a gym together. The Python is given, and they make the decisions. And a new Day 3 deck, now called "Give it tools": 117 slides, 70 of them core.

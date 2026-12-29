@@ -30,6 +30,27 @@ The order and the rules are in `content/rework.md` (only on this laptop). Work h
 
 - [x] The three review labs are lighter (28 December, asked by Musa): the Python is given, pairs write about 15 lines about the topic of the day. Every solved notebook has its outputs saved.
 
+### The labs again (29 December, asked by Musa)
+
+Musa closed Labs 2A and 2B in class: too many topics mixed, no clear goal, dense code. Now the **solved** version is the main product, because Musa explains it on the projector. The standard is in `tools/nb/STORY.md`, and `tools/check_notebooks.py` checks it. Each lab was read by two fresh readers (one as the teacher, one as the weakest student) and repaired.
+
+- [x] Review 2: the text no longer says that 2A and 2B were done
+- [x] 2A, 2B, 2C, 3A, 3B new, with a teacher page each
+- [ ] 4A and 4B
+- [ ] After 15:00: Day 2 and Day 3 decks, project page, starter notebook, teacher notes of the days
+
+Where each old part went:
+
+| Old part | Now |
+|---|---|
+| 2A: reading a rule, cutting by section, word search, embeddings, cosine, search by meaning, the Arabic question, the search function | 2A, Steps 1 to 8 |
+| 2A: golden questions, hit@3, MRR, BM25, RRF | 2C, Steps 1 to 6 |
+| 2A: cutting by size measured, reranking | 2C, extra tasks 2 and 3 (2A shows cutting by size on one text) |
+| 2B: the model without rules, the prompt, the form with sources, the check of the sources, old rule 12 and new rule 13, the line 0.63, the adviser | 2B, Steps 1 to 7 |
+| 2B: follow-up question, remembered facts, the count on six questions | 2C, Steps 7 to 9 |
+| 3A, 3B: all parts and extra tasks | the same part numbers. The four steps of a tool call are four small cells, the start of the MCP server is in the setup cell |
+| Catch-up cells and check cells | gone, as asked. Each missing line has a hint that says what you see when it is right |
+
 ### Decisions
 
 - **Day 2 begins with memory, then context, then RAG.** The class has just built a chat that remembers in Review 1. RAG begins at about 10:50.

@@ -39,7 +39,7 @@ LABS = [
      'A student uses other words than the rule. Read a rule file, cut it into rules, search by words and see where that fails, turn text into numbers, and search by meaning, in Arabic too.'),
     ('2B', 2, 'New version', 'An answer you can trust',
      'Ask the model without the rules and then with them, get the answer as a form with its sources, check the sources in code, leave out the old rule, and decide when to say "I do not know".'),
-    ('2C', 2, 'New, for home', 'Make it better',
+    ('2C', 2, 'New', 'Make it better',
      'Does a change help or hurt? Measure the search on 20 questions, try keyword search and both together, repair a follow-up question, keep facts about the student, and count at the end.'),
     ('R2', 3, 'First hour, in pairs', 'Build a small RAG app',
      'Reviews Day 2. You build an assistant that answers from the rules of a gym. The Python is given, and you decide where to cut, how many chunks to send, what the prompt says, and when the app says no.'),

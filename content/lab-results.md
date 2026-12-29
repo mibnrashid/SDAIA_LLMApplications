@@ -241,6 +241,18 @@ The Python is given now, and a pair writes about 15 lines about the topic of the
 
 Also tested: every catch-up box ticked, half-finished notebooks, about 40 typical mistakes, and one tester in the role of a weak pair for each lab. The testers found three wrong ✅ (a comparison with a text in Review 1, a prompt without a way out in Review 2, the number of breakfasts in Review 3). The checks find them now. The testers estimate about 70 minutes for a slow pair in Reviews 2 and 3, so the clock counts on the catch-up boxes. Nobody was timed. In Colab: **NOT RUN**.
 
+## Labs 2A to 3B, new version of 29 December 2026
+
+Every solved version ran three times in its final form and every unsolved version once, on the paid key: 0 errors in all 20 runs. One solved run takes 35 to 45 seconds. In Colab: **NOT RUN**. Minutes in class: **NOT RUN**, the numbers on the teacher pages are estimates.
+
+| Lab | Requests to the model, solved, with extra tasks |
+|---|---|
+| 2C | 19 |
+| 3A | 30 to 34 |
+| 3B | 14 or 15 |
+
+Search on the 20 questions (2C): by words hit@3 16 and MRR 0.59, by meaning 20 and 0.95, both together 19 and 0.87, counting shared words 13 and 0.58.
+
 ## Judge, two runs on slide 4.39
 
 The right picture (1 false pass, 0 false fails, 19 of 20) is the saved output of Lab 4A. The left one (0 and 2, 18 of 20) stands only in our notes of 27 December, its answers are not saved. The ten tries of slide 4.03, the four direct attacks of 4.49 and the Haiku run with 53 of 56 also exist only as totals.
