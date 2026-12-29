@@ -273,7 +273,7 @@ If the rules do not answer the question, set found to false.
 Answer in at most two short sentences, in the language of the message."""''')
 fill('md', '''### 5A · Knowledge
 
-Copy from **Labs 2A and 2B**. Cut your text into short sections, and give each one an id that the answer can name.''', None, 'knowledge')
+Copy from **Labs 2A and 2B**. Cut your text into short sections, and give each one an id that the answer can name. Lab 2C shows how to measure your search.''', None, 'knowledge')
 HANDBOOK = '''DOCUMENTS = [      # the house handbook of Olive House, invented
     dict(id="water.1", text="Water that comes through a ceiling, a wall or the floor: close the main water valve beside the front door, then phone "
          "extension 5. The technician on duty comes within 60 minutes, day and night."),
