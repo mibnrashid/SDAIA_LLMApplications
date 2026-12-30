@@ -262,7 +262,7 @@ def main():
     out = page('../', 'Project', 'Build an AI agent for a real use case',
                'A team of 2 or 3 builds one agent. It searches your documents, uses a tool of your own, and gives a structured answer. Submit before Thursday 1:00 pm.',
                body, css_links=['../assets/names.css'], style=STYLE, scripts=SCRIPT,
-               hero_extra='\n        <p><a class="btn btn--on-dark" href="#the-five-steps">The five steps</a> <a class="btn btn--on-dark" href="#team">Project form</a></p>')
+               hero_extra='\n        <p><a class="btn btn--on-dark" href="#the-five-steps">The five steps</a> <a class="btn btn--on-dark" href="' + LINKS['STARTER'] + '" target="_blank" rel="noopener">Starter notebook</a> <a class="btn btn--on-dark" href="#team">Project form</a></p>')
     with open(os.path.join(ROOT, 'project', 'index.html'), 'w', encoding='utf-8', newline='\n') as fh:
         fh.write(out)
     print('wrote project/index.html')

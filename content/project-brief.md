@@ -28,7 +28,13 @@ The starter notebook has the same five steps with the same names.
 
 ## Starter notebook
 
-The new starter notebook for these five steps comes here this afternoon. Until then, begin with step 1 and copy the code from the labs above.
+It is a small agent for a lost and found desk, with the same five steps. You change it into your own agent.
+
+1. Open it, and choose **File → Save a copy in Drive**.
+2. Run the cells from top to bottom once, with your key in Colab Secrets as in the labs. Read what each cell prints.
+3. Then go through the parts marked **TODO** and put in your own use case.
+
+[[Open the starter notebook in Colab|STARTER]]
 
 ## Finished example
 
