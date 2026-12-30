@@ -121,6 +121,29 @@ def check_points(md):
     return project, total
 
 
+def check_example(md):
+    """Everything that the page shows of the example must stand in the saved outputs of its notebook,
+    the five steps must have the same names in both notebooks, and the starter must have no outputs."""
+    import nbformat
+    part = md[md.index('## Finished example'):md.index('## Grading')]
+    folder = os.path.join(ROOT, 'project', 'example')
+    example = nbformat.read(os.path.join(folder, 'project.ipynb'), as_version=4)
+    starter = nbformat.read(os.path.join(ROOT, 'project', 'starter.ipynb'), as_version=4)
+    printed = '\n'.join(o.text for c in example.cells if c.cell_type == 'code' for o in c.outputs)
+    run = printed[printed.index('===== needs both'):printed.index('===== has no answer')]
+    for quote in re.findall(r'"([^"]+)"', part) + ['repair_status {"flat":8}', 'handbook.5', '"needs_person": false']:
+        assert quote in (run if quote != 'Air conditioner does not cool' else printed), 'not in the saved run: ' + quote
+    assert "'air conditioner', 'status': 'planned', 'technician_comes': 'Thursday, 10:00'" in printed
+    names = re.findall(r'^\| ([^|]+?) \| \d+ \| .*\[', md[md.index('{{steps}}'):md.index('## Starter')], re.M)
+    names = ['Use case'] + names
+    for nb in (starter, example):
+        text = '\n'.join(c.source for c in nb.cells if c.cell_type == 'markdown')
+        assert re.findall(r'^## Step \d · (.+)$', text, re.M) == names, names
+    assert not any(c.get('outputs') for c in starter.cells) and all(c.outputs for c in example.cells if c.cell_type == 'code')
+    assert sorted(os.listdir(folder)) == ['README.md', 'documents', 'project.ipynb'], 'an old file is left in project/example'
+    print('example: every quote is in the saved run, the five steps have the same names')
+
+
 FORM = '''    <section class="panel brief" id="team">
       <div>
         <h2>Project form</h2>
@@ -248,6 +271,7 @@ SCRIPT = '''  <script src="../assets/store.js"></script>
 def main():
     md = open(os.path.join(ROOT, 'content', 'project-brief.md'), encoding='utf-8').read()
     check_points(md)
+    check_example(md)
     body_html = md_to_html(md)
     sections = re.findall(r'<section class="panel brief" id="([^"]+)"><div><h2>(.*?)</h2>', body_html)
     toc = '<nav class="toc" aria-label="On this page">' + ''.join(f'<a href="#{s}">{t}</a>' for s, t in sections) + '<a href="#team">Project form</a></nav>'
