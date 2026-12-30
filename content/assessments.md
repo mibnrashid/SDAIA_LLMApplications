@@ -6,7 +6,7 @@ explanation. Keys were fixed in advance (irregular order) and the correct option
 | Instrument | When | Items | Covers |
 |---|---|---|---|
 | Pre-test | Day 1, morning | 20 | Days 1–4, five each, not graded |
-| Theory exam | Day 5, morning | 30, closed book, one hour | Days 1–4 (8 / 8 / 7 / 7) |
+| Theory exam | Day 5, morning | 30, closed book, one hour | Days 1 to 3, mostly Days 1 and 2 (12 / 12 / 6) |
 | Post-test | Day 5, after the presentations | 20 | The same 20 ideas as the pre-test, different questions |
 
 ## Pre-test

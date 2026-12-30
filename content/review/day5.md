@@ -30,3 +30,17 @@
 | 5.11, 5.21 | Half of the right card had fallen into the line below | Back in the card |
 | 5.06 | The last row broke into two lines | Shorter |
 | 5.23 | Called "worked example" | A list |
+
+## 31 December: the 15 new pictures
+
+Read as images by a fresh student and by a fresh teacher and engineer, who also opened the sources.
+
+| Slide | What was wrong | What changed |
+|---|---|---|
+| 5.05 | The example line showed no answer | It now ends with `needs_person: true` |
+| 5.06 | The finished example has no repair step | The notes say so |
+| 5.07 | The search returns three chunks, not one | "and two more" in the box, and in the notes |
+| 5.14 | Three lines met inside the loop | One line to the model |
+| 5.16 | "Writes only here" was too strong for the source, and the exit had no label | "A closed area", "tests pass", and the notes say what differs between products |
+| 5.18 | The screenshot went past the tools | It comes back to the tools as a tool result. "risky?" and "yes / no" added |
+| 5.21 | Agentic RAG stood outside "one agent with tools" | It stands in that box |

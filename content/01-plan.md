@@ -60,7 +60,7 @@ AI tools are allowed, and any team member can be asked to explain any line.
 | Test | When | Questions | Covers |
 |---|---|---|---|
 | Pre-test | Day 1 B1 | 20, not graded | All four days |
-| Theory exam | Day 5 9:15 | 30, one hour, closed book | Days 1–4, about 7–8 each |
+| Theory exam | Day 5, about 9:30 | 30, one hour, closed book | Days 1 to 3, mostly Days 1 and 2 (12 / 12 / 6). Changed on 31 December, because Day 4 was not taught |
 | Post-test | Day 5 2:30 | 20, not graded | Same ideas and **same difficulty** as the pre-test, item by item |
 
 Rules, learned the hard way in the CV course (see its last commits):

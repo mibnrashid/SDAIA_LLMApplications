@@ -10,7 +10,7 @@ Reads tools/assess/items.py (correct option written first), places each
 correct option at the letter given by the fixed key, then checks:
   * item counts 20 / 20 / 30
   * key distribution: pre 5/5/5/5, post 5/5/5/5, exam 8/8/7/7
-  * day coverage: pre/post 5 a day, exam 8/8/7/7
+  * day coverage: pre/post 5 a day, exam 12/12/6 (Days 1 to 3, because Day 4 was not taught)
   * option lengths within ±20 % of the item's mean (options under 8
     characters on average — numbers and short formulas — are exempt)
   * the correct option is the strictly longest in at most 30 % of items
@@ -39,7 +39,7 @@ if EXAM:
     KEYS = dict(KEYS, exam=EXAM_KEY)
 WANT_KEYS = {'pretest': {'A': 5, 'B': 5, 'C': 5, 'D': 5}, 'posttest': {'A': 5, 'B': 5, 'C': 5, 'D': 5},
              'exam': {'A': 8, 'B': 8, 'C': 7, 'D': 7}}
-WANT_DAYS = {'pretest': {1: 5, 2: 5, 3: 5, 4: 5}, 'posttest': {1: 5, 2: 5, 3: 5, 4: 5}, 'exam': {1: 8, 2: 8, 3: 7, 4: 7}}
+WANT_DAYS = {'pretest': {1: 5, 2: 5, 3: 5, 4: 5}, 'posttest': {1: 5, 2: 5, 3: 5, 4: 5}, 'exam': {1: 12, 2: 12, 3: 6}}
 WANT_N = {'pretest': 20, 'posttest': 20, 'exam': 30}
 TITLES = {'pretest': 'Pre-test', 'posttest': 'Post-test', 'exam': 'Theory exam'}
 
@@ -136,7 +136,7 @@ def write_md(built, report, name='assessments.md'):
            'explanation. Keys were fixed in advance (irregular order) and the correct option is placed at that letter.', '',
            '| Instrument | When | Items | Covers |', '|---|---|---|---|',
            '| Pre-test | Day 1, morning | 20 | Days 1–4, five each, not graded |',
-           '| Theory exam | Day 5, morning | 30, closed book, one hour | Days 1–4 (8 / 8 / 7 / 7) |',
+           '| Theory exam | Day 5, morning | 30, closed book, one hour | Days 1 to 3, mostly Days 1 and 2 (12 / 12 / 6) |',
            '| Post-test | Day 5, after the presentations | 20 | The same 20 ideas as the pre-test, different questions |', '']
     for n, items in built.items():
         out += [f'## {TITLES[n]}', '', f'Key: `{"".join(it["letter"] for it in items)}`', '']

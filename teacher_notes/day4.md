@@ -204,4 +204,4 @@ Skip in this order: 4.54, 4.80, 4.113, 4.26, 4.89. That is about 8 minutes. Neve
 
 ## Before you close
 
-Tonight they finish the agent and run five test prompts: one for the documents, one for their other tool, one for both, one without an answer, and a free one. The output and the tools that were called stay in the notebook. The only date is Thursday, 1:00 pm. Say it twice. For the exam they read the summaries and the quick checks of all four days. Tell them: bring a charged laptop, the exam is on the site, and it starts at nine.
+Tonight they finish the agent and run five test prompts: one for the documents, one for their other tool, one for both, one without an answer, and a free one. The output and the tools that were called stay in the notebook. The only date is Thursday, 1:00 pm. Say it twice. For the exam they read the summaries and the quick checks of Days 1 to 3, mostly Days 1 and 2. Tell them: bring a charged laptop, the exam is on the site. The day starts at nine with a revision, and the exam starts at about 9:30.

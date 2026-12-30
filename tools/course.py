@@ -24,7 +24,7 @@ DAYS = {
             pdf='Day4_Prove_protect_ship.pdf'),
     5: dict(when='Thursday 31 December', title='Show it', tone='ink',
             theme='“Seven minutes, a live demo, and one thing that failed.”',
-            text='Theory exam at 9:00, project time with Musa, then the presentations after lunch and the post-test.',
+            text='Revision in pictures at 9:00, the theory exam at about 9:30, other kinds of agents, project time with Musa, then the presentations after lunch and the post-test.',
             pdf='Day5_Show_it.pdf'),
 }
 

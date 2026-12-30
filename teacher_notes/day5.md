@@ -1,6 +1,8 @@
 # Day 5 · Show it · notes for Musa
 
-Slides: `slides/day5.html`, 24 of them (press **P** for the notes). No labs. Today you mostly listen, watch the clock and write points.
+Slides: `slides/day5.html`, 41 of them (press **P** for the notes). No labs. You teach twice for about 20 minutes, both times with pictures: the whole system before the exam (5.03 to 5.10), and other kinds of agents after it (5.13 to 5.21). The rest of the day you listen, watch the clock and write points.
+
+**The exam covers Days 1 to 3, mostly Days 1 and 2**, because Day 4 was not taught: 12, 12 and 6 questions.
 
 ---
 
@@ -8,9 +10,10 @@ Slides: `slides/day5.html`, 24 of them (press **P** for the notes). No labs. Tod
 
 | Time | Do this |
 |---|---|
-| 8:00 – 8:10 | **Open the exam**: `python tools/open_exam.py` in the project folder, on a network where GitHub works. Wait a minute, open the exam page from the site, and check that you see question 1. Until you do this, the page says "Not open yet". |
-| 8:10 – 8:25 | Read `content/exam-private.md`: all 30 questions with the answers and one line why. It exists only on your laptop. |
-| 8:25 – 8:35 | Open the results page, type your password, and look at the project table. Which teams have no repository link? Visit those first. |
+| 8:00 – 8:15 | Go through the 15 new pictures once, 5.04 to 5.10 and 5.14 to 5.21, with the notes. The first sentence of each note says what to point at. |
+| 8:15 – 8:25 | Read `content/exam-private.md`: all 30 questions with the answers and one line why. It exists only on your laptop. |
+| 8:25 – 8:30 | **Prepare the exam, do not open it yet.** Open a terminal in the project folder, on a network where GitHub works. `git branch` must show `main`; if not, run `git checkout main`. You press Enter on `python tools/open_exam.py` at about 9:20. |
+| 8:30 – 8:35 | Open the results page, type your password, and look at the project table. Which teams have no repository link? Visit those first. |
 | 8:35 – 8:45 | Look into two or three repositories, so that you know what to ask. |
 | 8:45 – 8:55 | Print or draw the points sheet (below), one line for each team. Cut eight paper numbers. |
 | 8:55 – 9:00 | Open slide 5.01. Write the end time of the exam on the board when it starts. |
@@ -23,22 +26,28 @@ Slides: `slides/day5.html`, 24 of them (press **P** for the notes). No labs. Tod
 
 | Time | What | Slides |
 |---|---|---|
-| the first hour | Exam, a full hour from the start. Leave 5.04 on the screen | 5.01 to 5.04 |
-| until 10:25 | Break. Results page, **Questions that most people missed** | |
-| 10:25 – 10:30 | Explain the two worst questions, three minutes in total | |
-| 10:30 – 11:45 | Teams work, you visit each one, about ten minutes. Leave 5.06 on the screen | 5.05 to 5.08 |
-| 11:45 – 12:00 | How to present, the questions that you will ask, links in | 5.09 to 5.13 |
+| 9:00 – 9:20 | Revision: the whole system in seven pictures, under three minutes each | 5.01 to 5.10 |
+| about 9:20 | **Open the exam**: `python tools/open_exam.py`. Wait a minute, open the exam page from the site, and check that you see question 1. Until then the page says "Not open yet". Meanwhile they read the rules | 5.11 |
+| 9:30 – 10:30 | Exam, a full hour from the start. Leave 5.12 on the screen | 5.11, 5.12 |
+| 10:30 – 10:40 | Break. Results page, **Questions that most people missed** | |
+| 10:40 – 10:45 | Explain the two worst questions, three minutes in total | |
+| 10:45 – 11:05 | Other ways to build an agent: eight pictures | 5.13 to 5.21 |
+| 11:05 – 11:45 | Teams work, you visit each one, about five minutes. Leave 5.23 on the screen | 5.22 to 5.25 |
+| 11:45 – 12:00 | How to present, the questions that you will ask, links in | 5.26 to 5.30 |
 | 12:00 – 1:00 | Lunch. First team connects its laptop. Check that all links are on the results page | |
-| 1:00 – 2:30 | Presentations, 11 minutes for each place | 5.14 to 5.17 |
-| 2:30 – 2:45 | Post-test | 5.18 |
-| 2:45 – 3:00 | The week, where to go next, goodbye | 5.19 to 5.24 |
+| 1:00 – 2:30 | Presentations, 11 minutes for each place | 5.31 to 5.34 |
+| 2:30 – 2:45 | Post-test | 5.35 |
+| 2:45 – 3:00 | The week, where to go next, goodbye | 5.36 to 5.41 |
 
-If you are late after the presentations: show 5.19, 5.21 and 5.24, and leave the others.
+If the exam starts late: cut the second part of pictures, not the hour of the exam. Show 5.14, 5.16 and 5.21, and leave the others. Students can open them on the site.
+
+If you are late after the presentations: show 5.37, 5.38 and 5.41, and leave the others. The third row of 5.36 and the line about test cases on 5.38 come from Day 4, which was not taught. Say one sentence about each, or skip them.
 
 ---
 
 ## In the exam
 
+- A student who still sees "Not open yet" has the old page in the browser: reload with Ctrl + Shift + R (on a Mac: Cmd + Shift + R).
 - Everybody submits once. If a laptop breaks, open the page on another one and start again with the same name. The results page shows the latest one.
 - "Saved on this device" under the name means that the result is not sent yet. The student opens the site again when the internet is back. **Copy results** is the backup: name, score and the 30 letters.
 - Students see their score at once, and no right answers. If somebody asks, say that you explain the two hardest ones after the break.
@@ -47,13 +56,13 @@ If you are late after the presentations: show 5.19, 5.21 and 5.24, and leave the
 
 ---
 
-## Visiting a team, ten minutes
+## Visiting a team, five minutes
 
-1. "Who uses your agent? Send it one message." (1 minute)
-2. "Which tools did it call? Open their descriptions." (3)
-3. "Search for something in your documents. Is the first chunk the right one?" (2)
-4. "Ask something that it cannot know. What does it say?" (1)
-5. Say one thing that is good, and one thing to do before lunch. Write it down, and look for it at 1:00. (3)
+1. "Who uses your agent? Send it one message." (half a minute)
+2. "Which tools did it call? Open their descriptions." (1 minute)
+3. "Search for something in your documents. Is the first chunk the right one?" (1)
+4. "Ask something that it cannot know. What does it say?" (half a minute)
+5. Say one thing that is good, and one thing to do before lunch. Write it down, and look for it at 1:00. (2)
 
 A team with nothing running: open the starter notebook and go through its five steps with a very small agent. One page of text in `documents`, one tool of their own that looks up a value in a Python dictionary, and the five test prompts at the end. Each finished step gets its own points.
 
@@ -82,7 +91,7 @@ These splits are a suggestion, change them if you like. What is fixed is the tot
 ## Questions that you may get at the end
 
 - *Which model should I use next year?* The one that passes your cases and costs least. Run them again.
-- *Do I have to learn how to train models?* For most applications, no. Learn it if you like it, the free course on slide 5.22 is a good start.
+- *Do I have to learn how to train models?* For most applications, no. Learn it if you like it, the free course on slide 5.39 is a good start.
 - *Is my key still free?* The free plan has limits and they can change. Look at the page of the provider.
 
 ## Before you close

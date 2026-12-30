@@ -15,7 +15,7 @@ PAGES = {
                 'Answers are checked only when you submit. Afterwards you see the score and an explanation for every question.'),
     'posttest': ('Post-test', '20 questions on the same ideas as the pre-test, with different questions. About 15 minutes, not graded. At the end you see the change since Sunday.',
                  'Answers are checked only when you submit. Afterwards you see the score, your change since the pre-test and an explanation for every question.'),
-    'exam': ('Theory exam', '30 questions on Days 1 to 4. One hour, closed book. Check that the name shown is yours before you start.',
+    'exam': ('Theory exam', '30 questions on Days 1 to 3, mostly Days 1 and 2. One hour, closed book. Check that the name shown is yours before you start.',
              'You can move between questions freely until you submit. You submit once. Explanations are not shown for the exam.'),
 }
 

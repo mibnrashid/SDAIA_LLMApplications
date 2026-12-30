@@ -1,9 +1,11 @@
 # Thursday 31 December, before 9:00
 
-1. **Follow** "Your hour before class" in `teacher_notes/day5.md`. The first line is the exam: until you run `python tools/open_exam.py`, the page says "Not open yet".
-2. **New:** the project is one agent in five steps. Slides 5.05 to 5.13 and 5.16, the points sheet and the questions for your visits are new.
-3. **Results page:** the project table now makes one team of all submissions that share a member. The latest one counts. Old submissions still show.
-4. **Not tested:** the starter and the example inside Colab, and the new form with the real database. Open the results page when the first team has submitted, and check that its members and its link are there. Do not send a test team: a sent project cannot be removed on the results page.
+1. **Follow** "Your hour before class" in `teacher_notes/day5.md`. **The exam is closed.** You open it yourself at about 9:20 with `python tools/open_exam.py`, on the branch `main`. Until then the page says "Not open yet".
+2. **New order of the morning:** 9:00 revision in pictures (5.03 to 5.10), about 9:30 the exam (one hour), then other kinds of agents (5.13 to 5.21), then project work. The exam covers Days 1 to 3, mostly Days 1 and 2. All answers are in `content/exam-private.md`, only on your laptop.
+3. **Look at first:** the 15 new pictures, 5.04 to 5.10 and 5.14 to 5.21. The minutes were not tried.
+4. **New:** the project is one agent in five steps. Slides 5.22 to 5.30 and 5.33, the points sheet and the questions for your visits are new.
+5. **Results page:** the project table now makes one team of all submissions that share a member. The latest one counts. Old submissions still show.
+6. **Not tested:** the starter and the example inside Colab, and the new form with the real database. Open the results page when the first team has submitted, and check that its members and its link are there. Do not send a test team: a sent project cannot be removed on the results page.
 
 # Wednesday 30 December, before 9:00
 

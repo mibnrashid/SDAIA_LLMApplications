@@ -66,6 +66,12 @@ Where each old part went:
 - **What the exam asks is never written into a file of this repository,** because students can read it.
 - **The example and the starter are built from one list of cells** (`tools/build_project_nb.py`), so they cannot drift apart. `tools/build_project.py` stops when a sentence that the page quotes is not in the saved run of the example.
 
+## 31 December, night: the last morning
+
+- [x] Day 5 deck: 41 slides. Part 1 (5.03 to 5.10) is the whole system in seven pictures, Part 2 (5.13 to 5.21) is eight pictures of other agents. 5.37 shows the week as one picture. Drawings in `tools/figs/day5.py`, class `Big`
+- [x] Theory exam: Days 1 to 3, mostly Days 1 and 2 (12 / 12 / 6), because Day 4 was not taught. It starts at about 9:30, and only Musa opens it
+- [x] The time and the coverage changed on the exam page, home page, project page, slides 4.124, 4.125, 5.02 and 5.11, and in the plan files
+
 ## 30 December: the new project
 
 Musa's message in the chat decides. The rules are in `content/project-brief.md`, and `content/01-plan.md` says the same in short.
@@ -73,6 +79,6 @@ Musa's message in the chat decides. The rules are in `content/project-brief.md`,
 - [x] Page, form and results page: five steps, 60 points, one date (Thursday 1:00 pm). The form asks for member names, no team name. The results page makes one team of submissions that share a member
 - [x] Starter notebook (`project/starter.ipynb`), saved without outputs, not run
 - [x] Finished example (`project/example/`), the desk agent of Olive House, one saved run with the real model
-- [x] Slides that name the project: Day 5 (5.05 to 5.13, 5.16, 5.20, 5.23, 5.24) and single sentences in Days 1 to 4
+- [x] Slides that name the project: Day 5 (now 5.22 to 5.30, 5.33, 5.37, 5.40, 5.41) and single sentences in Days 1 to 4
 - [x] Teacher notes, and the points sheet in `teacher_notes/day5.md`
 - [ ] Open points stand in `content/BLOCKERS.md`

@@ -251,18 +251,20 @@ Close (~5): the whole week on one picture, tomorrow's exam and presentations.
 
 ---
 
-## Day 5 · Show it (about 20 slides)
+## Day 5 · Show it (41 slides)
 
 | Real time | What |
 |---|---|
-| 9:15 – 10:15 | Theory exam: 30 questions on Days 1–4, one hour, closed book, on the site |
-| 10:25 – 12:00 | Project session. Musa visits every team; checklist slide on screen |
+| 9:00 – 9:20 | Revision: the whole system in seven pictures |
+| 9:30 – 10:30 | Theory exam: 30 questions on Days 1 to 3, mostly Days 1 and 2, one hour, closed book, on the site |
+| 10:45 – 11:05 | Other ways to build an agent, eight pictures |
+| 11:05 – 12:00 | Project session. Musa visits every team; checklist slide on screen |
 | 12:00 – 1:00 | Lunch |
 | 1:00 – 2:30 | Presentations: about 8 teams × (7 min + 3 min questions) |
 | 2:30 – 2:50 | Post-test |
 | 2:50 – 3:00 | The week in one picture, where to go next, goodbye |
 
-Slides: exam rules, project checklist, presentation order and rubric, post-test, recap, going further.
+Slides: revision in pictures, exam rules, other kinds of agents, project checklist, presentation order and rubric, post-test, recap, going further.
 
 ---
 

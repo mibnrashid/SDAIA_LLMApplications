@@ -60,7 +60,7 @@ It is a small agent for a lost and found desk, with the same five steps. You cha
 | Test prompts | 5 | Five prompts, each with its output and the tools that were called |
 | **Project** | **60** | The same mark for everyone in the team |
 | Presentation | 10 | Clear use case 3, working demo 3, how the agent works 2, answers to questions 2. Seven minutes, then three minutes of questions |
-| Theory exam | 30 | Thursday morning, about Days 1 to 4 |
+| Theory exam | 30 | Thursday at about 9:30, Days 1 to 3, mostly Days 1 and 2 |
 | **Course total** | **100** | |
 
 ## Ideas
