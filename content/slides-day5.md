@@ -29,48 +29,47 @@ Notes: Leave this slide on the screen for the whole hour, with the end time on t
 
 ### 5.05 · The last hours of your project
 Type: section
-Screen: 01 · The last hours of your project · Until lunch you finish your repository. These slides show what gives points.
+Screen: 01 · The last hours of your project · Until lunch you finish your agent and your repository. These slides show what gives points.
 Notes: From now until lunch the teams work and you walk. Plan about ten minutes for each team. Start with the teams that were not running last night, because they need the most help. Say that a small thing which is finished gets more points than a large thing that is nearly finished.
 
 ### 5.06 · Project grading: 60 points
 Type: diagram
 Screen: fig:sixty · Say yes to a line only if you can open the file and point at it
-Notes: Leave this slide on the screen while the teams work. Typed output is the structured output of Sunday, the form that your code reads. Each team goes through the five lines and marks what is missing. Point at the two green numbers: knowledge or tools, and evaluation, together are half of the project. When you visit a team, ask them to open the file for one line of your choice. If they start to explain and nothing opens, that line is not done yet.
+Notes: Leave this slide on the screen while the teams work. The five lines are the five steps of the project page. Each team goes through them and marks what is missing. Point at the three green numbers: the prompt with the schema, the knowledge, and the tools are 15 points each, so a missing one costs a quarter of the project. When you visit a team, ask them to open the cell for one line of your choice. If they start to explain and nothing opens, that line is not done yet.
 
 ### 5.07 · What to finish first
 Type: table
-Screen: Missing · Start here | It does not run from top to bottom · Runtime, "Restart session and run all", then repair the first red cell | No test cases · write at least 15 cases with the right answer, before you run them | No "before and after" · change one sentence of the prompt, run the same cases again. The starter notebook makes the table | No attack · put one false sentence into a message or a document, and write down what happened | No README · section 11 of the starter notebook writes it. Read and correct it
-Notes: The order is on purpose. A notebook that stops in the middle costs points in every other part, so that comes first. Then the tests, because they are fifteen points and because you can start with five cases and add more. For the second run you do not need a clever idea. One small change with two honest numbers is enough, also when the second number is lower. Then explain three failures, they belong to the same fifteen points.
+Screen: Missing · Start here | It does not run from top to bottom · Runtime, "Restart session and run all", then repair the first red cell | The search finds the wrong chunk · give each topic its own title, and run Step 3 again | The agent does not call your tool · does its description say what comes back? | The answer is free text · send the output schema in the loop, as in the starter notebook | No test prompts · run five: documents, your other tool, both, no answer, free
+Notes: The order is on purpose. A notebook that stops in the middle costs points in every other part, so that comes first. Then the search, because a wrong chunk gives a wrong answer and no prompt can repair it. For the tool, the function is nearly always fine and the description is not. The model reads only the name, the description and the inputs. Then test it with a question that only this tool can answer. The test prompts come last. They take ten minutes when the agent works, and their output has to be saved in the notebook.
 
-### 5.08 · Example README with results and limits
+### 5.08 · Example README
 Type: diagram
-Screen: fig:readme · Our adviser, as if it were a project · Every number can be found in a saved run
-Demo: yes
-Notes: This is what a full mark for repository and honesty looks like, written for our own adviser. In version 2 we changed the prompt and the search together, so we do not know which one helped. Say that in a README too. Read the line with the third version: it made the answers friendlier, five answers of 30 had no clear no, and it is still in the table. Then the attack: it says what worked against us. A reader trusts the good numbers because the bad ones are there too. Yours can be shorter.
+Screen: fig:readme · The finished example on the project page. A few lines are enough
+Notes: This is the README of the finished example, the desk agent of Olive House. It says what the agent does, which tools it has, who is in the team, and how to run it. That is all we ask for. On the right you see what is in the repository: the notebook with its outputs, the documents, and this file. No key is in any of them. If your data is invented, say it, as they do in the last line. Teams that have no README yet can write it in five minutes now.
 
 ### 5.09 · What breaks a live demo
 Type: table
-Screen: What can happen · What you do about it | "429, waiting" in the middle of the demo · do not run all your tests at 12:55. The free key allows 15 requests a minute | The room has no internet · a recording of the screen, on the laptop and not in the cloud | Colab was asleep and forgot everything · run all cells when the team before you begins | The answer is wrong today · keep the last good output in the notebook, and talk about it
-Notes: Each of these has happened to somebody. The limit belongs to the project of the key, so two people of a team who use the same key also share the 15 requests. The checked limit is from 26 December 2026 and it can change. The last line is the most important one: a wrong answer on the stage is not a disaster if you can say why it happens. That is even worth points.
+Screen: What can happen · What you do about it | "429, waiting" in the middle of the demo · do not run the whole notebook again at 12:55. The free key allows 15 requests a minute | The room has no internet · a recording of the screen, on the laptop and not in the cloud | Colab was asleep and forgot everything · run all cells when the team before you begins | The answer is wrong today · keep the last good output in the notebook, and talk about it
+Notes: Each of these has happened to somebody. The limit belongs to the project of the key, so two people of a team who use the same key also share the 15 requests. The checked limit is from 26 December 2026 and it can change. The last line is the most important one: a wrong answer on the stage is not a disaster if you can say why it happens.
 
 ### 5.10 · Presentation: seven minutes
 Type: diagram
-Screen: fig:seven · More than half of the time is for the demo and how it works
-Notes: One minute for the person and the problem, with one example message. Two and a half minutes demo. One and a half for how it works, and only the part that is special in your project. One and a half for the numbers and one failure. Half a minute for what you would do with another week. I stop you at seven minutes, so practise once with a clock. Slides are allowed and not needed.
+Screen: fig:seven · Most of the time is for the demo and for how the agent works
+Notes: One minute for the use case: who uses the agent, and what it does for them. Three minutes demo with two messages. Two and a half for how the agent works: the system prompt, the output schema, the documents and the tools, and only the parts that are special in your project. Half a minute for what you would do with another week. I stop you at seven minutes, so practise once with a clock. Slides are allowed and not needed.
 
 ### 5.11 · A clear demo and an unclear demo
 Type: compare
-Screen: Say first, then press · "This patient writes two problems in one message. The form must have two entries." · Then you run it, and everybody can check | Press, and hope · Nobody knows what should come out: "So this is our app, and you can type something, and it answers, as you can see"
-Notes: Ask the room why the first one is stronger, before you say it. The audience knows what a right result looks like before it appears, so they can judge. It also makes you choose the example with care. Take two inputs: one that shows what it is for, and one that is difficult. The demo is three of the ten points.
+Screen: Say first, then press · "This guest asks for a rule and for a free room. The agent has to call both tools." · Then you run it, and everybody can check | Press, and hope · Nobody knows what should come out: "So this is our agent, and you can type something, and it answers, as you can see"
+Notes: Ask the room why the first one is stronger, before you say it. The audience knows what a right result looks like before it appears, so they can judge. It also makes you choose the example with care. Take two messages: one that shows what the agent is for, and one that needs both tools or has no answer. Show the tool calls too, because they prove that it is an agent. The demo is three of the ten points.
 
 ### 5.12 · Questions after the presentation
 Type: quiz
-Screen: Who can write text that ends up in your prompt? · Show me one test case that failed before the change and passes now · What happens when the model gives you something that your form does not allow? · Choose any line in this cell. What does it do?
+Screen: Why did the agent call this tool, and not the other one? · What does your agent say when no document has the answer? · What happens when the model gives you something that your schema does not allow? · Choose any line in this cell. What does it do?
 Notes: These are the real questions, so nobody is surprised. For the last one I point at the line and at the person. Everybody in the team has to be able to answer, also about code that came from an AI tool. If you find a line now that nobody can explain, look it up or delete it. Let the teams ask each other for five minutes before lunch.
 
 ### 5.13 · Before you go to lunch
 Type: list
-Screen: Open the link of your repository in a private window of the browser, where you are not logged in. Can you see it? · Search the repository for your key. Search the saved outputs too · Open the notebook on GitHub. Are the outputs there? · Submit the link on the project page, one person for the team · Copy the recording to the laptop that you present with
+Screen: Open the link of your repository in a private window of the browser, where you are not logged in. Can you see it? · Search the repository for your key. Search the saved outputs too · Open the notebook on GitHub. Are the outputs there? Are the documents and the README there too? · Submit the project form before 1:00 pm, one person for the team · Copy the recording to the laptop that you present with
 Notes: The private window finds the most common problem: the repository is still private, and I see an error page. If a key is in there, delete the key at the provider first and then clean the file, because the old commit still shows it. The form can be sent as often as you like, only the last one counts. Look at the project page together and check that every team is on your results page before you eat.
 
 ## Presentations
@@ -87,8 +86,8 @@ Notes: Put the numbers on paper into a cup before lunch and let each team draw o
 
 ### 5.16 · Presentation grading: 10 points
 Type: table
-Screen: Part · Points · Full marks | The problem is clear · 3 · I know who has it, and I saw one example message | The demo works · 3 · two inputs, one of them difficult. A recording is fine | Results and one failure · 2 · two numbers, and one mistake that you understood | Answers · 2 · any member can explain any line
-Notes: Leave this on the screen while the first team gets ready. Say that the listeners know now what to look for as well. A recording instead of a live demo costs nothing if you say that it is one. What costs points is a number that is not in the notebook.
+Screen: Part · Points · Full marks | The use case is clear · 3 · I know who uses the agent, and what it does for them | The demo works · 3 · two messages, and we see the tools that were called. A recording is fine | How the agent works · 2 · its prompt, its schema, its documents and its tools | Answers · 2 · any member can explain any line
+Notes: Leave this on the screen while the first team gets ready. Say that the listeners know now what to look for as well. A recording instead of a live demo costs nothing if you say that it is one. What costs points is a demo that nobody can check, because the tool calls are hidden.
 
 ### 5.17 · While you listen
 Type: list
@@ -110,8 +109,8 @@ Notes: Six real answers of the same small model. The first pair is from Sunday e
 
 ### 5.20 · Summary of the week
 Type: table
-Screen: Day · What went wrong · What we added · What we counted | Sunday · every reply had another shape · a clear prompt and a form · 26, then 30 of 30 messages sorted right | Monday · 12 credits, an old rule · search, and a source · 16, then 20 of 20 rules found | Tuesday · "successfully registered" · tools that your code runs · 9, then 16 of 16 right tools | Wednesday · it worked once · 56 test cases · 160, then 164 of 168 answers right | Today · nobody else has tried your app · your demo and your test · your own number
-Notes: Cover the last column and let the room say what each number was. On Sunday 30 were the messages that we sorted, before and after we wrote the prompt again. 20 were the questions for the search in Lab 2A. 16 were the tool choices, before and after we changed the names. 168 were the 56 test cases, three runs each, with the first version and with the clear version of the app. The clear version had a longer prompt and three rules from the search in place of one. For the last line let each team shout its own number from its own test. Those are the ones that count today.
+Screen: Day · What went wrong · What we added · What we counted | Sunday · every reply had another shape · a clear prompt and a form · 26, then 30 of 30 messages sorted right | Monday · 12 credits, an old rule · search, and a source · 16, then 20 of 20 rules found | Tuesday · "successfully registered" · tools that your code runs · 9, then 16 of 16 right tools | Wednesday · it worked once · 56 test cases · 160, then 164 of 168 answers right | Today · nobody else has tried your agent · your demo · five test prompts
+Notes: Cover the last column and let the room say what each number was. On Sunday 30 were the messages that we sorted, before and after we wrote the prompt again. 20 were the questions for the search in Lab 2C. 16 were the tool choices, before and after we changed the names. 168 were the 56 test cases, three runs each, with the first version and with the clear version of the app. The clear version had a longer prompt and three rules from the search in place of one. For the last line let each team say which of its five test prompts surprised them most.
 
 ### 5.21 · What stays true, and what to look up again
 Type: compare
@@ -126,11 +125,11 @@ Notes: All links are on the resources page. Do not start with all of them. Take 
 ### 5.23 · Next week
 Type: list
 Screen: Give your app to one person who really has the problem · Watch, and do not help · Read twenty lines of the log · Write three new test cases from what went wrong
-Notes: This is worth more than another feature. The first real person will ask something that is not in your 15 cases, usually in the first minute. Everything that they need to continue is in the notebooks. If one team wants to go on with its project, write down their names now and offer them a call in January, if you have the time.
+Notes: This is worth more than another feature. The first real person will ask something that is not in your five test prompts, usually in the first minute. Everything that they need to continue is in the notebooks. If one team wants to go on with its project, write down their names now and offer them a call in January, if you have the time.
 
 ### 5.24 · Thank you
 Type: rule
-Screen: You built an application this week, and you measured how often it is right. The slides, the labs and the solutions stay on the course site.
+Screen: You built an agent this week, with your own documents and your own tool. The slides, the labs and the solutions stay on the course site.
 Notes: Thank them for the week, and thank the people by name who helped others in the labs. Ask for one word from each person about the week, it takes two minutes. Give back the papers with the questions from the presentations. Remind them to delete the API keys that they do not need any more. Take a photo together if everybody agrees.
 
 Total slides: 24

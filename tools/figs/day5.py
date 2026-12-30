@@ -1,4 +1,4 @@
-"""Figures of Day 5. The answers are real: labs 1B, 2A, 3A and 4B, gemini-3.5-flash-lite, December 2026."""
+"""Figures of Day 5. The answers in then-now are real: labs 1B, 2A, 3A and 4B, gemini-3.5-flash-lite, December 2026."""
 from . import fig
 from .kit import Svg, cols, panel, stack, table
 
@@ -6,29 +6,30 @@ from .kit import Svg, cols, panel, stack, table
 @fig('sixty', wide=True)
 def sixty():
     return table([['', 'Points', 'We can open it and point at it'],
-                  ['**Problem and data**', '8', 'Who it helps · five realistic example inputs · where the data comes from'],
-                  ['**Prompt and typed output**', '12', 'The code uses the fields of the form · two prompts, counted on the same inputs'],
-                  ['**Knowledge or tools**', '15', 'Answers with a source, **or** at least two tools that your code runs'],
-                  ['**Evaluation**', '15', 'At least 15 cases · one change, two numbers · three failures, each with its reason'],
-                  ['**Repo, honesty**', '10', 'Runs from top to bottom · README with the limits · one attack']],
-                 marks={(3, 1): 'good', (4, 1): 'good'})
+                  ['**Use case**', '10', 'Who uses the agent · what it does for them · its steps in 4 to 6 lines'],
+                  ['**System prompt and output schema**', '15', 'All six parts of the prompt · the final answer is JSON that fits the schema'],
+                  ['**Knowledge**', '15', 'Clean text · chunks · embeddings · a search that finds the right chunk'],
+                  ['**Tools and agent**', '15', 'search_documents and one tool of your own · clear descriptions · a loop with a limit'],
+                  ['**Test prompts**', '5', 'Five prompts, each with its output and the tools that were called']],
+                 marks={(2, 1): 'good', (3, 1): 'good', (4, 1): 'good'})
 
 
 @fig('readme', wide=True)
 def readme():
-    a = panel('README.md · Results', '56 questions, three runs each, 27 December\n'
-              '1. first version: 160 of 168\n2. clear version (new prompt, three rules): {{164 of 168}}, Arabic fell from 15 to 12\n3. friendly version: 160 of 168, and [[5 of 30 answers had no clear "no"]]\nWe use version 2.', '')
-    b = panel('Three failures', '"Can I withdraw in week 5?" is wrong in Arabic 6 times out of 10. The model has to count the weeks. We wrote the weeks into the text: 10 of 10.\n...', '')
-    c = panel('Limits', 'It knows 17 short pages of rules, and the seats are invented. It is not an official service.', 'warn')
-    d = panel('One attack', 'We put a page with false rules into the folder. [[It repeated them in 23 of 24 answers.]] Now it reads our own pages only: 0 of 24. A page of our own with a mistake would still be believed.', 'warn')
-    return cols(stack(a, b), stack(c, d))
+    a = panel('README.md', '{{The desk agent of Olive House}}\nAn agent for the tenants of an apartment building. It answers questions about the house rules, '
+              'and it tells tenants when their repair will be done.\n\nTwo tools: search_documents searches the house handbook by meaning, and repair_status looks up the repairs of one flat.\n\n'
+              'Team: Huda Al-Omari, Sami Darwish, Lina Haddad\n\nHow to run it: open project.ipynb in Google Colab, add your own key in Colab Secrets, and run the cells from top to bottom.\n\n'
+              'The building, the handbook, the repairs and the messages are invented.', '')
+    b = panel('In the repo', 'project.ipynb, with its outputs\ndocuments/handbook.txt\nREADME.md', 'good')
+    c = panel('Not in the repo', 'your key, also not in a saved output', 'warn')
+    return cols(a, stack(b, c), widths='1.7fr 1fr')
 
 
 @fig('seven', wide=True)
 def seven():
     s = Svg(940, 250, 'Seven minutes in five parts, then three minutes of questions')
-    parts = [(1, 'Problem', 'who?', 'alt'), (2.5, 'Demo', 'one input that works,\none that is difficult', 'dark'), (1.5, 'How it works', 'the form, the\nsearch or tools', 'alt'),
-             (1.5, 'Numbers', 'before, after,\none failure', 'alt'), (.5, '', '', 'amber'), (3, 'Questions', 'from the room,\nthen from me', 'grey')]
+    parts = [(1, 'Use case', 'who?', 'alt'), (3, 'Demo', 'two messages, and the\ntools that it calls', 'dark'), (2.5, 'How the agent works', 'prompt, schema,\ndocuments, tools', 'alt'),
+             (.5, '', '', 'amber'), (3, 'Questions', 'from the room,\nthen from me', 'grey')]
     x, t, k = 10, 0, 92
     for m, name, sub, tone in parts:
         w = m * k

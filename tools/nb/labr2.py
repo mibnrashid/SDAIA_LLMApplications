@@ -410,9 +410,9 @@ The function `cut(page, mark)` is given. It cuts the page at every mark. Run it:
 | `"\\n\\n"` | an empty line | `cut("one\\ntwo\\n\\nthree", "\\n\\n")` gives `['one\\ntwo', 'three']` |
 
 **Your turn, one choice.** Look at `PAGE` above. Where does one rule end and the next one begin?'''),
-    yours(P1, '''MARK = "###"                        # YOUR CHOICE: change the mark between the quotes
+    yours(P1, '''MARK = "TODO"                        # YOUR CHOICE: change the mark between the quotes
 
-chunks = cut(PAGE, MARK)            # given'''),
+chunks = TODO'''),
     code('''print(len(chunks), "chunks")
 for chunk in chunks:
     print(repr(chunk[:70]))'''),
@@ -495,7 +495,7 @@ bad_vectors = TODO'''),
 `K` is the number of chunks that the model gets for each question. If it is too small, a rule is missing, and the model does not know that. If it is too large, you pay for text that nobody needs, and the model must pick the right rule out of many.
 
 **Your turn, one number.** Begin with 1. Run both cells, look at *missing*, and change it.'''),
-    yours(P4, '''K = 1                # YOUR NUMBER: how many chunks does the model get?'''),
+    yours(P4, '''K = TODO                # YOUR NUMBER: how many chunks does the model get?'''),
     code(NEEDED),
     hints('Read the last question. It is about two things, a friend and a time. Both rules have to be in the list.',
           'K = __      # more than 3, and less than half of the page'),
@@ -608,7 +608,7 @@ check("This is a RAG app: it finds the rules, answers from them, names one, and 
 This line is called the **threshold**. It is cheap, because it is one comparison in Python. But a question can be near a rule and still have no answer there.
 
 **Your turn, one number.** Run both cells with 0, and look at the scores. Then choose a `LINE` that refuses **no** question that has an answer.'''),
-    yours(P6, '''LINE = 0.0           # YOUR NUMBER: a best score below it means "I cannot find this"'''),
+    yours(P6, '''LINE = TODO           # YOUR NUMBER: a best score below it means "I cannot find this"'''),
     code(LINE_TEST),
     md('''**Talk about it:** which questions without an answer still go on? What stops them later?'''),
     hints('Find the lowest score in the first group. Your line must be under it. Then look at the second group: how many can you stop?',

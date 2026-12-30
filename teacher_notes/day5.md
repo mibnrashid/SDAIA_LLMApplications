@@ -49,13 +49,13 @@ If you are late after the presentations: show 5.19, 5.21 and 5.24, and leave the
 
 ## Visiting a team, ten minutes
 
-1. "Show me one input and the result." (1 minute)
-2. "Open your test cases. Which one failed?" (3)
-3. "What did you change, and what are the two numbers?" (2)
-4. "Who can write text that ends up in your prompt?" (1)
+1. "Who uses your agent? Send it one message." (1 minute)
+2. "Which tools did it call? Open their descriptions." (3)
+3. "Search for something in your documents. Is the first chunk the right one?" (2)
+4. "Ask something that it cannot know. What does it say?" (1)
 5. Say one thing that is good, and one thing to do before lunch. Write it down, and look for it at 1:00. (3)
 
-A team with nothing running: take one idea from Lab 1B, a form for their own messages, and ten test cases. That can still get about half of the points.
+A team with nothing running: open the starter notebook and go through its five steps with a very small agent. One page of text in `documents`, one tool of their own that looks up a value in a Python dictionary, and the five test prompts at the end. Each finished step gets its own points.
 
 ---
 
@@ -63,14 +63,15 @@ A team with nothing running: take one idea from Lab 1B, a form for their own mes
 
 One line for each team. Write the numbers in the three minutes of questions.
 
-| Team | Problem 8 | Prompt, form 12 | Knowledge, tools 15 | Testing 15 | Repo, honesty 10 | Clear 3 | Demo 3 | Results, failure 2 | Answers 2 |
+| Team | Use case 10 | Prompt, schema 15 | Knowledge 15 | Tools, agent 15 | Test prompts 5 | Clear 3 | Demo 3 | How it works 2 | Answers 2 |
 |---|---|---|---|---|---|---|---|---|---|
 | | | | | | | | | | |
 
-**Testing, 15:** 15 cases with facts that must be true 5 · before and after one change 5 · three failures with a reason 5.
-**Prompt and form, 12:** the code uses the fields 6 · two prompts counted on the same inputs 6.
-**Knowledge or tools, 15:** it works 8 · the source is shown, or the tool is run by code 4 · it says what it does not know, or what went wrong 3.
-**Repository and honesty, 10:** runs from top to bottom 4 · README 2 · limits 2 · one attack 2.
+**Use case, 10:** who uses it 3 · what it does for them 3 · its steps in 4 to 6 lines 4.
+**System prompt and output schema, 15:** the six parts of the prompt 9 · one output schema, and the final answer fits it 6.
+**Knowledge, 15:** clean text in chunks 5 · embeddings and an index 5 · a search that finds the right chunk 5.
+**Tools and agent, 15:** `search_documents` 4 · one tool of their own that works 5 · clear names, descriptions and inputs 3 · a loop with a limit 3.
+**Test prompts, 5:** one point for each prompt with its output and the tools that were called.
 
 These splits are a suggestion, change them if you like. What is fixed is the total of each part, because students can see it on the project page.
 

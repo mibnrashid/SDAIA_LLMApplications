@@ -216,4 +216,4 @@ Never cut 1.22, 1.24, 1.37, 1.38, 1.43, 1.53, 1.57, 1.58, 1.60, 1.72, 1.83, 1.94
 
 ## Before they leave
 
-Team of two or three and one sentence about the idea, sent tonight with the project form. Five real example inputs, with invented names. They keep the same key for tomorrow.
+A team of two or three and one idea for an agent. Nothing has to be sent tonight, the only date is Thursday, 1:00 pm. Five real example inputs, with invented names. They keep the same key for tomorrow.

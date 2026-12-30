@@ -182,5 +182,5 @@ The tightest part is after Lab 2A. If the lab ends later than 2:00, show only th
 ## Before you close
 
 - Steps 6 and 7 of Lab 2B, and Lab 2C, are for home. Nobody needs a finished Lab 2A for Lab 2B or for tomorrow.
-- Slide 2.124: the project repo with its README is due tonight. Teams also collect ten short documents and write twenty questions, five of them without an answer.
+- Slide 2.124: teams write down who uses their agent, what it does for them, and its steps in 4 to 6 lines. They also collect about ten short pages, and write five messages from users, one of them without an answer in the documents. Nothing has to be sent tonight.
 - End on 2.125, the reply that says "I have successfully registered you". Nothing was registered. Tomorrow starts there.
