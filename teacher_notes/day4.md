@@ -66,7 +66,7 @@ To jump over slides, change the number at the end of the address (`#99`) and pre
 
 ## Act 1 · Evaluation
 
-**Say.** Write down what must be true, run it three times, and look at every group. Fifteen of the 60 project points are here.
+**Say.** Write down what must be true, run it three times, and look at every group. In the project they run five test prompts and keep the output and the tools that were called.
 
 **Draw this.** Six columns with the names of the groups. Write the first version and the friendly version under them, and circle 25 of 30.
 
@@ -204,4 +204,4 @@ Skip in this order: 4.54, 4.80, 4.113, 4.26, 4.89. That is about 8 minutes. Neve
 
 ## Before you close
 
-Tonight they need at least 15 cases with the right answer, one change with two numbers, and three failures. Say it twice. For the exam they read the summaries and the quick checks of all four days. Tell them: bring a charged laptop, the exam is on the site, and it starts at nine.
+Tonight they finish the agent and run five test prompts: one for the documents, one for their other tool, one for both, one without an answer, and a free one. The output and the tools that were called stay in the notebook. The only date is Thursday, 1:00 pm. Say it twice. For the exam they read the summaries and the quick checks of all four days. Tell them: bring a charged laptop, the exam is on the site, and it starts at nine.

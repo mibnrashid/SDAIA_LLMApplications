@@ -1,6 +1,9 @@
 # Open points
 
-- [ ] **Project starter and example in Colab: NOT RUN.** On the laptop both ran from top to bottom with the paid key, the starter also with tools. Not tested: the zip download at the end, and the free key.
+- [ ] **New project starter (30 December): NOT RUN.** It is checked as valid Python only. It has the same cells as the example, with places to fill in.
+- [ ] **New project example in Colab, and on the free key: NOT RUN.** On the laptop it ran from top to bottom with the paid key, and that run is saved in it.
+- [ ] **New project form and results page with the real database: NOT TESTED.** They were tested in the browser with invented rows only.
+- [ ] **Lab 4A still names the old project rule** ("You need at least 15 cases of your own", its last part). The labs were not to be touched on 30 December.
 - [ ] **Review lab 1 inside Colab with a real key: NOT RUN.** On the laptop the solved version ran three times with the real model. Musa opens it once in Colab before class.
 - [ ] **Review labs 2 and 3 inside Colab with a real key: NOT RUN.** On the laptop both solved versions ran with the real model without an error.
 - [ ] **Token numbers while streaming through Google** (`include_usage`, slide 4.89): **NOT RUN.** The code ran against a small test server.

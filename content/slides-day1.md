@@ -27,7 +27,7 @@ Notes: [CORE] Say clearly that this measures the course and not the person. A lo
 
 ### 1.05 · What you build this week
 Type: list
-Screen: In the labs · one assistant for students, from the first call to a small web app · In your project · a second application, for a problem your team chooses · You write · short Python, one or two lines at a time, inside code that already runs · You do not need · a graphics card, a paid account, or maths beyond multiplication
+Screen: In the labs · one assistant for students, from the first call to a small web app · In your project · one agent, for a use case your team chooses · You write · short Python, one or two lines at a time, inside code that already runs · You do not need · a graphics card, a paid account, or maths beyond multiplication
 Notes: [CORE] The labs all build the same thing, an adviser for students, so nobody loses time learning a new example each day. The project is where they use it on their own problem. People worry about the code level here, so be specific: each lab has five or six places where they fill in one or two lines, and the cell below tells them if it is right. Anyone who can read a for loop is fine.
 
 ### 1.06 · The five days
@@ -47,8 +47,8 @@ Notes: [DEEPER] The same grid holds every day from today to Wednesday. From tomo
 
 ### 1.09 · Project and grading
 Type: table
-Screen: Part · Points · What it means | Project · 60 · an LLM application for a problem your team picks | Theory exam · 30 · Thursday morning, 30 questions, closed book | Presentation · 10 · 7 minutes, with a live demo | Tonight · 0 · a team of 2 or 3 and one idea, sent on the site
-Notes: [CORE] Teams of two or three, and everyone in the team gets the same project mark. Point at the board with the boring tasks from the introductions: the best projects are there. The only homework with a deadline tonight is a team and one sentence about the idea. Using AI tools for the project is allowed, but any member can be asked to explain any line.
+Screen: Part · Points · What it means | Project · 60 · one agent for a use case your team picks | Theory exam · 30 · Thursday morning, 30 questions, closed book | Presentation · 10 · 7 minutes, with a live demo | The only date · - · submit on the project page before Thursday 1:00 pm
+Notes: [CORE] Teams of two or three, and everyone in the team gets the same project mark. Point at the board with the boring tasks from the introductions: the best projects are there. The project has only one date, Thursday 1:00 pm. Tonight they look for a team and write one sentence about the idea. Using AI tools for the project is allowed, but any member can be asked to explain any line.
 
 ## Act 1 · LLM applications
 
@@ -648,13 +648,13 @@ Notes: [DEEPER] Let three different people answer. One: the answer is stable, an
 
 ### 1.124 · Homework for tonight
 Type: list
-Screen: Project, deadline tonight · form a team of 2 or 3, and send your team and your idea on the project page · Labs 1A and 1B · finish them. Try first, then look at the solved versions on the site · Five examples · write five texts that your application would receive, with the typos. No private data · One wrong answer · ask the model three questions about your city, your work or your university. Bring one answer that is wrong · Your key · keep it. The labs of tomorrow use the same one
-Notes: [CORE] Only the first line has a deadline tonight, so say it twice. An idea is one sentence: who it helps, what goes in, and what comes out. For example: it helps a clinic, a patient's message goes in, and the department and the preferred day come out. Teams that have no idea yet can look at the board with the boring tasks from this morning, or at the ideas on the project page. The five examples are worth the time, because real inputs are messier than the ones we imagine. Tomorrow night you need them for the first page of your project. Extra task 2 of Lab 1A asks the model five times for the minimum load. It takes one minute, and tomorrow we come back to that number. If somebody has no team, stay after class and find one together.
+Screen: Project · find a team of 2 or 3 and one idea. The only date is Thursday 1:00 pm · Labs 1A and 1B · finish them. Try first, then look at the solved versions on the site · Five examples · write five texts that your application would receive, with the typos. No private data · One wrong answer · ask the model three questions about your city, your work or your university. Bring one answer that is wrong · Your key · keep it. The labs of tomorrow use the same one
+Notes: [CORE] Start with the first line. The team and the idea are not sent tonight, but a team that has both can start tomorrow. An idea is one sentence: who uses the agent, and what it does for them. For example: it helps the front desk of a clinic, it knows how to prepare for each visit, and it looks up the free appointments. Teams that have no idea yet can look at the board with the boring tasks from this morning, or at the ideas on the project page. The five examples are worth the time, because real inputs are messier than the ones we imagine. You need them later for the test prompts of your project. Extra task 2 of Lab 1A asks the model five times for the minimum load. It takes one minute, and tomorrow we come back to that number. If somebody has no team, stay after class and find one together.
 
 ### 1.125 · Tomorrow: retrieval-augmented generation (RAG)
 Type: diagram
 Screen: fig:d1a6-tomorrow · The right rule is one sentence in a file. The model has never seen this file, so asking again does not help. Tomorrow our code finds the sentence and puts it into the prompt. This is **retrieval-augmented generation (RAG)**.
 Demo: yes
-Notes: [CORE] We end with the question that we started with. The upper row is what happened today: the model said 12, three times, and it sounded sure. The lower row is our goal for tomorrow. The word RAG stood on a slide this morning, and now you can read it: retrieval means to look something up, augmented means that we add it to the prompt, and generation is the writing. Ask what will be difficult about it. With one rule it is easy. With hundreds of pages, the code must find the right sentence for each question, and then we must prove that the answer came from there. We start at 9:00 with a small lab in pairs, where you build a complete little app from the pieces of today. Thank them, and remind them of the team form. Source: Lewis et al. 2020, Retrieval-augmented generation.
+Notes: [CORE] We end with the question that we started with. The upper row is what happened today: the model said 12, three times, and it sounded sure. The lower row is our goal for tomorrow. The word RAG stood on a slide this morning, and now you can read it: retrieval means to look something up, augmented means that we add it to the prompt, and generation is the writing. Ask what will be difficult about it. With one rule it is easy. With hundreds of pages, the code must find the right sentence for each question, and then we must prove that the answer came from there. We start at 9:00 with a small lab in pairs, where you build a complete little app from the pieces of today. Thank them, and remind them to look for a team. Source: Lewis et al. 2020, Retrieval-augmented generation.
 
 Total slides: 125

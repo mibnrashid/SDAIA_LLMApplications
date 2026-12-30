@@ -204,4 +204,4 @@ The cut is already in the plan: the slides with `[DEEPER]`. After that skip 3.77
 
 ## Before you close
 
-Homework for teams (3.116): the first version runs from question to answer tonight, even if it is ugly. Ask them to keep every wrong answer, because tomorrow these are the test cases. End on 3.117: two of eight, one changed line, one lucky try. Do not answer the question on it.
+Homework for teams (3.116): tonight the agent gets `search_documents` and one tool of its own, and one message runs from start to end, even if it is ugly. Ask them to keep every wrong answer, because tomorrow we talk about such answers. End on 3.117: two of eight, one changed line, one lucky try. Do not answer the question on it.

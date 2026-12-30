@@ -60,8 +60,19 @@ Where each old part went:
 - **The disclaimer of the adviser stands in the footer** (`Demo: yes`). It is on every slide with an answer of the adviser and takes no room.
 - **The glossary names slides by their title.** `tools/build_resources.py` looks up the number, so a moved slide cannot break it.
 - **Small claims on Day 2 slides were run again** on 28 December 2026. What did not repeat is said in the notes (2.12, 2.36). The numbers are in `content/lab-results.md`.
-- **Project page:** the page knows the evening (a night ends at 5:00) and shows its three steps. A fresh reader who played an absent team could plan the evening from it. Its remarks about missing links, the hour of the deadline and the form are repaired. Fields and storage keys of the form are unchanged.
+- **Project, new on 30 December:** every team builds one agent in five steps. See "The new project" below.
 - **Day 4 has 64 core slides.** The first cut had 72, and a counting of the notes showed that they do not fit beside three labs.
 - **No new visual for attention.** Day 1 was already taught, and slides 1.29 to 1.33 show it in pictures.
 - **What the exam asks is never written into a file of this repository,** because students can read it.
-- **The example and the starter are built from one list of cells** (`tools/build_project_nb.py`), so they cannot drift apart. The page checks its numbers against the README of the example.
+- **The example and the starter are built from one list of cells** (`tools/build_project_nb.py`), so they cannot drift apart. `tools/build_project.py` stops when a sentence that the page quotes is not in the saved run of the example.
+
+## 30 December: the new project
+
+Musa's message in the chat decides. The rules are in `content/project-brief.md`, and `content/01-plan.md` says the same in short.
+
+- [x] Page, form and results page: five steps, 60 points, one date (Thursday 1:00 pm). The form asks for member names, no team name. The results page makes one team of submissions that share a member
+- [x] Starter notebook (`project/starter.ipynb`), saved without outputs, not run
+- [x] Finished example (`project/example/`), the desk agent of Olive House, one saved run with the real model
+- [x] Slides that name the project: Day 5 (5.05 to 5.13, 5.16, 5.20, 5.23, 5.24) and single sentences in Days 1 to 4
+- [x] Teacher notes, and the points sheet in `teacher_notes/day5.md`
+- [ ] Open points stand in `content/BLOCKERS.md`

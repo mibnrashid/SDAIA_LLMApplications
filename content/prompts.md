@@ -49,7 +49,7 @@ For each day, in this order: labs first (so the slides can use real results), th
 
 ## Stage 8 · Day 5 slides, project page
 
-About 20 slides. The project page has the brief, rubric, deadlines, 10 example ideas from different fields, the repo template and the submission form with names from the list.
+About 20 slides. The project page has the five steps, the points, the one date, a starter notebook, a finished example and the submission form with names from the list. The rules are in `project-brief.md`.
 
 ## Stage 9 · Theory exam and post-test
 

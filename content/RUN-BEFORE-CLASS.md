@@ -1,3 +1,10 @@
+# Thursday 31 December, before 9:00
+
+1. **Follow** "Your hour before class" in `teacher_notes/day5.md`. The first line is the exam: until you run `python tools/open_exam.py`, the page says "Not open yet".
+2. **New:** the project is one agent in five steps. Slides 5.05 to 5.13 and 5.16, the points sheet and the questions for your visits are new.
+3. **Results page:** the project table now makes one team of all submissions that share a member. The latest one counts. Old submissions still show.
+4. **Not tested:** the starter and the example inside Colab, and the new form with the real database. Open the results page when the first team has submitted, and check that its members and its link are there. Do not send a test team: a sent project cannot be removed on the results page.
+
 # Wednesday 30 December, before 9:00
 
 1. **New:** Review lab 3 (9:00 to 10:00, `teacher_notes/review3.md`): pairs put an agent for a small hotel together, repair two bad tools, then exchange the hotel for their project. The Python is given. And a new Day 4 deck: 125 slides, 64 core.
