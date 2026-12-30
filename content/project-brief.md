@@ -38,7 +38,16 @@ It is a small agent for a lost and found desk, with the same five steps. You cha
 
 ## Finished example
 
-A finished example with the same five steps comes here this afternoon too.
+**The desk agent of Olive House** answers the tenants of an apartment building. Its documents are the house handbook. Its own tool, `repair_status`, looks up the repairs of one flat. The building and the messages are invented, and the answers come from a real run.
+
+| Step | One message on its way through the agent |
+|---|---|
+| A message comes in | "My AC still blows warm air, flat 8. How long can this take, and when does somebody come?" |
+| The agent calls `repair_status` | It asks for flat 8. The result: air conditioner, planned, Thursday, 10:00 |
+| The agent calls `search_documents` | It searches for "repair times" and finds `handbook.5`, "Air conditioner does not cool" |
+| A structured answer | **answer:** "It is repaired within 2 working days. A technician is scheduled to come on Thursday at 10:00." **sources:** `handbook.5` **needs_person:** false |
+
+[[Open its notebook in Colab|EXAMPLE]] [[See its repo files|https://github.com/mibnrashid/SDAIA_LLMApplications/tree/main/project/example]]
 
 ## Grading
 
