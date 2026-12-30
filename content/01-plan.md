@@ -35,29 +35,25 @@ Every slide is tagged `[CORE]` or `[DEEPER]` in **Notes only**, never on screen.
 
 Project 60 · Presentation 10 · Theory exam 30. Everyone in a team gets the same project mark.
 
-## Project: an LLM application for a problem your team chooses
+## Project: one agent for a use case that the team chooses
 
-Teams of 2–3. One GitHub repo with a Colab notebook (or a small app) and a README. Not the KFUPM adviser: their own idea.
+Changed by Musa on 30 December 2026. Teams of 2 or 3, and 4 is accepted. Each team builds **one agent** for its own use case, not the KFUPM adviser. Not a workflow, not a fixed RAG pipeline, no MCP. Document search is one of the tools of the agent.
 
-| Part (60) | Points | Full marks looks like |
+| Step | Points (60) | What it needs |
 |---|---|---|
-| Problem and data | 8 | Who it helps, 5 real example inputs, where the data comes from |
-| Prompt and typed output | 12 | A schema that is used by the code, two prompt versions compared on the same inputs |
-| Knowledge or tools | 15 | RAG with citations, **or** at least two tools. One done well beats both done badly |
-| Evaluation | 15 | At least 15 test cases, results **before and after** one change, and three failures explained |
-| Repo and honesty | 10 | Runs from top to bottom, README, limits, one attack tried and what happened |
+| 1. Use case | 10 | Who uses the agent, what it does for them, its steps in 4 to 6 lines. No diagram |
+| 2. Define the agent | 15 | The model. The system prompt with the six parts of Day 1 (role, task, context, rules, format, examples). One output schema for the final answer (Pydantic, turned into JSON schema), for example answer, sources, needs_person |
+| 3. Prepare the knowledge | 15 | Clean and parse, chunk, embed, index. Semantic search with the Google embedding model, as in Lab 2A. No hybrid search, no reranking |
+| 4. Define the tools | 15 | `search_documents` and at least one own tool, each with a name, a description and typed inputs. The agent loop with a limit, as in Lab 3A |
+| 5. Test prompts | 5 | Five prompts with their output and the tools that were called: one needs the documents, one the other tool, one both, one has no answer, one is free |
 
-Presentation (10): clear problem 3 · working demo 3 · results and one failure 2 · answers 2. Seven minutes and three minutes of questions.
+Presentation (10): clear use case 3 · working demo 3 · how the agent works 2 · answers to questions 2. Seven minutes and three minutes of questions.
 
-| Deadline | What |
-|---|---|
-| Sunday night | Team and idea submitted on the site |
-| Monday night | Repo exists, README has the problem and 5 example inputs |
-| Tuesday night | First working version |
-| Wednesday night | Test cases and first results |
-| Thursday 1:00 | Final repo link submitted |
+The only date: submit before Thursday 1:00 pm. What to submit: a public GitHub repo with the notebook (outputs saved), the documents, and a README of a few lines. No key in the repo.
 
-AI tools are allowed. Every number and every failure must come from their own runs, and any team member can be asked to explain any line.
+The form asks for members 1 to 4 (3 and 4 are optional), a short description and the repo link. There is no team name. The results page makes one team of all submissions that share a member, and shows the latest one.
+
+AI tools are allowed, and any team member can be asked to explain any line.
 
 ## Tests
 
@@ -87,7 +83,7 @@ One shared list replaces typing a name. Database side is ready and tested: `cont
 - First visit: "Class code" once, remembered in the browser.
 - Then a searchable dropdown of names. If the name is missing, the same box offers **Add "Sara Omar"**. Use what the server returns, because it may correct the spelling to one already on the list.
 - The choice is remembered and already filled in on the pre-test, exam, post-test and project form. A small "Not you? Change" link stays visible.
-- Project form: choose 2–3 names for the team from the same list.
+- Project form: choose 2 to 4 names for the team from the same list.
 - If the internet or the database is down, fall back to a normal text box. A test must never be blocked by this.
 - Results page (password) gets a **Names** tab: set the class code, paste names separated by commas, remove, merge two spellings, see who has not submitted each test.
 - Same Supabase project as the CV course. `COURSE = 'llm'`, `COHORT = '2026-12-27'` in `assets/store.js` keep the two apart.
