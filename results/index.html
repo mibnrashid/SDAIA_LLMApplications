@@ -67,6 +67,7 @@
       <div class="tablewrap"><table id="t-hard"></table></div>
 
       <h2>Project submissions</h2>
+      <p class="small muted">One row per team. Submissions that share a member are one team, and the latest one is shown.</p>
       <div class="tablewrap"><table id="t-teams"></table></div>
       </section>
 
@@ -150,6 +151,29 @@
       }
       function td(v, cls, sortVal) { return '<td' + (cls ? ' class="' + cls + '"' : '') + (sortVal != null ? ' data-v="' + esc(sortVal) + '"' : '') + '>' + v + '</td>'; }
 
+      // The members stand in payload m1 to m4. The name column is cut at 120 characters, so it is only the second choice
+      function members(r) {
+        var d = r.payload || {}, own = [d.m1, d.m2, d.m3, d.m4].filter(function (n) { return norm(n); });
+        return (own.length ? own : String(r.name || '').split(',')).map(function (n) { return n.trim().replace(/\s+/g, ' '); }).filter(Boolean);
+      }
+
+      // Submissions that share a member are one team: { last, count, names }
+      function projectTeams() {
+        var teams = [];
+        rows.filter(function (r) { return r.kind === 'project-team'; }).forEach(function (r) {
+          var mine = { last: r, count: 1, names: members(r) }, keys = mine.names.map(norm);
+          teams = teams.filter(function (t) {
+            if (!t.names.some(function (n) { return keys.indexOf(norm(n)) >= 0; })) return true;
+            if (t.last.created_at > mine.last.created_at) mine.last = t.last;
+            mine.count += t.count;
+            t.names.forEach(function (n) { if (!mine.names.some(function (x) { return norm(x) === norm(n); })) mine.names.push(n); });
+            return false;
+          });
+          teams.push(mine);
+        });
+        return teams.sort(function (a, b) { return norm(members(a.last)[0]).localeCompare(norm(members(b.last)[0])); });
+      }
+
       function render() {
         // ---- tests
         var people = {};
@@ -202,19 +226,16 @@
         });
         table($('t-hard'), ['Test', 'Question', 'Right', 'Answer', 'Most chosen wrong'], hard);
 
-        // ---- project submissions (latest per team name)
-        var teams = {}, count = {};
-        rows.filter(function (r) { return r.kind === 'project-team'; }).forEach(function (r) {
-          var k = norm(r.team); count[k] = (count[k] || 0) + 1;
-          if (!teams[k] || r.created_at > teams[k].created_at) teams[k] = r;
-        });
-        table($('t-teams'), ['Team', 'Members', 'Problem', 'In and out', 'Main part', 'Repo', 'Last submitted'],
-          Object.keys(teams).sort().map(function (k) {
-            var r = teams[k], d = r.payload || {};
-            var link = function (u) { return /^https?:\/\//.test(u || '') ? '<a href="' + esc(u) + '" target="_blank" rel="noopener">' + esc(u.replace(/^https?:\/\/(www\.)?/, '')) + '</a>' : (u ? esc(u) : '<span class="muted">—</span>'); };
-            return [td('<strong>' + esc(r.team) + '</strong>'), td(esc(r.name)), td(esc(d.desc || '')), td(esc(d.io || '')), td(esc(d.kind || '')), td(link(d.repo)),
-                    td(fmtTime(r.created_at) + (count[k] > 1 ? '<br><span class="when">' + count[k] + ' submissions</span>' : ''), 'num', r.created_at)];
-          }));
+        // ---- project submissions: one row per team, the latest submission
+        table($('t-teams'), ['Members', 'Description', 'Repo', 'Last submitted'], projectTeams().map(function (t) {
+          var r = t.last, d = r.payload || {}, now = members(r), nowKeys = now.map(norm);
+          var before = t.names.filter(function (n) { return nowKeys.indexOf(norm(n)) < 0; });
+          var link = function (u) { return /^https?:\/\//.test(u || '') ? '<a href="' + esc(u) + '" target="_blank" rel="noopener">' + esc(u.replace(/^https?:\/\/(www\.)?/, '')) + '</a>' : (u ? esc(u) : '<span class="muted">—</span>'); };
+          var small = function (label, text) { return text ? '<br><span class="when">' + label + esc(text) + '</span>' : ''; };
+          return [td('<strong>' + now.map(esc).join('<br>') + '</strong>' + small('Only in an earlier submission: ', before.join(', ')) + small('Old form, team: ', r.team)),
+                  td(esc(d.desc || '') + small('In and out: ', d.io)), td(link(d.repo)),
+                  td(fmtTime(r.created_at) + (t.count > 1 ? '<br><span class="when">' + t.count + ' submissions</span>' : ''), 'num', r.created_at)];
+        }));
         names.render();
       }
 
@@ -236,7 +257,7 @@
           var u = {};
           rows.forEach(function (r) {
             if (!TESTS.some(function (t) { return t[0] === r.kind; })) return;
-            (r.kind === 'project-team' ? String(r.name || '').split(',') : [r.name]).forEach(function (n) {
+            (r.kind === 'project-team' ? members(r) : [r.name]).forEach(function (n) {
               var k = norm(n); if (!k) return;
               (u[k] = u[k] || { name: String(n).trim(), kinds: {} }).kinds[r.kind] = 1;
             });
