@@ -80,7 +80,7 @@
         <p class="eyebrow">Building Applications on Large Language Models · Musa Ibn Rashid</p>
         <h1>Build an AI agent for a real use case</h1>
         <p>A team of 2 or 3 builds one agent. It searches your documents, uses a tool of your own, and gives a structured answer. Submit before Thursday 1:00 pm.</p>
-        <p><a class="btn btn--on-dark" href="#the-five-steps">The five steps</a> <a class="btn btn--on-dark" href="#team">Project form</a></p>
+        <p><a class="btn btn--on-dark" href="#the-five-steps">The five steps</a> <a class="btn btn--on-dark" href="https://colab.research.google.com/github/mibnrashid/SDAIA_LLMApplications/blob/main/project/starter.ipynb" target="_blank" rel="noopener">Starter notebook</a> <a class="btn btn--on-dark" href="#team">Project form</a></p>
       </div>
     </section>
 
@@ -96,7 +96,9 @@
 <p>The starter notebook has the same five steps with the same names.</p>
 <ol class="steps"><li><div><h3>Use case <span>10 points</span></h3><p>Write who uses the agent, what it does for them, and its steps in 4 to 6 lines. No diagram.</p></div><p class="steps__lab"><span>Copy from</span>your own work or life</p></li><li><div><h3>Define the agent <span>15 points</span></h3><p>Choose the model. Write the system prompt with its six parts: role, task, context, rules, format, examples. Then write one output schema for the final answer with Pydantic, for example <code>answer</code>, <code>sources</code>, <code>needs_person</code>. Your code turns it into JSON schema.</p></div><p class="steps__lab"><span>Copy from</span>Labs <a href="../notebooks/index.html#day1">1A and 1B</a></p></li><li><div><h3>Prepare the knowledge <span>15 points</span></h3><p>Clean and parse your text, cut it into chunks, embed the chunks, and put them into an index. Then search by meaning with the Google embedding model. You do not need hybrid search or reranking.</p></div><p class="steps__lab"><span>Copy from</span>Lab <a href="../notebooks/index.html#day2">2A</a></p></li><li><div><h3>Define the tools <span>15 points</span></h3><p>Write <code>search_documents</code> and at least one tool of your own. Each tool has a name, a description and typed inputs. Then write the agent loop with a limit.</p></div><p class="steps__lab"><span>Copy from</span>Lab <a href="../notebooks/index.html#day3">3A</a></p></li><li><div><h3>Test prompts <span>5 points</span></h3><p>Run five prompts and keep the output of each one, with the tools that were called. One needs the documents, one needs your other tool, one needs both, one has no answer, and one is free.</p></div><p class="steps__lab"><span>Copy from</span>Lab <a href="../notebooks/index.html#day3">3A</a>, Part 5</p></li></ol>
 </div></section><section class="panel brief" id="starter-notebook"><div><h2>Starter notebook</h2>
-<p>The new starter notebook for these five steps comes here this afternoon. Until then, begin with step 1 and copy the code from the labs above.</p>
+<p>It is a small agent for a lost and found desk, with the same five steps. You change it into your own agent.</p>
+<ol><li>Open it, and choose <strong>File → Save a copy in Drive</strong>.</li><li>Run the cells from top to bottom once, with your key in Colab Secrets as in the labs. Read what each cell prints.</li><li>Then go through the parts marked <strong>TODO</strong> and put in your own use case.</li></ol>
+<p><a class="btn" href="https://colab.research.google.com/github/mibnrashid/SDAIA_LLMApplications/blob/main/project/starter.ipynb" target="_blank" rel="noopener">Open the starter notebook in Colab</a></p>
 </div></section><section class="panel brief" id="finished-example"><div><h2>Finished example</h2>
 <p>A finished example with the same five steps comes here this afternoon too.</p>
 </div></section><section class="panel brief" id="grading"><div><h2>Grading</h2>
