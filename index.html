@@ -324,6 +324,7 @@
             <div class="daycard__foot">
               <a href="./slides/day5.html">Slides →</a>
               <a href="./slides_pdf/Day5_Show_it.pdf">PDF ↓</a>
+              <a href="./assessment/exam.html">Exam →</a>
               <a href="./assessment/posttest.html">Post-test →</a>
               <a href="./project/index.html">Project →</a>
             </div>
@@ -393,7 +394,7 @@
     (function () {
       'use strict';
       var TESTS = [['pretest', 'Pre-test', './assessment/pretest.html'], ['exam', 'Theory exam', './assessment/exam.html'],
-                   ['posttest', 'Post-test', './assessment/posttest.html']].filter(function (t) { return ['pretest', 'posttest'].indexOf(t[0]) >= 0; });
+                   ['posttest', 'Post-test', './assessment/posttest.html']].filter(function (t) { return ['pretest', 'exam', 'posttest'].indexOf(t[0]) >= 0; });
       var stats = document.getElementById('progress-stats'), list = document.getElementById('progress-list');
 
       function item(label, value, done, href) {

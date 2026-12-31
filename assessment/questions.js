@@ -443,5 +443,337 @@ var TESTS = {
    "topic": "Day 4 · Prove it, protect it, ship it",
    "day": 4
   }
+ ],
+ "exam": [
+  {
+   "q": "A bank adds a chat window to its app. The answers use the wrong customer name, but the text itself is well written. Where do you look first?",
+   "options": [
+    "In the model, which has learned the wrong customers",
+    "In our code, which puts the name into the prompt",
+    "In the temperature, because it changes the names",
+    "In the length of the answer, which is much too short"
+   ],
+   "topic": "Day 1 · Talk to the model",
+   "day": 1
+  },
+  {
+   "q": "The same question has 12 tokens in English and 20 in Arabic. You pay for each token. What follows for an app with mostly Arabic users?",
+   "options": [
+    "The same questions cost less, since Arabic words are short",
+    "The price stays the same, since the meaning is the same",
+    "The model answers wrongly, since 20 tokens are too many",
+    "They cost more, and they fill the context window sooner"
+   ],
+   "topic": "Day 1 · Talk to the model",
+   "day": 1
+  },
+  {
+   "q": "A model was trained until March. In June the university changes a fee. A student asks for the fee in July and gives no document. What do you expect?",
+   "options": [
+    "An old fee, probably said with full confidence",
+    "The new fee, because the model learns every month",
+    "No answer at all, because models refuse such topics",
+    "The new fee, but with a warning that it is recent"
+   ],
+   "topic": "Day 1 · Talk to the model",
+   "day": 1
+  },
+  {
+   "q": "An app reads invoices and has to add up the amounts. Which part should do the adding?",
+   "options": [
+    "The model, because it has seen many sums in its training",
+    "The model, because it has already read the whole invoice",
+    "Our code, because a sum must be exact every single time",
+    "Both of them, and the app shows the average of the two"
+   ],
+   "topic": "Day 1 · Talk to the model",
+   "day": 1
+  },
+  {
+   "q": "You ask for one word, \"yes\" or \"no\". The bill shows 600 output tokens for the answer. What is the most likely reason?",
+   "options": [
+    "The word was written 600 times, and only one was shown",
+    "The question was long, and it was counted as the output",
+    "The model wrote reasoning tokens first, which are billed",
+    "The price of a short answer is always 600 output tokens"
+   ],
+   "topic": "Day 1 · Talk to the model",
+   "day": 1
+  },
+  {
+   "q": "A model costs $0.50 per million tokens in and $2 per million tokens out. One request has 2,000 tokens in and 500 out. What do 10,000 requests cost?",
+   "options": [
+    "$20",
+    "$10",
+    "$25",
+    "$2"
+   ],
+   "topic": "Day 1 · Talk to the model",
+   "day": 1
+  },
+  {
+   "q": "A library app must always be polite and only talk about the library. Users can type anything. Where does your code put this rule?",
+   "options": [
+    "In the temperature setting, which controls the behaviour",
+    "In the system message, which is sent with each request",
+    "In the first answer of the model, which it remembers",
+    "In the user's own message, so each user must type it"
+   ],
+   "topic": "Day 1 · Talk to the model",
+   "day": 1
+  },
+  {
+   "q": "A prompt says: \"Sort this message: urgent or normal.\" The model often sorts differently from your team. Which addition helps most?",
+   "options": [
+    "A first line that calls the model a world-class expert",
+    "A sentence that asks the model to be extremely careful",
+    "A second copy of the same task at the end of the prompt",
+    "A sentence that says what \"urgent\" means in this office"
+   ],
+   "topic": "Day 1 · Talk to the model",
+   "day": 1
+  },
+  {
+   "q": "You add three examples to a prompt that sorts messages. All three happen to have the label \"complaint\". What is the danger?",
+   "options": [
+    "New messages with a complaint are not found any more",
+    "New messages get the label \"complaint\" too often",
+    "The model now needs three calls for every message",
+    "The model copies the texts and ignores the new one"
+   ],
+   "topic": "Day 1 · Talk to the model",
+   "day": 1
+  },
+  {
+   "q": "A form has one required field with only two allowed values, \"sales\" and \"support\". Somebody writes about a job. What will probably happen, and what is the repair?",
+   "options": [
+    "It leaves the field empty, so send the same message again",
+    "It adds a third value itself, so raise the temperature",
+    "It picks one of the two anyway, so add the value \"other\"",
+    "It answers in plain text, so make the prompt much longer"
+   ],
+   "topic": "Day 1 · Talk to the model",
+   "day": 1
+  },
+  {
+   "q": "A form has the field \"guests\", a whole number from 1 to 10. A guest writes \"we are four, plus my brother\". Which reply passes the form and is still wrong?",
+   "options": [
+    "{\"guests\": 4}",
+    "{\"guests\": 12}",
+    "{\"guests\": 0}",
+    "{\"guests\": 5}"
+   ],
+   "topic": "Day 1 · Talk to the model",
+   "day": 1
+  },
+  {
+   "q": "A reply does not pass the form. Your code sends it back to the model with the error message. After three tries it still fails. What should the code do?",
+   "options": [
+    "Go on trying, because the next try could be the one",
+    "Remove the form, because it is too strict for a model",
+    "Fill in the most common value and go on as if it passed",
+    "Stop, and give the message to a person to look at"
+   ],
+   "topic": "Day 1 · Talk to the model",
+   "day": 1
+  },
+  {
+   "q": "An app sends the whole conversation with each message. Why does the tenth message cost much more than the first, if both are equally short?",
+   "options": [
+    "All the earlier messages and answers are sent again",
+    "The model becomes slower after some time in a chat",
+    "The tenth answer is always longer than the others",
+    "The provider raises the price for each open chat"
+   ],
+   "topic": "Day 2 · Give it knowledge",
+   "day": 2
+  },
+  {
+   "q": "A chat keeps only the last six messages. In message 1 the user said \"I am allergic to nuts\". In message 12 they ask for a recipe. What is the best repair?",
+   "options": [
+    "Ask the model very clearly never to forget an allergy",
+    "Keep the last seven messages instead of the last six",
+    "Save the allergy as a fact, and send it with each request",
+    "Set the temperature to zero before you ask for recipes"
+   ],
+   "topic": "Day 2 · Give it knowledge",
+   "day": 2
+  },
+  {
+   "q": "A company has 4,000 pages of manuals, and some change every week. Employees need answers with the page number. What do you choose?",
+   "options": [
+    "Train a model on all pages, and repeat it once in a year",
+    "Search for the right chunks and send them with the question",
+    "Paste all of the 4,000 pages in front of every question",
+    "Use a larger model, which knows the manuals by itself"
+   ],
+   "topic": "Day 2 · Give it knowledge",
+   "day": 2
+  },
+  {
+   "q": "A RAG app is running. You put 20 new documents into the folder, and users ask about them. The app finds nothing. What is the most likely reason?",
+   "options": [
+    "The model was not trained again on the 20 new documents",
+    "The users did not type the exact names of the documents",
+    "The system prompt does not say that documents were added",
+    "The new documents were not chunked, embedded and indexed"
+   ],
+   "topic": "Day 2 · Give it knowledge",
+   "day": 2
+  },
+  {
+   "q": "A price table is cut in the middle. The second chunk has only rows such as \"Large · 40 · 55\". Why is this chunk almost useless?",
+   "options": [
+    "The numbers cannot be read by a search or by any model",
+    "The second chunk of a table is never found by a search",
+    "The rows are too short, so the model fills them up itself",
+    "The names of the columns stayed behind in the first chunk"
+   ],
+   "topic": "Day 2 · Give it knowledge",
+   "day": 2
+  },
+  {
+   "q": "Each of your chunks is a whole page with eight different rules. A question about one small rule often finds the wrong page. Why?",
+   "options": [
+    "The search reads only the title of a chunk, never the text",
+    "One vector stands for eight rules, so each one is blurred",
+    "A long chunk is always found first, whatever the question is",
+    "The search works only if all chunks have the same length"
+   ],
+   "topic": "Day 2 · Give it knowledge",
+   "day": 2
+  },
+  {
+   "q": "You embedded your documents with one embedding model. Now you embed the questions with a different one. What happens?",
+   "options": [
+    "The scores mean nothing, because the two maps are different",
+    "The search improves, because two models know more than one",
+    "Nothing changes, because all models give the same vectors",
+    "Only the long questions fail, because they have more tokens"
+   ],
+   "topic": "Day 2 · Give it knowledge",
+   "day": 2
+  },
+  {
+   "q": "A search by meaning gives a high score to \"Guests may smoke here\" and \"Guests may not smoke here\". What does that tell you?",
+   "options": [
+    "They say the same thing, so it does not matter which is used",
+    "The search is broken, because opposites must have low scores",
+    "They are about the same topic, and one can still be false",
+    "The first one is the true one, because it comes first here"
+   ],
+   "topic": "Day 2 · Give it knowledge",
+   "day": 2
+  },
+  {
+   "q": "You change top-k from 3 to 20 in a RAG app. What is the most likely result?",
+   "options": [
+    "The answers get much shorter, because there is less text to read",
+    "The right chunk is sent more often, with more noise and cost",
+    "The search gets faster, because it compares fewer chunks",
+    "Each chunk becomes smaller, because all 20 have to fit in"
+   ],
+   "topic": "Day 2 · Give it knowledge",
+   "day": 2
+  },
+  {
+   "q": "An assistant gives a wrong answer about parking. You look: the right section is not among the chunks that were sent to the model. What do you repair?",
+   "options": [
+    "The search, because the model never saw the section",
+    "The prompt, because the model did not read carefully",
+    "The model, because a better one would know the rule",
+    "The section, because it must be longer to be correct"
+   ],
+   "topic": "Day 2 · Give it knowledge",
+   "day": 2
+  },
+  {
+   "q": "An answer ends with \"[leave.7]\". Your documents have the sections leave.1 to leave.5. Which check finds this, and what does it cost?",
+   "options": [
+    "A second and larger model that reads the answer again",
+    "A person who reads each of the answers before it is sent",
+    "A new search with the name of the section as a question",
+    "A few lines of code that compare the name with the list"
+   ],
+   "topic": "Day 2 · Give it knowledge",
+   "day": 2
+  },
+  {
+   "q": "An assistant answers only if the best chunk has a similarity score above a threshold. You raise the threshold. What happens?",
+   "options": [
+    "It says \"I do not know\" less often, and it invents fewer rules",
+    "It gives more answers, and each one of them gets more careful",
+    "It says \"I do not know\" more often, also when it could answer",
+    "It gives the same answers, but it needs more time for each one"
+   ],
+   "topic": "Day 2 · Give it knowledge",
+   "day": 2
+  },
+  {
+   "q": "A shop assistant without any tools writes \"I have changed your address.\" What has really happened?",
+   "options": [
+    "Nothing in the shop: it wrote a likely sentence",
+    "The address was changed, but it was not confirmed",
+    "The model saved the address for the next customer",
+    "The change waits until the chat window is closed"
+   ],
+   "topic": "Day 3 · Give it tools",
+   "day": 3
+  },
+  {
+   "q": "Your code has just run the function that the model asked for. What has to happen before the user can read an answer?",
+   "options": [
+    "The function runs again, to compare the two results",
+    "The result goes back to the model, which then writes",
+    "The model asks the user if the result can be correct",
+    "The result is added to the training of this model"
+   ],
+   "topic": "Day 3 · Give it tools",
+   "day": 3
+  },
+  {
+   "q": "A model has the tools \"get_data\" and \"get_info\". It takes the wrong one in half of the cases. What do you try first?",
+   "options": [
+    "A larger model that can guess what the names could mean",
+    "A third tool, \"get_all\", which calls both of the others",
+    "A prompt which says that the wrong tool is not allowed",
+    "Clear names, and one sentence that says when to use each"
+   ],
+   "topic": "Day 3 · Give it tools",
+   "day": 3
+  },
+  {
+   "q": "Every night the same three steps: read new forms, take out the date, write it into a table. A colleague wants to build an agent. What do you say?",
+   "options": [
+    "Fixed steps in code, and a model only where text is read",
+    "An agent, because a program at night has nobody to ask",
+    "An agent with no step limit, so that it always finishes",
+    "Three agents, so that each of them has less text to read"
+   ],
+   "topic": "Day 3 · Give it tools",
+   "day": 3
+  },
+  {
+   "q": "A customer asks for a parcel. The model asks for the order, sees that the address is missing, and then asks the customer for it. No code fixed this order. What is this?",
+   "options": [
+    "A workflow: the order of the steps was written in the code before",
+    "An agent: the model chose each next step from the last result",
+    "A RAG pipeline: the answer was found in a set of documents",
+    "A single model call: there was only one question to answer"
+   ],
+   "topic": "Day 3 · Give it tools",
+   "day": 3
+  },
+  {
+   "q": "An agent runs the same search with the same words five times in a row. What should have stopped it?",
+   "options": [
+    "A better search, which gives another result each time",
+    "A longer window, so that it can hold all five searches",
+    "A check for a repeated call, and a limit on the steps",
+    "A rule in the prompt that says that a search costs money"
+   ],
+   "topic": "Day 3 · Give it tools",
+   "day": 3
+  }
  ]
 };
