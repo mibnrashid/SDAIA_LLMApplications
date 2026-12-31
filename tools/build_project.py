@@ -96,6 +96,10 @@ def md_to_html(md):
                 i += 1
             tag = 'ol' if ordered else 'ul'
             out.append(f'<{tag}>' + ''.join(f'<li>{inline(x)}</li>' for x in items) + f'</{tag}>')
+        elif l == '```':
+            end = lines.index('```', i + 1)
+            out.append('<pre style="white-space:pre-wrap;overflow-wrap:anywhere;padding:14px 16px;border:1px solid currentColor;border-radius:8px"><code>' + html.escape('\n'.join(lines[i + 1:end]), quote=False) + '</code></pre>')
+            i = end + 1
         elif l.startswith('<!--'):
             while '-->' not in lines[i]:
                 i += 1

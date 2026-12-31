@@ -85,7 +85,17 @@ A **public** GitHub repo with three things:
 
 - the notebook, with its outputs saved
 - the documents of your agent
-- a `README.md` of a few lines: what the agent does, who is in the team, and how to run it
+- a `README.md` of a few lines: your names and the link to SDAIA Academy at the top, then what the agent does and how to run it
+
+Start your `README.md` with these lines, and write your own title and names:
+
+```
+# The name of your agent
+
+**Team:** Name 1, Name 2, Name 3
+
+**SDAIA Academy:** https://github.com/SDAIAAcademy
+```
 
 There must be **no key** in the repo. If a key was ever saved in a file, delete that key and make a new one.
 

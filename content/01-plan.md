@@ -49,7 +49,7 @@ Changed by Musa on 30 December 2026. Teams of 2 or 3, and 4 is accepted. Each te
 
 Presentation (10): clear use case 3 · working demo 3 · how the agent works 2 · answers to questions 2. Seven minutes and three minutes of questions.
 
-The only date: submit before Thursday 1:00 pm. What to submit: a public GitHub repo with the notebook (outputs saved), the documents, and a README of a few lines. No key in the repo.
+The only date: submit before Thursday 1:00 pm. What to submit: a public GitHub repo with the notebook (outputs saved), the documents, and a README of a few lines, with the names of the team and the link https://github.com/SDAIAAcademy at the top. No key in the repo.
 
 The form asks for members 1 to 4 (3 and 4 are optional), a short description and the repo link. There is no team name. The results page makes one team of all submissions that share a member, and shows the latest one.
 
